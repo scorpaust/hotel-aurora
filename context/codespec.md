@@ -130,6 +130,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `IPlatformServices` | Achievements, cloud, presence. Implementações: `NullPlatform`, `WebPlatform`, `SteamPlatform`. |
 | `IWorldFlagsService` | Flags do mundo (§5.5). Implementação atual (`WorldFlagsService`) é só em memória; a F1-06 adiciona persistência sem trocar a interface. |
 | `IRoomTransitionService` | Orquestra uma transição entre salas/alas (§5.7). Implementado por `RoomTransitionController` (Hotel). |
+| `IInventoryService` | Ferramentas (máx. 6) + objetos-chave e a ferramenta ativa (§5.10). Implementado por `Inventory` (Core, lógica pura), registado no `GameBootstrap`. |
 
 ### 5.3 Comunicação
 - **Eventos via ScriptableObject** (`GameEvent`, `GameEvent<T>`) para comunicação entre sistemas desacoplados (ex.: `OnMemoryRecovered`, `OnHotelEventTriggered`).
@@ -139,7 +140,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 ### 5.4 Dados (ScriptableObjects)
 | SO | Conteúdo |
 |---|---|
-| `ItemDefinition` | Ferramentas e objetos-chave (id, nome localizado, ícone, se é ferramenta). |
+| `ItemDefinition` | Ferramentas e objetos-chave (id, chaves de nome/descrição, ícone, se é ferramenta, chave do comentário do Tomás quando falta). Vive em `Core` (F1-05). |
 | `MemoryDefinition` | Memória recuperável (id, ala, fragmentos, cutscene associada, efeito na história). |
 | `DialogueGraph` | Nós de diálogo, condições sobre flags, efeitos. |
 | `HotelEventDefinition` | Evento do hotel vivo *ambiente* (tipo, gatilho, intensidade, cooldown) — não confundir com `TrapDefinition` abaixo, que é um obstáculo colocado numa sala. |
@@ -201,12 +202,25 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 
 ---
 
+### 5.10 Ferramentas e mochila (F1-05)
+
+- `Inventory` (`Aurora.Core`, implementa `IInventoryService`): ferramentas (máx. `DefaultMaxTools` = 6) + objetos-chave (sem limite), comparados sempre por `Id` (nunca por referência de asset — um save reposto por ids comporta-se igual). Eventos `ItemAdded` e `ToolEquipped` (por esta ordem); a primeira ferramenta apanhada fica logo ativa. `CycleTool(±1)` dá a volta.
+- `PickUp` (Gameplay) passou a ter `ItemDefinition` em vez de uma string; se o inventário recusar (ranhuras cheias), o objeto fica no mundo.
+- `ToolBelt` (Gameplay, no prefab do Tomás): liga `CycleTool` à ferramenta ativa, um passo por toque (o eixo tem de voltar a zero), só em `Playing`/`Chase`.
+- `DisassembleSequence` (Core, puro): 2–4 `DisassembleStep` (`DisassembleInput` Up/Down/Left/Right/Confirm × `Presses`). Sem limite de tempo ("timing relaxado"); errar só recomeça o passo atual.
+- `Mechanism` (Gameplay, `IInteractable`): exige um `ItemDefinition` (ou nenhum). Sem ele, levanta um `GameEventString` (`SO_TomasThought`) com `MissingCommentKey` e não abre. Com ele, equipa-o e troca o input para o contexto **`Mechanism`** (mapa próprio) — o Tomás fica parado, mas o jogo **não pausa** (o estado continua `Playing`/`Chase`). Se outro sistema tirar o contexto (transição, cutscene), a tentativa cai. Enquanto corre, `VerbKey` devolve a chave do passo atual (`mechanism.step.*`), por isso o prompt da F1-03 mostra o que carregar sem UI dedicada. No fim: `WorldFlag`, `GameEvent` e `UnityEvent`.
+- `PlayerInteractor` só age em `Playing`/`Chase`: o contexto `Pause` mantém o mapa Gameplay ligado por baixo do UI, e `UI/Submit` partilha o `buttonSouth` com `Interact`.
+- UI: `UIScreen` (base com `Show`/`Hide`/`FocusFirst`; ainda sem `UIRouter` — só há um overlay) → `BackpackScreen` (`UXML_Backpack`/`USS_Backpack`, `SO_OverlayPanelSettings`, sortingOrder 10): `Backpack` abre (só em `Playing`) e põe `Paused`; navegação pelo mapa UI através do `IInputService` (`GridNavigator`, puro, 3 colunas: 6 ranhuras de ferramentas + bolsa por baixo), não pelo foco do UI Toolkit (células nunca focáveis, para não haver movimento duplo); `Submit` equipa; `Back`/`Cancel`/`Backpack` fecha. `ThoughtToastPanel` (HUD) é **provisório**: mostra o comentário do Tomás, o item apanhado e a ferramenta equipada durante 2 s, até a F1-11/F2 o substituírem. Textos ainda são chaves de localização em bruto (F2-04).
+- Tema: `UI/Themes/Aurora.tss` importa o tema runtime por omissão do Unity e define as variáveis de `uispec.md` §1; usado por `SO_HUDPanelSettings` e `SO_OverlayPanelSettings`.
+- Sandbox: sub-árvore `ToolPlayground` (`ToolPlaygroundBuilder`, menu **Aurora/Level Generator/Build Tool Playground (F1-05)**): `Room_ToolRoom` em x=150, entrada pela porta `Door_ToToolRoom` (fisicamente no lado esquerdo da `RoomA`, mas pertence a esta sub-árvore) através do `RoomTransitionController` real.
+
 ## 6. Input (Input System — moderno)
 
 - Um único asset `AuroraInput.inputactions` atribuído como **Project-wide Actions**.
 - Geração de classe C# **ativa** (`AuroraInputActions`) para acesso tipado; nunca `FindAction("string")` fora do `InputService`.
 - **Action Maps:**
-  - `Gameplay`: Move (Vector2), Run (Button/Hold), Crouch, Interact, **InteractHold** (mesmos bindings do Interact, sem interação do Input System anexada — F1-03; `PlayerInteractor` mede o tempo premido à mão contra `IInteractable.HoldDuration` por alvo. A API documentada para isto seria a interação *Hold* nativa com `ApplyParameterOverride("hold:duration", ...)`, mas confirmou-se ao vivo, nesta versão do Input System, que o override fica registado mas não altera o tempo real de disparo — daí a medição manual. Mantém-se uma ação separada do `Interact` partilhado com `Pushable`/`RoomConnection`, só para isolamento de responsabilidade, não por causa da interação), Lantern (toggle), LanternFocus (hold), **LanternAim** (Vector2 — F1-04; `<Mouse>/delta` no grupo `KeyboardMouse`, `<Gamepad>/rightStick` no grupo `Gamepad` — deslocamento relativo do rato ou direção absoluta do stick, interpretado de forma diferente conforme `IInputService.CurrentDevice`, nunca os dois ao mesmo tempo; ver §5.9 para o porquê de ser delta e não posição), UseTool, CycleTool (axis), CallBeatriz, Pause.
+  - `Gameplay`: Move (Vector2), Run (Button/Hold), Crouch, Interact, **InteractHold** (mesmos bindings do Interact, sem interação do Input System anexada — F1-03; `PlayerInteractor` mede o tempo premido à mão contra `IInteractable.HoldDuration` por alvo. A API documentada para isto seria a interação *Hold* nativa com `ApplyParameterOverride("hold:duration", ...)`, mas confirmou-se ao vivo, nesta versão do Input System, que o override fica registado mas não altera o tempo real de disparo — daí a medição manual. Mantém-se uma ação separada do `Interact` partilhado com `Pushable`/`RoomConnection`, só para isolamento de responsabilidade, não por causa da interação), Lantern (toggle), LanternFocus (hold), **LanternAim** (Vector2 — F1-04; `<Mouse>/delta` no grupo `KeyboardMouse`, `<Gamepad>/rightStick` no grupo `Gamepad` — deslocamento relativo do rato ou direção absoluta do stick, interpretado de forma diferente conforme `IInputService.CurrentDevice`, nunca os dois ao mesmo tempo; ver §5.9 para o porquê de ser delta e não posição), UseTool, CycleTool (axis — scroll do rato, **Z/X** (F1-05) e `<Gamepad>/dpad/x`), CallBeatriz, Pause, **Backpack** (F1-05; `I` / `<Gamepad>/select`). O `Move` deixou de ter `<Gamepad>/dpad` na F1-05 (fica só o stick esquerdo): o d-pad horizontal é do `CycleTool` e mover o Tomás ao trocar de ferramenta era um conflito.
+  - `Mechanism` (F1-05): Direction (Vector2: WASD/setas, stick esquerdo, d-pad), Confirm (`E`/`Espaço`/`buttonSouth`), Cancel (`Esc`/`Backspace`/`buttonEast`). Ativo só no `InputContext.Mechanism`, enquanto o Tomás desmonta algo.
   - `UI`: mantém os nomes e tipos do mapa predefinido (exigido pelo UI Toolkit). Acrescentar só `Back` alternativo e `TabLeft/TabRight`.
   - `Dialogue`: Advance, Skip, ChooseUp/Down.
   - `Cutscene`: Skip (hold).

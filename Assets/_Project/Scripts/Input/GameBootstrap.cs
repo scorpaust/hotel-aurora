@@ -19,6 +19,7 @@ namespace Aurora.Input
             var sceneService = new SceneService();
             Services.Register<ISceneService>(sceneService);
             Services.Register<IWorldFlagsService>(new WorldFlagsService());
+            Services.Register<IInventoryService>(new Inventory());
 
             if (BootstrapFlags.PlayFromAnywhere)
             {

@@ -25,20 +25,20 @@ namespace Aurora.Editor
     /// </summary>
     public static class RoomPlaygroundBuilder
     {
-        private const string SandboxScenePath = "Assets/Tests/Scenes/SCN_PrototypeSandbox.unity";
+        internal const string SandboxScenePath = "Assets/Tests/Scenes/SCN_PrototypeSandbox.unity";
         private const string AnnexScenePath = "Assets/Tests/Scenes/SCN_SandboxAnnex.unity";
-        private const string TomasObjectName = "PFB_TomasPreview";
+        internal const string TomasObjectName = "PFB_TomasPreview";
         private const string FadeOutEventPath = "Assets/_Project/Data/Events/SO_RoomFadeOutRequested.asset";
         private const string FadeInEventPath = "Assets/_Project/Data/Events/SO_RoomFadeInRequested.asset";
         private const string RoomDataFolder = "Assets/_Project/Data/Rooms";
         private const string GateFlagKey = "f1_02.test.gate";
-        private const string RootName = "RoomPlayground";
+        internal const string RootName = "RoomPlayground";
 
-        private const float RoomWidth = 24f;
+        internal const float RoomWidth = 24f;
         private const float RoomHeight = 10f;
         private const float RoomSpacing = 30f; // room width + a 6-unit gap
         private const float OrthographicSize = 1.8f; // matches the sandbox's own Main Camera
-        private const float PlaygroundOriginX = 40f; // clear of the F1-01/F1-08 sandbox (x in [-1, 17])
+        internal const float PlaygroundOriginX = 40f; // clear of the F1-01/F1-08 sandbox (x in [-1, 17])
 
         private static readonly Color RoomAColor = new(0.722f, 0.541f, 0.243f); // --aurora-brass
         private static readonly Color RoomBColor = new(0.624f, 0.769f, 0.780f); // --aurora-ghost
@@ -150,7 +150,7 @@ namespace Aurora.Editor
         }
 
         /// <summary>Opens the sandbox as the active scene if it isn't already, refusing if that would discard unsaved work.</summary>
-        private static bool TryPrepareSandboxScene()
+        internal static bool TryPrepareSandboxScene()
         {
             var active = EditorSceneManager.GetActiveScene();
 
@@ -175,7 +175,7 @@ namespace Aurora.Editor
             return true;
         }
 
-        private static RoomDefinition CreateRoomDefinition(string id, string displayName)
+        internal static RoomDefinition CreateRoomDefinition(string id, string displayName)
         {
             var path = $"{RoomDataFolder}/SO_{id}.asset";
             var existing = AssetDatabase.LoadAssetAtPath<RoomDefinition>(path);
@@ -329,7 +329,7 @@ namespace Aurora.Editor
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
         }
 
-        private static void CreateRoom(RoomDefinition definition, Vector2 origin, string spawnId, Color color, out GameObject roomObject)
+        internal static void CreateRoom(RoomDefinition definition, Vector2 origin, string spawnId, Color color, out GameObject roomObject)
         {
             roomObject = new GameObject($"Room_{definition.Id}");
             roomObject.transform.position = origin;
@@ -361,7 +361,7 @@ namespace Aurora.Editor
             spawn.SetId(spawnId);
         }
 
-        private static RoomConnection CreateConnectionZoneAt(Transform roomParent, string name, Vector2 localPosition)
+        internal static RoomConnection CreateConnectionZoneAt(Transform roomParent, string name, Vector2 localPosition)
         {
             var go = new GameObject(name);
             go.transform.SetParent(roomParent);
@@ -377,7 +377,7 @@ namespace Aurora.Editor
         }
 
         /// <summary>A solid-color rectangle with no external art dependency: a 1x1 white sprite at 1 pixel-per-unit, tinted and scaled.</summary>
-        private static void CreateColoredQuad(string name, Transform parent, Vector2 localPosition, Vector2 size, Color color, float alpha)
+        internal static void CreateColoredQuad(string name, Transform parent, Vector2 localPosition, Vector2 size, Color color, float alpha)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent);
@@ -440,7 +440,7 @@ namespace Aurora.Editor
 
         private static Sprite? _whiteSprite;
 
-        private static Sprite GetOrCreateWhiteSprite()
+        internal static Sprite GetOrCreateWhiteSprite()
         {
             if (_whiteSprite != null)
                 return _whiteSprite;

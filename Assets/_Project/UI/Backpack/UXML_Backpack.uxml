@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Backpack.uss" />
+    <ui:VisualElement name="backpack" class="backpack backpack--hidden" picking-mode="Ignore">
+        <ui:VisualElement class="backpack__frame">
+            <ui:Label name="title" class="backpack__title" text="ui.backpack.title" />
+            <ui:VisualElement class="backpack__body">
+                <ui:VisualElement class="backpack__left">
+                    <ui:Label class="backpack__section" text="ui.backpack.tools" />
+                    <ui:VisualElement name="tool-grid" class="backpack__grid" />
+                    <ui:Label class="backpack__section" text="ui.backpack.pouch" />
+                    <ui:VisualElement name="pouch-grid" class="backpack__grid" />
+                </ui:VisualElement>
+                <ui:VisualElement class="backpack__details">
+                    <ui:Label name="item-name" class="backpack__item-name" />
+                    <ui:Label name="item-description" class="backpack__item-description" />
+                    <ui:Label name="equip-hint" class="backpack__equip" text="ui.backpack.equip" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label class="backpack__footer" text="ui.backpack.back" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

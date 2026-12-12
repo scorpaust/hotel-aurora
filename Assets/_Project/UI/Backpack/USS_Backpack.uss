@@ -1,0 +1,151 @@
+/* Backpack overlay (uispec.md §3.5). Colours only via Aurora.tss variables. */
+.backpack {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--aurora-scrim);
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.backpack--hidden {
+    opacity: 0;
+}
+
+.backpack__frame {
+    width: 1100px;
+    padding: 32px;
+    background-color: var(--aurora-ink);
+    border-width: 3px;
+    border-color: var(--aurora-brass);
+}
+
+.backpack__title {
+    font-size: 40px;
+    color: var(--aurora-brass);
+    -unity-font-style: bold;
+    margin-bottom: 16px;
+}
+
+.backpack__body {
+    flex-direction: row;
+}
+
+.backpack__left {
+    width: 560px;
+}
+
+.backpack__section {
+    font-size: 24px;
+    color: var(--aurora-paper);
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.backpack__grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 40px;
+}
+
+.backpack__cell {
+    width: 168px;
+    height: 120px;
+    margin: 6px;
+    padding: 8px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--aurora-paper);
+    border-width: 3px;
+    border-color: var(--aurora-brass-dim);
+    transition-property: border-color, scale;
+    transition-duration: 0.12s;
+}
+
+.backpack__cell--empty {
+    background-color: var(--aurora-ink);
+    border-color: var(--aurora-brass-dim);
+}
+
+.backpack__cell--selected {
+    border-color: var(--aurora-light);
+    border-width: 6px;
+    scale: 1.05 1.05;
+}
+
+/* In hand: brass card + "Na mão" badge — distinct from the selection frame above. */
+.backpack__cell--equipped {
+    background-color: var(--aurora-brass);
+}
+
+.backpack__cell-badge {
+    position: absolute;
+    top: -16px; /* sits on the card's top edge like a luggage tag, clear of the name */
+    right: 8px;
+    padding: 0 6px;
+    font-size: 24px;
+    color: var(--aurora-light);
+    background-color: var(--aurora-ink);
+    display: none;
+}
+
+.backpack__cell-icon {
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.backpack__cell-label {
+    font-size: 24px;
+    color: var(--aurora-ink);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.backpack__details {
+    flex-grow: 1;
+    margin-left: 32px;
+    padding: 16px;
+    background-color: var(--aurora-paper);
+}
+
+.backpack__item-name {
+    font-size: 32px;
+    color: var(--aurora-ink);
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.backpack__item-description {
+    font-size: 24px;
+    color: var(--aurora-ink);
+    margin-top: 12px;
+    white-space: normal;
+    flex-grow: 1;
+}
+
+.backpack__equip {
+    font-size: 24px;
+    color: var(--aurora-ink);
+    background-color: var(--aurora-brass);
+    padding: 8px 16px;
+    align-self: flex-start;
+    margin-top: 16px;
+}
+
+.backpack__equip--active {
+    background-color: var(--aurora-ink);
+    color: var(--aurora-light);
+}
+
+.backpack__footer {
+    font-size: 24px;
+    color: var(--aurora-brass-dim);
+    margin-top: 16px;
+    -unity-text-align: middle-right;
+}

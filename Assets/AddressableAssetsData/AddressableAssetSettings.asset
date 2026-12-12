@@ -71,8 +71,11 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: 50583ebdec251b14689d6a94ce4850cb, type: 2}
+  - {fileID: 11400000, guid: 460aa5452d74589449ca82f6536111fe, type: 2}
   - {fileID: 11400000, guid: 9bebd85f1a104654cbd64e70bff686fc, type: 2}
   - {fileID: 11400000, guid: a8eff4c5192b68949aa707f83c063ed5, type: 2}
+  - {fileID: 11400000, guid: 2c1b86a85eee12843a07254b019fbfa6, type: 2}
   - {fileID: 11400000, guid: 06b24ba7066b2494792ebbc29793f53c, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
@@ -113,6 +116,8 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - Locale
+    - Locale-pt-PT
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 7e902cbca1789a94c8c4e74d37e75243, type: 2}

@@ -11,7 +11,8 @@
         "Aurora.Narrative",
         "Aurora.Audio",
         "Aurora.Gameplay",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Aurora.UI"
     ],
     "includePlatforms": [
         "Editor"

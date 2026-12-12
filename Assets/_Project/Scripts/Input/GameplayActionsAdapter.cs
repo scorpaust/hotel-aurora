@@ -24,5 +24,6 @@ namespace Aurora.Input
         public InputAction CycleTool => _actions.CycleTool;
         public InputAction CallBeatriz => _actions.CallBeatriz;
         public InputAction Pause => _actions.Pause;
+        public InputAction Backpack => _actions.Backpack;
     }
 }

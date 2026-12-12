@@ -61,6 +61,13 @@ namespace Aurora.Tests.PlayMode
             base.TearDown();
         }
 
+        private static IEnumerator HoldFor(float seconds)
+        {
+            var start = Time.time;
+            while (Time.time - start < seconds)
+                yield return null;
+        }
+
         [UnityTest]
         public IEnumerator HoldingLessThanDuration_ThenReleasing_Cancels()
         {
@@ -69,8 +76,8 @@ namespace Aurora.Tests.PlayMode
                 yield return null;
 
             Press(_keyboard.eKey);
-            for (var i = 0; i < 15; i++) // ~0.25s at 60 fps — comfortably under the 0.5s duration
-                yield return null;
+            // Real time, not a frame count: the test runner is not capped at 60 fps.
+            yield return HoldFor(HoldDuration * 0.5f); // comfortably under the duration
             Release(_keyboard.eKey);
             yield return null;
 
@@ -88,8 +95,7 @@ namespace Aurora.Tests.PlayMode
                 yield return null;
 
             Press(_keyboard.eKey);
-            for (var i = 0; i < 40; i++) // ~0.67s at 60 fps — comfortably over the 0.5s duration
-                yield return null;
+            yield return HoldFor(HoldDuration + 0.2f); // comfortably over the duration
             Release(_keyboard.eKey);
 
             Services.TryGet<IWorldFlagsService>(out var flags);

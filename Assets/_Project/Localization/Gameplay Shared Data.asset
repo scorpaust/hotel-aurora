@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Gameplay Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Gameplay
+  m_TableCollectionNameGuidString: 6ef03881375fb2c41a577d27992d047e
+  m_Entries:
+  - m_Id: 3747569664
+    m_Key: interact.pickup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3848232960
+    m_Key: interact.disassemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3856621568
+    m_Key: interact.examine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3856621569
+    m_Key: interact.switch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010176
+    m_Key: interact.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010177
+    m_Key: interact.door.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010178
+    m_Key: interact.stairwell.climb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010179
+    m_Key: interact.elevator.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010180
+    m_Key: interact.passage.enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010181
+    m_Key: interact.generic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010182
+    m_Key: mechanism.step.up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010183
+    m_Key: mechanism.step.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010184
+    m_Key: mechanism.step.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010185
+    m_Key: mechanism.step.right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010186
+    m_Key: mechanism.step.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010187
+    m_Key: mechanism.cancel.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010188
+    m_Key: item.screwdriver.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010189
+    m_Key: item.screwdriver.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010190
+    m_Key: item.pliers.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010191
+    m_Key: item.pliers.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010192
+    m_Key: item.electrical_tape.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010193
+    m_Key: item.electrical_tape.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010194
+    m_Key: item.brass_key.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010195
+    m_Key: item.brass_key.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010196
+    m_Key: tomas.missing.screwdriver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010197
+    m_Key: tomas.missing.pliers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010198
+    m_Key: tomas.missing.electrical_tape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010199
+    m_Key: ui.backpack.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010200
+    m_Key: ui.backpack.tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010201
+    m_Key: ui.backpack.pouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010202
+    m_Key: ui.backpack.equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010203
+    m_Key: ui.backpack.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3072350707712
+    m_Key: ui.backpack.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3072518479872
+    m_Key: ui.tool.in_hand
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2848082846732780130
+  references:
+    version: 2
+    RefIds:
+    - rid: 2848082846732780130
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797090144820

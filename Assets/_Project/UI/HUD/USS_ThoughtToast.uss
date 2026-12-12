@@ -1,0 +1,22 @@
+/* Provisional F1-05 toast (Tomás's comment / tool just equipped). F1-11 replaces it. */
+.toast {
+    position: absolute;
+    left: 48px;
+    bottom: 48px;
+    padding: 12px 20px;
+    background-color: var(--aurora-ink);
+    border-left-width: 4px;
+    border-color: var(--aurora-brass);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.toast--visible {
+    opacity: 1;
+}
+
+.toast__label {
+    font-size: 28px;
+    color: var(--aurora-light);
+}

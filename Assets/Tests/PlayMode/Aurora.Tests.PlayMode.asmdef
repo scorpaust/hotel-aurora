@@ -10,7 +10,8 @@
         "Aurora.Hotel",
         "Unity.Cinemachine",
         "Unity.InputSystem",
-        "Unity.InputSystem.TestFramework"
+        "Unity.InputSystem.TestFramework",
+        "Aurora.UI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

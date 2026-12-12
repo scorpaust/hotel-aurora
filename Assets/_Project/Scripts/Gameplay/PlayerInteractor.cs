@@ -49,6 +49,13 @@ namespace Aurora.Gameplay
             if (_input == null && !Services.TryGet<IInputService>(out _input))
                 return;
 
+            // The Pause context keeps the Gameplay map enabled under the UI map, and
+            // UI/Submit shares buttonSouth with Interact — without this, confirming something
+            // in the backpack (F1-05) would also fire whatever is next to Tomás.
+            if (!Services.TryGet<IGameStateService>(out var gameState) ||
+                (gameState.CurrentState != GameState.Playing && gameState.CurrentState != GameState.Chase))
+                return;
+
             _retargetTimer -= Time.deltaTime;
             if (_retargetTimer <= 0f)
             {

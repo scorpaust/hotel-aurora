@@ -26,6 +26,11 @@ namespace Aurora.UI
         private IInventoryService? _inventory;
         private float _remaining;
 
+        // Keys of what is on screen, so it can be re-resolved if the String Table finishes
+        // loading while the toast is visible (first frames after Boot).
+        private string _prefixKey = string.Empty;
+        private string _key = string.Empty;
+
         public string CurrentText => _label != null ? _label.text : string.Empty;
         public bool IsShowing => _remaining > 0f;
 
@@ -45,12 +50,14 @@ namespace Aurora.UI
             root.Add(_toast);
 
             _thoughtEvent?.Register(ShowText);
+            UiText.Loaded += Redraw;
             UiText.Preload();
         }
 
         private void OnDisable()
         {
             _thoughtEvent?.Unregister(ShowText);
+            UiText.Loaded -= Redraw;
             if (_inventory != null)
             {
                 _inventory.ItemAdded -= OnItemAdded;
@@ -77,12 +84,12 @@ namespace Aurora.UI
                 _toast.RemoveFromClassList(VisibleClass);
         }
 
-        private void OnItemAdded(ItemDefinition item) => ShowText(item.NameKey);
+        private void OnItemAdded(ItemDefinition item) => Show(string.Empty, item.NameKey);
 
         private void OnToolEquipped(ItemDefinition? tool)
         {
             if (tool != null)
-                ShowText(tool.NameKey);
+                Show("ui.tool.in_hand", tool.NameKey);
         }
 
         public void ShowText(string key)
@@ -90,9 +97,26 @@ namespace Aurora.UI
             if (string.IsNullOrEmpty(key))
                 return;
 
-            _label.text = UiText.Get(key);
+            Show(string.Empty, key);
+        }
+
+        private void Show(string prefixKey, string key)
+        {
+            _prefixKey = prefixKey;
+            _key = key;
             _remaining = _duration;
+            Redraw();
             _toast.AddToClassList(VisibleClass);
+        }
+
+        private void Redraw()
+        {
+            if (_label == null || string.IsNullOrEmpty(_key))
+                return;
+
+            _label.text = string.IsNullOrEmpty(_prefixKey)
+                ? UiText.Get(_key)
+                : UiText.Get(_prefixKey) + " " + UiText.Get(_key);
         }
     }
 }

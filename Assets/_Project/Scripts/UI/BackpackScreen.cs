@@ -26,10 +26,12 @@ namespace Aurora.UI
         private const string EmptyClass = "backpack__cell--empty";
         private const string SelectedClass = "backpack__cell--selected";
         private const string EquippedClass = "backpack__cell--equipped";
+        private const string EquipActiveClass = "backpack__equip--active";
 
         private readonly DirectionEdgeDetector _navigateEdge = new();
         private readonly List<VisualElement> _cells = new();
         private readonly List<ItemDefinition?> _cellItems = new();
+        private readonly List<Label?> _badges = new();
 
         private VisualElement _container = null!;
         private VisualElement _toolGrid = null!;
@@ -175,6 +177,7 @@ namespace Aurora.UI
             _pouchGrid.Clear();
             _cells.Clear();
             _cellItems.Clear();
+            _badges.Clear();
 
             _container.Query<Label>().ForEach(label =>
             {
@@ -197,6 +200,7 @@ namespace Aurora.UI
             var index = _cells.Count;
             var cell = new VisualElement { focusable = false };
             cell.AddToClassList(CellClass);
+            Label? badge = null;
 
             if (item == null)
             {
@@ -204,6 +208,13 @@ namespace Aurora.UI
             }
             else
             {
+                if (item.IsTool)
+                {
+                    badge = new Label(UiText.Get("ui.backpack.equipped")) { pickingMode = PickingMode.Ignore };
+                    badge.AddToClassList("backpack__cell-badge");
+                    cell.Add(badge);
+                }
+
                 if (item.Icon != null)
                 {
                     var icon = new VisualElement();
@@ -227,6 +238,7 @@ namespace Aurora.UI
             grid.Add(cell);
             _cells.Add(cell);
             _cellItems.Add(item);
+            _badges.Add(badge);
         }
 
         private void Select(int index)
@@ -257,15 +269,22 @@ namespace Aurora.UI
             for (var i = 0; i < _cells.Count; i++)
             {
                 _cells[i].EnableInClassList(SelectedClass, i == _selected);
-                _cells[i].EnableInClassList(EquippedClass, _cellItems[i] != null && _cellItems[i]!.Id == activeId);
+                var equipped = _cellItems[i] != null && _cellItems[i]!.Id == activeId;
+                _cells[i].EnableInClassList(EquippedClass, equipped);
+                if (_badges[i] != null)
+                    _badges[i]!.style.display = equipped ? DisplayStyle.Flex : DisplayStyle.None;
             }
 
             var item = SelectedItem;
             _itemName.text = item != null ? UiText.Get(item.NameKey) : string.Empty;
             _itemDescription.text = item != null ? UiText.Get(item.DescriptionKey) : string.Empty;
 
-            var canEquip = item != null && item.IsTool && item.Id != activeId;
-            _equipHint.style.display = canEquip ? DisplayStyle.Flex : DisplayStyle.None;
+            // Tools always show their state: "Equipar (E / A)" or, once in hand, "Na mão".
+            var isTool = item != null && item.IsTool;
+            var inHand = isTool && item!.Id == activeId;
+            _equipHint.style.display = isTool ? DisplayStyle.Flex : DisplayStyle.None;
+            _equipHint.text = UiText.Get(inHand ? "ui.backpack.equipped" : "ui.backpack.equip");
+            _equipHint.EnableInClassList(EquipActiveClass, inHand);
         }
 
         /// <summary>Tests only: open/close without going through the Backpack action.</summary>

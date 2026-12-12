@@ -139,11 +139,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3865010202
-    m_Localized: Equipar
+    m_Localized: Equipar (E / A)
     m_Metadata:
       m_Items: []
   - m_Id: 3865010203
     m_Localized: 'Voltar: Esc / B'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3072350707712
+    m_Localized: "Na m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3072518479872
+    m_Localized: "Na m\xE3o:"
     m_Metadata:
       m_Items: []
   references:

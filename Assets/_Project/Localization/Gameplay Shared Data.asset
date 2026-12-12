@@ -143,6 +143,14 @@ MonoBehaviour:
     m_Key: ui.backpack.back
     m_Metadata:
       m_Items: []
+  - m_Id: 3072350707712
+    m_Key: ui.backpack.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3072518479872
+    m_Key: ui.tool.in_hand
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

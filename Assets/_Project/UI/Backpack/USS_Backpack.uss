@@ -74,11 +74,24 @@
 
 .backpack__cell--selected {
     border-color: var(--aurora-light);
+    border-width: 6px;
     scale: 1.05 1.05;
 }
 
+/* In hand: brass card + "Na mão" badge — distinct from the selection frame above. */
 .backpack__cell--equipped {
-    background-color: var(--aurora-light);
+    background-color: var(--aurora-brass);
+}
+
+.backpack__cell-badge {
+    position: absolute;
+    top: -16px; /* sits on the card's top edge like a luggage tag, clear of the name */
+    right: 8px;
+    padding: 0 6px;
+    font-size: 24px;
+    color: var(--aurora-light);
+    background-color: var(--aurora-ink);
+    display: none;
 }
 
 .backpack__cell-icon {
@@ -123,6 +136,11 @@
     padding: 8px 16px;
     align-self: flex-start;
     margin-top: 16px;
+}
+
+.backpack__equip--active {
+    background-color: var(--aurora-ink);
+    color: var(--aurora-light);
 }
 
 .backpack__footer {

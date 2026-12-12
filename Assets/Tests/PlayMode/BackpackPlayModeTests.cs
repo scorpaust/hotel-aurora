@@ -21,6 +21,7 @@ namespace Aurora.Tests.PlayMode
         private const string PanelSettingsPath = "Assets/_Project/UI/SO_OverlayPanelSettings.asset";
 
         private Gamepad _gamepad = null!;
+        private Keyboard _keyboard = null!;
         private GameObject _backpackObject = null!;
         private BackpackScreen _backpack = null!;
         private Inventory _inventory = null!;
@@ -33,6 +34,7 @@ namespace Aurora.Tests.PlayMode
             base.Setup();
 
             _gamepad = InputSystem.AddDevice<Gamepad>();
+            _keyboard = InputSystem.AddDevice<Keyboard>();
             Services.Register<IInputService>(new InputService());
             _inventory = new Inventory();
             Services.Register<IInventoryService>(_inventory);
@@ -121,6 +123,24 @@ namespace Aurora.Tests.PlayMode
             Assert.IsFalse(_backpack.IsVisible, "Back closes the backpack");
             Assert.AreEqual(GameState.Playing, Services.Get<IGameStateService>().CurrentState);
             Assert.AreEqual(1f, Time.timeScale);
+        }
+
+        [UnityTest]
+        public IEnumerator Keyboard_IOpens_EEquips_EscCloses()
+        {
+            yield return null;
+
+            yield return Tap(_keyboard.iKey);
+            Assert.IsTrue(_backpack.IsVisible, "I opens the backpack");
+
+            yield return Tap(_keyboard.dKey);
+            Assert.AreEqual("pliers", _backpack.SelectedItem!.Id);
+
+            yield return Tap(_keyboard.eKey);
+            Assert.AreEqual("pliers", _inventory.ActiveTool!.Id, "E equips inside the backpack, like Interact does in the world");
+
+            yield return Tap(_keyboard.escapeKey);
+            Assert.IsFalse(_backpack.IsVisible, "Esc closes the backpack");
         }
     }
 }

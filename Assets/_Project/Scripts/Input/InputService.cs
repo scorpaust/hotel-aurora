@@ -11,11 +11,13 @@ namespace Aurora.Input
         private readonly UiActionsAdapter _ui;
         private readonly DialogueActionsAdapter _dialogue;
         private readonly CutsceneActionsAdapter _cutscene;
+        private readonly MechanismActionsAdapter _mechanism;
 
         public IGameplayActions Gameplay => _gameplay;
         public IUiActions UI => _ui;
         public IDialogueActions Dialogue => _dialogue;
         public ICutsceneActions Cutscene => _cutscene;
+        public IMechanismActions Mechanism => _mechanism;
 
         public InputContext CurrentContext { get; private set; }
         public InputDeviceKind CurrentDevice { get; private set; }
@@ -29,6 +31,7 @@ namespace Aurora.Input
             _ui = new UiActionsAdapter(_actions.UI);
             _dialogue = new DialogueActionsAdapter(_actions.Dialogue);
             _cutscene = new CutsceneActionsAdapter(_actions.Cutscene);
+            _mechanism = new MechanismActionsAdapter(_actions.Mechanism);
 
             CurrentDevice = InputDeviceKind.KeyboardMouse;
 
@@ -43,6 +46,7 @@ namespace Aurora.Input
             _actions.UI.Disable();
             _actions.Dialogue.Disable();
             _actions.Cutscene.Disable();
+            _actions.Mechanism.Disable();
 
             switch (context)
             {
@@ -62,6 +66,9 @@ namespace Aurora.Input
                     _actions.Gameplay.Enable();
                     _actions.UI.Enable();
                     break;
+                case InputContext.Mechanism:
+                    _actions.Mechanism.Enable();
+                    break;
             }
 
             CurrentContext = context;
@@ -75,6 +82,7 @@ namespace Aurora.Input
             _actions.UI.Disable();
             _actions.Dialogue.Disable();
             _actions.Cutscene.Disable();
+            _actions.Mechanism.Disable();
             _actions.Dispose();
         }
 

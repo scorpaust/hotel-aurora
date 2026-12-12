@@ -8,6 +8,8 @@ namespace Aurora.Core
         UI,
         Dialogue,
         Cutscene,
-        Pause
+        Pause,
+        // F1-05: Tomas is busy disassembling; the world (and any chase) keeps running.
+        Mechanism
     }
 }

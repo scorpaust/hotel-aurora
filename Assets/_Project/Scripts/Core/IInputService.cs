@@ -10,6 +10,7 @@ namespace Aurora.Core
         IUiActions UI { get; }
         IDialogueActions Dialogue { get; }
         ICutsceneActions Cutscene { get; }
+        IMechanismActions Mechanism { get; }
 
         InputContext CurrentContext { get; }
         void SetContext(InputContext context);

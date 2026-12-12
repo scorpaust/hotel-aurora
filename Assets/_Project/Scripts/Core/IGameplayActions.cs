@@ -18,5 +18,6 @@ namespace Aurora.Core
         InputAction CycleTool { get; }
         InputAction CallBeatriz { get; }
         InputAction Pause { get; }
+        InputAction Backpack { get; }
     }
 }

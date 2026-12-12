@@ -76,5 +76,23 @@ namespace Aurora.Tests.EditMode
 
             service.SetContext(InputContext.Dialogue);
         }
+
+        [Test]
+        public void SetContext_Mechanism_OnlyEnablesMechanismMap()
+        {
+            var service = new InputService();
+
+            service.SetContext(InputContext.Mechanism);
+
+            Assert.IsTrue(service.Mechanism.Direction.enabled);
+            Assert.IsTrue(service.Mechanism.Confirm.enabled);
+            Assert.IsFalse(service.Gameplay.Move.enabled, "Tomas stands still while disassembling");
+            Assert.IsFalse(service.UI.Navigate.enabled);
+
+            service.SetContext(InputContext.Gameplay);
+            Assert.IsFalse(service.Mechanism.Direction.enabled);
+
+            service.SetContext(InputContext.Dialogue);
+        }
     }
 }

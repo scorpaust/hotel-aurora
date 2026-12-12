@@ -14,8 +14,8 @@ namespace Aurora.UI
     ///
     /// Navigation is driven by the project's own UI action map through IInputService rather
     /// than UI Toolkit's focus system, so it follows the input contexts exactly like the rest
-    /// of the game (and cells are never focusable, so nothing double-moves). Text is shown as
-    /// raw localization keys until ILocalizationService exists (F2-04), like the prompt panel.
+    /// of the game (and cells are never focusable, so nothing double-moves). Text comes from the
+    /// "Gameplay" String Table through UiText; the UXML labels carry their key as text.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class BackpackScreen : UIScreen
@@ -60,6 +60,9 @@ namespace Aurora.UI
             _itemDescription = root.Q<Label>("item-description");
             _equipHint = root.Q<Label>("equip-hint");
 
+            // Remember each static label's key (its UXML text) so it can be (re)translated.
+            root.Query<Label>().ForEach(label => label.userData ??= label.text);
+            UiText.Preload();
             ApplyVisibility();
         }
 
@@ -173,6 +176,12 @@ namespace Aurora.UI
             _cells.Clear();
             _cellItems.Clear();
 
+            _container.Query<Label>().ForEach(label =>
+            {
+                if (label.userData is string key && !string.IsNullOrEmpty(key))
+                    label.text = UiText.Get(key);
+            });
+
             var inventory = _inventory!;
             for (var i = 0; i < inventory.MaxTools; i++)
                 AddCell(_toolGrid, i < inventory.Tools.Count ? inventory.Tools[i] : null);
@@ -203,7 +212,7 @@ namespace Aurora.UI
                     cell.Add(icon);
                 }
 
-                var label = new Label(item.NameKey);
+                var label = new Label(UiText.Get(item.NameKey));
                 label.AddToClassList("backpack__cell-label");
                 cell.Add(label);
             }
@@ -252,8 +261,8 @@ namespace Aurora.UI
             }
 
             var item = SelectedItem;
-            _itemName.text = item != null ? item.NameKey : string.Empty;
-            _itemDescription.text = item != null ? item.DescriptionKey : string.Empty;
+            _itemName.text = item != null ? UiText.Get(item.NameKey) : string.Empty;
+            _itemDescription.text = item != null ? UiText.Get(item.DescriptionKey) : string.Empty;
 
             var canEquip = item != null && item.IsTool && item.Id != activeId;
             _equipHint.style.display = canEquip ? DisplayStyle.Flex : DisplayStyle.None;

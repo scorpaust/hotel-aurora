@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Gameplay_pt-PT
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-PT
+  m_SharedData: {fileID: 11400000, guid: 6ef03881375fb2c41a577d27992d047e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3747569664
+    m_Localized: Apanhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3848232960
+    m_Localized: Desmontar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3856621568
+    m_Localized: Examinar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3856621569
+    m_Localized: Acionar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010176
+    m_Localized: Abrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010177
+    m_Localized: Abrir porta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010178
+    m_Localized: Subir escadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010179
+    m_Localized: Usar elevador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010180
+    m_Localized: Entrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010181
+    m_Localized: Interagir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010182
+    m_Localized: "\u2191"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010183
+    m_Localized: "\u2193"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010184
+    m_Localized: "\u2190"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010185
+    m_Localized: "\u2192"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010186
+    m_Localized: Confirmar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010187
+    m_Localized: Esc / B para desistir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010188
+    m_Localized: Chave de fendas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010189
+    m_Localized: "Abre pain\xE9is e grelhas de condutas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010190
+    m_Localized: Alicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010191
+    m_Localized: Corta cabos e cadeados de arame.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010192
+    m_Localized: Fita isoladora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010193
+    m_Localized: Repara fios descarnados para devolver a energia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010194
+    m_Localized: "Chave de lat\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010195
+    m_Localized: Abre as portas marcadas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010196
+    m_Localized: Preciso de uma chave de fendas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010197
+    m_Localized: Preciso de um alicate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010198
+    m_Localized: Preciso de fita isoladora.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010199
+    m_Localized: Mochila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010200
+    m_Localized: Ferramentas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010201
+    m_Localized: Bolsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010202
+    m_Localized: Equipar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3865010203
+    m_Localized: 'Voltar: Esc / B'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

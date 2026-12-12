@@ -9,7 +9,7 @@ namespace Aurora.UI
     /// <summary>
     /// Provisional F1-05 feedback: shows Tomás's comment (e.g. "Preciso de um alicate."), the
     /// item just picked up or the tool just equipped, for a couple of seconds. The real HUD (F1-11) and the thought
-    /// balloon (F2) replace it. Raw localization keys until F2-04, like the prompt panel.
+    /// balloon (F2) replace it. Text comes from the "Gameplay" String Table through UiText.
     /// Uses unscaled time so it still fades out if the game is paused meanwhile.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
@@ -45,6 +45,7 @@ namespace Aurora.UI
             root.Add(_toast);
 
             _thoughtEvent?.Register(ShowText);
+            UiText.Preload();
         }
 
         private void OnDisable()
@@ -89,7 +90,7 @@ namespace Aurora.UI
             if (string.IsNullOrEmpty(key))
                 return;
 
-            _label.text = key;
+            _label.text = UiText.Get(key);
             _remaining = _duration;
             _toast.AddToClassList(VisibleClass);
         }

@@ -129,9 +129,10 @@ namespace Aurora.UI
             _openedFrame = Time.frameCount;
             _navigateEdge.Reset();
             Rebuild();
-            ApplyVisibility();
             return true;
         }
+
+        protected override void OnShown() => ApplyVisibility();
 
         protected override void OnHidden()
         {

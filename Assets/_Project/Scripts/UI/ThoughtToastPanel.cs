@@ -7,8 +7,8 @@ using UnityEngine.UIElements;
 namespace Aurora.UI
 {
     /// <summary>
-    /// Provisional F1-05 feedback: shows Tomás's comment (e.g. "Preciso de um alicate.") or
-    /// the tool just equipped for a couple of seconds. The real HUD (F1-11) and the thought
+    /// Provisional F1-05 feedback: shows Tomás's comment (e.g. "Preciso de um alicate."), the
+    /// item just picked up or the tool just equipped, for a couple of seconds. The real HUD (F1-11) and the thought
     /// balloon (F2) replace it. Raw localization keys until F2-04, like the prompt panel.
     /// Uses unscaled time so it still fades out if the game is paused meanwhile.
     /// </summary>
@@ -51,7 +51,10 @@ namespace Aurora.UI
         {
             _thoughtEvent?.Unregister(ShowText);
             if (_inventory != null)
+            {
+                _inventory.ItemAdded -= OnItemAdded;
                 _inventory.ToolEquipped -= OnToolEquipped;
+            }
             _inventory = null;
         }
 
@@ -61,6 +64,7 @@ namespace Aurora.UI
             if (_inventory == null && Services.TryGet<IInventoryService>(out var inventory))
             {
                 _inventory = inventory;
+                _inventory.ItemAdded += OnItemAdded;
                 _inventory.ToolEquipped += OnToolEquipped;
             }
 
@@ -71,6 +75,8 @@ namespace Aurora.UI
             if (_remaining <= 0f)
                 _toast.RemoveFromClassList(VisibleClass);
         }
+
+        private void OnItemAdded(ItemDefinition item) => ShowText(item.NameKey);
 
         private void OnToolEquipped(ItemDefinition? tool)
         {

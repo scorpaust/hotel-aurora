@@ -18,6 +18,7 @@ namespace Aurora.UI
                 return;
 
             IsVisible = true;
+            OnShown();
             FocusFirst();
         }
 
@@ -33,8 +34,11 @@ namespace Aurora.UI
         /// <summary>Selects the element that should have focus when the screen opens.</summary>
         public abstract void FocusFirst();
 
-        /// <summary>Returns false to refuse opening (e.g. the game state can't pause now).</summary>
+        /// <summary>Returns false to refuse opening (e.g. the game state can't pause now). IsVisible is still false here.</summary>
         protected abstract bool OnShowing();
+
+        /// <summary>Runs once IsVisible is true, before FocusFirst — apply visual state here.</summary>
+        protected abstract void OnShown();
 
         protected abstract void OnHidden();
     }

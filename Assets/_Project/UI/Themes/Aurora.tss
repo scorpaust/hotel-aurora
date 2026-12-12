@@ -1,0 +1,13 @@
+@import url("unity-theme://default");
+
+/* uispec.md §1 — the only place colour literals may live. */
+:root {
+    --aurora-ink: #1B1714;
+    --aurora-paper: #E9DFC8;
+    --aurora-brass: #B88A3E;
+    --aurora-brass-dim: #7A5C2A;
+    --aurora-blood: #7E1F1F;
+    --aurora-ghost: #9FC4C7;
+    --aurora-light: #FFE3A3;
+    --aurora-scrim: rgba(27, 23, 20, 0.75);
+}

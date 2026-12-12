@@ -1,0 +1,91 @@
+#nullable enable
+
+using Aurora.Core;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Aurora.UI
+{
+    /// <summary>
+    /// Provisional F1-05 feedback: shows Tomás's comment (e.g. "Preciso de um alicate.") or
+    /// the tool just equipped for a couple of seconds. The real HUD (F1-11) and the thought
+    /// balloon (F2) replace it. Raw localization keys until F2-04, like the prompt panel.
+    /// Uses unscaled time so it still fades out if the game is paused meanwhile.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class ThoughtToastPanel : MonoBehaviour
+    {
+        private const string VisibleClass = "toast--visible";
+
+        [SerializeField] private GameEventString? _thoughtEvent;
+        [SerializeField] private StyleSheet? _styleSheet;
+        [SerializeField] private float _duration = 2f;
+
+        private VisualElement _toast = null!;
+        private Label _label = null!;
+        private IInventoryService? _inventory;
+        private float _remaining;
+
+        public string CurrentText => _label != null ? _label.text : string.Empty;
+        public bool IsShowing => _remaining > 0f;
+
+        private void OnEnable()
+        {
+            var root = GetComponent<UIDocument>().rootVisualElement;
+            root.pickingMode = PickingMode.Ignore;
+            root.style.flexGrow = 1;
+            if (_styleSheet != null)
+                root.styleSheets.Add(_styleSheet);
+
+            _toast = new VisualElement { pickingMode = PickingMode.Ignore };
+            _toast.AddToClassList("toast");
+            _label = new Label { pickingMode = PickingMode.Ignore };
+            _label.AddToClassList("toast__label");
+            _toast.Add(_label);
+            root.Add(_toast);
+
+            _thoughtEvent?.Register(ShowText);
+        }
+
+        private void OnDisable()
+        {
+            _thoughtEvent?.Unregister(ShowText);
+            if (_inventory != null)
+                _inventory.ToolEquipped -= OnToolEquipped;
+            _inventory = null;
+        }
+
+        private void Update()
+        {
+            // The inventory is registered by the Boot scene, which may come up after this.
+            if (_inventory == null && Services.TryGet<IInventoryService>(out var inventory))
+            {
+                _inventory = inventory;
+                _inventory.ToolEquipped += OnToolEquipped;
+            }
+
+            if (_remaining <= 0f)
+                return;
+
+            _remaining -= Time.unscaledDeltaTime;
+            if (_remaining <= 0f)
+                _toast.RemoveFromClassList(VisibleClass);
+        }
+
+        private void OnToolEquipped(ItemDefinition? tool)
+        {
+            if (tool != null)
+                ShowText(tool.NameKey);
+        }
+
+        public void ShowText(string key)
+        {
+            if (string.IsNullOrEmpty(key))
+                return;
+
+            _label.text = key;
+            _remaining = _duration;
+            _toast.AddToClassList(VisibleClass);
+        }
+    }
+}

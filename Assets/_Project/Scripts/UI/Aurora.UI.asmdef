@@ -5,7 +5,8 @@
         "Aurora.Core",
         "Aurora.Input",
         "Aurora.Narrative",
-        "Aurora.Gameplay"
+        "Aurora.Gameplay",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

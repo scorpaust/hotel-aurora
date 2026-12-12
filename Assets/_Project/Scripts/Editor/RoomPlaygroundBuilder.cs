@@ -68,6 +68,21 @@ namespace Aurora.Editor
             }
 
             cameraTransform.gameObject.SetActive(true);
+
+            // The confiner keeps whichever room the last transition left it on (a room
+            // transition writes it, and that write can survive into the saved scene) — with
+            // it stuck on another room, the camera can't reach Tomás at RoomA's spawn and he
+            // is simply off screen. Always point it back at RoomA, where we warp him.
+            var roomA = root.transform.Find("Room_RoomA");
+            var vcam = root.transform.Find("CM_RoomCamera");
+            var confiner = vcam != null ? vcam.GetComponent<CinemachineConfiner2D>() : null;
+            if (roomA != null && confiner != null)
+            {
+                confiner.BoundingShape2D = roomA.GetComponent<Collider2D>();
+                confiner.InvalidateBoundingShapeCache();
+                EditorUtility.SetDirty(confiner);
+            }
+
             WarpTomas(PlaygroundSpawnPosition);
             ForceGameViewRepaint();
             Debug.Log("[RoomPlaygroundBuilder] Playground camera enabled, Tomás moved to RoomA's spawn.");

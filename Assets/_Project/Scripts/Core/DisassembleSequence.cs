@@ -30,6 +30,8 @@ namespace Aurora.Core
         public bool IsComplete => CurrentStepIndex >= _steps.Length;
         public DisassembleStep? CurrentStep => IsComplete ? null : _steps[CurrentStepIndex];
 
+        public DisassembleStep GetStep(int index) => _steps[index];
+
         public DisassembleResult Submit(DisassembleInput input)
         {
             if (IsComplete)

@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using System.Text;
 using Aurora.Core;
 using Aurora.Gameplay;
 using UnityEngine;
@@ -10,8 +11,10 @@ namespace Aurora.UI
 {
     /// <summary>
     /// HUD prompt following PlayerInteractor's current target in screen space (F1-03 spec
-    /// item 4). VerbKey is shown as raw text — there's no ILocalizationService yet (F2-04);
-    /// the button icon is a text placeholder until F4-02, as the spec itself allows.
+    /// item 4). Text comes from the "Gameplay" String Table through UiText (F1-05); the button
+    /// icon is a text placeholder until F4-02, as the spec itself allows. F1-05 also names the
+    /// item of a PickUp, the tool a Mechanism needs and, while one runs, its whole sequence
+    /// with progress — rebuilt only when that state changes, never per frame.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class InteractionPromptPanel : MonoBehaviour
@@ -24,6 +27,11 @@ namespace Aurora.UI
         private Label _verbLabel = null!;
         private VisualElement _holdTrack = null!;
         private VisualElement _holdFill = null!;
+
+        private readonly StringBuilder _builder = new();
+        private string _text = string.Empty;
+        private IInteractable? _textTarget;
+        private int _textSignature = int.MinValue;
 
         private void OnEnable()
         {
@@ -44,6 +52,9 @@ namespace Aurora.UI
                     paddingTop = 4,
                     paddingBottom = 4,
                     opacity = 0f,
+                    // Fade only: without a property list the transition also animated
+                    // `translate`, so the prompt slid behind its target (seen in F1-05).
+                    transitionProperty = new List<StylePropertyName> { new("opacity") },
                     transitionDuration = new List<TimeValue> { new(0.15f) }
                 },
                 pickingMode = PickingMode.Ignore
@@ -51,7 +62,8 @@ namespace Aurora.UI
 
             _verbLabel = new Label
             {
-                style = { color = new Color(1f, 0.89f, 0.64f), fontSize = 14, unityTextAlign = TextAnchor.MiddleLeft } // --aurora-light
+                // 24 px: uispec.md §1 minimum at 1080p (was 14 before F1-05).
+                style = { color = new Color(1f, 0.89f, 0.64f), fontSize = 24, unityTextAlign = TextAnchor.MiddleLeft } // --aurora-light
             };
             _panel.Add(_verbLabel);
 
@@ -79,6 +91,7 @@ namespace Aurora.UI
             _panel.Add(_holdTrack);
 
             _root.Add(_panel);
+            UiText.Preload();
         }
 
         private void Update()
@@ -95,9 +108,12 @@ namespace Aurora.UI
             if (!visible)
                 return;
 
-            _verbLabel.text = target!.VerbKey;
+            var current = target!;
+            var text = ResolveText(current);
+            if (!ReferenceEquals(_verbLabel.text, text))
+                _verbLabel.text = text;
 
-            var isHold = target.Kind == InteractionKind.Hold;
+            var isHold = current.Kind == InteractionKind.Hold;
             _holdTrack.style.display = isHold ? DisplayStyle.Flex : DisplayStyle.None;
             if (isHold)
                 _holdFill.style.width = Length.Percent(_interactor.HoldProgress01 * 100f);
@@ -111,6 +127,91 @@ namespace Aurora.UI
             var x = viewportPoint.x * containerSize.x;
             var y = (1f - viewportPoint.y) * containerSize.y;
             _panel.style.translate = new Translate(x, y);
+        }
+
+        private string ResolveText(IInteractable target)
+        {
+            var mechanism = target as Mechanism;
+            var sequence = mechanism != null && mechanism.IsRunning ? mechanism.Sequence : null;
+            var signature = sequence == null
+                ? (UiText.IsLoaded ? 1 : 0)
+                : 2 + (UiText.IsLoaded ? 1 : 0) + sequence.CurrentStepIndex * 16 + sequence.CurrentStepPresses * 1024;
+
+            if (ReferenceEquals(target, _textTarget) && signature == _textSignature)
+                return _text;
+
+            _textTarget = target;
+            _textSignature = signature;
+            _builder.Clear();
+
+            if (sequence != null)
+                AppendSequence(sequence);
+            else
+                AppendVerb(target);
+
+            _text = _builder.ToString();
+            return _text;
+        }
+
+        private void AppendVerb(IInteractable target)
+        {
+            _builder.Append(UiText.Get(target.VerbKey));
+
+            var item = target switch
+            {
+                PickUp pickUp => pickUp.Item,
+                Mechanism mechanism => mechanism.RequiredItem,
+                _ => null
+            };
+
+            if (item != null)
+                _builder.Append(" · ").Append(UiText.Get(item.NameKey));
+        }
+
+        /// <summary>
+        /// One symbol per press ("←  ←  ↑  Confirmar"): presses already done are faded, the
+        /// next one to press is bold and underlined, the rest are plain.
+        /// </summary>
+        private void AppendSequence(DisassembleSequence sequence)
+        {
+            var first = true;
+            for (var i = 0; i < sequence.StepCount; i++)
+            {
+                var step = sequence.GetStep(i);
+                var label = UiText.Get(StepKey(step.Input));
+
+                for (var press = 0; press < step.Presses; press++)
+                {
+                    if (!first)
+                        _builder.Append("  ");
+                    first = false;
+
+                    var done = i < sequence.CurrentStepIndex ||
+                               (i == sequence.CurrentStepIndex && press < sequence.CurrentStepPresses);
+                    var next = i == sequence.CurrentStepIndex && press == sequence.CurrentStepPresses;
+
+                    if (done)
+                        _builder.Append("<alpha=#55>").Append(label).Append("</alpha>");
+                    else if (next)
+                        _builder.Append("<b><u>").Append(label).Append("</u></b>");
+                    else
+                        _builder.Append(label);
+                }
+            }
+
+            _builder.Append('\n').Append("<size=70%>").Append(UiText.Get("mechanism.cancel.hint")).Append("</size>");
+        }
+
+        private static string StepKey(DisassembleInput input)
+        {
+            return input switch
+            {
+                DisassembleInput.Up => "mechanism.step.up",
+                DisassembleInput.Down => "mechanism.step.down",
+                DisassembleInput.Left => "mechanism.step.left",
+                DisassembleInput.Right => "mechanism.step.right",
+                _ => "mechanism.step.confirm"
+            };
         }
 
         private Camera? ResolveCamera()

@@ -37,7 +37,12 @@ namespace Aurora.Tests.PlayMode
             _inventory = new Inventory();
             Services.Register<IInventoryService>(_inventory);
 
-            var gameState = Services.Get<IGameStateService>();
+            // Earlier fixtures (e.g. RoomTransitionControllerTests) may leave Services empty.
+            if (!Services.TryGet<IGameStateService>(out var gameState))
+            {
+                gameState = new GameStateService();
+                Services.Register(gameState);
+            }
             if (gameState.CurrentState != GameState.Playing)
                 gameState.SetState(GameState.Playing);
             // Re-apply the context so the freshly registered InputService gets the Gameplay map.

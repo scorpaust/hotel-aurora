@@ -1,5 +1,5 @@
 # F1-05 — Ferramentas e mochila
-**Estado:** REVIEW · **Depende de:** F1-03 · **Assemblies:** Aurora.Gameplay, Aurora.UI
+**Estado:** DONE · **Depende de:** F1-03 · **Assemblies:** Aurora.Gameplay, Aurora.UI
 
 ## Objetivo
 Tomás resolve problemas desmontando coisas. Ferramentas equipáveis abrem/reparam/sabotam mecanismos; a mochila é o inventário diegético.
@@ -21,7 +21,7 @@ Tomás resolve problemas desmontando coisas. Ferramentas equipáveis abrem/repar
 7. Overlay da mochila (`uispec.md` §3.5): pausa, grelha navegável, descrição localizada, Equipar.
 
 ## Critérios de aceitação
-- [ ] Apanhar, trocar e equipar ferramentas com teclado e gamepad. _(coberto por testes PlayMode: apanhar com teclado, trocar com Z/X e d-pad (`ToolBeltPlayModeTests`), equipar pela mochila com gamepad. Falta a confirmação à mão do utilizador depois das correções de legibilidade, e com comando real Xbox/PlayStation, como na F1-04.)_
+- [x] Apanhar, trocar e equipar ferramentas com teclado e gamepad. _(testes PlayMode: apanhar com teclado, trocar com Z/X e d-pad (`ToolBeltPlayModeTests`), equipar pela mochila com teclado e gamepad (`BackpackPlayModeTests`); confirmado à mão pelo utilizador com teclado. **Risco conhecido, como na F1-04:** sem confirmação com um comando Xbox/PlayStation real — só gamepad simulado.)_
 - [x] Um painel só abre com a chave de fendas e após a sequência. _(`MechanismPlayModeTests` + verificado na sandbox.)_
 - [x] Sem a ferramenta, mostra o comentário certo e não abre. _(teste + toast `tomas.missing.screwdriver` visto na sandbox; texto é a chave de localização até à F2-04.)_
 - [x] Mochila navegável só com gamepad; Back fecha. _(`BackpackPlayModeTests`, gamepad simulado.)_
@@ -39,6 +39,7 @@ Tomás resolve problemas desmontando coisas. Ferramentas equipáveis abrem/repar
 - 2026-12-12 — Teste à mão do utilizador: "carrego em Z e X e nada acontece… consigo interagir com o primeiro retângulo embora demorado… nomes são todos iguais". Causas: (1) tudo aparecia como chaves de localização em bruto (`interact.pickup`, `mechanism.step.left`…), por isso não se percebia o que cada objeto era nem que uma sequência tinha começado; (2) durante a sequência o Tomás fica parado e o Z/X desligado (mapa `Mechanism`), sem nada no ecrã a dizê-lo — daí o "demorado" (carregar em teclas até acertar por acaso); (3) o Z/X só troca com 2+ ferramentas, e a troca só aparecia como uma chave no canto. Também: o confiner da câmara ficara preso na `Room_ToolRoom` (Tomás fora do ecrã) — "Go To Room Playground" passou a repô-lo na `RoomA`. Correções (com acordo do utilizador para antecipar localização mínima): String Table `Gameplay` pt-PT + `UiText`; prompt com "Apanhar · Alicate", "Desmontar · Chave de fendas" e a sequência inteira com progresso + "Esc / B para desistir"; prompt a 24 px (uispec §1) e sem a transição que o fazia deslizar atrás do alvo. Novo `ToolBeltPlayModeTests` (X/Z avança/recua, segurar troca uma vez, d-pad troca sem mover o Tomás). EditMode 110/110, PlayMode 29/29. Verificado por captura (`Logs/f105_07`, `_09`, `_11`).
 
 - 2026-12-12 — 2.º teste à mão: "dentro da mochila não consigo alternar o equipado… no jogo alterno mas sem ver o que está equipado". Causas: `UI/Submit` só tinha Enter no teclado (o jogador usa `E` para tudo), e a célula equipada mal se distinguia da selecionada; no jogo o toast mostrava só o nome. Correções: `E`/`Espaço` acrescentados ao `UI/Submit` (pela API do Input System); célula equipada em latão com etiqueta "Na mão", seleção com moldura clara mais grossa; o botão do painel mostra "Equipar (E / A)" ou "Na mão"; toast "Na mão: Alicate" ao trocar, que se redesenha se a String Table chegar com ele visível. Novo teste `Keyboard_IOpens_EEquips_EscCloses`. PlayMode 30/30. Captura `Logs/f105_14_badge.png`.
+- 2026-12-12 — Confirmado pelo utilizador ("está tudo bem") depois das correções. Todos os critérios `[x]`; EditMode 110/110, PlayMode 30/30. Estado DONE; merge de `feature/f1-05-ferramentas-mochila` para `main`.
 
 ## Ideias
 - `PlayerControllerTests.PinnedAtTopOfLadder_WalkingSideways_LeavesTheStair` (F1-01) é frágil como era o de hold: segura W durante 30 frames assumindo ~60 fps; numa corrida mais lenta o Tomás passa do topo e sai da escada (falhou 1 vez em 5, passa sozinho). Converter para tempo real quando se voltar à F1-01.

@@ -21,6 +21,10 @@ namespace Aurora.UI
         [SerializeField] private StyleSheet? _styleSheet;
         [SerializeField] private float _duration = 2f;
 
+        // F1-06: "Progresso guardado" for 1.5 s on each checkpoint (uispec.md §3.3).
+        [SerializeField] private GameEvent? _checkpointEvent;
+        [SerializeField] private float _checkpointDuration = 1.5f;
+
         private VisualElement _toast = null!;
         private Label _label = null!;
         private IInventoryService? _inventory;
@@ -50,6 +54,7 @@ namespace Aurora.UI
             root.Add(_toast);
 
             _thoughtEvent?.Register(ShowText);
+            _checkpointEvent?.Register(ShowCheckpoint);
             UiText.Loaded += Redraw;
             UiText.Preload();
         }
@@ -57,6 +62,7 @@ namespace Aurora.UI
         private void OnDisable()
         {
             _thoughtEvent?.Unregister(ShowText);
+            _checkpointEvent?.Unregister(ShowCheckpoint);
             UiText.Loaded -= Redraw;
             if (_inventory != null)
             {
@@ -100,11 +106,13 @@ namespace Aurora.UI
             Show(string.Empty, key);
         }
 
-        private void Show(string prefixKey, string key)
+        private void ShowCheckpoint() => Show(string.Empty, "ui.checkpoint.saved", _checkpointDuration);
+
+        private void Show(string prefixKey, string key, float duration = -1f)
         {
             _prefixKey = prefixKey;
             _key = key;
-            _remaining = _duration;
+            _remaining = duration > 0f ? duration : _duration;
             Redraw();
             _toast.AddToClassList(VisibleClass);
         }

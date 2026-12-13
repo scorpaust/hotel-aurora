@@ -15,6 +15,9 @@ namespace Aurora.Core
         int SlotCount { get; }
         int ActiveSlot { get; }
 
+        /// <summary>True while a load is putting things back (flags, inventory, room).</summary>
+        bool IsRestoring { get; }
+
         /// <summary>The room/spawn of the last checkpoint saved or loaded this session.</summary>
         RoomDestination LastCheckpoint { get; }
 

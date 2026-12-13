@@ -41,6 +41,7 @@ namespace Aurora.Persistence
         public int ActiveSlot { get; private set; } = 1;
         public RoomDestination LastCheckpoint { get; private set; }
         public LoadOutcome LastLoadOutcome { get; private set; } = LoadOutcome.Empty;
+        public bool IsRestoring { get; private set; }
 
         public event Action<int>? Saved;
         public event Action<int>? Loaded;
@@ -129,10 +130,18 @@ namespace Aurora.Persistence
             _sessionStart = Time.realtimeSinceStartup;
             _summaries[slot] = ToSummary(data);
 
-            RestoreFlags(data);
-            RestoreInventory(data);
-            LastCheckpoint = new RoomDestination(data.RoomId, data.SpawnId, data.SceneName);
-            await RestoreLocationAsync(LastCheckpoint);
+            IsRestoring = true;
+            try
+            {
+                RestoreFlags(data);
+                RestoreInventory(data);
+                LastCheckpoint = new RoomDestination(data.RoomId, data.SpawnId, data.SceneName);
+                await RestoreLocationAsync(LastCheckpoint);
+            }
+            finally
+            {
+                IsRestoring = false;
+            }
 
             Loaded?.Invoke(slot);
             return true;

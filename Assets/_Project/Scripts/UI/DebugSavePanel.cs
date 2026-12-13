@@ -1,0 +1,298 @@
+#nullable enable
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Aurora.Core;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+namespace Aurora.UI
+{
+    /// <summary>
+    /// Dev-only save menu (F1-06 spec item 8): pick a slot, save / load / go back to the last
+    /// checkpoint / delete, list the world flags, and jump into the sandbox from a build (so the
+    /// Web build can be tested end to end). DebugMenu (F9 / R3) toggles it — the action exists
+    /// in both the Gameplay and UI maps so it also opens from the main menu.
+    ///
+    /// Without AURORA_DEV the GameObject removes itself in Awake, so release builds never run
+    /// it but the scene reference never turns into a missing script either.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class DebugSavePanel : MonoBehaviour
+    {
+        private const string SandboxScene = "SCN_PrototypeSandbox";
+        private const string MainMenuScene = "MainMenu";
+
+        private enum Row
+        {
+            Slot,
+            Save,
+            Load,
+            Delete,
+            Sandbox
+        }
+
+        private static readonly Row[] Rows = (Row[])Enum.GetValues(typeof(Row));
+
+        [SerializeField] private StyleSheet? _styleSheet;
+
+        private readonly DirectionEdgeDetector _navigateEdge = new();
+        private readonly List<Label> _rowLabels = new();
+        private readonly StringBuilder _builder = new();
+
+        private VisualElement _panel = null!;
+        private Label _status = null!;
+        private Label _flags = null!;
+        private IInputService? _input;
+        private int _selected;
+        private bool _visible;
+        private bool _pausedByPanel;
+        private bool _busy;
+        private string _lastResultKey = string.Empty;
+
+        public bool IsVisible => _visible;
+
+        private void Awake()
+        {
+#if !AURORA_DEV
+            Destroy(gameObject);
+#endif
+        }
+
+        private void OnEnable()
+        {
+            var root = GetComponent<UIDocument>().rootVisualElement;
+            root.pickingMode = PickingMode.Ignore;
+            root.style.flexGrow = 1;
+            if (_styleSheet != null)
+                root.styleSheets.Add(_styleSheet);
+
+            _panel = new VisualElement();
+            _panel.AddToClassList("debug-save");
+            var title = new Label(UiText.Get("ui.debug.title"));
+            title.AddToClassList("debug-save__title");
+            _panel.Add(title);
+
+            _rowLabels.Clear();
+            for (var i = 0; i < Rows.Length; i++)
+            {
+                var index = i;
+                var label = new Label();
+                label.AddToClassList("debug-save__row");
+                label.RegisterCallback<ClickEvent>(_ =>
+                {
+                    _selected = index;
+                    Activate(Rows[index]);
+                });
+                _rowLabels.Add(label);
+                _panel.Add(label);
+            }
+
+            _status = new Label();
+            _status.AddToClassList("debug-save__status");
+            _panel.Add(_status);
+            _flags = new Label();
+            _flags.AddToClassList("debug-save__flags");
+            _panel.Add(_flags);
+
+            root.Add(_panel);
+            UiText.Preload();
+        }
+
+        private void Update()
+        {
+            if (_input == null)
+            {
+                if (!Services.TryGet<IInputService>(out var input))
+                    return;
+                _input = input;
+            }
+
+            if (_input.Gameplay.DebugMenu.WasPressedThisFrame() || _input.UI.DebugMenu.WasPressedThisFrame())
+            {
+                SetVisible(!_visible);
+                return;
+            }
+
+            if (!_visible)
+                return;
+
+            if (_input.UI.Back.WasPressedThisFrame() || _input.UI.Cancel.WasPressedThisFrame())
+            {
+                SetVisible(false);
+                return;
+            }
+
+            switch (_navigateEdge.Update(_input.UI.Navigate.ReadValue<Vector2>()))
+            {
+                case CardinalDirection.Up:
+                    _selected = (_selected + Rows.Length - 1) % Rows.Length;
+                    Refresh();
+                    break;
+                case CardinalDirection.Down:
+                    _selected = (_selected + 1) % Rows.Length;
+                    Refresh();
+                    break;
+                case CardinalDirection.Left when Rows[_selected] == Row.Slot:
+                    ChangeSlot(-1);
+                    break;
+                case CardinalDirection.Right when Rows[_selected] == Row.Slot:
+                    ChangeSlot(1);
+                    break;
+            }
+
+            if (_input.UI.Submit.WasPressedThisFrame())
+                Activate(Rows[_selected]);
+        }
+
+        private void SetVisible(bool visible)
+        {
+            _visible = visible;
+            _panel.EnableInClassList("debug-save--visible", visible);
+
+            if (Services.TryGet<IGameStateService>(out var gameState))
+            {
+                // The Pause context keeps Gameplay + UI enabled, so the panel stays usable.
+                if (visible && gameState.CurrentState == GameState.Playing)
+                {
+                    gameState.SetState(GameState.Paused);
+                    _pausedByPanel = gameState.CurrentState == GameState.Paused;
+                }
+                else if (!visible && _pausedByPanel)
+                {
+                    if (gameState.CurrentState == GameState.Paused)
+                        gameState.SetState(GameState.Playing);
+                    _pausedByPanel = false;
+                }
+            }
+
+            if (visible)
+            {
+                _navigateEdge.Reset();
+                Refresh();
+            }
+        }
+
+        private void ChangeSlot(int delta)
+        {
+            if (!Services.TryGet<ISaveService>(out var saves))
+                return;
+
+            var next = (saves.ActiveSlot - 1 + delta + saves.SlotCount) % saves.SlotCount + 1;
+            saves.SetActiveSlot(next);
+            Refresh();
+        }
+
+        private async void Activate(Row row)
+        {
+            if (_busy || !Services.TryGet<ISaveService>(out var saves))
+                return;
+
+            _busy = true;
+            try
+            {
+                switch (row)
+                {
+                    case Row.Slot:
+                        ChangeSlot(1);
+                        break;
+                    case Row.Save:
+                        _lastResultKey = await saves.SaveAsync(default) ? "ui.debug.result.saved" : "ui.debug.result.failed";
+                        break;
+                    case Row.Load:
+                        // Leaving the main menu: close the panel first, the load ends in Playing.
+                        _pausedByPanel = false;
+                        SetVisible(false);
+                        await UnloadMainMenuAsync();
+                        _lastResultKey = await saves.LoadAsync(saves.ActiveSlot) ? "ui.debug.result.loaded" : "ui.debug.result.empty";
+                        break;
+                    case Row.Delete:
+                        await saves.DeleteAsync(saves.ActiveSlot);
+                        _lastResultKey = "ui.debug.result.deleted";
+                        break;
+                    case Row.Sandbox:
+                        _pausedByPanel = false;
+                        SetVisible(false);
+                        await OpenSandboxAsync();
+                        break;
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[DebugSavePanel] {row} failed: {e.Message}");
+                _lastResultKey = "ui.debug.result.failed";
+            }
+            finally
+            {
+                _busy = false;
+            }
+
+            if (_visible)
+                Refresh();
+        }
+
+        private static async Awaitable UnloadMainMenuAsync()
+        {
+            if (SceneManager.GetSceneByName(MainMenuScene).isLoaded && Services.TryGet<ISceneService>(out var scenes))
+                await scenes.UnloadAsync(MainMenuScene);
+        }
+
+        private static async Awaitable OpenSandboxAsync()
+        {
+            if (!Services.TryGet<ISceneService>(out var scenes))
+                return;
+
+            await UnloadMainMenuAsync();
+            if (!SceneManager.GetSceneByName(SandboxScene).isLoaded)
+                await scenes.LoadAdditiveAsync(SandboxScene);
+
+            if (Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState != GameState.Playing)
+                gameState.SetState(GameState.Playing);
+        }
+
+        private void Refresh()
+        {
+            Services.TryGet<ISaveService>(out var saves);
+            var slot = saves != null ? saves.ActiveSlot : 1;
+
+            for (var i = 0; i < Rows.Length; i++)
+            {
+                _rowLabels[i].EnableInClassList("debug-save__row--selected", i == _selected);
+                _rowLabels[i].text = Rows[i] == Row.Slot
+                    ? $"{UiText.Get("ui.debug.slot")}  ◀ {slot} ▶"
+                    : UiText.Get(RowKey(Rows[i]));
+            }
+
+            _builder.Clear();
+            var summary = saves?.GetSummary(slot);
+            _builder.Append(summary != null
+                ? $"{UiText.Get("ui.debug.saved_at")} {summary.TimestampUtc} · {summary.RoomId} · {summary.PlayTimeSeconds:0}s"
+                : UiText.Get("ui.debug.empty_slot"));
+            if (!string.IsNullOrEmpty(_lastResultKey))
+                _builder.Append('\n').Append(UiText.Get(_lastResultKey));
+            _status.text = _builder.ToString();
+
+            _builder.Clear();
+            _builder.Append(UiText.Get("ui.debug.flags")).Append('\n');
+            if (Services.TryGet<IWorldFlagsService>(out var flags))
+            {
+                foreach (var pair in flags.Snapshot().OrderBy(p => p.Key, StringComparer.Ordinal))
+                    _builder.Append(pair.Key).Append(" = ").Append(pair.Value).Append('\n');
+            }
+
+            _flags.text = _builder.ToString();
+        }
+
+        private static string RowKey(Row row) => row switch
+        {
+            Row.Save => "ui.debug.save",
+            Row.Load => "ui.debug.load",
+            Row.Delete => "ui.debug.delete",
+            Row.Sandbox => "ui.debug.sandbox",
+            _ => "ui.debug.slot"
+        };
+    }
+}

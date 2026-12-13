@@ -102,5 +102,25 @@ namespace Aurora.Tests.PlayMode
             Assert.AreEqual("TestSpawn", data.SpawnId);
             Assert.AreEqual(42, data.Flags["test.f1_06.checkpoint"]);
         }
+
+        // Regression (F1-06 manual test): a debug save made before any checkpoint has no room;
+        // loading it from the (pausing) debug menu left the game Paused with time stopped.
+        [UnityTest]
+        public IEnumerator LoadingASaveWithoutRoom_WhilePaused_ResumesPlaying()
+        {
+            _store.Save(new SaveData { Slot = 3, Flags = { ["test.f1_06.loaded"] = 7 } });
+            var gameState = Services.Get<IGameStateService>();
+            gameState.SetState(GameState.Paused);
+            Assert.AreEqual(0f, Time.timeScale);
+
+            var load = _saves.LoadAsync(3).GetAwaiter();
+            while (!load.IsCompleted)
+                yield return null;
+
+            Assert.IsTrue(load.GetResult());
+            Assert.AreEqual(GameState.Playing, gameState.CurrentState);
+            Assert.AreEqual(1f, Time.timeScale);
+            Assert.AreEqual(7, Services.Get<IWorldFlagsService>().GetFlag("test.f1_06.loaded"));
+        }
     }
 }

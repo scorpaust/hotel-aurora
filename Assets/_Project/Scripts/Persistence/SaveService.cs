@@ -219,12 +219,14 @@ namespace Aurora.Persistence
 
         private static async Awaitable RestoreLocationAsync(RoomDestination destination)
         {
-            if (!destination.IsValid)
-                return;
-
-            // A transition is only allowed from Playing (e.g. not from the debug menu's Paused).
+            // Loading always ends in Playing — also for a save without a room (e.g. a debug save
+            // made before any checkpoint), which previously left a Paused game frozen. A room
+            // transition is also only allowed from Playing.
             if (Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState != GameState.Playing)
                 gameState.SetState(GameState.Playing);
+
+            if (!destination.IsValid)
+                return;
 
             if (destination.IsCrossScene && !SceneManager.GetSceneByName(destination.SceneName).isLoaded &&
                 Services.TryGet<ISceneService>(out var scenes))

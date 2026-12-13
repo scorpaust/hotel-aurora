@@ -214,6 +214,10 @@ MonoBehaviour:
     m_Localized: "Falhou \u2014 ver consola."
     m_Metadata:
       m_Items: []
+  - m_Id: 154760898371584
+    m_Localized: "Guardado, mas sem sala: ainda n\xE3o passaste por um checkpoint nesta sess\xE3o."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

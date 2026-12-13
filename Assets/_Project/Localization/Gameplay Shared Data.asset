@@ -211,6 +211,10 @@ MonoBehaviour:
     m_Key: ui.debug.result.failed
     m_Metadata:
       m_Items: []
+  - m_Id: 154760898371584
+    m_Key: ui.debug.result.saved_no_room
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -201,11 +201,13 @@ namespace Aurora.UI
                         ChangeSlot(1);
                         break;
                     case Row.Save:
-                        _lastResultKey = await saves.SaveAsync(default) ? "ui.debug.result.saved" : "ui.debug.result.failed";
+                        // Without a checkpoint this session there is no room to come back to.
+                        var hasRoom = saves.LastCheckpoint.IsValid;
+                        _lastResultKey = !await saves.SaveAsync(default) ? "ui.debug.result.failed"
+                            : hasRoom ? "ui.debug.result.saved" : "ui.debug.result.saved_no_room";
                         break;
                     case Row.Load:
-                        // Leaving the main menu: close the panel first, the load ends in Playing.
-                        _pausedByPanel = false;
+                        // Close first (back to Playing if the panel paused); the load also ends in Playing.
                         SetVisible(false);
                         await UnloadMainMenuAsync();
                         _lastResultKey = await saves.LoadAsync(saves.ActiveSlot) ? "ui.debug.result.loaded" : "ui.debug.result.empty";

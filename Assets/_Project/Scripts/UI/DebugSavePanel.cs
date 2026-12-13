@@ -44,6 +44,7 @@ namespace Aurora.UI
         private readonly StringBuilder _builder = new();
 
         private VisualElement _panel = null!;
+        private Label _title = null!;
         private Label _status = null!;
         private Label _flags = null!;
         private IInputService? _input;
@@ -72,9 +73,9 @@ namespace Aurora.UI
 
             _panel = new VisualElement();
             _panel.AddToClassList("debug-save");
-            var title = new Label(UiText.Get("ui.debug.title"));
-            title.AddToClassList("debug-save__title");
-            _panel.Add(title);
+            _title = new Label();
+            _title.AddToClassList("debug-save__title");
+            _panel.Add(_title);
 
             _rowLabels.Clear();
             for (var i = 0; i < Rows.Length; i++)
@@ -257,6 +258,7 @@ namespace Aurora.UI
         {
             Services.TryGet<ISaveService>(out var saves);
             var slot = saves != null ? saves.ActiveSlot : 1;
+            _title.text = UiText.Get("ui.debug.title");
 
             for (var i = 0; i < Rows.Length; i++)
             {

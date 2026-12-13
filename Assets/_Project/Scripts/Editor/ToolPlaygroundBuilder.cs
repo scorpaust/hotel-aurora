@@ -227,6 +227,9 @@ namespace Aurora.Editor
             mechanism.Configure(required, steps, flagKey, thought);
             UnityEventTools.AddBoolPersistentListener(mechanism.OnOpened, cover.SetActive, false);
             UnityEventTools.AddBoolPersistentListener(mechanism.OnOpened, opened.SetActive, true);
+            // F1-06: a loaded save where it is still closed puts the cover back.
+            UnityEventTools.AddBoolPersistentListener(mechanism.OnClosed, cover.SetActive, true);
+            UnityEventTools.AddBoolPersistentListener(mechanism.OnClosed, opened.SetActive, false);
         }
 
         private static void CreatePickUp(Transform room, string name, float localX, ItemDefinition item, Color color)

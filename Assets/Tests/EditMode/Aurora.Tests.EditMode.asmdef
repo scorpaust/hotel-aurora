@@ -12,7 +12,8 @@
         "Aurora.Audio",
         "Aurora.Gameplay",
         "Unity.InputSystem",
-        "Aurora.UI"
+        "Aurora.UI",
+        "Aurora.Persistence"
     ],
     "includePlatforms": [
         "Editor"
@@ -21,7 +22,8 @@
     "allowUnsafeCode": false,
     "overrideReferences": true,
     "precompiledReferences": [
-        "nunit.framework.dll"
+        "nunit.framework.dll",
+        "Newtonsoft.Json.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [

@@ -119,6 +119,75 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &421251611
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 421251614}
+  - component: {fileID: 421251613}
+  - component: {fileID: 421251612}
+  m_Layer: 0
+  m_Name: DEV_DebugSavePanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &421251612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421251611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ef2210bf776cd34f9fe2a173797d1fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.DebugSavePanel
+  _styleSheet: {fileID: 7433441132597879392, guid: fb2acfea08876074d8ecba7d2d924ae8, type: 3}
+--- !u!114 &421251613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421251611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 4f2d6cd83e2fa2e42926f8e7bbfb8533, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 0}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &421251614
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421251611}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1662307957
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,6 +199,7 @@ GameObject:
   - component: {fileID: 1662307958}
   - component: {fileID: 1662307959}
   - component: {fileID: 1662307960}
+  - component: {fileID: 1662307961}
   m_Layer: 0
   m_Name: GameBootstrap
   m_TagString: Untagged
@@ -176,6 +246,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f977e385f140dce4f8bc07a23d653c17, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aurora.Platform::Aurora.Platform.PlatformBootstrap
+--- !u!114 &1662307961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662307957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7e3514fd5a3f514bb4644f28fbf168a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.Persistence::Aurora.Persistence.PersistenceBootstrap
+  _itemCatalog: {fileID: 11400000, guid: d18fb7587e98d934e9642619294396b2, type: 2}
 --- !u!1 &1993955934
 GameObject:
   m_ObjectHideFlags: 0
@@ -265,3 +348,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 1662307958}
   - {fileID: 1993955935}
+  - {fileID: 421251614}

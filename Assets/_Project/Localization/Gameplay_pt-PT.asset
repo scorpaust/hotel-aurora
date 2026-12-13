@@ -154,6 +154,66 @@ MonoBehaviour:
     m_Localized: "Na m\xE3o:"
     m_Metadata:
       m_Items: []
+  - m_Id: 150388411949056
+    m_Localized: Progresso guardado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389568
+    m_Localized: "Debug \xB7 Save"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389569
+    m_Localized: Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389570
+    m_Localized: Guardar agora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389571
+    m_Localized: Carregar (voltar ao checkpoint)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389572
+    m_Localized: Apagar slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389573
+    m_Localized: Abrir a sandbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389574
+    m_Localized: 'Guardado:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389575
+    m_Localized: Slot vazio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389576
+    m_Localized: 'Flags do mundo:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389577
+    m_Localized: Guardado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389578
+    m_Localized: Carregado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389579
+    m_Localized: Nada para carregar neste slot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389580
+    m_Localized: Slot apagado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389581
+    m_Localized: "Falhou \u2014 ver consola."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

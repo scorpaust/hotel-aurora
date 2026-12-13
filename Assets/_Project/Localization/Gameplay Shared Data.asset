@@ -151,6 +151,66 @@ MonoBehaviour:
     m_Key: ui.tool.in_hand
     m_Metadata:
       m_Items: []
+  - m_Id: 150388411949056
+    m_Key: ui.checkpoint.saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389568
+    m_Key: ui.debug.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389569
+    m_Key: ui.debug.slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389570
+    m_Key: ui.debug.save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389571
+    m_Key: ui.debug.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389572
+    m_Key: ui.debug.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389573
+    m_Key: ui.debug.sandbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389574
+    m_Key: ui.debug.saved_at
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389575
+    m_Key: ui.debug.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389576
+    m_Key: ui.debug.flags
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389577
+    m_Key: ui.debug.result.saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389578
+    m_Key: ui.debug.result.loaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389579
+    m_Key: ui.debug.result.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389580
+    m_Key: ui.debug.result.deleted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150388529389581
+    m_Key: ui.debug.result.failed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

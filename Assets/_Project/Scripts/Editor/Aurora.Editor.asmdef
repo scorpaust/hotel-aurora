@@ -11,7 +11,8 @@
         "Unity.Addressables.Editor",
         "Unity.Addressables",
         "Unity.ResourceManager",
-        "Unity.Cinemachine"
+        "Unity.Cinemachine",
+        "Aurora.Persistence"
     ],
     "includePlatforms": [
         "Editor"

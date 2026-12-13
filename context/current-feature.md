@@ -1,8 +1,8 @@
 # Funcionalidade Atual
 
-<!-- Ver especificação completa em context/features/F1-nucleo/F1-05-ferramentas-mochila.md -->
+<!-- Ver especificação completa em context/features/F1-nucleo/F1-06-save-checkpoints.md -->
 
-# F1-05 — Ferramentas e mochila
+# F1-06 — Save, checkpoints e flags
 
 ## Estado
 
@@ -10,25 +10,26 @@ Concluída (DONE)
 
 ## Objetivos
 
-Tomás resolve problemas desmontando coisas. Ferramentas equipáveis abrem/reparam/sabotam mecanismos; a mochila é o inventário diegético.
+Progresso guardado de forma fiável em PC e no browser, com checkpoints automáticos e flags do mundo como única fonte de estado narrativo.
 
-- `Inventory` (6 ferramentas + objetos-chave), `ItemDefinition`, 4 itens iniciais (chave de fendas, alicate, fita isoladora, chave de latão como objeto-chave).
-- `CycleTool` (scroll, Z/X, d-pad) troca a ferramenta ativa; toast provisório "Na mão: …" durante 2 s.
-- `Mechanism`: exige ferramenta; sem ela o Tomás comenta; com ela corre uma `DisassembleSequence` no mapa `Mechanism` sem pausar o jogo.
-- Mochila em UI Toolkit (`I` / Select): pausa, grelha navegável, descrição, Equipar (`E` / A), Back fecha.
-- Textos em PT-PT na String Table `Gameplay` (fatia mínima antecipada da F2-04).
+- `WorldFlags` com `Increment`/`Changed`/`Snapshot`/`ReplaceAll`; `SO_FlagRegistry` + **Aurora/Generate Flag Keys** → `FlagKeys.cs`.
+- `SaveData` v1 + `SaveMigrator` (v0→v1 de teste); Newtonsoft; escrita atómica com `.bak`; 3 slots + ficheiro de definições.
+- `SaveService`: PC com I/O em fundo; Web com IDBFS + `FS.syncfs` (exceção documentada à regra de I/O no Web).
+- `Checkpoint` (uma vez por visita, também ao chegar por uma porta) + toast "Progresso guardado".
+- Carregar repõe sala/spawn, inventário, flags e o mundo (objetos seguem a sua flag).
+- Menu de debug `AURORA_DEV` (F9 / R3).
 
 ## Critérios de aceitação
 
-- [x] Apanhar, trocar e equipar ferramentas com teclado e gamepad. _(gamepad só simulado — falta comando Xbox/PlayStation real, como na F1-04.)_
-- [x] Um painel só abre com a chave de fendas e após a sequência.
-- [x] Sem a ferramenta, mostra o comentário certo e não abre.
-- [x] Mochila navegável só com gamepad; Back fecha.
+- [x] Guardar, fechar, reabrir: estado idêntico (inventário, flags, sala) no PC.
+- [x] O mesmo no build Web após recarregar a página.
+- [x] Ficheiro corrompido recupera do `.bak`.
+- [x] Migração v0→v1 de teste aplicada corretamente.
 
 ## Histórico
 
 <!-- Manter atualizado. Da mais antiga para a mais recente -->
 
-- 2026-12-12 — Decisões do utilizador: ação `Backpack`, mapa `Mechanism`, toast provisório. Implementação Core/Input/Gameplay/UI + sandbox `ToolPlayground` (porta real a partir da `RoomA`).
-- 2026-12-12 — Testes à mão revelaram problemas de legibilidade (chaves em bruto, sequência invisível, equipado indistinguível) e o confiner da câmara preso; corrigidos, com a String Table pt-PT antecipada a pedido do utilizador.
-- 2026-12-12 — Confirmado pelo utilizador. EditMode 110/110, PlayMode 30/30. Detalhe completo no Registo da feature.
+- 2026-12-13 — Decisões do utilizador (Web por IDBFS + .jslib, menu F9/R3, sandbox nos builds dev, sino como evento). Implementação Core/Persistence/Hotel/UI/Editor.
+- 2026-12-13 — Verificação revelou: checkpoint não gravava ao chegar por uma porta; o mundo não seguia as flags depois de carregar; carregar um save sem sala congelava o jogo. Os três corrigidos com testes.
+- 2026-12-13 — Build Web testado pelo utilizador no browser. EditMode 130/130, PlayMode 34/34 (com a correção da fuga de `InputService` nos testes). Detalhe no Registo da feature.

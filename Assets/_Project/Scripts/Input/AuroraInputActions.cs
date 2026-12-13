@@ -223,6 +223,16 @@ namespace Aurora.Input
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""DebugMenu"",
+                    ""type"": ""Button"",
+                    ""id"": ""69826f79-1986-45a8-9e5b-7212efe2949f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -687,6 +697,28 @@ namespace Aurora.Input
                     ""action"": ""CycleTool"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1fa7bf30-4c84-4291-b4a8-f5e563a7f5c0"",
+                    ""path"": ""<Keyboard>/f9"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""DebugMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4f27b680-a73f-4566-bf69-27b4c8c9ad2b"",
+                    ""path"": ""<Gamepad>/rightStickPress"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""DebugMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -798,6 +830,16 @@ namespace Aurora.Input
                     ""name"": ""MiddleClick"",
                     ""type"": ""PassThrough"",
                     ""id"": ""66681f3b-2b00-467b-b85c-f187d76b2b33"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""DebugMenu"",
+                    ""type"": ""Button"",
+                    ""id"": ""3ca3a42e-8d70-4f80-9b1e-5c48e5a4e333"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -1122,6 +1164,28 @@ namespace Aurora.Input
                     ""processors"": """",
                     ""groups"": ""KeyboardMouse"",
                     ""action"": ""Submit"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ea6b8673-17de-41c8-b6d6-de4c93184878"",
+                    ""path"": ""<Keyboard>/f9"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""DebugMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""967effca-4cc8-4e29-a7cf-20c908ffa280"",
+                    ""path"": ""<Gamepad>/rightStickPress"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""DebugMenu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1651,6 +1715,7 @@ namespace Aurora.Input
             m_Gameplay_CallBeatriz = m_Gameplay.FindAction("CallBeatriz", throwIfNotFound: true);
             m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
             m_Gameplay_Backpack = m_Gameplay.FindAction("Backpack", throwIfNotFound: true);
+            m_Gameplay_DebugMenu = m_Gameplay.FindAction("DebugMenu", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1664,6 +1729,7 @@ namespace Aurora.Input
             m_UI_ScrollWheel = m_UI.FindAction("ScrollWheel", throwIfNotFound: true);
             m_UI_RightClick = m_UI.FindAction("RightClick", throwIfNotFound: true);
             m_UI_MiddleClick = m_UI.FindAction("MiddleClick", throwIfNotFound: true);
+            m_UI_DebugMenu = m_UI.FindAction("DebugMenu", throwIfNotFound: true);
             // Dialogue
             m_Dialogue = asset.FindActionMap("Dialogue", throwIfNotFound: true);
             m_Dialogue_Advance = m_Dialogue.FindAction("Advance", throwIfNotFound: true);
@@ -1775,6 +1841,7 @@ namespace Aurora.Input
         private readonly InputAction m_Gameplay_CallBeatriz;
         private readonly InputAction m_Gameplay_Pause;
         private readonly InputAction m_Gameplay_Backpack;
+        private readonly InputAction m_Gameplay_DebugMenu;
         /// <summary>
         /// Provides access to input actions defined in input action map "Gameplay".
         /// </summary>
@@ -1838,6 +1905,10 @@ namespace Aurora.Input
             /// Provides access to the underlying input action "Gameplay/Backpack".
             /// </summary>
             public InputAction @Backpack => m_Wrapper.m_Gameplay_Backpack;
+            /// <summary>
+            /// Provides access to the underlying input action "Gameplay/DebugMenu".
+            /// </summary>
+            public InputAction @DebugMenu => m_Wrapper.m_Gameplay_DebugMenu;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1903,6 +1974,9 @@ namespace Aurora.Input
                 @Backpack.started += instance.OnBackpack;
                 @Backpack.performed += instance.OnBackpack;
                 @Backpack.canceled += instance.OnBackpack;
+                @DebugMenu.started += instance.OnDebugMenu;
+                @DebugMenu.performed += instance.OnDebugMenu;
+                @DebugMenu.canceled += instance.OnDebugMenu;
             }
 
             /// <summary>
@@ -1953,6 +2027,9 @@ namespace Aurora.Input
                 @Backpack.started -= instance.OnBackpack;
                 @Backpack.performed -= instance.OnBackpack;
                 @Backpack.canceled -= instance.OnBackpack;
+                @DebugMenu.started -= instance.OnDebugMenu;
+                @DebugMenu.performed -= instance.OnDebugMenu;
+                @DebugMenu.canceled -= instance.OnDebugMenu;
             }
 
             /// <summary>
@@ -2001,6 +2078,7 @@ namespace Aurora.Input
         private readonly InputAction m_UI_ScrollWheel;
         private readonly InputAction m_UI_RightClick;
         private readonly InputAction m_UI_MiddleClick;
+        private readonly InputAction m_UI_DebugMenu;
         /// <summary>
         /// Provides access to input actions defined in input action map "UI".
         /// </summary>
@@ -2056,6 +2134,10 @@ namespace Aurora.Input
             /// Provides access to the underlying input action "UI/MiddleClick".
             /// </summary>
             public InputAction @MiddleClick => m_Wrapper.m_UI_MiddleClick;
+            /// <summary>
+            /// Provides access to the underlying input action "UI/DebugMenu".
+            /// </summary>
+            public InputAction @DebugMenu => m_Wrapper.m_UI_DebugMenu;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -2115,6 +2197,9 @@ namespace Aurora.Input
                 @MiddleClick.started += instance.OnMiddleClick;
                 @MiddleClick.performed += instance.OnMiddleClick;
                 @MiddleClick.canceled += instance.OnMiddleClick;
+                @DebugMenu.started += instance.OnDebugMenu;
+                @DebugMenu.performed += instance.OnDebugMenu;
+                @DebugMenu.canceled += instance.OnDebugMenu;
             }
 
             /// <summary>
@@ -2159,6 +2244,9 @@ namespace Aurora.Input
                 @MiddleClick.started -= instance.OnMiddleClick;
                 @MiddleClick.performed -= instance.OnMiddleClick;
                 @MiddleClick.canceled -= instance.OnMiddleClick;
+                @DebugMenu.started -= instance.OnDebugMenu;
+                @DebugMenu.performed -= instance.OnDebugMenu;
+                @DebugMenu.canceled -= instance.OnDebugMenu;
             }
 
             /// <summary>
@@ -2659,6 +2747,13 @@ namespace Aurora.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnBackpack(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "DebugMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnDebugMenu(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
@@ -2744,6 +2839,13 @@ namespace Aurora.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnMiddleClick(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "DebugMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnDebugMenu(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Dialogue" which allows adding and removing callbacks.

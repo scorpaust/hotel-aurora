@@ -2,6 +2,7 @@
 
 using Aurora.Core;
 using Aurora.Gameplay;
+using Aurora.Hotel;
 using Aurora.UI;
 using UnityEditor;
 using UnityEditor.Events;
@@ -107,7 +108,11 @@ namespace Aurora.Editor
             CreatePickUp(toolRoom.transform, "PickUp_ElectricalTape", 19f, tape, TapeColor);
             CreatePickUp(toolRoom.transform, "PickUp_BrassKey", 21f, brassKey, BrassKeyColor);
 
-            CreateUi(root.transform, overlaySettings, thought);
+            // F1-06: checkpoint around the spawn — entering the room through the door saves.
+            var checkpointSaved = AssetDatabase.LoadAssetAtPath<GameEvent>(SaveSystemSetup.CheckpointEventPath);
+            CreateCheckpoint(toolRoom.transform, 12f, checkpointSaved);
+
+            CreateUi(root.transform, overlaySettings, thought, checkpointSaved);
 
             EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
@@ -222,6 +227,9 @@ namespace Aurora.Editor
             mechanism.Configure(required, steps, flagKey, thought);
             UnityEventTools.AddBoolPersistentListener(mechanism.OnOpened, cover.SetActive, false);
             UnityEventTools.AddBoolPersistentListener(mechanism.OnOpened, opened.SetActive, true);
+            // F1-06: a loaded save where it is still closed puts the cover back.
+            UnityEventTools.AddBoolPersistentListener(mechanism.OnClosed, cover.SetActive, true);
+            UnityEventTools.AddBoolPersistentListener(mechanism.OnClosed, opened.SetActive, false);
         }
 
         private static void CreatePickUp(Transform room, string name, float localX, ItemDefinition item, Color color)
@@ -238,7 +246,23 @@ namespace Aurora.Editor
             go.AddComponent<PickUp>().Configure(item, $"sandbox.f1_05.pickup.{item.Id}");
         }
 
-        private static void CreateUi(Transform root, PanelSettings overlaySettings, GameEventString thought)
+        private static void CreateCheckpoint(Transform room, float localX, GameEvent? onSaved)
+        {
+            var go = new GameObject("Checkpoint_ToolRoom");
+            go.transform.SetParent(room);
+            go.transform.localPosition = new Vector3(localX, 1.3f, 0f);
+            var collider = go.AddComponent<BoxCollider2D>();
+            collider.isTrigger = true;
+            collider.size = new Vector2(3f, 2f);
+
+            // Visible marker (rules.md §6): a faint strip for the trigger, a brass "bell" on top.
+            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Area", go.transform, Vector2.zero, collider.size, ScrewdriverColor, 0.12f);
+            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Bell", go.transform, new Vector2(0f, 1.15f), new Vector2(0.3f, 0.3f), BrassKeyColor, 1f);
+
+            go.AddComponent<Checkpoint>().Configure("ToolRoom", ToolRoomSpawnId, onSaved);
+        }
+
+        private static void CreateUi(Transform root, PanelSettings overlaySettings, GameEventString thought, GameEvent? checkpointSaved)
         {
             var backpackGo = new GameObject("UI_Backpack");
             backpackGo.transform.SetParent(root);
@@ -255,6 +279,7 @@ namespace Aurora.Editor
             var so = new SerializedObject(toast);
             so.FindProperty("_thoughtEvent").objectReferenceValue = thought;
             so.FindProperty("_styleSheet").objectReferenceValue = AssetDatabase.LoadAssetAtPath<StyleSheet>(ToastUssPath);
+            so.FindProperty("_checkpointEvent").objectReferenceValue = checkpointSaved;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
     }

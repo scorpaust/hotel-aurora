@@ -1,0 +1,51 @@
+/* Dev-only save menu (F1-06, AURORA_DEV). Colours only via Aurora.tss variables. */
+.debug-save {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    width: 640px;
+    padding: 20px;
+    background-color: var(--aurora-ink);
+    border-width: 3px;
+    border-color: var(--aurora-ghost);
+    display: none;
+}
+
+.debug-save--visible {
+    display: flex;
+}
+
+.debug-save__title {
+    font-size: 32px;
+    color: var(--aurora-ghost);
+    -unity-font-style: bold;
+    margin-bottom: 12px;
+}
+
+.debug-save__row {
+    font-size: 24px;
+    color: var(--aurora-paper);
+    padding: 6px 12px;
+    margin: 2px 0;
+    border-width: 2px;
+    border-color: var(--aurora-ink);
+}
+
+.debug-save__row--selected {
+    border-color: var(--aurora-light);
+    color: var(--aurora-light);
+}
+
+.debug-save__status {
+    font-size: 24px;
+    color: var(--aurora-brass);
+    margin-top: 12px;
+    white-space: normal;
+}
+
+.debug-save__flags {
+    font-size: 24px;
+    color: var(--aurora-paper);
+    margin-top: 8px;
+    white-space: normal;
+}

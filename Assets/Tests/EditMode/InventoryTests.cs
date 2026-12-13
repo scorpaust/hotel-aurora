@@ -189,5 +189,22 @@ namespace Aurora.Tests.EditMode
             Assert.AreEqual(0, count);
             Assert.AreEqual("only", inventory.ActiveTool!.Id);
         }
+
+        [Test]
+        public void Clear_EmptiesEverything_AndReportsNoActiveTool()
+        {
+            var inventory = new Inventory();
+            inventory.AddItem(Tool("screwdriver"));
+            inventory.AddItem(KeyItem("brass_key"));
+            ItemDefinition? equipped = Tool("sentinel");
+            inventory.ToolEquipped += t => equipped = t;
+
+            inventory.Clear();
+
+            Assert.AreEqual(0, inventory.Tools.Count);
+            Assert.AreEqual(0, inventory.KeyItems.Count);
+            Assert.IsNull(inventory.ActiveTool);
+            Assert.IsNull(equipped);
+        }
     }
 }

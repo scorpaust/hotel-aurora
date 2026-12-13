@@ -27,7 +27,7 @@ Objetivo: Tomás a andar numa sala de teste, com lanterna, ferramentas e checkpo
 | F1-03 | [Sistema de interação](F1-nucleo/F1-03-interacao.md) | F1-01 | DONE |
 | F1-04 | [Lanterna e camada do passado](F1-nucleo/F1-04-lanterna-camada-passado.md) | F1-03 | DONE |
 | F1-05 | [Ferramentas e mochila](F1-nucleo/F1-05-ferramentas-mochila.md) | F1-03 | DONE |
-| F1-06 | [Save, checkpoints e flags](F1-nucleo/F1-06-save-checkpoints.md) | F1-02, F1-05 | TODO |
+| F1-06 | [Save, checkpoints e flags](F1-nucleo/F1-06-save-checkpoints.md) | F1-02, F1-05 | DONE |
 | F1-07 | [Assets base: personagens e inimigos](F1-nucleo/F1-07-assets-personagens-inimigos.md) | F0-01 | REVIEW |
 | F1-08 | [Cena de protótipo / sandbox de testes](F1-nucleo/F1-08-cena-prototipo-sandbox.md) | F1-07 | REVIEW |
 | F1-09 | [Definições configuráveis de conteúdo](F1-nucleo/F1-09-definicoes-configuraveis.md) | F1-07 | DONE |

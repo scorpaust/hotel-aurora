@@ -27,6 +27,9 @@ namespace Aurora.Core
         /// <summary>False if the item is not an owned tool.</summary>
         bool Equip(ItemDefinition tool);
 
+        /// <summary>Empties everything (loading a save). Raises ToolEquipped(null) if a tool was active.</summary>
+        void Clear();
+
         /// <summary>Moves the active tool forwards (direction &gt; 0) or backwards (&lt; 0), wrapping around.</summary>
         void CycleTool(int direction);
     }

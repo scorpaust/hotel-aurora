@@ -51,10 +51,15 @@ namespace Aurora.Gameplay
         [SerializeField] private GameEvent? _onCompleted;
         [SerializeField] private UnityEvent _onOpened = new();
 
+        [Tooltip("F1-06: runs when a loaded save has this mechanism closed again.")]
+        [SerializeField] private UnityEvent _onClosed = new();
+
         private readonly DirectionEdgeDetector _directionEdge = new();
         private DisassembleSequence? _sequence;
         private IInputService? _input;
         private bool _opened;
+        private bool _visualOpen;
+        private WorldFlagBinding? _binding;
         private int _startFrame;
 
         public event Action<DisassembleResult>? StepSubmitted;
@@ -63,9 +68,11 @@ namespace Aurora.Gameplay
         public DisassembleSequence? Sequence => _sequence;
         public ItemDefinition? RequiredItem => _requiredItem;
 
+        /// <summary>With a flag, the flag decides (F1-06: loads can open or close it again).</summary>
         public bool IsOpen =>
-            _opened ||
-            (!string.IsNullOrEmpty(_flagKey) && Services.TryGet<IWorldFlagsService>(out var flags) && flags.GetFlag(_flagKey) != 0);
+            string.IsNullOrEmpty(_flagKey)
+                ? _opened
+                : Services.TryGet<IWorldFlagsService>(out var flags) && flags.GetFlag(_flagKey) != 0;
 
         public string VerbKey =>
             IsRunning && _sequence?.CurrentStep is { } step ? StepKeys[(int)step.Input] : _verbKey;
@@ -107,8 +114,31 @@ namespace Aurora.Gameplay
             IsRunning = true;
         }
 
+        private void Awake()
+        {
+            _binding = new WorldFlagBinding(() => _flagKey, value => ApplyOpenVisual(value != 0));
+        }
+
+        private void OnDestroy() => _binding?.Unbind();
+
+        /// <summary>Runs the scene reactions once per real change, whoever changed the flag.</summary>
+        private void ApplyOpenVisual(bool open)
+        {
+            if (open == _visualOpen)
+                return;
+
+            _visualOpen = open;
+            if (open)
+                _onOpened.Invoke();
+            else
+                _onClosed.Invoke();
+        }
+
         private void Update()
         {
+            if (_binding != null && !_binding.IsBound)
+                _binding.TryBind();
+
             if (!IsRunning || _input == null || _sequence == null)
                 return;
 
@@ -159,8 +189,9 @@ namespace Aurora.Gameplay
             if (!string.IsNullOrEmpty(_flagKey) && Services.TryGet<IWorldFlagsService>(out var flags))
                 flags.SetFlag(_flagKey, 1);
 
+            // Usually already applied by the flag binding; covers the no-flag case.
+            ApplyOpenVisual(true);
             _onCompleted?.Raise();
-            _onOpened.Invoke();
         }
 
         private void Stop()
@@ -188,5 +219,8 @@ namespace Aurora.Gameplay
 
         /// <summary>Editor tooling only: lets a builder wire scene reactions (hide a cover, etc.).</summary>
         public UnityEvent OnOpened => _onOpened;
+
+        /// <summary>Editor tooling only.</summary>
+        public UnityEvent OnClosed => _onClosed;
     }
 }

@@ -17,6 +17,8 @@ namespace Aurora.Tests.PlayMode
     // F1-05 acceptance: "Mochila navegável só com gamepad; Back fecha" — and equipping from it.
     public class BackpackPlayModeTests : InputTestFixture
     {
+        private TestInputScope? _inputScope;
+
         private const string UxmlPath = "Assets/_Project/UI/Backpack/UXML_Backpack.uxml";
         private const string PanelSettingsPath = "Assets/_Project/UI/SO_OverlayPanelSettings.asset";
 
@@ -35,7 +37,7 @@ namespace Aurora.Tests.PlayMode
 
             _gamepad = InputSystem.AddDevice<Gamepad>();
             _keyboard = InputSystem.AddDevice<Keyboard>();
-            Services.Register<IInputService>(new InputService());
+            _inputScope = TestInputScope.Push();
             _inventory = new Inventory();
             Services.Register<IInventoryService>(_inventory);
 
@@ -77,6 +79,7 @@ namespace Aurora.Tests.PlayMode
             Object.Destroy(_brassKey);
             Time.timeScale = 1f;
 
+            _inputScope?.Dispose();
             base.TearDown();
         }
 

@@ -28,6 +28,7 @@ namespace Aurora.Tests.PlayMode
         private GameEventString _thought = null!;
         private Inventory _inventory = null!;
         private IInputService _input = null!;
+        private TestInputScope? _inputScope;
         private string? _lastThought;
 
         public override void Setup()
@@ -35,8 +36,8 @@ namespace Aurora.Tests.PlayMode
             base.Setup();
 
             _keyboard = InputSystem.AddDevice<Keyboard>();
-            _input = new InputService();
-            Services.Register(_input);
+            _inputScope = TestInputScope.Push();
+            _input = _inputScope.Service;
             _inventory = new Inventory();
             Services.Register<IInventoryService>(_inventory);
 
@@ -75,6 +76,7 @@ namespace Aurora.Tests.PlayMode
                 Object.Destroy(_tomas);
             Object.Destroy(_screwdriver);
             Object.Destroy(_thought);
+            _inputScope?.Dispose();
 
             base.TearDown();
         }

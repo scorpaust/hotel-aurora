@@ -17,6 +17,8 @@ namespace Aurora.Tests.PlayMode
     // on the real Tomás prefab, one step per press (holding does not spin the belt).
     public class ToolBeltPlayModeTests : InputTestFixture
     {
+        private TestInputScope? _inputScope;
+
         private const string PrefabPath = "Assets/_Project/Prefabs/Characters/PFB_TomasPreview.prefab";
 
         private Keyboard _keyboard = null!;
@@ -31,7 +33,7 @@ namespace Aurora.Tests.PlayMode
 
             _keyboard = InputSystem.AddDevice<Keyboard>();
             _gamepad = InputSystem.AddDevice<Gamepad>();
-            Services.Register<IInputService>(new InputService());
+            _inputScope = TestInputScope.Push();
             _inventory = new Inventory();
             Services.Register<IInventoryService>(_inventory);
 
@@ -61,6 +63,7 @@ namespace Aurora.Tests.PlayMode
                 foreach (var tool in _tools)
                     Object.Destroy(tool);
 
+            _inputScope?.Dispose();
             base.TearDown();
         }
 

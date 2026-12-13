@@ -16,6 +16,8 @@ namespace Aurora.Tests.PlayMode
     // it), which an automated/headless driver does not have; a test fixture has no such gate.
     public class PlayerInteractorHoldTests : InputTestFixture
     {
+        private TestInputScope _inputScope;
+
         private const string PrefabPath = "Assets/_Project/Prefabs/Characters/PFB_TomasPreview.prefab";
         private const string FlagKey = "test.hold.switch.flag";
         private const float HoldDuration = 0.5f;
@@ -29,7 +31,7 @@ namespace Aurora.Tests.PlayMode
             base.Setup();
 
             _keyboard = InputSystem.AddDevice<Keyboard>();
-            Services.Register<IInputService>(new InputService());
+            _inputScope = TestInputScope.Push();
 
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             _instance = Object.Instantiate(prefab);
@@ -58,6 +60,7 @@ namespace Aurora.Tests.PlayMode
             if (_instance != null)
                 Object.Destroy(_instance);
 
+            _inputScope?.Dispose();
             base.TearDown();
         }
 

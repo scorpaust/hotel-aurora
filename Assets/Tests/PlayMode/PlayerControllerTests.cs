@@ -12,6 +12,8 @@ namespace Aurora.Tests.PlayMode
 {
     public class PlayerControllerTests : InputTestFixture
     {
+        private TestInputScope _inputScope;
+
         private const string PrefabPath = "Assets/_Project/Prefabs/Characters/PFB_TomasPreview.prefab";
 
         private Keyboard _keyboard = null!;
@@ -26,7 +28,7 @@ namespace Aurora.Tests.PlayMode
             // GameBootstrap's InputService was created before this fixture reset/isolated the
             // Input System for the test; re-register a fresh one so its bindings resolve
             // against the devices this fixture just added.
-            Services.Register<IInputService>(new InputService());
+            _inputScope = TestInputScope.Push();
 
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             _instance = Object.Instantiate(prefab);
@@ -37,6 +39,7 @@ namespace Aurora.Tests.PlayMode
             if (_instance != null)
                 Object.Destroy(_instance);
 
+            _inputScope?.Dispose();
             base.TearDown();
         }
 

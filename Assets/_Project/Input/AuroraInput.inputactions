@@ -135,6 +135,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "DebugMenu",
+                    "type": "Button",
+                    "id": "69826f79-1986-45a8-9e5b-7212efe2949f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -599,6 +609,28 @@
                     "action": "CycleTool",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "1fa7bf30-4c84-4291-b4a8-f5e563a7f5c0",
+                    "path": "<Keyboard>/f9",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "DebugMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4f27b680-a73f-4566-bf69-27b4c8c9ad2b",
+                    "path": "<Gamepad>/rightStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "DebugMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -710,6 +742,16 @@
                     "name": "MiddleClick",
                     "type": "PassThrough",
                     "id": "66681f3b-2b00-467b-b85c-f187d76b2b33",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "DebugMenu",
+                    "type": "Button",
+                    "id": "3ca3a42e-8d70-4f80-9b1e-5c48e5a4e333",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -1034,6 +1076,28 @@
                     "processors": "",
                     "groups": "KeyboardMouse",
                     "action": "Submit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ea6b8673-17de-41c8-b6d6-de4c93184878",
+                    "path": "<Keyboard>/f9",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "DebugMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "967effca-4cc8-4e29-a7cf-20c908ffa280",
+                    "path": "<Gamepad>/rightStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "DebugMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

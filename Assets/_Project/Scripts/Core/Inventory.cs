@@ -77,6 +77,16 @@ namespace Aurora.Core
             return true;
         }
 
+        public void Clear()
+        {
+            var hadActive = ActiveTool != null;
+            _tools.Clear();
+            _keyItems.Clear();
+            ActiveTool = null;
+            if (hadActive)
+                ToolEquipped?.Invoke(null);
+        }
+
         public void CycleTool(int direction)
         {
             if (direction == 0 || _tools.Count == 0)

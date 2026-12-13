@@ -105,7 +105,7 @@ Core ← Audio ← Hotel
 Core ← Platform ← Platform.Steam
 UI → (Core, Input, Narrative, Gameplay via eventos)
 ```
-`Core` não depende de nada do projeto. `UI` nunca é referenciado por gameplay. `Hotel` pode referenciar `Narrative` e `Audio` (bosses/armadilhas apontam para memórias, diálogos e cues de áudio/vfx — ver §5.4/§5.6), mas `Narrative` e `Audio` nunca referenciam `Hotel`. Como `Hotel` depende de `Gameplay` e não o inverso, qualquer coisa que o `Gameplay` precise de acionar (ex.: uma porta/escada entre salas) tem de viver no próprio `Gameplay` e falar com o `Hotel` só através de tipos partilhados em `Core` (ver §5.7) — nunca por referência direta. `Editor` (ferramentas/validadores/build scripts, nunca entra num build de jogador) pode referenciar qualquer assembly de domínio de que precise — atualmente `Core`, `Hotel`, `Gameplay`, `UI` e `Narrative`, para o `ContentDefinitionValidator`/`LevelFlowValidator`/`LevelGeneratorWindow` (§5.6) e o `RoomPlaygroundBuilder`/`AddressablesSetup` (§5.7).
+`Core` não depende de nada do projeto. `UI` nunca é referenciado por gameplay. `Hotel` pode referenciar `Narrative` e `Audio` (bosses/armadilhas apontam para memórias, diálogos e cues de áudio/vfx — ver §5.4/§5.6), mas `Narrative` e `Audio` nunca referenciam `Hotel`. Como `Hotel` depende de `Gameplay` e não o inverso, qualquer coisa que o `Gameplay` precise de acionar (ex.: uma porta/escada entre salas) tem de viver no próprio `Gameplay` e falar com o `Hotel` só através de tipos partilhados em `Core` (ver §5.7) — nunca por referência direta. `Editor` (ferramentas/validadores/build scripts, nunca entra num build de jogador) pode referenciar qualquer assembly de domínio de que precise — atualmente `Core`, `Hotel`, `Gameplay`, `UI`, `Narrative` e `Persistence`, para o `ContentDefinitionValidator`/`LevelFlowValidator`/`LevelGeneratorWindow` (§5.6), o `RoomPlaygroundBuilder`/`AddressablesSetup` (§5.7) e o `SaveSystemSetup`/`FlagKeysGenerator` (§5.11).
 
 ---
 
@@ -114,6 +114,7 @@ UI → (Core, Input, Narrative, Gameplay via eventos)
 ### 5.1 Arranque
 - `Boot.unity` contém `GameBootstrap`, que cria e regista os serviços por ordem e depois carrega `MainMenu` aditivamente.
 - O mesmo `GameObject` tem também `PlatformBootstrap` (`Aurora.Platform`), que regista `IPlatformServices` em `Start()` — nunca em `Awake()`, para correr sempre depois do `Services.Reset()` do `GameBootstrap`, já que `Aurora.Input` não referencia `Aurora.Platform` (ver §4) e por isso não pode registar este serviço diretamente.
+- Também no mesmo `GameObject`: `PersistenceBootstrap` (`Aurora.Persistence`, F1-06), que regista `ISaveService` em `Start()` pelo mesmo motivo. O Boot tem ainda `DEV_DebugSavePanel` (menu de save de desenvolvimento, §5.11), que se autodestrói sem `AURORA_DEV`.
 - Em Editor, ao dar Play em qualquer cena, um `[RuntimeInitializeOnLoadMethod]` garante que `Boot` é carregada primeiro (play-from-anywhere).
 
 ### 5.2 Serviços
@@ -123,12 +124,12 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 |---|---|
 | `IInputService` | Expõe ações do Input System, troca de action maps, deteção de dispositivo, rebinding. |
 | `IGameStateService` | Máquina de estados global: Boot, MainMenu, Playing, Paused, Dialogue, Cutscene, Chase, GameOver. |
-| `ISaveService` | Guardar/carregar slots; abstrai disco vs IndexedDB vs Steam Cloud. |
+| `ISaveService` | Guardar/carregar slots; abstrai disco vs IndexedDB vs Steam Cloud. Implementado por `SaveService` (`Aurora.Persistence`, F1-06, §5.11). |
 | `ISceneService` | Carregamento aditivo via Addressables, ecrãs de transição. |
 | `IAudioService` | Música por camadas, SFX, ambiente, snapshots do mixer. |
 | `ILocalizationService` | Wrapper fino sobre o pacote Localization. |
 | `IPlatformServices` | Achievements, cloud, presence. Implementações: `NullPlatform`, `WebPlatform`, `SteamPlatform`. |
-| `IWorldFlagsService` | Flags do mundo (§5.5). Implementação atual (`WorldFlagsService`) é só em memória; a F1-06 adiciona persistência sem trocar a interface. |
+| `IWorldFlagsService` | Flags do mundo (§5.5). `WorldFlagsService` guarda-as em memória; o `SaveService` exporta-as/repõe-nas (`Snapshot`/`ReplaceAll`). |
 | `IRoomTransitionService` | Orquestra uma transição entre salas/alas (§5.7). Implementado por `RoomTransitionController` (Hotel). |
 | `IInventoryService` | Ferramentas (máx. 6) + objetos-chave e a ferramenta ativa (§5.10). Implementado por `Inventory` (Core, lógica pura), registado no `GameBootstrap`. |
 
@@ -157,7 +158,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 Todos os SO têm `id` estável (string) usado no save. **Nunca** gravar referências diretas a assets.
 
 ### 5.5 Flags do mundo
-`WorldFlags` = dicionário `string → int`, acedido via `IWorldFlagsService` (`Services.Get<IWorldFlagsService>()`). Convenção de chaves: `ala.objeto.estado` (ex.: `quartos.governanta.libertada`). A implementação atual (`WorldFlagsService`, F1-02) é só em memória, sem persistência — a F1-06 envolve-a num serviço com save/load sem trocar a interface. Constantes geradas em `FlagKeys.cs` por ferramenta de Editor a partir de um SO de registo (ainda `TODO`).
+`WorldFlags` = dicionário `string → int`, acedido via `IWorldFlagsService` (`Services.Get<IWorldFlagsService>()`). Convenção de chaves: `ala.objeto.estado` (ex.: `quartos.governanta.libertada`). Desde a F1-06: `Increment`, evento `Changed(key)` (só quando o valor muda) e `Snapshot`/`ReplaceAll` para o save. As flags são a **única fonte de estado narrativo**: os objetos do mundo seguem a sua flag através de `WorldFlagBinding` (Gameplay) — `PickUp` esconde-se quando apanhado, `Mechanism` corre `OnOpened`/`OnClosed` —, incluindo quando um load muda todas as flags de uma vez. Constantes em `Core/Generated/FlagKeys.cs`, geradas por **Aurora/Generate Flag Keys** a partir de `SO_FlagRegistry` (`Data/`); nunca editar o ficheiro gerado.
 
 ### 5.6 Fluxos de nível e gerador
 
@@ -215,14 +216,27 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - Tema: `UI/Themes/Aurora.tss` importa o tema runtime por omissão do Unity e define as variáveis de `uispec.md` §1; usado por `SO_HUDPanelSettings` e `SO_OverlayPanelSettings`.
 - Sandbox: sub-árvore `ToolPlayground` (`ToolPlaygroundBuilder`, menu **Aurora/Level Generator/Build Tool Playground (F1-05)**): `Room_ToolRoom` em x=150, entrada pela porta `Door_ToToolRoom` (fisicamente no lado esquerdo da `RoomA`, mas pertence a esta sub-árvore) através do `RoomTransitionController` real.
 
+### 5.11 Save e checkpoints (F1-06)
+
+- `Aurora.Persistence` (só referencia `Core`; usa Newtonsoft):
+  - `SaveData` (`saveVersion = 1`) — slot, timestamp ISO, cena/sala/spawn do checkpoint, ids do inventário + ferramenta ativa, memórias, flags, posição da Beatriz (nula até à F2-02), tempo jogado. `SettingsData` num ficheiro à parte (`settings.json`).
+  - `SaveMigrator`: cadeia de passos sobre `JObject`, um por versão; um ficheiro sem `SaveVersion` é v0. v0→v1 (de teste) converte `PlayTimeMinutes` em `PlayTimeSeconds`. Um ficheiro mais novo que o build é recusado.
+  - `SaveSerializer`: nunca lança em entrada má; lê com `DateParseHandling.None` (por omissão o Json.NET converte o timestamp ISO num `DateTime` e devolve-o no formato regional da máquina).
+  - `FileSaveStorage`: escreve um `.tmp` e troca-o com `File.Replace` (atómico no NTFS), guardando o anterior como `.bak`; onde `File.Replace` não existe, copia para `.bak` e move. `SaveSlotStore`: 3 slots; ler falha → `.bak` → slot vazio com aviso (`LoadOutcome`), nunca exceção.
+  - `SaveService` (`ISaveService`): recolhe e repõe só por serviços do `Core` (flags, inventário via `ItemCatalog`, sala via `IRoomTransitionService` — carrega primeiro a cena da sala por `ISceneService` se não estiver aberta). PC: I/O num thread de fundo do `Awaitable`. **Web: exceção documentada ao `rules.md`** (acordada com o utilizador) — a mesma API de ficheiros corre no thread principal sobre o IDBFS (`persistentDataPath`, operações em memória, sem threads) e `WebSaveSync` + `AuroraSaveSync.jslib` (`FS.syncfs`) forçam a escrita no IndexedDB logo a seguir. `IsRestoring` está a `true` enquanto um load repõe o estado.
+- `Checkpoint` (`Aurora.Hotel`, trigger): grava uma vez por visita (sair do trigger termina a visita), também ao chegar por uma porta (estado `Transition`), nunca enquanto um load restaura. Levanta `SO_CheckpointSaved` → toast "Progresso guardado" 1,5 s (`ThoughtToastPanel`); o sino liga-se a este evento na F4-03. A gravação "após cada confronto" é a mesma chamada `ISaveService.SaveAsync(...)`, para a F5-02.
+- "Voltar ao último checkpoint" = `ReloadLastCheckpointAsync()` (recarrega o slot ativo).
+- `DebugSavePanel` (`Aurora.UI`, só `AURORA_DEV`): `DebugMenu` (F9 / R3) — slot ◀▶, guardar, carregar, apagar, lista de flags, abrir a sandbox (também a partir do menu principal num build). A sandbox está no grupo Addressables **Dev** para isto; sai antes de um build público.
+- **Aurora/Setup/F1-06 Save System** (idempotente) cria `SO_ItemCatalog`, `SO_FlagRegistry`, `SO_CheckpointSaved`, `SO_DebugPanelSettings`, põe o bootstrap e o painel no Boot e a sandbox no grupo Dev.
+
 ## 6. Input (Input System — moderno)
 
 - Um único asset `AuroraInput.inputactions` atribuído como **Project-wide Actions**.
 - Geração de classe C# **ativa** (`AuroraInputActions`) para acesso tipado; nunca `FindAction("string")` fora do `InputService`.
 - **Action Maps:**
-  - `Gameplay`: Move (Vector2), Run (Button/Hold), Crouch, Interact, **InteractHold** (mesmos bindings do Interact, sem interação do Input System anexada — F1-03; `PlayerInteractor` mede o tempo premido à mão contra `IInteractable.HoldDuration` por alvo. A API documentada para isto seria a interação *Hold* nativa com `ApplyParameterOverride("hold:duration", ...)`, mas confirmou-se ao vivo, nesta versão do Input System, que o override fica registado mas não altera o tempo real de disparo — daí a medição manual. Mantém-se uma ação separada do `Interact` partilhado com `Pushable`/`RoomConnection`, só para isolamento de responsabilidade, não por causa da interação), Lantern (toggle), LanternFocus (hold), **LanternAim** (Vector2 — F1-04; `<Mouse>/delta` no grupo `KeyboardMouse`, `<Gamepad>/rightStick` no grupo `Gamepad` — deslocamento relativo do rato ou direção absoluta do stick, interpretado de forma diferente conforme `IInputService.CurrentDevice`, nunca os dois ao mesmo tempo; ver §5.9 para o porquê de ser delta e não posição), UseTool, CycleTool (axis — scroll do rato, **Z/X** (F1-05) e `<Gamepad>/dpad/x`), CallBeatriz, Pause, **Backpack** (F1-05; `I` / `<Gamepad>/select`). O `Move` deixou de ter `<Gamepad>/dpad` na F1-05 (fica só o stick esquerdo): o d-pad horizontal é do `CycleTool` e mover o Tomás ao trocar de ferramenta era um conflito.
+  - `Gameplay`: Move (Vector2), Run (Button/Hold), Crouch, Interact, **InteractHold** (mesmos bindings do Interact, sem interação do Input System anexada — F1-03; `PlayerInteractor` mede o tempo premido à mão contra `IInteractable.HoldDuration` por alvo. A API documentada para isto seria a interação *Hold* nativa com `ApplyParameterOverride("hold:duration", ...)`, mas confirmou-se ao vivo, nesta versão do Input System, que o override fica registado mas não altera o tempo real de disparo — daí a medição manual. Mantém-se uma ação separada do `Interact` partilhado com `Pushable`/`RoomConnection`, só para isolamento de responsabilidade, não por causa da interação), Lantern (toggle), LanternFocus (hold), **LanternAim** (Vector2 — F1-04; `<Mouse>/delta` no grupo `KeyboardMouse`, `<Gamepad>/rightStick` no grupo `Gamepad` — deslocamento relativo do rato ou direção absoluta do stick, interpretado de forma diferente conforme `IInputService.CurrentDevice`, nunca os dois ao mesmo tempo; ver §5.9 para o porquê de ser delta e não posição), UseTool, CycleTool (axis — scroll do rato, **Z/X** (F1-05) e `<Gamepad>/dpad/x`), CallBeatriz, Pause, **Backpack** (F1-05; `I` / `<Gamepad>/select`), **DebugMenu** (F1-06, só tem efeito com `AURORA_DEV`; `F9` / `<Gamepad>/rightStickPress`). O `Move` deixou de ter `<Gamepad>/dpad` na F1-05 (fica só o stick esquerdo): o d-pad horizontal é do `CycleTool` e mover o Tomás ao trocar de ferramenta era um conflito.
   - `Mechanism` (F1-05): Direction (Vector2: WASD/setas, stick esquerdo, d-pad), Confirm (`E`/`Espaço`/`buttonSouth`), Cancel (`Esc`/`Backspace`/`buttonEast`). Ativo só no `InputContext.Mechanism`, enquanto o Tomás desmonta algo.
-  - `UI`: mantém os nomes e tipos do mapa predefinido (exigido pelo UI Toolkit). Acrescentar só `Back` alternativo e `TabLeft/TabRight`.
+  - `UI`: mantém os nomes e tipos do mapa predefinido (exigido pelo UI Toolkit). Acrescentar só `Back` alternativo e `TabLeft/TabRight` — e, como exceção de desenvolvimento, `DebugMenu` (F1-06), para o menu de save abrir também a partir do menu principal. `Submit` tem também `E`/`Espaço` no teclado (F1-05).
   - `Dialogue`: Advance, Skip, ChooseUp/Down.
   - `Cutscene`: Skip (hold).
 - **Control Schemes:** `KeyboardMouse`, `Gamepad`. Steam Deck/Steam Input entram como Gamepad.
@@ -240,7 +254,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - Conteúdo: slot, timestamp, ala/sala atual, ponto de checkpoint, inventário (ids), memórias (ids), `WorldFlags`, estado de Beatriz, tempo jogado.
 - **Checkpoints automáticos** ao entrar em salas marcadas e após cada confronto. Sem save manual em qualquer sítio (mantém tensão); 3 slots.
 - PC: `Application.persistentDataPath`. Steam: mesmo ficheiro + Steam Auto-Cloud.
-- Web: `persistentDataPath` (IndexedDB). Escrever de forma assíncrona, confirmar que o ficheiro persiste após recarregar a página (teste manual obrigatório na feature de save).
+- Web: `persistentDataPath` (IndexedDB via IDBFS) + `FS.syncfs` depois de cada escrita (§5.11). Confirmar que o ficheiro persiste após recarregar a página (teste manual obrigatório na feature de save).
 - Definições (áudio, idioma, bindings, acessibilidade) num ficheiro separado do progresso.
 
 ---

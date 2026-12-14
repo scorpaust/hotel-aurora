@@ -5,22 +5,53 @@ using UnityEngine;
 namespace Aurora.Tests.EditMode
 {
     /// <summary>
-    /// After a PlayMode test run, forces a domain reload once the Editor is back in Edit mode.
+    /// After a PlayMode test run, forces a domain reload once the Editor has fully settled back in
+    /// Edit mode (the Test Runner has restored the user's scenes).
     ///
-    /// Why: this project has domain reload on entering Play disabled, and InputTestFixture saves
-    /// and restores the Input System's static state around each test. That restore leaves state
-    /// monitors pointing at action assets Unity destroyed when the run left Play mode, so the
-    /// first Play session after a test run threw "Map index out of range" / NullReferenceException
-    /// on every mouse move and keys stopped responding (seen twice by the user). A domain reload
-    /// rebuilds the Input System's static state from scratch. Never reloads while playing.
+    /// Why: InputTestFixture nulls the project-wide actions during each test, so UI Toolkit's
+    /// InputSystemProvider falls back to a fresh DefaultInputActions and, when it shuts down, leaves
+    /// that asset's state-change monitors registered on the mouse. They outlive the run (domain
+    /// reload on entering Play is disabled) and every mouse move in later Play sessions logs
+    /// "Map index out of range in ProcessControlStateChange". Only a domain reload clears them.
+    /// See also Aurora.Editor.ProjectWideActionsGuard, which stops the same leak outside tests.
+    ///
+    /// The reload waits until the active scene is no longer the runner's temporary InitTestScene
+    /// and a few more frames have passed: reloading straight from RunFinished interrupted the
+    /// runner's scene restore and left the user in InitTestScene.
     /// </summary>
     [InitializeOnLoad]
     internal static class PlayModeRunInputCleanup
     {
+        private const int SettleFrames = 10;
+        private static int _settledFrames;
+
         static PlayModeRunInputCleanup()
         {
             var api = ScriptableObject.CreateInstance<TestRunnerApi>();
             api.RegisterCallbacks(new Callbacks());
+        }
+
+        private static void ScheduleReload()
+        {
+            _settledFrames = 0;
+            EditorApplication.update -= WaitThenReload;
+            EditorApplication.update += WaitThenReload;
+        }
+
+        private static void WaitThenReload()
+        {
+            var settled = !EditorApplication.isPlayingOrWillChangePlaymode
+                && !EditorApplication.isCompiling
+                && !EditorApplication.isUpdating
+                && !UnityEngine.SceneManagement.SceneManager.GetActiveScene().path.Contains("InitTestScene");
+
+            _settledFrames = settled ? _settledFrames + 1 : 0;
+            if (_settledFrames < SettleFrames)
+                return;
+
+            EditorApplication.update -= WaitThenReload;
+            Debug.Log("[Aurora] PlayMode tests finished — reloading the domain to reset the Input System's state.");
+            EditorUtility.RequestScriptReload();
         }
 
         private sealed class Callbacks : ICallbacks
@@ -36,10 +67,7 @@ namespace Aurora.Tests.EditMode
                     return;
 
                 _ranPlayMode = false;
-                if (EditorApplication.isPlayingOrWillChangePlaymode)
-                    EditorApplication.playModeStateChanged += ReloadOnceInEditMode;
-                else
-                    Reload();
+                ScheduleReload();
             }
 
             public void TestStarted(ITestAdaptor test)
@@ -48,21 +76,6 @@ namespace Aurora.Tests.EditMode
 
             public void TestFinished(ITestResultAdaptor result)
             {
-            }
-
-            private static void ReloadOnceInEditMode(PlayModeStateChange change)
-            {
-                if (change != PlayModeStateChange.EnteredEditMode)
-                    return;
-
-                EditorApplication.playModeStateChanged -= ReloadOnceInEditMode;
-                Reload();
-            }
-
-            private static void Reload()
-            {
-                Debug.Log("[Aurora] PlayMode tests finished — reloading the domain to reset the Input System's state.");
-                EditorUtility.RequestScriptReload();
             }
         }
     }

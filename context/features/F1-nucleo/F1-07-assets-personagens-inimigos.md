@@ -1,5 +1,5 @@
 # F1-07 — Assets base: personagens e inimigos (sprites, animações, Animator Controllers)
-**Estado:** REVIEW · **Depende de:** F0-01 · **Assemblies:** Nenhum (conteúdo/arte apenas)
+**Estado:** DONE · **Depende de:** F0-01 · **Assemblies:** Nenhum (conteúdo/arte apenas)
 
 ## Objetivo
 Ter arte animável em jogo antes de existir arte final: (A) reaproveitar os 5 spritesheets já importados em `Assets/Assets/Sprites/` (Player, Zombie, EyeGuy, Glitcher, Boss — Haunted Hotel Asset Pack, CC0) para o que eles realmente são, e (B) gerar sprites novos de movimento lateral (Tomás + inimigos genéricos) com o Unity AI Assistant, no mesmo estilo visual, para o que o pack não cobre.
@@ -92,6 +92,8 @@ Não aplicável (conteúdo/arte, sem lógica testável). Validação é visual, 
 - 2026-10-18 — Gerado Idle+Move para os 4 inimigos genéricos (Zombie, EyeGuy, Glitcher, Boss), mesma técnica. Cada um com Animator Controller próprio (`IsMoving`, Idle↔Move). Verificado: 8 clips com curvas corretas, ritmo de movimento varia por criatura (Zombie 8fps arrastado, EyeGuy/Boss 6fps a flutuar, Glitcher 10fps errático) — bate certo com o pedido (`feat(F1-07): generate movement sprites for the 4 generic enemies`).
 - 2026-10-18 — Apagados os 5 retratos originais (Player/Zombie/EyeGuy/Glitcher/Boss.png) — confirmado sem referências no projeto antes de remover. Parte A marcada como abandonada.
 - 2026-10-18 — Criados os 5 prefabs de pré-visualização (`PFB_<Nome>Preview`). Todos os critérios de aceitação da Parte B cumpridos. Estado passa a REVIEW.
+
+- 2026-12-14 — Aceite pelo utilizador ("passa a done… qualquer coisa logo se vê"), depois de usado intensivamente na F1-05 e na F1-06. Estado DONE. Falha conhecida e não bloqueante mantida: falta a transição direta `Run → Crouch_Idle` no `Tomas_Controller`.
 
 ## Ideias
 - Quando houver arte final de cada boss nomeado (F5/F6), repetir este processo substituindo os placeholders genéricos.

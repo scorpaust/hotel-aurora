@@ -1,0 +1,165 @@
+/* Game HUD (F1-11, uispec.md §3.3). Almost nothing is on screen: each element shows only when
+   needed and leaves on its own. Colours only via Aurora.tss variables; transitions 120-250 ms;
+   nothing flashes faster than 3 Hz (the vignette pulse is ~1 Hz). */
+.hud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* --- Danger vignette (chase) --- */
+.hud__vignette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-image-tint-color: var(--aurora-blood);
+    -unity-background-scale-mode: stretch-to-fill;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+
+.hud__vignette--visible {
+    opacity: 1;
+}
+
+.hud__vignette--visible.hud__vignette--pulse {
+    opacity: 0.6;
+}
+
+/* --- Shared show/hide --- */
+.hud__memory,
+.hud__checkpoint,
+.hud__thought,
+.hud__tool,
+.hud__lantern {
+    opacity: 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.hud--visible {
+    opacity: 1;
+}
+
+/* --- Memory notification: slides in from the right, then out again --- */
+.hud__memory {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px;
+    background-color: var(--aurora-paper);
+    border-left-width: 6px;
+    border-color: var(--aurora-ghost);
+    translate: 120% 0;
+    transition-duration: 0.25s;
+}
+
+.hud__memory.hud--visible {
+    translate: 0 0;
+}
+
+.hud__memory-photo {
+    width: 96px;
+    height: 72px;
+    margin-right: 16px;
+    background-color: var(--aurora-ghost);
+    border-width: 4px;
+    border-color: var(--aurora-ink);
+}
+
+.hud__memory-heading {
+    font-size: 24px;
+    color: var(--aurora-brass-dim);
+}
+
+.hud__memory-title {
+    font-size: 28px;
+    color: var(--aurora-ink);
+    -unity-font-style: bold;
+}
+
+/* --- Checkpoint caption --- */
+.hud__checkpoint {
+    position: absolute;
+    bottom: 48px;
+    right: 48px;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 18px;
+    background-color: var(--aurora-ink);
+    border-width: 2px;
+    border-color: var(--aurora-brass);
+}
+
+.hud__checkpoint-bell {
+    width: 22px;
+    height: 22px;
+    margin-right: 12px;
+    border-top-left-radius: 11px;
+    border-top-right-radius: 11px;
+    background-color: var(--aurora-brass);
+}
+
+.hud__checkpoint-label {
+    font-size: 26px;
+    color: var(--aurora-light);
+}
+
+/* --- Tomás's comment / item picked up (provisional until the F2 thought balloon) --- */
+.hud__thought {
+    position: absolute;
+    bottom: 160px;
+    left: 30%;
+    right: 30%;
+    padding: 10px 18px;
+    font-size: 28px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: var(--aurora-light);
+    background-color: var(--aurora-scrim);
+}
+
+/* --- Bottom-left corner: lantern state above the tool in hand --- */
+.hud__corner {
+    position: absolute;
+    left: 48px;
+    bottom: 48px;
+    align-items: flex-start;
+}
+
+.hud__lantern {
+    width: 40px;
+    height: 52px;
+    margin-bottom: 12px;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--aurora-blood);
+}
+
+.hud__tool {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 18px;
+    background-color: var(--aurora-ink);
+    border-left-width: 4px;
+    border-color: var(--aurora-brass);
+}
+
+.hud__tool-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 12px;
+    -unity-background-scale-mode: scale-to-fit;
+    display: none;
+}
+
+.hud__tool-label {
+    font-size: 28px;
+    color: var(--aurora-light);
+}

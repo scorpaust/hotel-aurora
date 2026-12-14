@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Hud.uss" />
+    <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="vignette" class="hud__vignette" picking-mode="Ignore" />
+        <ui:VisualElement name="memory" class="hud__memory" picking-mode="Ignore">
+            <ui:VisualElement class="hud__memory-photo" picking-mode="Ignore" />
+            <ui:VisualElement class="hud__memory-text" picking-mode="Ignore">
+                <ui:Label name="memory-heading" class="hud__memory-heading" picking-mode="Ignore" />
+                <ui:Label name="memory-title" class="hud__memory-title" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="checkpoint" class="hud__checkpoint" picking-mode="Ignore">
+            <ui:VisualElement class="hud__checkpoint-bell" picking-mode="Ignore" />
+            <ui:Label name="checkpoint-label" class="hud__checkpoint-label" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="thought" class="hud__thought" picking-mode="Ignore" />
+        <ui:VisualElement class="hud__corner" picking-mode="Ignore">
+            <ui:VisualElement name="lantern" class="hud__lantern" picking-mode="Ignore" />
+            <ui:VisualElement name="tool" class="hud__tool" picking-mode="Ignore">
+                <ui:VisualElement name="tool-icon" class="hud__tool-icon" picking-mode="Ignore" />
+                <ui:Label name="tool-label" class="hud__tool-label" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

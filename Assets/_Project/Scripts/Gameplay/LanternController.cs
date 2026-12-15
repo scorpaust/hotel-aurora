@@ -42,7 +42,7 @@ namespace Aurora.Gameplay
         [SerializeField] private float _focusOuterAngle = 25f;
         [SerializeField] private float _focusRange = 8f;
         [SerializeField] private float _focusIntensity = 2.2f;
-        [SerializeField] private Color _focusColor = new(0.624f, 0.769f, 0.780f); // --aurora-ghost
+        [SerializeField] private Color _focusColor = new(0.90f, 0.95f, 1f); // cold white: the game world is in greys
         [SerializeField] private float _focusLerpSpeed = 5f; // ~0.2s to ramp in/out
         [SerializeField] private float _edgeSoftness = 0.2f;
 

@@ -258,7 +258,7 @@ MonoBehaviour:
   _focusOuterAngle: 25
   _focusRange: 8
   _focusIntensity: 2.2
-  _focusColor: {r: 0.624, g: 0.769, b: 0.78, a: 1}
+  _focusColor: {r: 0.9, g: 0.95, b: 1, a: 1}
   _focusLerpSpeed: 5
   _edgeSoftness: 0.2
   _heatPerSecond: 0.16666667

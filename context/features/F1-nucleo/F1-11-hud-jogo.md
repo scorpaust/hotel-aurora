@@ -1,5 +1,5 @@
 # F1-11 — HUD de jogo
-**Estado:** REVIEW · **Depende de:** F1-03, F1-04, F1-05, F1-06 · **Assemblies:** Aurora.UI
+**Estado:** DONE · **Depende de:** F1-03, F1-04, F1-05, F1-06 · **Assemblies:** Aurora.UI
 
 ## Objetivo
 Todos os elementos do HUD de `uispec.md` §3.3 — o jogo não tem barras de vida nem HUD permanente; cada elemento aparece só quando é preciso e desaparece sozinho (`uispec.md` §2.1: "HUD quase inexistente").
@@ -33,5 +33,6 @@ A luz da lanterna, o som e a Beatriz comunicam; os números não.
 
 - 2026-12-14 — Corrigido o input morto no Editor (`ProjectWideActionsGuard` + recarga de domínio adiada após testes PlayMode; o rato real fica desligado durante os testes PlayMode).
 - 2026-12-15 — HUD redesenhado a pedido do utilizador ("moderno e bem creepy" → direção "papelaria do hotel podre", dentro do `uispec.md`): 12 imagens geradas pelo Unity AI (etiqueta de bagagem, polaroide + foto sépia com figura fantasma, sino, lanterna rachada, papel rasgado, vinheta de bolor/veias, ícones dos 4 itens; ~108 pontos), fontes Limelight + Cormorant Garamond, animações (balançar, revelar, tinta, pulsação ≤1,25 Hz). Memória passou de 3 s para 4,5 s para a foto ter tempo de revelar. PlayMode 39/39; capturas `Logs/hud_v3_a.png`, `Logs/hud_v4_mem2.png`.
+- 2026-12-15 — Mochila: células maiores (150 px) para caberem os novos ícones; a etiqueta "Na mão" já não os tapa. Aprovado pelo utilizador, que pediu para fechar a fase (`DONE`), o que fecha a Fase 1.
 
 ## Ideias

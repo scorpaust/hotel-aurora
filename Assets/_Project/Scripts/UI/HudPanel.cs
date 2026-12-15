@@ -19,8 +19,7 @@ namespace Aurora.UI
     ///   is the single source of truth), pulsing at ~1 Hz (uispec: nothing above 3 Hz)
     /// - memory recovered: card slides in, stays, slides out (event carries the title key)
     /// - checkpoint: "Progresso guardado", 1.5 s
-    /// - Tomás's comment / item picked up: 2 s (provisional until the F2 thought balloon;
-    ///   replaces the F1-05 ThoughtToastPanel)
+    /// - item picked up: 2 s (Tomás's comments moved to AmbientBubblePanel in F2-01)
     ///
     /// The interaction prompt (F1-03) stays its own UIDocument on the same SO_HUDPanelSettings,
     /// i.e. the same HUD panel; it follows a world position every frame, these do not.
@@ -46,7 +45,6 @@ namespace Aurora.UI
         private const string LanternDimClass = "hud__lantern--dim";
 
         [Header("Events")]
-        [SerializeField] private GameEventString? _thoughtEvent;
         [SerializeField] private GameEvent? _checkpointEvent;
         [SerializeField] private GameEventString? _memoryEvent;
         [SerializeField] private GameEvent? _lanternOverheatStarted;
@@ -126,7 +124,6 @@ namespace Aurora.UI
             _thought = root.Q<VisualElement>("thought");
             _thoughtLabel = root.Q<Label>("thought-label");
 
-            _thoughtEvent?.Register(ShowThought);
             _checkpointEvent?.Register(ShowCheckpoint);
             _memoryEvent?.Register(ShowMemory);
             _lanternOverheatStarted?.Register(OnOverheatStarted);
@@ -138,7 +135,6 @@ namespace Aurora.UI
 
         private void OnDisable()
         {
-            _thoughtEvent?.Unregister(ShowThought);
             _checkpointEvent?.Unregister(ShowCheckpoint);
             _memoryEvent?.Unregister(ShowMemory);
             _lanternOverheatStarted?.Unregister(OnOverheatStarted);

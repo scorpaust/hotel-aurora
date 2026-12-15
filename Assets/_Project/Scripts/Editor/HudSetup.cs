@@ -25,7 +25,6 @@ namespace Aurora.Editor
         private const string MemoryEventPath = EventsFolder + "/SO_MemoryRecovered.asset";
         private const string OverheatStartedPath = EventsFolder + "/SO_LanternOverheatStarted.asset";
         private const string OverheatEndedPath = EventsFolder + "/SO_LanternOverheatEnded.asset";
-        private const string ThoughtEventPath = EventsFolder + "/SO_TomasThought.asset";
         private const string HudPanelSettingsPath = "Assets/_Project/UI/SO_HUDPanelSettings.asset";
         private const string HudUxmlPath = "Assets/_Project/UI/HUD/UXML_Hud.uxml";
         private const string OldVignettePath = "Assets/_Project/UI/HUD/TEX_Vignette.png";
@@ -161,7 +160,6 @@ namespace Aurora.Editor
 
             var panel = hud.GetComponent<HudPanel>() ?? hud.AddComponent<HudPanel>();
             var so = new SerializedObject(panel);
-            so.FindProperty("_thoughtEvent").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameEventString>(ThoughtEventPath);
             so.FindProperty("_checkpointEvent").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameEvent>(SaveSystemSetup.CheckpointEventPath);
             so.FindProperty("_memoryEvent").objectReferenceValue = memory;
             so.FindProperty("_lanternOverheatStarted").objectReferenceValue = overheatStarted;

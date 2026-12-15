@@ -27,3 +27,5 @@ MonoBehaviour:
     Description: Sandbox / test flag.
   - Key: sandbox.f1_05.pickup.brass_key
     Description: Sandbox / test flag.
+  - Key: sandbox.f2_01.tom
+    Description: Sandbox / test flag.

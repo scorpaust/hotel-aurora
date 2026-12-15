@@ -1,0 +1,167 @@
+/* Conversation box and ambient balloon (F2-01, uispec.md §3.4): a decaying reception card, the
+   speaker's portrait standing in front of it, answers on slips above. Colours only via Aurora.tss. */
+.dialogue {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    height: 720px;
+    align-items: center;
+    justify-content: flex-end;
+    opacity: 0;
+    translate: 0 40px;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s, 0.25s;
+    transition-timing-function: ease-out, ease-out;
+}
+
+.dialogue--visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.dialogue__card {
+    width: 1480px;
+    height: 340px;
+    background-image: url("Art/SPR_DialogueCard.png");
+    /* 9-slice: the art is ~3:1 and the box ~4:1; the art deco corners must keep their shape. */
+    -unity-slice-left: 150;
+    -unity-slice-right: 150;
+    -unity-slice-top: 120;
+    -unity-slice-bottom: 120;
+}
+
+.dialogue__portrait {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    margin-left: -720px;
+    width: 440px;
+    height: 480px;
+    -unity-background-scale-mode: scale-to-fit;
+    background-position: bottom;
+}
+
+.dialogue--no-portrait .dialogue__portrait {
+    display: none;
+}
+
+.dialogue__text {
+    position: absolute;
+    left: 450px;
+    right: 110px;
+    top: 52px;
+    bottom: 48px;
+}
+
+.dialogue--no-portrait .dialogue__text {
+    left: 110px;
+}
+
+.dialogue__name {
+    font-size: 38px;
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    color: var(--aurora-brass-dim);
+    margin: 0 0 8px 0;
+    padding: 0;
+}
+
+.dialogue__line {
+    font-size: 36px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    color: var(--aurora-ink);
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+
+/* "There is more": a small brass lozenge, breathing at 1 Hz. */
+.dialogue__marker {
+    position: absolute;
+    right: 92px;
+    bottom: 56px;
+    width: 18px;
+    height: 18px;
+    rotate: 45deg;
+    background-color: var(--aurora-brass);
+    opacity: 0;
+    transition-property: opacity, scale;
+    transition-duration: 0.4s, 0.4s;
+}
+
+.dialogue__marker--visible {
+    opacity: 1;
+}
+
+.dialogue__marker--visible.dialogue__marker--pulse {
+    opacity: 0.45;
+    scale: 0.8 0.8;
+}
+
+.dialogue__choices {
+    width: 1480px;
+    padding-left: 520px;
+    padding-right: 60px;
+    margin-bottom: 14px;
+    opacity: 0;
+    translate: 0 12px;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s, 0.2s;
+}
+
+.dialogue__choices--visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.dialogue__choice {
+    font-size: 32px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    color: var(--aurora-paper);
+    background-color: var(--aurora-ink);
+    border-width: 2px;
+    border-color: var(--aurora-brass-dim);
+    padding: 8px 24px;
+    margin: 5px 0;
+    white-space: normal;
+    transition-property: translate, background-color, color;
+    transition-duration: 0.12s, 0.12s, 0.12s;
+}
+
+.dialogue__choice--selected {
+    background-color: var(--aurora-paper);
+    color: var(--aurora-ink);
+    border-color: var(--aurora-brass);
+    translate: -24px 0;
+}
+
+/* --- Balloon over a speaker's head; placed every frame by AmbientBubblePanel --- */
+.bubble {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 440px;
+    height: 184px;
+    padding: 12px 44px 56px 44px;
+    justify-content: center;
+    background-image: url("Art/SPR_DialogueBubble.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.bubble--visible {
+    opacity: 1;
+}
+
+.bubble__label {
+    font-size: 28px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    -unity-font-style: italic;
+    color: var(--aurora-ink);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}

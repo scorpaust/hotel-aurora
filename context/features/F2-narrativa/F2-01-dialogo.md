@@ -1,5 +1,5 @@
 # F2-01 — Sistema de diálogo
-**Estado:** REVIEW · **Depende de:** F1-06 · **Assemblies:** Aurora.Narrative, Aurora.UI
+**Estado:** DONE · **Depende de:** F1-06 · **Assemblies:** Aurora.Narrative, Aurora.UI
 
 ## Objetivo
 Diálogos com escolhas, condições e efeitos sobre flags, autoráveis em ScriptableObjects e sempre localizados.
@@ -35,6 +35,7 @@ Conversas com Beatriz, com o hotel (vozes no telefone, a campainha), com hósped
 - 2026-12-15 — Testes: EditMode 156/156, PlayMode 42/42 (`DialoguePlayModeTests`: conversa completa só com comando, saltar, balão sem bloquear o movimento). Confirmado na sandbox com capturas (`Logs/f201b_sheet.png`). Falta o teste à mão do utilizador (teclado + comando).
 - 2026-12-15 — Conhecido: um balão mostrado antes de a String Table carregar mostra a chave e corrige-se quando ela chega. Resolve-se na F2-04 (textos pré-carregados no Boot).
 - 2026-12-15 — Build Web `0.0.1` (29 MB, Gzip, 27 min) feito pelo Editor e testado no Edge: arranque, HUD, balão e conversa completa por teclado, com escolha e última fala condicional, sem erros na consola (`Logs/webd_sheet.png`). Por testar no browser: comando.
+- 2026-12-15 — Testado pelo utilizador: "correu bem" (não indicou se usou comando nem em que browser). Estado DONE; merge para `main`.
 
 ## Ideias
 - Importar diálogos de uma folha (CSV/Sheets) se o volume de texto crescer.

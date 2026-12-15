@@ -1,5 +1,5 @@
 # F2-02 — Beatriz, a companheira
-**Estado:** REVIEW · **Depende de:** F2-01, F1-04 · **Assemblies:** Aurora.Gameplay, Aurora.Narrative
+**Estado:** DONE · **Depende de:** F2-01, F1-04 · **Assemblies:** Aurora.Gameplay, Aurora.Narrative
 
 ## Objetivo
 Uma companheira fantasma que segue o Tomás, comenta o mundo, aponta atalhos e abre passagens que só um fantasma atravessa — sem nunca resolver os puzzles pelo jogador.
@@ -37,6 +37,7 @@ Beatriz conhece os atalhos, faz piadas nos piores momentos, espera pela mãe e t
 - 2026-12-15 — Ajuste à spec: nas pistas, em vez de voar até ao ponto (saía do ecrã em salas largas), guia o Tomás sempre à vista até lá chegar.
 - 2026-12-15 — Testes: EditMode 163/163, PlayMode 49/49 (`BeatrizLogicTests`, `BeatrizPlayModeTests`). Verificado na sandbox com capturas (`Logs/f202b_sheet.png`). As falas são provisórias. Falta o teste à mão do utilizador (teclado + comando).
 - 2026-12-15 — Teste do utilizador: (1) não conseguia apontar a lanterna à Beatriz, que fugia sempre para o lado oposto — agora fica onde está quando ele se vira e vem para a luz com o foco (exceção deliberada ao limite de 0,5 s no feixe, que continua a valer para a luz normal); o teste antigo punha-a à força na luz e escondia o erro, o novo só usa o que o jogador pode fazer. (2) A passagem estava na RoomB, onde a porta da RoomA não leva por omissão — mudou para a RoomA. EditMode 163/163, PlayMode 50/50; confirmado em Play com teclas simuladas (`Logs/f202c_sheet.png`).
+- 2026-12-15 — Testado pelo utilizador depois das correções: "correu bem". Foco da lanterna (F1-04) passou de azul-esverdeado a branco frio, a pedido dele. PlayMode 50/50. Por fazer: build Web com a Beatriz. Estado DONE; merge para `main`.
 
 ## Ideias
 - Beatriz reagir ao jogador ficar parado muito tempo ("Estás a contar os azulejos?").

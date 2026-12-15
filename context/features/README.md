@@ -38,7 +38,7 @@ Objetivo: Tomás a andar numa sala de teste, com lanterna, ferramentas e checkpo
 | ID | Feature | Depende de | Estado |
 |---|---|---|---|
 | F2-01 | [Sistema de diálogo](F2-narrativa/F2-01-dialogo.md) | F1-06 | DONE |
-| F2-02 | [Beatriz, a companheira](F2-narrativa/F2-02-beatriz.md) | F2-01, F1-04 | REVIEW |
+| F2-02 | [Beatriz, a companheira](F2-narrativa/F2-02-beatriz.md) | F2-01, F1-04 | DONE |
 | F2-03 | [Memórias e livro de hóspedes](F2-narrativa/F2-03-memorias-livro.md) | F2-01 | TODO |
 | F2-04 | [Localização PT-PT / EN](F2-narrativa/F2-04-localizacao.md) | F2-01 | TODO |
 

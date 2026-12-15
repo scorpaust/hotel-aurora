@@ -15,6 +15,6 @@ MonoBehaviour:
   _id: brass_key
   _nameKey: item.brass_key.name
   _descriptionKey: item.brass_key.description
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: ae3184c5f4a0bc84dbfc868f707ded35, type: 3}
   _isTool: 0
   _missingCommentKey: 

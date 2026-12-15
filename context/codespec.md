@@ -231,15 +231,17 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 
 ### 5.12 HUD de jogo (F1-11)
 
-- `HudPanel` (`Aurora.UI`): **um** `UIDocument` no Boot (`SO_HUDPanelSettings`, `UXML_Hud`/`USS_Hud`), presente em todas as cenas. Nada é permanente (`uispec.md` §2.1): cada elemento reage a um evento discreto e sai sozinho, com tempo real (`unscaledDeltaTime`), por isso também desaparece com o jogo em pausa.
-  - **Ferramenta na mão** — `IInventoryService.ToolEquipped`, 2 s ("Na mão: …", com ícone se o item tiver).
-  - **Lanterna a sobreaquecer** — ícone (`SPR_HandheldLantern` tingido de `--aurora-blood`) entre `SO_LanternOverheatStarted` e `SO_LanternOverheatEnded`, levantados pelo `LanternController` nas transições. O feixe tremeluz a ≤3 Hz (`_overheatFlickerHz`, senoidal; antes era ruído a ~15 Hz).
-  - **Vinheta de perigo** — enquanto o `IGameStateService` está em `Chase` (decidido com o utilizador: o estado é a única fonte de verdade, sem eventos de perseguição à parte); textura radial `TEX_Vignette` tingida por USS, a pulsar a ~1 Hz.
-  - **Memória recuperada** — `SO_MemoryRecovered` (`GameEventString` com a chave do título): cartão tipo fotografia que desliza da direita, fica 3 s e sai.
-  - **Checkpoint** — `SO_CheckpointSaved`: sino + "Progresso guardado" 1,5 s.
-  - **Comentário do Tomás / item apanhado** — `SO_TomasThought` e `ItemAdded`, 2 s; provisório até ao balão de pensamento da F2.
+- `HudPanel` (`Aurora.UI`): **um** `UIDocument` no Boot (`SO_HUDPanelSettings`, `UXML_Hud`/`USS_Hud`), presente em todas as cenas. Nada é permanente (`uispec.md` §2.1): cada elemento reage a um evento discreto e sai sozinho, com tempo real (`unscaledDeltaTime`), por isso também desaparece com o jogo em pausa. O código só alterna classes; o aspeto vive todo no USS.
+- **Direção visual — "papelaria do hotel podre"** (escolhida com o utilizador): cada elemento é um objeto do hotel, com arte gerada pelo **Unity AI** (modelo *Nano Banana 3*, fundo transparente) em `UI/HUD/Art/` (sprites ≤512 px, foto e vinheta ≤1024, definidos pelo setup). Fontes OFL em `UI/Fonts/`: *Limelight* (títulos) e *Cormorant Garamond* Medium/Bold (instâncias estáticas da fonte variável, cujo peso por omissão, 300, é fino demais) — a Medium é a fonte base de toda a UI via `Aurora.tss`.
+  - **Ferramenta na mão** — `IInventoryService.ToolEquipped`, 2 s: etiqueta de bagagem (`SPR_HudLuggageTag`) que entra a balançar a partir do ilhó, com o ícone do item (`ItemDefinition.Icon`, desenhos a tinta `SPR_Item*`) e "Na mão: …" no campo em branco.
+  - **Lanterna a sobreaquecer** — lanterna de vidro rachado (`SPR_HudLanternCracked`) entre `SO_LanternOverheatStarted` e `SO_LanternOverheatEnded`, levantados pelo `LanternController`; esbate e recupera a 1,25 Hz. O feixe em jogo tremeluz a ≤3 Hz (`_overheatFlickerHz`).
+  - **Vinheta de perigo** — enquanto o `IGameStateService` está em `Chase` (o estado é a única fonte de verdade): bolor e veias (`TEX_HudDangerVignette`) que extravasam o ecrã (só a orla se vê), a "respirar" a ~1 Hz.
+  - **Memória recuperada** — `SO_MemoryRecovered` (`GameEventString` com a chave do título): polaroide que desliza da direita; a foto (`SPR_HudMemoryPhoto`, provisória até às fotos reais da F2-03) revela-se de uma névoa cor de papel em ~1,5 s, com o título escrito na margem de baixo; fica 4,5 s.
+  - **Checkpoint** — `SO_CheckpointSaved`: sino de latão (`SPR_HudBell`) + "Progresso guardado" que assenta como tinta (espaçamento a fechar), 1,5 s.
+  - **Comentário do Tomás / item apanhado** — `SO_TomasThought` e `ItemAdded`, 2 s, a lápis num papel rasgado (`SPR_HudTornPaper`); provisório até ao balão de pensamento da F2.
 - O prompt de interação (F1-03) continua a ser um `UIDocument` próprio, mas no mesmo `SO_HUDPanelSettings` — ou seja, no mesmo painel/camada HUD; segue uma posição no mundo a cada frame, os elementos acima não.
-- **Aurora/Setup/F1-11 HUD** (idempotente): cria os eventos e `TEX_Vignette`, põe o `HUD` no Boot e liga os eventos da lanterna no prefab do Tomás e o evento de memória de teste no menu de debug.
+- **Aurora/Setup/F1-11 HUD** (idempotente): cria os eventos, define as importações da arte e os ícones dos itens, põe o `HUD` no Boot e liga os eventos da lanterna no prefab do Tomás e o evento de memória de teste no menu de debug.
+- **Nota de Editor:** alterar o UXML/USS do HUD durante o Play reconstrói a árvore e o `HudPanel` fica com referências antigas — reiniciar o Play depois de mexer no HUD.
 
 ## 6. Input (Input System — moderno)
 

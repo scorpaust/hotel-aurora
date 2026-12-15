@@ -8,7 +8,9 @@ namespace Aurora.UI
 {
     /// <summary>
     /// The game HUD (F1-11, uispec.md §3.3): one UIDocument on the HUD panel, living in Boot so
-    /// it exists in every scene. Nothing is permanent — each element reacts to a discrete event
+    /// it exists in every scene. Its look ("rotting hotel stationery": luggage tag, polaroid, bell,
+    /// torn notepaper, mould vignette) lives entirely in USS_Hud.uss and the Unity AI art in
+    /// UI/HUD/Art; this class only toggles classes. Nothing is permanent — each element reacts to a discrete event
     /// and leaves on its own (unscaled time, so it also fades out while the game is paused):
     ///
     /// - tool in hand: IInventoryService.ToolEquipped, 2 s
@@ -39,6 +41,9 @@ namespace Aurora.UI
         private const string VisibleClass = "hud--visible";
         private const string VignetteVisibleClass = "hud__vignette--visible";
         private const string VignettePulseClass = "hud__vignette--pulse";
+        private const string MemoryDevelopedClass = "hud__memory--developed";
+        private const string MemorySwayClass = "hud__memory--sway";
+        private const string LanternDimClass = "hud__lantern--dim";
 
         [Header("Events")]
         [SerializeField] private GameEventString? _thoughtEvent;
@@ -47,16 +52,16 @@ namespace Aurora.UI
         [SerializeField] private GameEvent? _lanternOverheatStarted;
         [SerializeField] private GameEvent? _lanternOverheatEnded;
 
-        [Header("Art")]
-        [SerializeField] private Sprite? _lanternIcon;
-        [SerializeField] private Texture2D? _vignetteTexture;
-
         [Header("Timing (seconds)")]
         [SerializeField] private float _toolDuration = 2f;
         [SerializeField] private float _checkpointDuration = 1.5f;
-        [SerializeField] private float _memoryDuration = 3f;
+        [SerializeField] private float _memoryDuration = 4.5f; // the photo needs ~1.5 s to develop
         [SerializeField] private float _thoughtDuration = 2f;
         [SerializeField] private float _vignettePulseHalfPeriod = 0.5f;
+        [Tooltip("Half period of the failing-lantern dim (0.4 s = 1.25 Hz; uispec: never above 3 Hz).")]
+        [SerializeField] private float _lanternFlickerHalfPeriod = 0.4f;
+        [Tooltip("Half period of the memory polaroid's uneasy sway.")]
+        [SerializeField] private float _memorySwayHalfPeriod = 0.6f;
 
         private VisualElement _vignette = null!;
         private VisualElement _tool = null!;
@@ -68,7 +73,8 @@ namespace Aurora.UI
         private Label _memoryTitle = null!;
         private VisualElement _checkpoint = null!;
         private Label _checkpointLabel = null!;
-        private Label _thought = null!;
+        private VisualElement _thought = null!;
+        private Label _thoughtLabel = null!;
 
         private IInventoryService? _inventory;
         private IGameStateService? _gameState;
@@ -78,6 +84,8 @@ namespace Aurora.UI
         private float _memoryRemaining;
         private float _thoughtRemaining;
         private float _pulseTimer;
+        private float _lanternFlickerTimer;
+        private float _memorySwayTimer;
         private bool _danger;
         private bool _lanternOverheated;
 
@@ -115,12 +123,8 @@ namespace Aurora.UI
             _memoryTitle = root.Q<Label>("memory-title");
             _checkpoint = root.Q<VisualElement>("checkpoint");
             _checkpointLabel = root.Q<Label>("checkpoint-label");
-            _thought = root.Q<Label>("thought");
-
-            if (_vignetteTexture != null)
-                _vignette.style.backgroundImage = new StyleBackground(_vignetteTexture);
-            if (_lanternIcon != null)
-                _lantern.style.backgroundImage = new StyleBackground(_lanternIcon);
+            _thought = root.Q<VisualElement>("thought");
+            _thoughtLabel = root.Q<Label>("thought-label");
 
             _thoughtEvent?.Register(ShowThought);
             _checkpointEvent?.Register(ShowCheckpoint);
@@ -165,14 +169,23 @@ namespace Aurora.UI
             Tick(ref _thoughtRemaining, _thought, dt);
 
             if (_danger)
-            {
-                _pulseTimer -= dt;
-                if (_pulseTimer <= 0f)
-                {
-                    _pulseTimer = _vignettePulseHalfPeriod;
-                    _vignette.ToggleInClassList(VignettePulseClass);
-                }
-            }
+                Oscillate(ref _pulseTimer, _vignettePulseHalfPeriod, _vignette, VignettePulseClass, dt);
+            if (_lanternOverheated)
+                Oscillate(ref _lanternFlickerTimer, _lanternFlickerHalfPeriod, _lantern, LanternDimClass, dt);
+            if (_memoryRemaining > 0f)
+                Oscillate(ref _memorySwayTimer, _memorySwayHalfPeriod, _memory, MemorySwayClass, dt);
+            else if (_memory.ClassListContains(MemoryDevelopedClass))
+                _memory.RemoveFromClassList(MemoryDevelopedClass); // fog back on for the next one
+        }
+
+        private static void Oscillate(ref float timer, float halfPeriod, VisualElement element, string className, float dt)
+        {
+            timer -= dt;
+            if (timer > 0f)
+                return;
+
+            timer = halfPeriod;
+            element.ToggleInClassList(className);
         }
 
         /// <summary>Services are registered by Boot, which can come up after this object.</summary>
@@ -231,7 +244,7 @@ namespace Aurora.UI
                 return;
 
             _thoughtKey = key;
-            _thought.text = UiText.Get(key);
+            _thoughtLabel.text = UiText.Get(key);
             Show(_thought, ref _thoughtRemaining, _thoughtDuration);
         }
 
@@ -247,6 +260,15 @@ namespace Aurora.UI
             _memoryHeading.text = UiText.Get("ui.hud.memory.heading");
             _memoryTitle.text = UiText.Get(titleKey);
             Show(_memory, ref _memoryRemaining, _memoryDuration);
+
+            // The photo develops once the polaroid has slid in: fog on now, clear it a moment later
+            // (a separate frame, or the USS transition would not run).
+            _memory.RemoveFromClassList(MemoryDevelopedClass);
+            _memory.schedule.Execute(() =>
+            {
+                if (_memoryRemaining > 0f)
+                    _memory.AddToClassList(MemoryDevelopedClass);
+            }).StartingIn(200);
         }
 
         private void OnOverheatStarted() => SetLantern(true);
@@ -255,7 +277,10 @@ namespace Aurora.UI
         private void SetLantern(bool overheated)
         {
             _lanternOverheated = overheated;
+            _lanternFlickerTimer = _lanternFlickerHalfPeriod;
             _lantern.EnableInClassList(VisibleClass, overheated);
+            if (!overheated)
+                _lantern.RemoveFromClassList(LanternDimClass);
         }
 
         private void OnStateChanged(GameState state) => SetDanger(state == GameState.Chase);
@@ -280,7 +305,7 @@ namespace Aurora.UI
             if (!string.IsNullOrEmpty(_memoryTitleKey))
                 _memoryTitle.text = UiText.Get(_memoryTitleKey);
             if (!string.IsNullOrEmpty(_thoughtKey))
-                _thought.text = UiText.Get(_thoughtKey);
+                _thoughtLabel.text = UiText.Get(_thoughtKey);
         }
 
         private void RedrawTool()

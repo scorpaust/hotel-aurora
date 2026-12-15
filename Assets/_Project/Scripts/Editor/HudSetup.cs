@@ -1,6 +1,5 @@
 #nullable enable
 
-using System.IO;
 using Aurora.Core;
 using Aurora.Gameplay;
 using Aurora.UI;
@@ -12,7 +11,8 @@ using UnityEngine.UIElements;
 namespace Aurora.Editor
 {
     /// <summary>
-    /// "Aurora/Setup/F1-11 HUD": creates the HUD's events and vignette texture, puts the HUD
+    /// "Aurora/Setup/F1-11 HUD": creates the HUD's events, sets import settings for the Unity AI
+    /// HUD art and gives the items their icons, puts the HUD
     /// (UIDocument + HudPanel) on the Boot scene so it exists in every scene, and wires the
     /// lantern's overheat events on the Tomás prefab and the dev menu's test memory event.
     /// Idempotent. Opens Boot additively and saves only Boot.
@@ -28,8 +28,17 @@ namespace Aurora.Editor
         private const string ThoughtEventPath = EventsFolder + "/SO_TomasThought.asset";
         private const string HudPanelSettingsPath = "Assets/_Project/UI/SO_HUDPanelSettings.asset";
         private const string HudUxmlPath = "Assets/_Project/UI/HUD/UXML_Hud.uxml";
-        private const string VignettePath = "Assets/_Project/UI/HUD/TEX_Vignette.png";
-        private const string LanternSpritePath = "Assets/_Project/Art/Sprites/SPR_HandheldLantern.png";
+        private const string OldVignettePath = "Assets/_Project/UI/HUD/TEX_Vignette.png";
+        private const string ArtFolder = "Assets/_Project/UI/HUD/Art";
+        private const string ItemsFolder = "Assets/_Project/Data/Items";
+
+        private static readonly (string itemPath, string iconName)[] ItemIcons =
+        {
+            (ItemsFolder + "/SO_Item_Screwdriver.asset", "SPR_ItemScrewdriver"),
+            (ItemsFolder + "/SO_Item_Pliers.asset", "SPR_ItemPliers"),
+            (ItemsFolder + "/SO_Item_ElectricalTape.asset", "SPR_ItemElectricalTape"),
+            (ItemsFolder + "/SO_Item_BrassKey.asset", "SPR_ItemBrassKey"),
+        };
         private const string TomasPrefabPath = "Assets/_Project/Prefabs/Characters/PFB_TomasPreview.prefab";
 
         [MenuItem("Aurora/Setup/F1-11 HUD")]
@@ -38,11 +47,15 @@ namespace Aurora.Editor
             var memory = GetOrCreate<GameEventString>(MemoryEventPath);
             var overheatStarted = GetOrCreate<GameEvent>(OverheatStartedPath);
             var overheatEnded = GetOrCreate<GameEvent>(OverheatEndedPath);
-            var vignette = GetOrCreateVignette();
+            ConfigureArt();
+            AssignItemIcons();
+            // The procedural radial vignette was replaced by the Unity AI mould vignette.
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(OldVignettePath) != null)
+                AssetDatabase.DeleteAsset(OldVignettePath);
             AssetDatabase.SaveAssets();
 
             WireLanternPrefab(overheatStarted, overheatEnded);
-            SetUpBoot(memory, overheatStarted, overheatEnded, vignette);
+            SetUpBoot(memory, overheatStarted, overheatEnded);
             Debug.Log("[HudSetup] F1-11 HUD set up.");
         }
 
@@ -57,42 +70,45 @@ namespace Aurora.Editor
             return asset;
         }
 
-        /// <summary>White radial ramp (clear centre, opaque edges); USS tints it --aurora-blood.</summary>
-        private static Texture2D GetOrCreateVignette()
+        /// <summary>
+        /// Import settings for the Unity AI art in UI/HUD/Art: UI sprites capped at 512 px (the
+        /// photo and the full-screen vignette at 1024) so the Web download stays small.
+        /// </summary>
+        private static void ConfigureArt()
         {
-            var existing = AssetDatabase.LoadAssetAtPath<Texture2D>(VignettePath);
-            if (existing != null)
-                return existing;
-
-            const int size = 256;
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            var pixels = new Color32[size * size];
-            for (var y = 0; y < size; y++)
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtFolder }))
             {
-                for (var x = 0; x < size; x++)
-                {
-                    var dx = (x + 0.5f) / size * 2f - 1f;
-                    var dy = (y + 0.5f) / size * 2f - 1f;
-                    var distance = Mathf.Sqrt(dx * dx + dy * dy) / Mathf.Sqrt(2f);
-                    var alpha = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, distance));
-                    pixels[y * size + x] = new Color32(255, 255, 255, (byte)(alpha * 200f));
-                }
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                var fullScreen = path.EndsWith("TEX_HudDangerVignette.png") || path.EndsWith("SPR_HudMemoryPhoto.png");
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.maxTextureSize = fullScreen ? 1024 : 512;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.SaveAndReimport();
             }
+        }
 
-            texture.SetPixels32(pixels);
-            texture.Apply();
-            File.WriteAllBytes(VignettePath, texture.EncodeToPNG());
-            Object.DestroyImmediate(texture);
-            AssetDatabase.ImportAsset(VignettePath);
+        /// <summary>Gives each item definition its ink-drawn icon (shown on the luggage tag).</summary>
+        private static void AssignItemIcons()
+        {
+            foreach (var (itemPath, iconName) in ItemIcons)
+            {
+                var item = AssetDatabase.LoadAssetAtPath<ItemDefinition>(itemPath);
+                var icon = AssetDatabase.LoadAssetAtPath<Sprite>(ArtFolder + "/" + iconName + ".png");
+                if (item == null || icon == null)
+                {
+                    Debug.LogWarning($"[HudSetup] Missing item or icon: {itemPath} / {iconName}");
+                    continue;
+                }
 
-            var importer = (TextureImporter)AssetImporter.GetAtPath(VignettePath);
-            importer.textureType = TextureImporterType.Default;
-            importer.alphaIsTransparency = true;
-            importer.mipmapEnabled = false;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.SaveAndReimport();
-
-            return AssetDatabase.LoadAssetAtPath<Texture2D>(VignettePath);
+                var so = new SerializedObject(item);
+                so.FindProperty("_icon").objectReferenceValue = icon;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
         }
 
         private static void WireLanternPrefab(GameEvent started, GameEvent ended)
@@ -119,7 +135,7 @@ namespace Aurora.Editor
             }
         }
 
-        private static void SetUpBoot(GameEventString memory, GameEvent overheatStarted, GameEvent overheatEnded, Texture2D vignette)
+        private static void SetUpBoot(GameEventString memory, GameEvent overheatStarted, GameEvent overheatEnded)
         {
             var alreadyOpen = EditorSceneManager.GetSceneByPath(BootScenePath);
             var boot = alreadyOpen.isLoaded ? alreadyOpen : EditorSceneManager.OpenScene(BootScenePath, OpenSceneMode.Additive);
@@ -150,8 +166,7 @@ namespace Aurora.Editor
             so.FindProperty("_memoryEvent").objectReferenceValue = memory;
             so.FindProperty("_lanternOverheatStarted").objectReferenceValue = overheatStarted;
             so.FindProperty("_lanternOverheatEnded").objectReferenceValue = overheatEnded;
-            so.FindProperty("_lanternIcon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(LanternSpritePath);
-            so.FindProperty("_vignetteTexture").objectReferenceValue = vignette;
+            so.FindProperty("_memoryDuration").floatValue = 4.5f; // the polaroid needs time to develop
             so.ApplyModifiedPropertiesWithoutUndo();
 
             if (debugPanel != null)

@@ -15,6 +15,6 @@ MonoBehaviour:
   _id: pliers
   _nameKey: item.pliers.name
   _descriptionKey: item.pliers.description
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 7861de24a0fdf8e42a48375f01125bb4, type: 3}
   _isTool: 1
   _missingCommentKey: tomas.missing.pliers

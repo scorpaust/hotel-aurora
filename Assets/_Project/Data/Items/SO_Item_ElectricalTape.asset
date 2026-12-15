@@ -15,6 +15,6 @@ MonoBehaviour:
   _id: electrical_tape
   _nameKey: item.electrical_tape.name
   _descriptionKey: item.electrical_tape.description
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b925a2e4280d1c44ba84b63caf88010f, type: 3}
   _isTool: 1
   _missingCommentKey: tomas.missing.electrical_tape

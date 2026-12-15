@@ -128,7 +128,7 @@ namespace Aurora.Tests.PlayMode
             _memory.Raise("memoria.teste.titulo");
             Assert.IsTrue(_hud.IsShowing(HudPanel.Element.Memory));
 
-            yield return Wait(3.3f);
+            yield return Wait(4.8f);
             Assert.IsFalse(_hud.IsShowing(HudPanel.Element.Memory));
         }
 

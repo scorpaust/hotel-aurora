@@ -225,13 +225,13 @@ MonoBehaviour:
   _memoryEvent: {fileID: 11400000, guid: 24ce9daff8ee2c843ac2fc793d5b4e82, type: 2}
   _lanternOverheatStarted: {fileID: 11400000, guid: 0f093e8433ea127499b407582f26deaa, type: 2}
   _lanternOverheatEnded: {fileID: 11400000, guid: ab23071e78cace047869d66ef99b7884, type: 2}
-  _lanternIcon: {fileID: 21300000, guid: 115c0b9cdca8a46499ba0f45abace53e, type: 3}
-  _vignetteTexture: {fileID: 2800000, guid: ec6f3d26375dd004a950a902c694755a, type: 3}
   _toolDuration: 2
   _checkpointDuration: 1.5
-  _memoryDuration: 3
+  _memoryDuration: 4.5
   _thoughtDuration: 2
   _vignettePulseHalfPeriod: 0.5
+  _lanternFlickerHalfPeriod: 0.4
+  _memorySwayHalfPeriod: 0.6
 --- !u!114 &728314029
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -290,6 +290,62 @@ MonoBehaviour:
     m_Localized: Cuidado com o tapete. Ele lembra-se de toda a gente.
     m_Metadata:
       m_Items: []
+  - m_Id: 1073520496201728
+    m_Localized: "Pedir \xE0 Beatriz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520596865024
+    m_Localized: "Aqui n\xE3o vejo nada. E olha que eu vejo atrav\xE9s das paredes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520596865025
+    m_Localized: "H\xE1 uma porta ali atr\xE1s que cheira a ferrugem. Cheirava, quando eu tinha nariz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520596865026
+    m_Localized: "A porta da esquerda! H\xE1 ferramentas l\xE1 dentro. Leva-as."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059328
+    m_Localized: "Isto n\xE3o foi sempre assim. A tua lanterna \xE9 que sabe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059329
+    m_Localized: "Aponta a lanterna para aqui e mant\xE9m o foco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059330
+    m_Localized: Parede grossa, fenda estreita. Para ti, claro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059331
+    m_Localized: "Encosta-te \xE0 fenda e pede-me. Eu passo e abro do outro lado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059332
+    m_Localized: "Ei, essa luz\u2026 Espera. Est\xE1s a ver-me? A s\xE9rio?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059333
+    m_Localized: "Estou. Pareces\u2026 quase viva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059334
+    m_Localized: "Quase. \xC9 o melhor elogio que me fazem h\xE1 muito tempo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059335
+    m_Localized: Cuidado, ainda me habituo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059336
+    m_Localized: "Estou despenteada, n\xE3o estou?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059337
+    m_Localized: "Aquece. J\xE1 nem me lembrava."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

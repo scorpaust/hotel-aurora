@@ -37,7 +37,7 @@ namespace Aurora.Editor
         private const string PlaygroundName = "DialoguePlayground";
         private const string ToneFlag = "sandbox.f2_01.tom";
 
-        private static readonly Color GhostColor = new(0.624f, 0.769f, 0.780f); // --aurora-ghost
+        private static readonly Color MarkerColor = new(0.55f, 0.55f, 0.55f); // the game world is in greys
 
         [MenuItem("Aurora/Setup/F2-01 Dialogue")]
         public static void Run()
@@ -130,7 +130,7 @@ namespace Aurora.Editor
             return graph;
         }
 
-        private static DialogueNode Line(string id, string speaker, string portrait, string key, string next) => new()
+        internal static DialogueNode Line(string id, string speaker, string portrait, string key, string next) => new()
         {
             Id = id, SpeakerId = speaker, PortraitVariant = portrait, LineKey = key, NextId = next
         };
@@ -147,13 +147,13 @@ namespace Aurora.Editor
             Type = DialogueConditionType.FlagEquals, Key = ToneFlag, Value = value
         };
 
-        private static void RegisterFlag(string key)
+        internal static void RegisterFlag(string key, string description = "Sandbox / test flag.")
         {
             var registry = AssetDatabase.LoadAssetAtPath<FlagRegistry>(FlagKeysGenerator.RegistryPath);
             if (registry == null || registry.Entries.Any(e => e.Key == key))
                 return;
 
-            registry.SetEntries(registry.Entries.Append(new FlagRegistry.Entry { Key = key, Description = "Sandbox / test flag." }).ToList());
+            registry.SetEntries(registry.Entries.Append(new FlagRegistry.Entry { Key = key, Description = description }).ToList());
             EditorUtility.SetDirty(registry);
         }
 
@@ -249,13 +249,12 @@ namespace Aurora.Editor
             var root = new GameObject(PlaygroundName);
             root.transform.position = new Vector3(RoomPlaygroundBuilder.PlaygroundOriginX, 0f, 0f);
 
-            // Beatriz herself arrives in F2-02; this stands in for her.
+            // A spot to start the test conversation; Beatriz herself is in BeatrizPlayground (F2-02).
             var talk = CreateZone(root.transform, "Talk_Beatriz", new Vector2(8f, 1.5f), new Vector2(0.5f, 1.2f), 0.8f);
             talk.AddComponent<DialogueTrigger>().Configure(graph);
-            talk.AddComponent<SpeakerAnchor>().Configure("beatriz", new Vector2(0f, 0.75f));
 
             var ambient = CreateZone(root.transform, "Ambient_Beatriz", new Vector2(10f, 1.5f), new Vector2(1.2f, 1.6f), 0.15f);
-            ambient.AddComponent<AmbientLineTrigger>().Configure(new AmbientLine("beatriz", "ambiente.teste.beatriz", 1, 3.5f));
+            ambient.AddComponent<BeatrizTrigger>().Configure("ambiente.teste.beatriz", string.Empty);
 
             var sandbox = SceneManager.GetActiveScene();
             EditorSceneManager.MarkSceneDirty(sandbox);
@@ -270,14 +269,14 @@ namespace Aurora.Editor
             var box = go.AddComponent<BoxCollider2D>();
             box.isTrigger = true;
             box.size = size;
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual", go.transform, Vector2.zero, size, GhostColor, alpha);
+            RoomPlaygroundBuilder.CreateColoredQuad("Visual", go.transform, Vector2.zero, size, MarkerColor, alpha);
             return go;
         }
 
-        private static T GetOrAdd<T>(GameObject go) where T : Component =>
+        internal static T GetOrAdd<T>(GameObject go) where T : Component =>
             go.TryGetComponent<T>(out var component) ? component : go.AddComponent<T>();
 
-        private static T GetOrCreate<T>(string path) where T : ScriptableObject
+        internal static T GetOrCreate<T>(string path) where T : ScriptableObject
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
             if (asset != null)

@@ -82,6 +82,9 @@ namespace Aurora.Gameplay
         /// <summary>True while the past-layer reveal is actually active (on, focused, not overheated).</summary>
         public bool IsRevealing { get; private set; }
 
+        /// <summary>True while the lantern gives a usable beam (on and not overheated), focused or not.</summary>
+        public bool IsLit => _isOn && !_wasOverheated;
+
         public LanternCone Cone { get; private set; }
 
         /// <summary>Angular/distance falloff softness (0..1) for PastLayerObject's shader mask.</summary>

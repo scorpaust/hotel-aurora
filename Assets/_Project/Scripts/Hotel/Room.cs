@@ -50,6 +50,18 @@ namespace Aurora.Hotel
             return false;
         }
 
+        /// <summary>The loaded room whose bounds contain the point, if any.</summary>
+        public static Room? FindAt(Vector2 point)
+        {
+            foreach (var room in RegistryById.Values)
+            {
+                if (room._bounds != null && room._bounds.OverlapPoint(point))
+                    return room;
+            }
+
+            return null;
+        }
+
         private void OnEnable() => Register();
 
         private void OnDisable() => Unregister();

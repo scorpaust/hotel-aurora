@@ -1,5 +1,5 @@
 # F2-01 — Sistema de diálogo
-**Estado:** TODO · **Depende de:** F1-06 · **Assemblies:** Aurora.Narrative, Aurora.UI
+**Estado:** REVIEW · **Depende de:** F1-06 · **Assemblies:** Aurora.Narrative, Aurora.UI
 
 ## Objetivo
 Diálogos com escolhas, condições e efeitos sobre flags, autoráveis em ScriptableObjects e sempre localizados.
@@ -21,16 +21,19 @@ Conversas com Beatriz, com o hotel (vozes no telefone, a campainha), com hósped
 7. Registo de escolhas feitas (flags) para o final e para o livro de hóspedes.
 
 ## Critérios de aceitação
-- [ ] Diálogo de teste com 2 escolhas altera uma flag e muda uma linha posterior.
-- [ ] Navegação completa só com gamepad.
-- [ ] Balão ambiental aparece durante a exploração sem bloquear input.
-- [ ] Validador apanha uma chave de localização em falta.
+- [x] Diálogo de teste com 2 escolhas altera uma flag e muda uma linha posterior.
+- [x] Navegação completa só com gamepad.
+- [x] Balão ambiental aparece durante a exploração sem bloquear input.
+- [x] Validador apanha uma chave de localização em falta.
 
 ## Testes
 - EditMode: avaliação de condições/efeitos; validador.
 - PlayMode: fluxo completo de um grafo de teste.
 
 ## Registo
+- 2026-12-15 — Implementada (`codespec.md` §5.13). Retratos do Tomás e da Beatriz (3 expressões cada), cartão e balão gerados com o Unity AI (8 imagens, 72 pontos); retratos em tons de cinzento, a pedido do utilizador. Os comentários do Tomás passaram do papel do HUD para o balão.
+- 2026-12-15 — Testes: EditMode 156/156, PlayMode 42/42 (`DialoguePlayModeTests`: conversa completa só com comando, saltar, balão sem bloquear o movimento). Confirmado na sandbox com capturas (`Logs/f201b_sheet.png`). Falta o teste à mão do utilizador (teclado + comando) e um build Web com a arte nova.
+- 2026-12-15 — Conhecido: um balão mostrado antes de a String Table carregar mostra a chave e corrige-se quando ela chega. Resolve-se na F2-04 (textos pré-carregados no Boot).
 
 ## Ideias
 - Importar diálogos de uma folha (CSV/Sheets) se o volume de texto crescer.

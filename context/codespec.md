@@ -114,7 +114,7 @@ UI → (Core, Input, Narrative, Gameplay via eventos)
 ### 5.1 Arranque
 - `Boot.unity` contém `GameBootstrap`, que cria e regista os serviços por ordem e depois carrega `MainMenu` aditivamente.
 - O mesmo `GameObject` tem também `PlatformBootstrap` (`Aurora.Platform`), que regista `IPlatformServices` em `Start()` — nunca em `Awake()`, para correr sempre depois do `Services.Reset()` do `GameBootstrap`, já que `Aurora.Input` não referencia `Aurora.Platform` (ver §4) e por isso não pode registar este serviço diretamente.
-- Também no mesmo `GameObject`: `PersistenceBootstrap` (`Aurora.Persistence`, F1-06), que regista `ISaveService` em `Start()` pelo mesmo motivo. O Boot tem ainda `DEV_DebugSavePanel` (menu de desenvolvimento, §5.11), que se autodestrói sem `AURORA_DEV`, e o `HUD` (§5.12, F1-11), presente em todas as cenas.
+- Também no mesmo `GameObject`: `PersistenceBootstrap` (`Aurora.Persistence`, F1-06), que regista `ISaveService` em `Start()` pelo mesmo motivo. O Boot tem ainda `DEV_DebugSavePanel` (menu de desenvolvimento, §5.11), que se autodestrói sem `AURORA_DEV`, o `HUD` (§5.12, F1-11), a caixa de diálogo `Dialogue` e o balão `AmbientBubble` (§5.13, F2-01), presentes em todas as cenas. `NarrativeBootstrap` (`Aurora.Narrative`) segue o mesmo padrão do `PersistenceBootstrap`.
 - Em Editor, ao dar Play em qualquer cena, um `[RuntimeInitializeOnLoadMethod]` garante que `Boot` é carregada primeiro (play-from-anywhere).
 
 ### 5.2 Serviços
@@ -131,6 +131,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `IPlatformServices` | Achievements, cloud, presence. Implementações: `NullPlatform`, `WebPlatform`, `SteamPlatform`. |
 | `IWorldFlagsService` | Flags do mundo (§5.5). `WorldFlagsService` guarda-as em memória; o `SaveService` exporta-as/repõe-nas (`Snapshot`/`ReplaceAll`). |
 | `IRoomTransitionService` | Orquestra uma transição entre salas/alas (§5.7). Implementado por `RoomTransitionController` (Hotel). |
+| `DialogueRunner` / `AmbientLineQueue` | Conversa em curso e fila de balões (§5.13). Classes de `Aurora.Narrative`, registadas pelo `NarrativeBootstrap`. |
 | `IInventoryService` | Ferramentas (máx. 6) + objetos-chave e a ferramenta ativa (§5.10). Implementado por `Inventory` (Core, lógica pura), registado no `GameBootstrap`. |
 
 ### 5.3 Comunicação
@@ -143,7 +144,8 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 |---|---|
 | `ItemDefinition` | Ferramentas e objetos-chave (id, chaves de nome/descrição, ícone, se é ferramenta, chave do comentário do Tomás quando falta). Vive em `Core` (F1-05). |
 | `MemoryDefinition` | Memória recuperável (id, ala, fragmentos, cutscene associada, efeito na história). |
-| `DialogueGraph` | Nós de diálogo, condições sobre flags, efeitos. |
+| `DialogueGraph` | Conversa: nós com fala, escolhas, condições e efeitos (§5.13). Vive em `Narrative`. |
+| `SpeakerDefinition` / `SpeakerCatalog` | Quem fala: id, chave do nome, retratos por expressão (§5.13). |
 | `HotelEventDefinition` | Evento do hotel vivo *ambiente* (tipo, gatilho, intensidade, cooldown) — não confundir com `TrapDefinition` abaixo, que é um obstáculo colocado numa sala. |
 | `RoomDefinition` | Sala: id, nome, se tem camada do passado, `LevelFlowDefinition` associado (§5.6). Ligações e spawn points **não** vivem aqui — são do componente `Room`/`RoomConnection` em cena (§5.7); este SO é só metadata partilhável. |
 | `GuestBookEntry` | Entradas do livro de hóspedes (desbloqueáveis, colecionáveis). |
@@ -238,10 +240,22 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
   - **Vinheta de perigo** — enquanto o `IGameStateService` está em `Chase` (o estado é a única fonte de verdade): bolor e veias (`TEX_HudDangerVignette`) que extravasam o ecrã (só a orla se vê), a "respirar" a ~1 Hz.
   - **Memória recuperada** — `SO_MemoryRecovered` (`GameEventString` com a chave do título): polaroide que desliza da direita; a foto (`SPR_HudMemoryPhoto`, provisória até às fotos reais da F2-03) revela-se de uma névoa cor de papel em ~1,5 s, com o título escrito na margem de baixo; fica 4,5 s.
   - **Checkpoint** — `SO_CheckpointSaved`: sino de latão (`SPR_HudBell`) + "Progresso guardado" que assenta como tinta (espaçamento a fechar), 1,5 s.
-  - **Comentário do Tomás / item apanhado** — `SO_TomasThought` e `ItemAdded`, 2 s, a lápis num papel rasgado (`SPR_HudTornPaper`); provisório até ao balão de pensamento da F2.
+  - **Item apanhado** — `ItemAdded`, 2 s, a lápis num papel rasgado (`SPR_HudTornPaper`). Os comentários do Tomás (`SO_TomasThought`) passaram para o balão sobre a cabeça dele na F2-01 (§5.13).
 - O prompt de interação (F1-03) continua a ser um `UIDocument` próprio, mas no mesmo `SO_HUDPanelSettings` — ou seja, no mesmo painel/camada HUD; segue uma posição no mundo a cada frame, os elementos acima não.
 - **Aurora/Setup/F1-11 HUD** (idempotente): cria os eventos, define as importações da arte e os ícones dos itens, põe o `HUD` no Boot e liga os eventos da lanterna no prefab do Tomás e o evento de memória de teste no menu de debug.
 - **Nota de Editor:** alterar o UXML/USS do HUD durante o Play reconstrói a árvore e o `HudPanel` fica com referências antigas — reiniciar o Play depois de mexer no HUD.
+
+### 5.13 Diálogo e balões (F2-01)
+
+- **Dados (`Aurora.Narrative`):** `DialogueGraph` = lista de `DialogueNode` (`Id`, `SpeakerId`, `LineKey`, `PortraitVariant`, `NextId`, `Choices`, `Conditions`, `Effects`). Um nó cujas condições falham é **saltado** e segue-se o seu `NextId`: falas condicionais são nós encadeados. Todas as saídas são explícitas: `end` termina; vazio é erro do validador.
+- `DialogueRules`: condições `FlagEquals`/`FlagAtLeast`/`HasItem`/`HasMemory` e efeitos `SetFlag`/`GiveItem`/`RaiseEvent`/`StartTimeline`. `HasMemory` lê a flag `memoria.<id>.recuperada`, que a F2-03 tem de gravar. `StartTimeline` só avisa na consola até à F4-04.
+- **Escolhas registadas:** cada escolha grava `dialogo.<graphId>.<nodeId>` = posição (a partir de 1) na lista do nó. Por isso, depois de publicado, nunca reordenar escolhas: acrescentar no fim.
+- `DialogueSession` (pura) percorre o grafo; `DialogueRunner` junta-lhe o `GameState.Dialogue` e volta a `Playing` no fim. Só arranca a partir de `Playing`. `Skip` salta até à próxima escolha ou ao fim e corre os efeitos das falas saltadas.
+- **UI:** `DialoguePanel` (`SO_DialoguePanelSettings`, sortingOrder 5, entre HUD e Overlay; `UXML_Dialogue`/`USS_Dialogue`) com `TypewriterText`: a parte por escrever fica transparente no próprio texto, para as palavras não mudarem de linha a meio. O primeiro `Advance` completa a fala, o segundo avança.
+- **Balões:** `AmbientLineQueue` (prioridade mais alta primeiro e interrompe; repetidas não se acumulam; quem espera mais de 8 s é descartado) desenhada pelo `AmbientBubblePanel` (no painel do HUD) sobre o `SpeakerAnchor` de quem fala. Só corre em `Playing`/`Chase`.
+- **No mundo (`Aurora.Gameplay`):** `DialogueTrigger` (`IInteractable`, `interact.talk`) e `AmbientLineTrigger` (zona, opcionalmente uma vez por save através de uma flag).
+- **Editor:** `Aurora/Validate Dialogues` (sem saída, ligações inexistentes, ids repetidos, nós inalcançáveis, textos/retratos em falta), Inspector com o guião em português e `Aurora/Setup/F2-01 Dialogue` (idempotente; reconstrói só a sub-árvore `DialoguePlayground`, dentro da `RoomA` da sandbox).
+- **Arte:** `UI/Dialogue/Art/` (Unity AI). Os retratos são **em tons de cinzento** e todas as expressões de uma personagem têm o mesmo recorte, para a cara não saltar. Novas expressões: usar o retrato neutro como imagem de referência.
 
 ## 6. Input (Input System — moderno)
 

@@ -54,7 +54,7 @@ Fundo: fachada do Aurora à noite, janelas a acender uma a uma. Opções: **Cont
 | Legenda de checkpoint | Sino da receção + "Progresso guardado" durante 1,5 s. |
 
 ### 3.4 Diálogo
-- Caixa em baixo, estilo cartão de receção. Retrato à esquerda (Tomás, Beatriz, NPC). Nome em latão.
+- Caixa em baixo, estilo cartão de receção. Retrato à esquerda (Tomás, Beatriz, NPC), **em tons de cinzento** como as personagens no jogo; a Beatriz distingue-se pela palidez, transparência e um halo branco-prateado, sem cor. Nome em latão.
 - Texto com efeito de escrita (velocidade configurável, instantâneo nas opções).
 - Escolhas: lista vertical, máximo 4. A escolha "honesta" nunca é indicada visualmente.
 - Linhas da Beatriz que surgem durante a exploração aparecem como **balão flutuante** sem pausar o jogo.

@@ -263,6 +263,9 @@ MonoBehaviour:
   _heatPerSecond: 0.16666667
   _coolPerSecond: 0.25
   _overheatLockoutSeconds: 3
+  _overheatStarted: {fileID: 11400000, guid: 0f093e8433ea127499b407582f26deaa, type: 2}
+  _overheatEnded: {fileID: 11400000, guid: ab23071e78cace047869d66ef99b7884, type: 2}
+  _overheatFlickerHz: 2.5
 --- !u!114 &7798646929701166655
 MonoBehaviour:
   m_ObjectHideFlags: 0

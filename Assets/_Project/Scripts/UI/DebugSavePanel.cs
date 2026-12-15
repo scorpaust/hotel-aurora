@@ -32,12 +32,17 @@ namespace Aurora.UI
             Save,
             Load,
             Delete,
-            Sandbox
+            Sandbox,
+            // F1-11: no chases (F3-02) or memories (F2-03) yet — these let the HUD be tested.
+            Chase,
+            Memory
         }
 
         private static readonly Row[] Rows = (Row[])Enum.GetValues(typeof(Row));
 
         [SerializeField] private StyleSheet? _styleSheet;
+        [SerializeField] private GameEventString? _memoryRecovered;
+        [SerializeField] private string _testMemoryTitleKey = "memoria.teste.titulo";
 
         private readonly DirectionEdgeDetector _navigateEdge = new();
         private readonly List<Label> _rowLabels = new();
@@ -221,6 +226,14 @@ namespace Aurora.UI
                         SetVisible(false);
                         await OpenSandboxAsync();
                         break;
+                    case Row.Chase:
+                        SetVisible(false);
+                        ToggleChase();
+                        break;
+                    case Row.Memory:
+                        SetVisible(false);
+                        _memoryRecovered?.Raise(_testMemoryTitleKey);
+                        break;
                 }
             }
             catch (Exception e)
@@ -235,6 +248,17 @@ namespace Aurora.UI
 
             if (_visible)
                 Refresh();
+        }
+
+        private static void ToggleChase()
+        {
+            if (!Services.TryGet<IGameStateService>(out var gameState))
+                return;
+
+            if (gameState.CurrentState == GameState.Chase)
+                gameState.SetState(GameState.Playing);
+            else if (gameState.CurrentState == GameState.Playing)
+                gameState.SetState(GameState.Chase);
         }
 
         private static async Awaitable UnloadMainMenuAsync()
@@ -296,6 +320,8 @@ namespace Aurora.UI
             Row.Load => "ui.debug.load",
             Row.Delete => "ui.debug.delete",
             Row.Sandbox => "ui.debug.sandbox",
+            Row.Chase => "ui.debug.chase",
+            Row.Memory => "ui.debug.memory",
             _ => "ui.debug.slot"
         };
     }

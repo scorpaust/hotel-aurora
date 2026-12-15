@@ -51,11 +51,19 @@ namespace Aurora.Gameplay
         [SerializeField] private float _coolPerSecond = 1f / 4f; // ~4s to cool fully
         [SerializeField] private float _overheatLockoutSeconds = 3f;
 
+        // F1-11: the HUD shows a discreet icon while the lantern is locked out.
+        [SerializeField] private GameEvent? _overheatStarted;
+        [SerializeField] private GameEvent? _overheatEnded;
+
+        // uispec.md §1: nothing flashes faster than 3 times per second (was ~15 Hz noise).
+        [SerializeField, Range(0.5f, 3f)] private float _overheatFlickerHz = 2.5f;
+
         private PlayerController _player = null!;
         private IInputService? _input;
         private LanternHeat? _heat;
 
         private bool _isOn;
+        private bool _wasOverheated;
         private float _focusBlend;
         private Vector3 _visualBaseScale = Vector3.one;
 
@@ -109,6 +117,12 @@ namespace Aurora.Gameplay
             var focusHeld = _isOn && _input.Gameplay.LanternFocus.IsPressed();
             _heat!.Tick(focusHeld, Time.deltaTime);
             var overheated = _heat.IsOverheated;
+            if (overheated != _wasOverheated)
+            {
+                _wasOverheated = overheated;
+                (overheated ? _overheatStarted : _overheatEnded)?.Raise();
+            }
+
             var focusActive = focusHeld && !overheated;
 
             _focusBlend = Mathf.MoveTowards(_focusBlend, focusActive ? 1f : 0f, _focusLerpSpeed * Time.deltaTime);
@@ -202,7 +216,9 @@ namespace Aurora.Gameplay
                 _light.pointLightInnerAngle = _normalInnerAngle;
                 _light.pointLightOuterAngle = _normalOuterAngle;
                 _light.pointLightOuterRadius = _normalRange * 0.5f;
-                _light.intensity = Mathf.PerlinNoise(Time.time * 15f, 0f) * 0.3f;
+                // Smooth dip-and-recover at <= 3 Hz instead of fast noise (photosensitivity).
+                var wave = 0.5f + 0.5f * Mathf.Sin(Time.time * _overheatFlickerHz * 2f * Mathf.PI);
+                _light.intensity = Mathf.Lerp(0.05f, 0.3f, wave);
                 return;
             }
 

@@ -9,11 +9,14 @@ namespace Aurora.Input
     {
         private const string MainMenuSceneName = "MainMenu";
 
+        private InputService? _inputService;
+
         private async void Awake()
         {
             Services.Reset();
 
-            Services.Register<IInputService>(new InputService());
+            _inputService = new InputService();
+            Services.Register<IInputService>(_inputService);
             var gameStateService = new GameStateService();
             Services.Register<IGameStateService>(gameStateService);
             var sceneService = new SceneService();
@@ -30,6 +33,20 @@ namespace Aurora.Input
 
             await sceneService.LoadAdditiveAsync(MainMenuSceneName, destroyCancellationToken);
             gameStateService.SetState(GameState.MainMenu);
+        }
+
+        /// <summary>
+        /// Domain reload on entering Play mode is disabled in this project, so the Input System's
+        /// static state outlives a Play session. An InputService that is never disposed keeps its
+        /// action maps registered as state monitors after Unity destroys their asset on exit;
+        /// the next session then throws "Map index out of range" / NullReferenceException on
+        /// every mouse move and input becomes unreliable (seen as Z/X, lantern focus and F9 not
+        /// responding). Dispose it when Boot goes away.
+        /// </summary>
+        private void OnDestroy()
+        {
+            _inputService?.Dispose();
+            _inputService = null;
         }
     }
 }

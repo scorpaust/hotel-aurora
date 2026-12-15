@@ -32,7 +32,6 @@ namespace Aurora.Editor
         private const string HudPanelSettingsPath = "Assets/_Project/UI/SO_HUDPanelSettings.asset";
         private const string OverlayPanelSettingsPath = "Assets/_Project/UI/SO_OverlayPanelSettings.asset";
         private const string BackpackUxmlPath = "Assets/_Project/UI/Backpack/UXML_Backpack.uxml";
-        private const string ToastUssPath = "Assets/_Project/UI/HUD/USS_ThoughtToast.uss";
 
         private const float ToolRoomOriginX = 150f; // clear of RoomPlayground (40-112) and the Annex (200)
         private const string ToolRoomId = "ToolRoom";
@@ -271,16 +270,8 @@ namespace Aurora.Editor
             backpackDoc.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(BackpackUxmlPath);
             backpackGo.AddComponent<BackpackScreen>();
 
-            var toastGo = new GameObject("UI_ThoughtToast");
-            toastGo.transform.SetParent(root);
-            var toastDoc = toastGo.AddComponent<UIDocument>();
-            toastDoc.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(HudPanelSettingsPath);
-            var toast = toastGo.AddComponent<ThoughtToastPanel>();
-            var so = new SerializedObject(toast);
-            so.FindProperty("_thoughtEvent").objectReferenceValue = thought;
-            so.FindProperty("_styleSheet").objectReferenceValue = AssetDatabase.LoadAssetAtPath<StyleSheet>(ToastUssPath);
-            so.FindProperty("_checkpointEvent").objectReferenceValue = checkpointSaved;
-            so.ApplyModifiedPropertiesWithoutUndo();
+            // F1-11: Tomás's comments, the tool in hand and the checkpoint caption are shown by
+            // the HUD in Boot (HudPanel), not by a sandbox-only toast any more.
         }
     }
 }

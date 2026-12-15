@@ -10,4 +10,8 @@
     --aurora-ghost: #9FC4C7;
     --aurora-light: #FFE3A3;
     --aurora-scrim: rgba(27, 23, 20, 0.75);
+
+    /* uispec.md §1 typography: legible serif for running text (titles use Limelight per element).
+       Static weights instanced from the OFL variable font (its default, 300, is too thin). */
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Medium.ttf");
 }

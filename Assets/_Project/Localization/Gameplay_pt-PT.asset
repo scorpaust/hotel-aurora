@@ -218,6 +218,22 @@ MonoBehaviour:
     m_Localized: "Guardado, mas sem sala: ainda n\xE3o passaste por um checkpoint nesta sess\xE3o."
     m_Metadata:
       m_Items: []
+  - m_Id: 491051833843712
+    m_Localized: "Mem\xF3ria recuperada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 491051913535488
+    m_Localized: Uma fotografia antiga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 491051913535489
+    m_Localized: "Persegui\xE7\xE3o (ligar/desligar)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 491051913535490
+    m_Localized: "Simular mem\xF3ria recuperada"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

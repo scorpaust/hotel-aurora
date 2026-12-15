@@ -18,7 +18,7 @@
 | `--aurora-ghost` | `#9FC4C7` | Beatriz, camada do passado, memórias |
 | `--aurora-light` | `#FFE3A3` | Luz da lanterna, prompts de interação |
 
-- **Tipografia:** uma serif art déco para títulos (ex.: *Limelight*, *Poiret One*) e uma serif legível para texto corrido (ex.: *Cormorant Garamond* / *EB Garamond*). Fontes incluídas no projeto (o Web não tem fontes do sistema). Fallback com glifos PT completos (ã, õ, ç, «»).
+- **Tipografia:** uma serif art déco para títulos (ex.: *Limelight*, *Poiret One*) e uma serif legível para texto corrido (ex.: *Cormorant Garamond* / *EB Garamond*). Fontes incluídas no projeto (o Web não tem fontes do sistema). Fallback com glifos PT completos (ã, õ, ç, «»). **Escolhidas (F1-11):** *Limelight* para títulos e *Cormorant Garamond* (Medium/Bold) para texto, em `UI/Fonts/` (OFL).
 - **Tamanho mínimo de texto:** 24 px a 1080p. Escala da UI ajustável (80–150 %).
 - **Molduras:** cantos art déco em 9-slice. Nada de cantos arredondados genéricos.
 - **Animação:** transições USS de 120–250 ms. Nada pisca mais de 3 vezes por segundo.
@@ -50,7 +50,7 @@ Fundo: fachada do Aurora à noite, janelas a acender uma a uma. Opções: **Cont
 | Ferramenta ativa | Canto inferior; 2 s após trocar, depois esconde. |
 | Indicador da lanterna | Só se a lanterna estiver a falhar (sobreaquecimento): o feixe tremeluz + ícone discreto. |
 | Indicador de perigo | Vinheta vermelha + pulsação no ecrã durante perseguições. Sem barras de vida. |
-| Notificação de memória | Fotografia que "revela" no canto e desliza para fora. |
+| Notificação de memória | Polaroide que desliza para o canto, a foto revela-se de uma névoa e o título fica escrito na margem; depois desliza para fora. |
 | Legenda de checkpoint | Sino da receção + "Progresso guardado" durante 1,5 s. |
 
 ### 3.4 Diálogo

@@ -53,11 +53,12 @@
     min-height: 40px;
 }
 
+/* Icon above the name; the top padding keeps the "Na mão" badge clear of the icon. */
 .backpack__cell {
     width: 168px;
-    height: 120px;
-    margin: 6px;
-    padding: 8px;
+    height: 150px;
+    margin: 10px 6px 6px 6px;
+    padding: 18px 6px 6px 6px;
     align-items: center;
     justify-content: center;
     background-color: var(--aurora-paper);
@@ -85,26 +86,35 @@
 
 .backpack__cell-badge {
     position: absolute;
-    top: -16px; /* sits on the card's top edge like a luggage tag, clear of the name */
-    right: 8px;
-    padding: 0 6px;
+    top: -14px; /* sits on the card's top edge like a luggage tag, clear of the icon */
+    right: 6px;
+    padding: 0 8px;
+    margin: 0;
+    height: 28px;
     font-size: 24px;
+    -unity-text-align: middle-center;
     color: var(--aurora-light);
     background-color: var(--aurora-ink);
     display: none;
 }
 
 .backpack__cell-icon {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    margin-bottom: 2px;
     -unity-background-scale-mode: scale-to-fit;
 }
 
 .backpack__cell-label {
     font-size: 24px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
     color: var(--aurora-ink);
     white-space: normal;
     -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+    -unity-paragraph-spacing: 0;
 }
 
 .backpack__details {

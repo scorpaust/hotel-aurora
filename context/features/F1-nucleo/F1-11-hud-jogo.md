@@ -32,3 +32,4 @@ A luz da lanterna, o som e a Beatriz comunicam; os números não.
 - 2026-12-14 — Testes: PlayMode 39/39 (5 novos do HUD, com as durações reais). Verificado por captura em Play com todos os elementos ao mesmo tempo (`Logs/f111_02_hud_all.png`) — o cartão da memória aparecia cortado numa primeira captura só por estar a meio do deslize (confirmado pelo layout e por nova captura). Falta o olhar do utilizador.
 
 ## Ideias
+- Notificação de memória: cartão maior, estilo polaroide, com a fotografia a "revelar" (branco → imagem em ~1 s) antes de deslizar para fora (`uispec.md` §3.3). Adiado pelo utilizador até existirem fotos reais das memórias (F2-03).

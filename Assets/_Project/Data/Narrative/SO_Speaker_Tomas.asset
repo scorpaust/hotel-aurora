@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 864df8666cfe2a94ab57f98901815b53, type: 3}
+  m_Name: SO_Speaker_Tomas
+  m_EditorClassIdentifier: Aurora.Narrative::Aurora.Narrative.SpeakerDefinition
+  _id: tomas
+  _nameKey: speaker.tomas.name
+  _portraits:
+  - Variant: neutral
+    Sprite: {fileID: 21300000, guid: dd44b0df53f31cb42a7859ae4c3ccd6d, type: 3}
+  - Variant: scared
+    Sprite: {fileID: 21300000, guid: 3ff72bc4d3dd2df40bbfa21d4247280b, type: 3}
+  - Variant: determined
+    Sprite: {fileID: 21300000, guid: 26604a86001693d4cb6e6a1b3eafdc6d, type: 3}

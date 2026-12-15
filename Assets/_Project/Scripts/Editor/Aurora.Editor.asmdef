@@ -13,7 +13,9 @@
         "Unity.ResourceManager",
         "Unity.Cinemachine",
         "Aurora.Persistence",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.Localization",
+        "Unity.Localization.Editor"
     ],
     "includePlatforms": [
         "Editor"

@@ -190,6 +190,77 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &440069060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 440069063}
+  - component: {fileID: 440069062}
+  - component: {fileID: 440069061}
+  m_Layer: 0
+  m_Name: AmbientBubble
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &440069061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440069060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f31ca6de05c372148a09e94815588e04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.AmbientBubblePanel
+  _thoughtEvent: {fileID: 11400000, guid: e9e2687d3492bfa4283f11920b0e8de1, type: 2}
+  _thoughtPriority: 5
+  _thoughtDuration: 2.5
+--- !u!114 &440069062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440069060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 868ed0cae7c90a84cb1ba86ab0b5f97e, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 0ef2aef5af5f8ac489eb5078f880ed6a, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &440069063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440069060}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &728314027
 GameObject:
   m_ObjectHideFlags: 0
@@ -220,7 +291,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1e4944a3d5c0ef41b54e751c8dd1432, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aurora.UI::Aurora.UI.HudPanel
-  _thoughtEvent: {fileID: 11400000, guid: e9e2687d3492bfa4283f11920b0e8de1, type: 2}
   _checkpointEvent: {fileID: 11400000, guid: 20376562180c38e4e8d426855d6a9c6c, type: 2}
   _memoryEvent: {fileID: 11400000, guid: 24ce9daff8ee2c843ac2fc793d5b4e82, type: 2}
   _lanternOverheatStarted: {fileID: 11400000, guid: 0f093e8433ea127499b407582f26deaa, type: 2}
@@ -282,6 +352,7 @@ GameObject:
   - component: {fileID: 1662307959}
   - component: {fileID: 1662307960}
   - component: {fileID: 1662307961}
+  - component: {fileID: 1662307962}
   m_Layer: 0
   m_Name: GameBootstrap
   m_TagString: Untagged
@@ -341,6 +412,89 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Aurora.Persistence::Aurora.Persistence.PersistenceBootstrap
   _itemCatalog: {fileID: 11400000, guid: d18fb7587e98d934e9642619294396b2, type: 2}
+--- !u!114 &1662307962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662307957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd444af3d58239244b977e3a04a2cd32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.Narrative::Aurora.Narrative.NarrativeBootstrap
+--- !u!1 &1773992189
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1773992192}
+  - component: {fileID: 1773992191}
+  - component: {fileID: 1773992190}
+  m_Layer: 0
+  m_Name: Dialogue
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1773992190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773992189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0303e79eabc99647aeee5f6fedf70be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.DialoguePanel
+  _speakers: {fileID: 11400000, guid: 825a939e17e626c42b6a8539d8771f04, type: 2}
+  _charactersPerSecond: 45
+  _markerHalfPeriod: 0.5
+--- !u!114 &1773992191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773992189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 0105564c2236ea4458411d5246bcbc7e, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 6b6d1d1bff847e84880700b758c2f803, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &1773992192
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1773992189}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1993955934
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,3 +586,5 @@ SceneRoots:
   - {fileID: 1993955935}
   - {fileID: 421251614}
   - {fileID: 728314030}
+  - {fileID: 1773992192}
+  - {fileID: 440069063}

@@ -234,6 +234,62 @@ MonoBehaviour:
     m_Localized: "Simular mem\xF3ria recuperada"
     m_Metadata:
       m_Items: []
+  - m_Id: 1032797004615680
+    m_Localized: Falar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444800
+    m_Localized: "Tom\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444801
+    m_Localized: Beatriz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444802
+    m_Localized: "Um h\xF3spede com lanterna! E eu sem tempo de arranjar o cabelo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444803
+    m_Localized: "Quem est\xE1 a\xED? Eu\u2026 eu consigo ver a parede atrav\xE9s de ti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444804
+    m_Localized: Que observador. Queres a verdade, ou a resposta curta?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639104
+    m_Localized: A verdade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639105
+    m_Localized: A curta chega.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639106
+    m_Localized: "Chamo-me Beatriz. H\xE1 muito tempo que ningu\xE9m me pergunta nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639107
+    m_Localized: "Beatriz. V\xEAs? Curta e encantadora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639108
+    m_Localized: "Est\xE1 bem. Vou continuar a procurar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639109
+    m_Localized: "Obrigada por perguntares a s\xE9rio. N\xE3o \xE9 costume aqui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639110
+    m_Localized: Vai, homem de poucas palavras. O hotel fala por dois.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639111
+    m_Localized: Cuidado com o tapete. Ele lembra-se de toda a gente.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

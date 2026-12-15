@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7741422954971207192}
   - component: {fileID: 3549216715730377939}
   - component: {fileID: 7798646929701166655}
+  - component: {fileID: 2328865756276514194}
   m_Layer: 8
   m_Name: PFB_TomasPreview
   m_TagString: Player
@@ -278,6 +279,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2415a45e9903db34fb578ee9b948f55e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aurora.Gameplay::Aurora.Gameplay.ToolBelt
+--- !u!114 &2328865756276514194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000267625921154520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17900da583365f746a52c4257d49d6ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.Narrative::Aurora.Narrative.SpeakerAnchor
+  _speakerId: tomas
+  _offset: {x: 0, y: 0.59000003}
 --- !u!1 &6355780647191121056
 GameObject:
   m_ObjectHideFlags: 0

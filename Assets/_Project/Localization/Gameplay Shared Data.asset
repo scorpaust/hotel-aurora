@@ -231,6 +231,62 @@ MonoBehaviour:
     m_Key: ui.debug.memory
     m_Metadata:
       m_Items: []
+  - m_Id: 1032797004615680
+    m_Key: interact.talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444800
+    m_Key: speaker.tomas.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444801
+    m_Key: speaker.beatriz.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444802
+    m_Key: dialogo.teste.ola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444803
+    m_Key: dialogo.teste.quem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797130444804
+    m_Key: dialogo.teste.pergunta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639104
+    m_Key: dialogo.teste.escolha.verdade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639105
+    m_Key: dialogo.teste.escolha.curta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639106
+    m_Key: dialogo.teste.verdade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639107
+    m_Key: dialogo.teste.curta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639108
+    m_Key: dialogo.teste.continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639109
+    m_Key: dialogo.teste.fim_verdade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639110
+    m_Key: dialogo.teste.fim_curta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032797134639111
+    m_Key: ambiente.teste.beatriz
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

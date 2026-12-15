@@ -12,7 +12,8 @@
         "Unity.InputSystem",
         "Unity.InputSystem.TestFramework",
         "Aurora.UI",
-        "Aurora.Persistence"
+        "Aurora.Persistence",
+        "Aurora.Narrative"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

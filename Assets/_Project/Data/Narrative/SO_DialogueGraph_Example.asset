@@ -12,4 +12,96 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bf1087bfb7e7b54eb38a7e967e9f551, type: 3}
   m_Name: SO_DialogueGraph_Example
   m_EditorClassIdentifier: Aurora.Core::Aurora.Core.DialogueGraph
-  _id: dialogue.example.beatriz_intro
+  _id: teste.beatriz
+  _startNodeId: 
+  _nodes:
+  - Id: ola
+    SpeakerId: beatriz
+    LineKey: dialogo.teste.ola
+    PortraitVariant: amused
+    NextId: quem
+    Choices: []
+    Conditions: []
+    Effects: []
+  - Id: quem
+    SpeakerId: tomas
+    LineKey: dialogo.teste.quem
+    PortraitVariant: scared
+    NextId: pergunta
+    Choices: []
+    Conditions: []
+    Effects: []
+  - Id: pergunta
+    SpeakerId: beatriz
+    LineKey: dialogo.teste.pergunta
+    PortraitVariant: neutral
+    NextId: 
+    Choices:
+    - TextKey: dialogo.teste.escolha.verdade
+      NextId: verdade
+      Conditions: []
+      Effects:
+      - Type: 0
+        FlagKey: sandbox.f2_01.tom
+        FlagValue: 1
+        Item: {fileID: 0}
+        Event: {fileID: 0}
+        Cutscene: {fileID: 0}
+    - TextKey: dialogo.teste.escolha.curta
+      NextId: curta
+      Conditions: []
+      Effects:
+      - Type: 0
+        FlagKey: sandbox.f2_01.tom
+        FlagValue: 2
+        Item: {fileID: 0}
+        Event: {fileID: 0}
+        Cutscene: {fileID: 0}
+    Conditions: []
+    Effects: []
+  - Id: verdade
+    SpeakerId: beatriz
+    LineKey: dialogo.teste.verdade
+    PortraitVariant: sad
+    NextId: continuar
+    Choices: []
+    Conditions: []
+    Effects: []
+  - Id: curta
+    SpeakerId: beatriz
+    LineKey: dialogo.teste.curta
+    PortraitVariant: amused
+    NextId: continuar
+    Choices: []
+    Conditions: []
+    Effects: []
+  - Id: continuar
+    SpeakerId: tomas
+    LineKey: dialogo.teste.continuar
+    PortraitVariant: determined
+    NextId: fim_verdade
+    Choices: []
+    Conditions: []
+    Effects: []
+  - Id: fim_verdade
+    SpeakerId: beatriz
+    LineKey: dialogo.teste.fim_verdade
+    PortraitVariant: sad
+    NextId: fim_curta
+    Choices: []
+    Conditions:
+    - Type: 0
+      Key: sandbox.f2_01.tom
+      Value: 1
+    Effects: []
+  - Id: fim_curta
+    SpeakerId: beatriz
+    LineKey: dialogo.teste.fim_curta
+    PortraitVariant: amused
+    NextId: end
+    Choices: []
+    Conditions:
+    - Type: 0
+      Key: sandbox.f2_01.tom
+      Value: 2
+    Effects: []

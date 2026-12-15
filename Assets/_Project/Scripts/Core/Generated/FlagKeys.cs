@@ -20,5 +20,7 @@ namespace Aurora.Core
         public const string SandboxF105PickupElectricalTape = "sandbox.f1_05.pickup.electrical_tape";
         /// <summary>Sandbox / test flag.</summary>
         public const string SandboxF105PickupBrassKey = "sandbox.f1_05.pickup.brass_key";
+        /// <summary>Sandbox / test flag.</summary>
+        public const string SandboxF201Tom = "sandbox.f2_01.tom";
     }
 }

@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Dialogue.uss" />
+    <ui:VisualElement name="dialogue" class="dialogue" picking-mode="Ignore">
+        <ui:VisualElement name="choices" class="dialogue__choices" picking-mode="Ignore">
+            <ui:Label name="choice-0" class="dialogue__choice" picking-mode="Ignore" />
+            <ui:Label name="choice-1" class="dialogue__choice" picking-mode="Ignore" />
+            <ui:Label name="choice-2" class="dialogue__choice" picking-mode="Ignore" />
+            <ui:Label name="choice-3" class="dialogue__choice" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="card" class="dialogue__card" picking-mode="Ignore">
+            <ui:VisualElement class="dialogue__text" picking-mode="Ignore">
+                <ui:Label name="name" class="dialogue__name" picking-mode="Ignore" />
+                <ui:Label name="line" class="dialogue__line" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="marker" class="dialogue__marker" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="portrait" class="dialogue__portrait" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

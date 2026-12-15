@@ -39,6 +39,8 @@ namespace Aurora.Gameplay
         [Tooltip("Used while she is in the beam, to get out of it quickly.")]
         [SerializeField] private float _beamSmoothTime = 0.12f;
         [SerializeField] private float _teleportDistance = 6f;
+        [Tooltip("How far Tomás walks after turning round before she goes behind him again. Until then she stays where she was, so he can face her.")]
+        [SerializeField] private float _sideSwitchDistance = 0.9f;
 
         [Header("Chase")]
         [Tooltip("From Tomás: x towards the way out, y up.")]
@@ -64,6 +66,11 @@ namespace Aurora.Gameplay
         [Tooltip("Focused light must stay on her this long to count.")]
         [SerializeField] private float _litSecondsToReact = 0.12f;
         [SerializeField] private float _humanSeconds = 2.5f;
+        [Tooltip("How long she stands in the focused light before getting out of the way again.")]
+        [SerializeField] private float _poseSeconds = 2.5f;
+        [Tooltip("Without focus for this long, she is willing to pose again.")]
+        [SerializeField] private float _poseRecoverSeconds = 3f;
+        [SerializeField] private float _poseDistance = 0.75f;
         [SerializeField] private float _lightLineCooldown = 45f;
         [Tooltip("The first time ever: a short conversation.")]
         [SerializeField] private DialogueGraph? _firstLightDialogue;
@@ -88,6 +95,11 @@ namespace Aurora.Gameplay
         private float _lightLineRemaining;
         private int _nextLightLine;
         private Vector2? _escapeDirection;
+        private float _side = -1f; // world side of Tomás she floats on: -1 left, 1 right
+        private bool _wasFacingRight = true;
+        private float _turnedAtX;
+        private float _posed;
+        private float _sinceFocus;
 
         /// <summary>The one Beatriz in play, like PlayerController.Current.</summary>
         public static BeatrizController? Current { get; private set; }
@@ -129,6 +141,7 @@ namespace Aurora.Gameplay
             var chasing = state == GameState.Chase;
 
             BindLantern(player);
+            TickSide(player);
             _activityTime += deltaTime;
             _hintCalls.Tick(deltaTime);
             _lightLineRemaining -= deltaTime;
@@ -292,6 +305,27 @@ namespace Aurora.Gameplay
             }
         }
 
+        private bool WillPose => _lantern != null && _lantern.IsRevealing && _posed < _poseSeconds;
+
+        private bool IsInFrontOf(PlayerController player) => _side > 0f == player.FacingRight;
+
+        /// <summary>
+        /// Turning round does not send her behind him at once, or he could never look at her: she
+        /// changes sides only once he has really walked off the other way.
+        /// </summary>
+        private void TickSide(PlayerController player)
+        {
+            var x = player.transform.position.x;
+            if (player.FacingRight != _wasFacingRight)
+            {
+                _wasFacingRight = player.FacingRight;
+                _turnedAtX = x;
+            }
+
+            if (IsInFrontOf(player) && (x - _turnedAtX) * (player.FacingRight ? 1f : -1f) > _sideSwitchDistance)
+                _side = -_side;
+        }
+
         /// <summary>Next to the hint if it is close; otherwise as far towards it as she may lead.</summary>
         private Vector2 LeadTowardsHint(PlayerController player)
         {
@@ -313,8 +347,11 @@ namespace Aurora.Gameplay
                 return position + new Vector2(side * _chaseOffset.x, _chaseOffset.y);
             }
 
-            var behind = player.FacingRight ? -_followOffset.x : _followOffset.x;
-            return position + new Vector2(behind, _followOffset.y);
+            // He turned to her and focused the lantern: she comes into the light.
+            if (IsInFrontOf(player) && WillPose)
+                return _lantern!.Cone.Origin + _lantern.Cone.Direction * _poseDistance;
+
+            return position + new Vector2(_side * _followOffset.x, _followOffset.y);
         }
 
         private bool HasArrived(Vector2 point) => Vector2.Distance(transform.position, point) < ArrivedDistance;
@@ -330,7 +367,8 @@ namespace Aurora.Gameplay
             // Only while following: hints and passages may legitimately be further away.
             if (CurrentActivity == Activity.Following && Vector2.Distance(position, player.transform.position) > _teleportDistance)
             {
-                Warp(_destination);
+                _side = player.FacingRight ? -1f : 1f;
+                Warp((Vector2)player.transform.position + new Vector2(_side * _followOffset.x, _followOffset.y));
                 return;
             }
 
@@ -338,7 +376,7 @@ namespace Aurora.Gameplay
             var inBeam = _lantern != null && _lantern.IsLit && _lantern.Cone.Contains(position);
             SecondsInBeam = inBeam ? SecondsInBeam + deltaTime : 0f;
 
-            if (_lantern != null && _lantern.IsLit && CurrentActivity != Activity.EnteringPassage)
+            if (_lantern != null && _lantern.IsLit && CurrentActivity != Activity.EnteringPassage && !WillPose)
                 target = BeamAvoidance.FindClear(target, _lantern.Cone);
 
             transform.position = Vector2.SmoothDamp(position, target, ref _velocity,
@@ -366,6 +404,10 @@ namespace Aurora.Gameplay
             if (_humanRemaining > 0f)
                 _humanRemaining -= deltaTime;
 
+            _sinceFocus = _lantern != null && _lantern.IsRevealing ? 0f : _sinceFocus + deltaTime;
+            if (_sinceFocus > _poseRecoverSeconds)
+                _posed = 0f;
+
             var lit = _lantern != null && _lantern.IsRevealing && _lantern.Cone.Contains(transform.position) &&
                       CurrentActivity != Activity.BehindWall;
             if (!lit)
@@ -374,6 +416,7 @@ namespace Aurora.Gameplay
                 return;
             }
 
+            _posed += deltaTime;
             var before = _litTime;
             _litTime += deltaTime;
             if (before < _litSecondsToReact && _litTime >= _litSecondsToReact)
@@ -415,7 +458,7 @@ namespace Aurora.Gameplay
 
             bool facingRight;
             if (CurrentActivity == Activity.Following)
-                facingRight = chasing && _escapeDirection is { } escape ? escape.x >= 0f : player.FacingRight;
+                facingRight = chasing ? _escapeDirection is { } escape ? escape.x >= 0f : player.FacingRight : _side < 0f; // towards him
             else
                 facingRight = (CurrentActivity == Activity.ShowingHint ? _hint.x : _destination.x) >= transform.position.x;
 

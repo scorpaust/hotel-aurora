@@ -176,25 +176,42 @@ namespace Aurora.Tests.PlayMode
             Assert.IsFalse(passage.CanInteract(new InteractionContext(_tomas.gameObject)), "already open");
         }
 
+        // Only what a player can do: turn to her and hold the focus. Nobody moves her by hand.
         [UnityTest]
-        public IEnumerator FocusedLantern_MakesHerHuman_AndTheFirstTimeIsRecorded()
+        public IEnumerator TurningToHer_AndFocusing_LightsHer_AndTheFirstTimeIsRecorded()
         {
-            yield return Wait(0.5f);
-            yield return Tap(Key.F);
-
-            // Hold the focus on her: keep putting her back in the beam, as a hint in front of him would.
             var mouse = InputSystem.AddDevice<Mouse>();
+            yield return Wait(0.8f);
+            Assert.Less(_beatriz.transform.position.x, _tomas.transform.position.x, "starts behind him");
+
+            yield return Tap(Key.F);
+            Press(_keyboard.aKey);
+            yield return Wait(0.1f);
+            Release(_keyboard.aKey);
+            Assert.IsFalse(_tomas.FacingRight);
+            yield return Wait(1f);
+            Assert.Less(_beatriz.transform.position.x, _tomas.transform.position.x, "does not run to the other side");
+            Assert.IsFalse(_beatriz.IsHuman, "the plain light is not enough");
+
             Press(mouse.rightButton);
-            var end = Time.time + 1.5f;
+            var end = Time.time + 2f;
             while (Time.time < end && !_beatriz.IsHuman)
-            {
-                _beatriz.transform.position = _tomas.transform.position + new Vector3(1.2f, 0.18f);
                 yield return null;
-            }
 
             Assert.IsTrue(_beatriz.IsHuman);
             Assert.AreEqual(1, _flags.GetFlag(BeatrizController.FirstLightFlag));
             Assert.IsTrue(_runner.IsRunning, "the first time is a short scene");
+        }
+
+        [UnityTest]
+        public IEnumerator WalkingOff_SheGoesBackBehindHim()
+        {
+            yield return Wait(0.5f);
+            Press(_keyboard.aKey);
+            yield return Wait(1.5f);
+            Release(_keyboard.aKey);
+            yield return Wait(0.8f);
+            Assert.Greater(_beatriz.transform.position.x, _tomas.transform.position.x);
         }
 
         [UnityTest]

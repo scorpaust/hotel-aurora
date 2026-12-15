@@ -13,8 +13,8 @@ namespace Aurora.Editor
 {
     /// <summary>
     /// "Aurora/Setup/F2-02 Beatriz": import settings of her pixel art, the PFB_Beatriz prefab,
-    /// her first-light conversation and the "BeatrizPlayground" subtree of the sandbox (hints in
-    /// RoomA and RoomB, a ghost passage in RoomB). Idempotent; only rebuilds its own objects.
+    /// her first-light conversation and the "BeatrizPlayground" subtree of the sandbox (hints and
+    /// a ghost passage, all in RoomA). Idempotent; only rebuilds its own objects.
     /// </summary>
     public static class BeatrizSetup
     {
@@ -29,7 +29,6 @@ namespace Aurora.Editor
         private const string EnvironmentLayer = "Environment";
 
         private const float RoomAOriginX = RoomPlaygroundBuilder.PlaygroundOriginX;
-        private const float RoomBOriginX = RoomAOriginX + 30f;
 
         private static readonly Color WallColor = new(0.30f, 0.30f, 0.30f);
         private static readonly Color GapColor = new(0.06f, 0.06f, 0.06f);
@@ -182,8 +181,8 @@ namespace Aurora.Editor
                 new DialogueCondition { Type = DialogueConditionType.FlagEquals, Key = ScrewdriverFlag, Value = 0 });
             CreateHint(root, "Hint_PastLayer", new Vector2(RoomAOriginX + 14f, 1.3f), 1, "beatriz.dica.lanterna");
 
-            // RoomB: a wall only she can cross.
-            var wallX = RoomBOriginX + 18f;
+            // Still RoomA, between the lantern prop and the far door and clear of both: a wall only she can cross.
+            var wallX = RoomAOriginX + 18.5f;
             var wall = new GameObject("Wall_Blocked") { layer = LayerMask.NameToLayer(EnvironmentLayer) };
             wall.transform.SetParent(root);
             wall.transform.position = new Vector3(wallX, 2.2f, 0f);
@@ -207,7 +206,7 @@ namespace Aurora.Editor
             UnityEventTools.AddBoolPersistentListener(passage.OnOpened, wall.SetActive, false);
             UnityEventTools.AddBoolPersistentListener(passage.OnClosed, wall.SetActive, true);
 
-            CreateHint(root, "Hint_Passage", passageGo.transform.position, 5, "beatriz.dica.passagem",
+            CreateHint(root, "Hint_Passage", passageGo.transform.position, 3, "beatriz.dica.passagem",
                 new DialogueCondition { Type = DialogueConditionType.FlagEquals, Key = PassageFlag, Value = 0 });
 
             var sandbox = SceneManager.GetActiveScene();

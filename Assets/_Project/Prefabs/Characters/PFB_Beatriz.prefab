@@ -142,7 +142,7 @@ MonoBehaviour:
   m_Light2DProvider:
     rid: -2
   m_SelectionSources:
-    rid: 2848082915511238848
+    rid: 2848082915511239293
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 0.45
@@ -188,7 +188,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2848082915511238848
+    - rid: 2848082915511239293
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_SelectedHashCode: 3
@@ -272,6 +272,7 @@ MonoBehaviour:
   _smoothTime: 0.35
   _beamSmoothTime: 0.12
   _teleportDistance: 6
+  _sideSwitchDistance: 0.9
   _chaseOffset: {x: 1.3, y: 0.7}
   _hintCooldown: 20
   _hintOffset: {x: -0.45, y: 0.35}
@@ -283,6 +284,9 @@ MonoBehaviour:
   _behindWallSeconds: 0.8
   _litSecondsToReact: 0.12
   _humanSeconds: 2.5
+  _poseSeconds: 2.5
+  _poseRecoverSeconds: 3
+  _poseDistance: 0.75
   _lightLineCooldown: 45
   _firstLightDialogue: {fileID: 11400000, guid: 99d75c1ea69879f438f6fdc686f75ec2, type: 2}
   _lightLineKeys:

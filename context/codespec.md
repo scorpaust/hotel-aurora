@@ -261,15 +261,15 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 ### 5.14 Beatriz (F2-02)
 
 - `PFB_Beatriz` = `BeatrizController` (comportamento) + `BeatrizVisual` (pose, transparência, balançar, brilho e faíscas) + `SpeakerAnchor`. Sem colisor nem física: atravessa paredes. Acesso por `BeatrizController.Current`, como o `PlayerController.Current`.
-- **Seguir:** mola (`SmoothDamp`) atrás do Tomás; a mais de 6 unidades (mudança de sala, load) reaparece ao lado dele. O save não guarda a posição dela: só as flags.
-- **Feixe:** o destino dela é sempre desviado para fora do cone da lanterna (`BeamAvoidance`, puro) e, se for apanhada lá dentro ao virar o Tomás, sai mais depressa (`SecondsInBeam` < 0,5 s, testado).
+- **Seguir:** mola (`SmoothDamp`) atrás do Tomás; quando ele se vira, ela fica onde está (para ele a poder encarar) e só troca de lado depois de ele andar 0,9 unidades na nova direção; a mais de 6 unidades (mudança de sala, load) reaparece ao lado dele. O save não guarda a posição dela: só as flags.
+- **Feixe:** com a luz normal, o destino dela é sempre desviado para fora do cone da lanterna (`BeamAvoidance`, puro) e, se for apanhada lá dentro ao virar o Tomás, sai mais depressa (`SecondsInBeam` < 0,5 s, testado).
 - **CallBeatriz:** `HintPoint` (prioridade, condições do diálogo, fala normal e fala clara) escolhido por `HintSelector` entre os da sala atual. Ela **guia**: nunca se afasta mais de 2,2 unidades do Tomás, para estar sempre à vista, e aponta até lá chegar. `HintCalls`: 20 s entre chamadas; a partir da 3.ª na mesma sala usa a fala clara.
 - **`GhostPassage`** (`IInteractable`): a Beatriz entra, sai no `Exit` e grava a flag; a flag é que abre (`OnOpened`/`OnClosed`), por isso um load repõe o estado.
-- **Lanterna:** com o foco nela, fica opaca e muda de pose 2,5 s. Na primeira vez (`beatriz.lanterna.primeira`) corre um `DialogueGraph`; depois, falas curtas com 45 s de intervalo. Como o jogo é em cinzentos, "humana" quer dizer nítida e sólida, não cor de pele.
+- **Lanterna:** se estiver à frente do Tomás e ele usar o foco, ela vem para a luz (até 2,5 s; volta a aceitar 3 s depois de ele largar o foco). Com o foco nela, fica opaca e muda de pose 2,5 s. Na primeira vez (`beatriz.lanterna.primeira`) corre um `DialogueGraph`; depois, falas curtas com 45 s de intervalo. Como o jogo é em cinzentos, "humana" quer dizer nítida e sólida, não cor de pele.
 - **`BeatrizTrigger`:** comentário por zona, uma vez por save. Passa por `BeatrizController.Say`, que cala as piadas em `Chase` (e não gasta a flag); só `isWarning` é dito nessa altura.
 - **Perseguições:** vai à frente e mais alta, a apontar; `SetEscapeDirection` é para a F3-02. **Desaparecer:** `Fading01` (F6-06) baixa a opacidade, cala as piadas a partir de 0,5 e tudo em 1.
 - **Arte:** `SPR_Beatriz_Float/Point/Human` (Unity AI, reduzidos a 48×48 com a paleta de 4 tons do Tomás e contorno de 1 px). As ilustrações ficam só nos diálogos.
-- **Aurora/Setup/F2-02 Beatriz** (idempotente) cria o prefab e a sub-árvore `BeatrizPlayground` da sandbox (pistas nas RoomA e RoomB; passagem fantasma na RoomB).
+- **Aurora/Setup/F2-02 Beatriz** (idempotente) cria o prefab e a sub-árvore `BeatrizPlayground` da sandbox (pistas e passagem fantasma, tudo na RoomA).
 
 ## 6. Input (Input System — moderno)
 

@@ -36,6 +36,7 @@ Beatriz conhece os atalhos, faz piadas nos piores momentos, espera pela mãe e t
 - 2026-12-15 — Implementada (`codespec.md` §5.14). 3 poses em pixel art geradas com o Unity AI (4 pedidos, 36 pontos: a pose a apontar foi refeita por sair com outra roupa). Decisões aprovadas pelo utilizador: em vez de "cor de pele", a lanterna torna-a nítida e sólida (o jogo é em cinzentos); o save não guarda a posição dela.
 - 2026-12-15 — Ajuste à spec: nas pistas, em vez de voar até ao ponto (saía do ecrã em salas largas), guia o Tomás sempre à vista até lá chegar.
 - 2026-12-15 — Testes: EditMode 163/163, PlayMode 49/49 (`BeatrizLogicTests`, `BeatrizPlayModeTests`). Verificado na sandbox com capturas (`Logs/f202b_sheet.png`). As falas são provisórias. Falta o teste à mão do utilizador (teclado + comando).
+- 2026-12-15 — Teste do utilizador: (1) não conseguia apontar a lanterna à Beatriz, que fugia sempre para o lado oposto — agora fica onde está quando ele se vira e vem para a luz com o foco (exceção deliberada ao limite de 0,5 s no feixe, que continua a valer para a luz normal); o teste antigo punha-a à força na luz e escondia o erro, o novo só usa o que o jogador pode fazer. (2) A passagem estava na RoomB, onde a porta da RoomA não leva por omissão — mudou para a RoomA. EditMode 163/163, PlayMode 50/50; confirmado em Play com teclas simuladas (`Logs/f202c_sheet.png`).
 
 ## Ideias
 - Beatriz reagir ao jogador ficar parado muito tempo ("Estás a contar os azulejos?").

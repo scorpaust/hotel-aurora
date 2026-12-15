@@ -22,5 +22,9 @@ namespace Aurora.Core
         public const string SandboxF105PickupBrassKey = "sandbox.f1_05.pickup.brass_key";
         /// <summary>Sandbox / test flag.</summary>
         public const string SandboxF201Tom = "sandbox.f2_01.tom";
+        /// <summary>The lantern's focus showed Beatriz as she was, for the first time.</summary>
+        public const string BeatrizLanternaPrimeira = "beatriz.lanterna.primeira";
+        /// <summary>Sandbox / test flag.</summary>
+        public const string SandboxF202Passagem = "sandbox.f2_02.passagem";
     }
 }

@@ -27,6 +27,7 @@ namespace Aurora.Hotel
         private void Start()
         {
             Services.Register<IRoomTransitionService>(this);
+            Services.Register<IRoomLocator>(new RoomLocator());
         }
 
         /// <summary>Editor-authoring helper — lets tooling set these private fields without SerializedObject.</summary>

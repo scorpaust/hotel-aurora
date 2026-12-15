@@ -287,6 +287,62 @@ MonoBehaviour:
     m_Key: ambiente.teste.beatriz
     m_Metadata:
       m_Items: []
+  - m_Id: 1073520496201728
+    m_Key: interact.ghost_passage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520596865024
+    m_Key: beatriz.dica.nada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520596865025
+    m_Key: beatriz.dica.ferramentas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520596865026
+    m_Key: beatriz.dica.ferramentas.clara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059328
+    m_Key: beatriz.dica.lanterna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059329
+    m_Key: beatriz.dica.lanterna.clara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059330
+    m_Key: beatriz.dica.passagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059331
+    m_Key: beatriz.dica.passagem.clara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059332
+    m_Key: beatriz.luz.primeira.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059333
+    m_Key: beatriz.luz.primeira.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059334
+    m_Key: beatriz.luz.primeira.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059335
+    m_Key: beatriz.luz.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059336
+    m_Key: beatriz.luz.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1073520601059337
+    m_Key: beatriz.luz.3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

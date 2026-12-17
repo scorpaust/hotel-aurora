@@ -136,7 +136,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `IInventoryService` | Ferramentas (máx. 6) + objetos-chave e a ferramenta ativa (§5.10). Implementado por `Inventory` (Core, lógica pura), registado no `GameBootstrap`. |
 
 ### 5.3 Comunicação
-- **Eventos via ScriptableObject** (`GameEvent`, `GameEvent<T>`) para comunicação entre sistemas desacoplados (ex.: `OnMemoryRecovered`, `OnHotelEventTriggered`).
+- **Eventos via ScriptableObject** (`GameEvent`, `GameEvent<T>`) para comunicação entre sistemas desacoplados (ex.: `OnMemoryRecovered`, `OnHotelEventTriggered`). **Nos builds, cada asset usado pelo Boot e por uma cena Addressable existe em duplicado** (uma cópia no executável, outra no pacote); no Editor há só uma. Por isso os ouvintes são partilhados pelo nome do asset (`EventChannel`, F2-03) — os nomes dos eventos têm de ser únicos — e qualquer outro SO que atravesse essa fronteira tem de ser comparado por `Id`, nunca por referência.
 - Referências diretas por `[SerializeField]` dentro do mesmo prefab/sistema.
 - Estado do jogo vive em objetos serializáveis (`GameState`, `PlayerState`, `WorldFlags`), não em campos estáticos.
 

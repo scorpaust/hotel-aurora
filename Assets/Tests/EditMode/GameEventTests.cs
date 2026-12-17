@@ -21,6 +21,27 @@ namespace Aurora.Tests.EditMode
             Object.DestroyImmediate(_event);
         }
 
+        // In a build, Boot and an Addressables scene each hold their own copy of the same asset.
+        [Test]
+        public void CopiesOfTheSameAsset_HearEachOther_AndOthersDoNot()
+        {
+            var inBoot = ScriptableObject.CreateInstance<GameEventString>();
+            var inBundle = ScriptableObject.CreateInstance<GameEventString>();
+            var other = ScriptableObject.CreateInstance<GameEventString>();
+            inBoot.name = inBundle.name = "SO_TestCopies";
+            other.name = "SO_TestOther";
+            var heard = new List<string>();
+            inBoot.Register(heard.Add);
+
+            inBundle.Raise("yes");
+            other.Raise("no");
+            CollectionAssert.AreEqual(new[] { "yes" }, heard);
+
+            inBoot.Unregister(heard.Add);
+            inBundle.Raise("gone");
+            Assert.AreEqual(1, heard.Count);
+        }
+
         [Test]
         public void Raise_NotifiesListenersInRegistrationOrder()
         {

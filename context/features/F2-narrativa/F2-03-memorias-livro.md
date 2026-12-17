@@ -32,5 +32,6 @@ O hotel rouba memórias "uma noite de cada vez". Cada confronto devolve uma. Tom
 ## Registo
 - 2026-12-17 — Implementada (`codespec.md` §5.15). 9 imagens no Unity AI (81 pontos): as 5 fotografias da memória do Tomás, conforme os momentos das F5/F6, o livro, o papel da planta, o fragmento e a Receção do passado. Decisões do utilizador: passado em sépia. Textos provisórios. A cena do passado é jogável e não usa Timeline.
 - 2026-12-17 — Testes: EditMode 167/167, PlayMode 53/53 (`GuestBookTests`, `GuestBookPlayModeTests`). Confirmado em jogo (`Logs/f203_sheet.png`, `Logs/f203b_sheet.png`). *Save During Play* do Cinemachine desligado no Editor, a pedido do utilizador: sujava a cena com a posição da câmara. Falta o teste à mão do utilizador.
+- 2026-12-17 — O primeiro build Web mostrou que apanhar a nota não abria o livro: nos builds, um evento usado pelo Boot e por uma cena Addressable existe em duplicado e as cópias não se ouviam (desde a F1-06; afetava também checkpoint, comentários do Tomás e aviso da lanterna, só nos builds). Corrigido com `EventChannel`. Corrigido também o teste da escada, que dependia do número de frames. EditMode 168/168, PlayMode 53/53.
 
 ## Ideias

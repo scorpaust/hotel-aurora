@@ -25,6 +25,7 @@ namespace Aurora.Input
         public InputAction CallBeatriz => _actions.CallBeatriz;
         public InputAction Pause => _actions.Pause;
         public InputAction Backpack => _actions.Backpack;
+        public InputAction GuestBook => _actions.GuestBook;
         public InputAction DebugMenu => _actions.DebugMenu;
     }
 }

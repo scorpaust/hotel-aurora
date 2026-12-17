@@ -221,7 +221,7 @@ namespace Aurora.Editor
                 EditorSceneManager.CloseScene(boot, removeScene: true);
         }
 
-        private static GameObject SetUpDocument(Scene scene, string name, PanelSettings settings, string uxmlPath)
+        internal static GameObject SetUpDocument(Scene scene, string name, PanelSettings settings, string uxmlPath)
         {
             var go = scene.GetRootGameObjects().FirstOrDefault(r => r.name == name);
             if (go == null)

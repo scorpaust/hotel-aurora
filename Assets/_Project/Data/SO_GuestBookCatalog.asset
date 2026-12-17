@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7905a5309801238458aba2bd808bf939, type: 3}
+  m_Name: SO_GuestBookCatalog
+  m_EditorClassIdentifier: Aurora.Core::Aurora.Core.GuestBookCatalog
+  _memories:
+  - {fileID: 11400000, guid: ce8f14becf8c1784d9c453cfd673d294, type: 2}
+  - {fileID: 11400000, guid: 439148ae14b7f3a43a8e69f6887c78b2, type: 2}
+  _entries:
+  - {fileID: 11400000, guid: 4efe9b6deca277648bf30caf794c3b53, type: 2}
+  - {fileID: 11400000, guid: efd74a19404b14c4883184a0d4c00341, type: 2}
+  - {fileID: 11400000, guid: a8ab3c3fc0833e24c929263fabc0a4e5, type: 2}
+  _rooms:
+  - {fileID: 11400000, guid: 0e51c2c42441ae94199958a8bb8bc417, type: 2}
+  - {fileID: 11400000, guid: 6ed546dd95027ce40b0d604c83bf988b, type: 2}
+  - {fileID: 11400000, guid: c546cf8debdf41a40ba58791824ac8cd, type: 2}
+  - {fileID: 11400000, guid: d743927b6642f3d4b99392987cf2adbc, type: 2}
+  - {fileID: 11400000, guid: 4a29d01d3d3267d499088430bc55bc2a, type: 2}

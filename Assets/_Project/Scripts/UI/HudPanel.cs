@@ -1,6 +1,7 @@
 #nullable enable
 
 using Aurora.Core;
+using Aurora.Narrative;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -67,6 +68,7 @@ namespace Aurora.UI
         private Label _toolLabel = null!;
         private VisualElement _lantern = null!;
         private VisualElement _memory = null!;
+        private VisualElement _memoryPhoto = null!;
         private Label _memoryHeading = null!;
         private Label _memoryTitle = null!;
         private VisualElement _checkpoint = null!;
@@ -76,6 +78,7 @@ namespace Aurora.UI
 
         private IInventoryService? _inventory;
         private IGameStateService? _gameState;
+        private MemoryJournal? _journal;
 
         private float _toolRemaining;
         private float _checkpointRemaining;
@@ -117,6 +120,7 @@ namespace Aurora.UI
             _toolLabel = root.Q<Label>("tool-label");
             _lantern = root.Q<VisualElement>("lantern");
             _memory = root.Q<VisualElement>("memory");
+            _memoryPhoto = root.Q<VisualElement>("memory-photo");
             _memoryHeading = root.Q<Label>("memory-heading");
             _memoryTitle = root.Q<Label>("memory-title");
             _checkpoint = root.Q<VisualElement>("checkpoint");
@@ -150,8 +154,12 @@ namespace Aurora.UI
             if (_gameState != null)
                 _gameState.StateChanged -= OnStateChanged;
 
+            if (_journal != null)
+                _journal.FragmentRecovered -= OnFragmentRecovered;
+
             _inventory = null;
             _gameState = null;
+            _journal = null;
         }
 
         private void Update()
@@ -199,6 +207,12 @@ namespace Aurora.UI
                 _gameState = gameState;
                 _gameState.StateChanged += OnStateChanged;
                 SetDanger(gameState.CurrentState == GameState.Chase);
+            }
+
+            if (_journal == null && Services.TryGet<MemoryJournal>(out var journal))
+            {
+                _journal = journal;
+                _journal.FragmentRecovered += OnFragmentRecovered;
             }
         }
 
@@ -250,8 +264,18 @@ namespace Aurora.UI
             Show(_checkpoint, ref _checkpointRemaining, _checkpointDuration);
         }
 
-        private void ShowMemory(string titleKey)
+        private void OnFragmentRecovered(MemoryDefinition memory, int index)
         {
+            var fragment = memory.Fragments[index];
+            ShowMemory(fragment.TitleKey, fragment.Photo);
+        }
+
+        /// <summary>From the event alone (the dev menu): the USS stand-in photograph.</summary>
+        private void ShowMemory(string titleKey) => ShowMemory(titleKey, null);
+
+        private void ShowMemory(string titleKey, Sprite? photo)
+        {
+            _memoryPhoto.style.backgroundImage = photo != null ? new StyleBackground(photo) : StyleKeyword.Null;
             _memoryTitleKey = titleKey;
             _memoryHeading.text = UiText.Get("ui.hud.memory.heading");
             _memoryTitle.text = UiText.Get(titleKey);

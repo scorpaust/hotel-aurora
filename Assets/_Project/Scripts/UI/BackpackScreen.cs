@@ -46,11 +46,15 @@ namespace Aurora.UI
         private int _selected;
         private int _openedFrame;
 
+        /// <summary>The one backpack, so the guest book can turn back to it.</summary>
+        public static BackpackScreen? Current { get; private set; }
+
         public int SelectedIndex => _selected;
         public ItemDefinition? SelectedItem => _selected >= 0 && _selected < _cellItems.Count ? _cellItems[_selected] : null;
 
         private void OnEnable()
         {
+            Current = this;
             var root = GetComponent<UIDocument>().rootVisualElement;
             root.pickingMode = PickingMode.Ignore;
             root.style.flexGrow = 1;
@@ -73,6 +77,8 @@ namespace Aurora.UI
             if (_inventory != null)
                 _inventory.ToolEquipped -= OnToolEquipped;
             Hide();
+            if (Current == this)
+                Current = null;
         }
 
         private void Update()
@@ -96,6 +102,14 @@ namespace Aurora.UI
                 input.Gameplay.Backpack.WasPressedThisFrame())
             {
                 Hide();
+                return;
+            }
+
+            // F2-03: the guest book follows the backpack, so a gamepad needs no button of its own for it.
+            if (input.UI.TabRight.WasPressedThisFrame() && GuestBookScreen.Current is { } book)
+            {
+                Hide();
+                book.Show();
                 return;
             }
 

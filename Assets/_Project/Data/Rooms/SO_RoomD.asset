@@ -16,3 +16,11 @@ MonoBehaviour:
   _displayName: Annex Room D
   _hasPastLayer: 0
   _flow: {fileID: 0}
+  _nameKey: sala.teste.d
+  _floor: 1
+  _planRect:
+    serializedVersion: 2
+    x: 0.3
+    y: 0.4
+    width: 0.4
+    height: 0.22

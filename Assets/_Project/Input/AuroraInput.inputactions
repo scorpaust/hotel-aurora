@@ -137,6 +137,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "GuestBook",
+                    "type": "Button",
+                    "id": "c924591c-6fd2-4051-bd9b-005b2927494a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "DebugMenu",
                     "type": "Button",
                     "id": "69826f79-1986-45a8-9e5b-7212efe2949f",
@@ -631,6 +641,17 @@
                     "action": "DebugMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "59370ab8-313b-4b6c-8f0d-79ab60a44a6d",
+                    "path": "<Keyboard>/j",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "GuestBook",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -1098,6 +1119,28 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "DebugMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "373c20e5-5f02-4c10-a37c-2f0433f657a5",
+                    "path": "<Keyboard>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "TabLeft",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9530f2ef-747f-4a1b-8882-1b5b5c508b92",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "TabRight",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

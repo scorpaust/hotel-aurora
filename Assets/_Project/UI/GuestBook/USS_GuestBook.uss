@@ -1,0 +1,193 @@
+/* The guest book (F2-03, uispec.md §3.6): the hotel's own book, open over the dimmed game.
+   Colours only via Aurora.tss variables. */
+.book {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--aurora-scrim);
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.book--hidden {
+    opacity: 0;
+}
+
+.book__cover {
+    width: 1320px;
+    height: 902px;
+    margin-top: 30px;
+    background-image: url("Art/SPR_GuestBook.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.book__tabs {
+    position: absolute;
+    left: 90px;
+    right: 90px;
+    top: -42px;
+    height: 46px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.book__tab {
+    font-size: 26px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    color: var(--aurora-ink);
+    background-color: var(--aurora-brass-dim);
+    padding: 4px 28px;
+    margin: 8px 4px 0 4px;
+    -unity-text-align: middle-center;
+    transition-property: margin, background-color;
+    transition-duration: 0.12s, 0.12s;
+}
+
+.book__tab--selected {
+    background-color: var(--aurora-paper);
+    margin-top: 0;
+}
+
+.book__page {
+    position: absolute;
+    top: 64px;
+    bottom: 60px;
+    width: 490px;
+}
+
+.book__page--left {
+    left: 112px;
+}
+
+.book__page--right {
+    right: 108px;
+}
+
+.book__heading,
+.book__title {
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    color: var(--aurora-brass-dim);
+    margin: 0 0 16px 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.book__heading {
+    font-size: 40px;
+}
+
+.book__empty,
+.book__text {
+    font-size: 28px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    color: var(--aurora-ink);
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.book__empty {
+    -unity-font-style: italic;
+}
+
+.book__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+/* A photograph stuck to the page, or the empty corner where one should be. */
+.book__thumb {
+    width: 142px;
+    height: 142px;
+    margin: 0 12px 14px 0;
+    padding: 8px;
+    border-width: 3px;
+    border-color: transparent;
+}
+
+.book__thumb--selected {
+    border-color: var(--aurora-brass);
+}
+
+.book__thumb-photo {
+    flex-grow: 1;
+    border-width: 5px;
+    border-color: var(--aurora-paper);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.book__thumb-photo--blank {
+    border-width: 2px;
+    border-color: var(--aurora-brass-dim);
+    opacity: 0.4;
+}
+
+.book__row {
+    width: 100%;
+    font-size: 30px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    color: var(--aurora-ink);
+    padding: 8px 12px;
+    margin: 0 0 6px 0;
+    border-left-width: 4px;
+    border-left-color: transparent;
+    white-space: normal;
+}
+
+.book__row--selected {
+    border-left-color: var(--aurora-brass);
+    color: var(--aurora-brass-dim);
+}
+
+.book__photo {
+    width: 400px;
+    height: 400px;
+    margin: 0 0 22px 36px;
+    border-width: 12px;
+    border-bottom-width: 34px;
+    border-color: var(--aurora-paper);
+    -unity-background-scale-mode: scale-and-crop;
+    rotate: -1.5deg;
+}
+
+.book__title {
+    font-size: 34px;
+}
+
+.book__plan {
+    width: 490px;
+    height: 490px;
+    margin-top: 110px;
+    background-image: url("Art/TEX_HotelPlanPaper.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.book__room {
+    position: absolute;
+    font-size: 24px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    color: var(--aurora-ink);
+    border-width: 3px;
+    border-color: var(--aurora-ink);
+    margin: 0;
+    padding: 2px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+/* "You are here". */
+.book__room--here {
+    border-color: var(--aurora-blood);
+    color: var(--aurora-blood);
+}
+
+.book__footer {
+    font-size: 24px;
+    color: var(--aurora-paper);
+    margin-top: 10px;
+}

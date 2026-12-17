@@ -7,7 +7,7 @@
         <!-- Memory: a polaroid that develops, title written on its bottom border. -->
         <ui:VisualElement name="memory" class="hud__memory" picking-mode="Ignore">
             <ui:VisualElement class="hud__memory-frame" picking-mode="Ignore" />
-            <ui:VisualElement class="hud__memory-photo" picking-mode="Ignore">
+            <ui:VisualElement name="memory-photo" class="hud__memory-photo" picking-mode="Ignore">
                 <ui:VisualElement name="memory-fog" class="hud__memory-fog" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud__memory-text" picking-mode="Ignore">

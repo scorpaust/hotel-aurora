@@ -33,3 +33,9 @@ MonoBehaviour:
     Description: The lantern's focus showed Beatriz as she was, for the first time.
   - Key: sandbox.f2_02.passagem
     Description: Sandbox / test flag.
+  - Key: beatriz.nome.lido
+    Description: Her name can be read in the guest book (F6-06); blank until then.
+  - Key: sandbox.f2_03.hospede
+    Description: Sandbox / test flag.
+  - Key: sandbox.f2_03.nota
+    Description: Sandbox / test flag.

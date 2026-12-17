@@ -225,6 +225,16 @@ namespace Aurora.Input
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""GuestBook"",
+                    ""type"": ""Button"",
+                    ""id"": ""c924591c-6fd2-4051-bd9b-005b2927494a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""DebugMenu"",
                     ""type"": ""Button"",
                     ""id"": ""69826f79-1986-45a8-9e5b-7212efe2949f"",
@@ -719,6 +729,17 @@ namespace Aurora.Input
                     ""action"": ""DebugMenu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""59370ab8-313b-4b6c-8f0d-79ab60a44a6d"",
+                    ""path"": ""<Keyboard>/j"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""GuestBook"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -1186,6 +1207,28 @@ namespace Aurora.Input
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""DebugMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""373c20e5-5f02-4c10-a37c-2f0433f657a5"",
+                    ""path"": ""<Keyboard>/z"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""TabLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9530f2ef-747f-4a1b-8882-1b5b5c508b92"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""TabRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1715,6 +1758,7 @@ namespace Aurora.Input
             m_Gameplay_CallBeatriz = m_Gameplay.FindAction("CallBeatriz", throwIfNotFound: true);
             m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
             m_Gameplay_Backpack = m_Gameplay.FindAction("Backpack", throwIfNotFound: true);
+            m_Gameplay_GuestBook = m_Gameplay.FindAction("GuestBook", throwIfNotFound: true);
             m_Gameplay_DebugMenu = m_Gameplay.FindAction("DebugMenu", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
@@ -1841,6 +1885,7 @@ namespace Aurora.Input
         private readonly InputAction m_Gameplay_CallBeatriz;
         private readonly InputAction m_Gameplay_Pause;
         private readonly InputAction m_Gameplay_Backpack;
+        private readonly InputAction m_Gameplay_GuestBook;
         private readonly InputAction m_Gameplay_DebugMenu;
         /// <summary>
         /// Provides access to input actions defined in input action map "Gameplay".
@@ -1905,6 +1950,10 @@ namespace Aurora.Input
             /// Provides access to the underlying input action "Gameplay/Backpack".
             /// </summary>
             public InputAction @Backpack => m_Wrapper.m_Gameplay_Backpack;
+            /// <summary>
+            /// Provides access to the underlying input action "Gameplay/GuestBook".
+            /// </summary>
+            public InputAction @GuestBook => m_Wrapper.m_Gameplay_GuestBook;
             /// <summary>
             /// Provides access to the underlying input action "Gameplay/DebugMenu".
             /// </summary>
@@ -1974,6 +2023,9 @@ namespace Aurora.Input
                 @Backpack.started += instance.OnBackpack;
                 @Backpack.performed += instance.OnBackpack;
                 @Backpack.canceled += instance.OnBackpack;
+                @GuestBook.started += instance.OnGuestBook;
+                @GuestBook.performed += instance.OnGuestBook;
+                @GuestBook.canceled += instance.OnGuestBook;
                 @DebugMenu.started += instance.OnDebugMenu;
                 @DebugMenu.performed += instance.OnDebugMenu;
                 @DebugMenu.canceled += instance.OnDebugMenu;
@@ -2027,6 +2079,9 @@ namespace Aurora.Input
                 @Backpack.started -= instance.OnBackpack;
                 @Backpack.performed -= instance.OnBackpack;
                 @Backpack.canceled -= instance.OnBackpack;
+                @GuestBook.started -= instance.OnGuestBook;
+                @GuestBook.performed -= instance.OnGuestBook;
+                @GuestBook.canceled -= instance.OnGuestBook;
                 @DebugMenu.started -= instance.OnDebugMenu;
                 @DebugMenu.performed -= instance.OnDebugMenu;
                 @DebugMenu.canceled -= instance.OnDebugMenu;
@@ -2747,6 +2802,13 @@ namespace Aurora.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnBackpack(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "GuestBook" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnGuestBook(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "DebugMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

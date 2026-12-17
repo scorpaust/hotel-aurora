@@ -66,6 +66,13 @@ namespace Aurora.Gameplay
             TickCurrentTarget();
         }
 
+        /// <summary>Switched off (a memory scene): forget the target, or its prompt would stay up.</summary>
+        private void OnDisable()
+        {
+            CurrentTarget = null;
+            HoldProgress01 = 0f;
+        }
+
         private Vector2 ProbeOrigin()
         {
             var offset = _player.FacingRight ? _forwardOffset : new Vector2(-_forwardOffset.x, _forwardOffset.y);

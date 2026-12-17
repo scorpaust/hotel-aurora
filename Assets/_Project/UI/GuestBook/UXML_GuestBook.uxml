@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_GuestBook.uss" />
+    <ui:VisualElement name="book" class="book book--hidden" picking-mode="Ignore">
+        <ui:VisualElement class="book__cover">
+            <ui:VisualElement class="book__tabs">
+                <ui:Label name="tab-0" class="book__tab" />
+                <ui:Label name="tab-1" class="book__tab" />
+                <ui:Label name="tab-2" class="book__tab" />
+                <ui:Label name="tab-3" class="book__tab" />
+            </ui:VisualElement>
+            <ui:VisualElement class="book__page book__page--left">
+                <ui:Label name="heading" class="book__heading" />
+                <ui:Label name="empty" class="book__empty" />
+                <ui:VisualElement name="list" class="book__list" />
+            </ui:VisualElement>
+            <ui:VisualElement class="book__page book__page--right">
+                <ui:VisualElement name="detail" class="book__detail">
+                    <ui:VisualElement name="photo" class="book__photo" />
+                    <ui:Label name="title" class="book__title" />
+                    <ui:Label name="text" class="book__text" />
+                </ui:VisualElement>
+                <ui:VisualElement name="plan" class="book__plan" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="footer" class="book__footer" />
+    </ui:VisualElement>
+</ui:UXML>

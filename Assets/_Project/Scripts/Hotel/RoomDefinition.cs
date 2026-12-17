@@ -6,12 +6,11 @@ using UnityEngine;
 namespace Aurora.Hotel
 {
     /// <summary>
-    /// Minimal placeholder until F1-02 (salas, câmara e transições) develops room
-    /// connections/spawn points for real. For now it only carries what F1-10 needs:
-    /// whether the room has a lantern past-layer and which LevelFlowDefinition it uses.
+    /// Shareable facts about a room: name, past layer, level flow (F1-10) and its place on the
+    /// hotel plan (F2-03). Connections and spawn points live on the Room in the scene (F1-02).
     /// </summary>
     [CreateAssetMenu(menuName = "Aurora/Content/Room Definition", fileName = "SO_NewRoom")]
-    public sealed class RoomDefinition : ScriptableObject, IContentDefinition
+    public sealed class RoomDefinition : ScriptableObject, IContentDefinition, IPlanRoom
     {
         [SerializeField] private string _id = string.Empty;
         [SerializeField] private string _displayName = string.Empty;
@@ -21,16 +20,33 @@ namespace Aurora.Hotel
 
         [SerializeField] private LevelFlowDefinition? _flow;
 
+        [Header("Hotel plan (guest book)")]
+        [SerializeField] private string _nameKey = string.Empty;
+        [SerializeField] private int _floor;
+        [Tooltip("0..1 on the sheet, origin top left. Zero size = not on the plan.")]
+        [SerializeField] private Rect _planRect;
+
         public string Id => _id;
         public string DisplayName => _displayName;
         public bool HasPastLayer => _hasPastLayer;
         public LevelFlowDefinition? Flow => _flow;
+        public string NameKey => _nameKey;
+        public int Floor => _floor;
+        public Rect PlanRect => _planRect;
 
         /// <summary>Editor-authoring helper — lets tooling set these private fields without SerializedObject.</summary>
         public void Configure(string id, string displayName)
         {
             _id = id;
             _displayName = displayName;
+        }
+
+        /// <summary>Editor tooling and tests only.</summary>
+        public void ConfigurePlan(string nameKey, int floor, Rect planRect)
+        {
+            _nameKey = nameKey;
+            _floor = floor;
+            _planRect = planRect;
         }
     }
 }

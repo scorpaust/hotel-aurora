@@ -131,7 +131,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `IPlatformServices` | Achievements, cloud, presence. Implementações: `NullPlatform`, `WebPlatform`, `SteamPlatform`. |
 | `IWorldFlagsService` | Flags do mundo (§5.5). `WorldFlagsService` guarda-as em memória; o `SaveService` exporta-as/repõe-nas (`Snapshot`/`ReplaceAll`). |
 | `IRoomTransitionService` | Orquestra uma transição entre salas/alas (§5.7). Implementado por `RoomTransitionController` (Hotel). |
-| `DialogueRunner` / `AmbientLineQueue` | Conversa em curso e fila de balões (§5.13). Classes de `Aurora.Narrative`, registadas pelo `NarrativeBootstrap`. |
+| `DialogueRunner` / `AmbientLineQueue` / `MemoryJournal` | Conversa em curso, fila de balões (§5.13) e memórias recuperadas (§5.15). Classes de `Aurora.Narrative`, registadas pelo `NarrativeBootstrap`. |
 | `IRoomLocator` | Diz em que sala está um ponto, para o `Gameplay` não referenciar o `Hotel`. Implementado por `RoomLocator` (Hotel), registado pelo `RoomTransitionController`. |
 | `IInventoryService` | Ferramentas (máx. 6) + objetos-chave e a ferramenta ativa (§5.10). Implementado por `Inventory` (Core, lógica pura), registado no `GameBootstrap`. |
 
@@ -144,12 +144,13 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | SO | Conteúdo |
 |---|---|
 | `ItemDefinition` | Ferramentas e objetos-chave (id, chaves de nome/descrição, ícone, se é ferramenta, chave do comentário do Tomás quando falta). Vive em `Core` (F1-05). |
-| `MemoryDefinition` | Memória recuperável (id, ala, fragmentos, cutscene associada, efeito na história). |
+| `MemoryDefinition` | Memória recuperável: id, ala, tipo, título, 1–5 fragmentos (título, texto, fotografia) e flags ao completar (§5.15). |
 | `DialogueGraph` | Conversa: nós com fala, escolhas, condições e efeitos (§5.13). Vive em `Narrative`. |
 | `SpeakerDefinition` / `SpeakerCatalog` | Quem fala: id, chave do nome, retratos por expressão (§5.13). |
 | `HotelEventDefinition` | Evento do hotel vivo *ambiente* (tipo, gatilho, intensidade, cooldown) — não confundir com `TrapDefinition` abaixo, que é um obstáculo colocado numa sala. |
 | `RoomDefinition` | Sala: id, nome, se tem camada do passado, `LevelFlowDefinition` associado (§5.6). Ligações e spawn points **não** vivem aqui — são do componente `Room`/`RoomConnection` em cena (§5.7); este SO é só metadata partilhável. |
-| `GuestBookEntry` | Entradas do livro de hóspedes (desbloqueáveis, colecionáveis). |
+| `GuestBookEntry` | Página do livro: hóspede ou nota do pai, desbloqueada por uma flag (§5.15). |
+| `GuestBookCatalog` | Tudo o que o livro pode mostrar, por ordem. |
 | `EnemyDefinition` | Inimigo genérico: id, nome, sprites/Animator Controller, nível de dificuldade, objeto de identidade (prop visual ligado à revelação da lanterna — nunca uma arma de combate), parâmetros base de comportamento (velocidade, deteção — hooks para a IA da Fase 3, ainda sem lógica). |
 | `BossDefinition` | Estende `EnemyDefinition`: número de fases, dados por fase (comportamento, puzzle da lanterna, condição de transição de fase), `MemoryDefinition` recuperada ao resolver, `GuestBookEntry` associado. |
 | `TrapDefinition` | Obstáculo/armadilha colocável numa sala: tipo, gatilho, intensidade (narrativa — sugestão de perigo, nunca dano real), referências VFX/SFX, cooldown. |
@@ -239,7 +240,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
   - **Ferramenta na mão** — `IInventoryService.ToolEquipped`, 2 s: etiqueta de bagagem (`SPR_HudLuggageTag`) que entra a balançar a partir do ilhó, com o ícone do item (`ItemDefinition.Icon`, desenhos a tinta `SPR_Item*`) e "Na mão: …" no campo em branco.
   - **Lanterna a sobreaquecer** — lanterna de vidro rachado (`SPR_HudLanternCracked`) entre `SO_LanternOverheatStarted` e `SO_LanternOverheatEnded`, levantados pelo `LanternController`; esbate e recupera a 1,25 Hz. O feixe em jogo tremeluz a ≤3 Hz (`_overheatFlickerHz`).
   - **Vinheta de perigo** — enquanto o `IGameStateService` está em `Chase` (o estado é a única fonte de verdade): bolor e veias (`TEX_HudDangerVignette`) que extravasam o ecrã (só a orla se vê), a "respirar" a ~1 Hz.
-  - **Memória recuperada** — `SO_MemoryRecovered` (`GameEventString` com a chave do título): polaroide que desliza da direita; a foto (`SPR_HudMemoryPhoto`, provisória até às fotos reais da F2-03) revela-se de uma névoa cor de papel em ~1,5 s, com o título escrito na margem de baixo; fica 4,5 s.
+  - **Memória recuperada** — `SO_MemoryRecovered` (`GameEventString` com a chave do título): polaroide que desliza da direita; a foto do fragmento (desde a F2-03, pelo `MemoryJournal`; `SPR_HudMemoryPhoto` só no menu de debug) revela-se de uma névoa cor de papel em ~1,5 s, com o título escrito na margem de baixo; fica 4,5 s.
   - **Checkpoint** — `SO_CheckpointSaved`: sino de latão (`SPR_HudBell`) + "Progresso guardado" que assenta como tinta (espaçamento a fechar), 1,5 s.
   - **Item apanhado** — `ItemAdded`, 2 s, a lápis num papel rasgado (`SPR_HudTornPaper`). Os comentários do Tomás (`SO_TomasThought`) passaram para o balão sobre a cabeça dele na F2-01 (§5.13).
 - O prompt de interação (F1-03) continua a ser um `UIDocument` próprio, mas no mesmo `SO_HUDPanelSettings` — ou seja, no mesmo painel/camada HUD; segue uma posição no mundo a cada frame, os elementos acima não.
@@ -271,14 +272,24 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **Arte:** `SPR_Beatriz_Float/Point/Human` (Unity AI, reduzidos a 48×48 com a paleta de 4 tons do Tomás e contorno de 1 px). As ilustrações ficam só nos diálogos.
 - **Aurora/Setup/F2-02 Beatriz** (idempotente) cria o prefab e a sub-árvore `BeatrizPlayground` da sandbox (pistas e passagem fantasma, tudo na RoomA).
 
+### 5.15 Memórias e livro de hóspedes (F2-03)
+
+- **Estado só em flags:** `memoria.<id>.fragmento<n>` (n a partir de 1), `.recuperada` (completa; é o que `HasMemory` lê), `.vista` (cena já passada) e `sala.<id>.visitada` (gravada pelo `Room` enquanto o Tomás lá está). Depois de publicado, nunca reordenar fragmentos.
+- `MemoryJournal` (`Narrative`) grava fragmentos e avisa o HUD; `GuestBook` (`Core`, puro) decide, só a partir das flags, o que o livro mostra.
+- **No mundo (`Gameplay`):** `MemoryFragmentPickUp` e `GuestBookPickUp` (nota ou página; abre o livro nela por `SO_GuestBookOpenRequested`), ambos `FlagCollectible`.
+- **`MemoryScene`:** quando a memória está completa e por ver, em `Playing`, espera 3 s, faz o fade de mudança de sala e mostra a raiz `Past` **por cima** da sala atual. A Beatriz e o `PlayerInteractor` ficam desligados. Acaba ao tocar na saída e devolve o Tomás ao sítio onde estava. Sair do jogo a meio repete a cena; um load a meio repõe logo o presente. Não usa Timeline (F4-04).
+- **`GuestBookScreen`** (Boot, `SO_OverlayPanelSettings`, pausa): Memórias, Hóspedes, Notas do pai, Planta. Uma fotografia em falta diz que falta; a página da Beatriz (`BlankUntilUnlocked`, flag `beatriz.nome.lido`) não diz nada. A planta desenha as `RoomDefinition` (`IPlanRoom`: piso e retângulo 0..1) já visitadas e marca a sala atual.
+- **Cor:** o jogo é em cinzentos; as fotografias e o passado são em **sépia**.
+- **Aurora/Setup/F2-03 Guest Book** (idempotente) cria os dados, o livro no Boot e a sub-árvore `MemoryPlayground` (RoomA).
+
 ## 6. Input (Input System — moderno)
 
 - Um único asset `AuroraInput.inputactions` atribuído como **Project-wide Actions**.
 - Geração de classe C# **ativa** (`AuroraInputActions`) para acesso tipado; nunca `FindAction("string")` fora do `InputService`.
 - **Action Maps:**
-  - `Gameplay`: Move (Vector2), Run (Button/Hold), Crouch, Interact, **InteractHold** (mesmos bindings do Interact, sem interação do Input System anexada — F1-03; `PlayerInteractor` mede o tempo premido à mão contra `IInteractable.HoldDuration` por alvo. A API documentada para isto seria a interação *Hold* nativa com `ApplyParameterOverride("hold:duration", ...)`, mas confirmou-se ao vivo, nesta versão do Input System, que o override fica registado mas não altera o tempo real de disparo — daí a medição manual. Mantém-se uma ação separada do `Interact` partilhado com `Pushable`/`RoomConnection`, só para isolamento de responsabilidade, não por causa da interação), Lantern (toggle), LanternFocus (hold), **LanternAim** (Vector2 — F1-04; `<Mouse>/delta` no grupo `KeyboardMouse`, `<Gamepad>/rightStick` no grupo `Gamepad` — deslocamento relativo do rato ou direção absoluta do stick, interpretado de forma diferente conforme `IInputService.CurrentDevice`, nunca os dois ao mesmo tempo; ver §5.9 para o porquê de ser delta e não posição), UseTool, CycleTool (axis — scroll do rato, **Z/X** (F1-05) e `<Gamepad>/dpad/x`), CallBeatriz, Pause, **Backpack** (F1-05; `I` / `<Gamepad>/select`), **DebugMenu** (F1-06, só tem efeito com `AURORA_DEV`; `F9` / `<Gamepad>/rightStickPress`). O `Move` deixou de ter `<Gamepad>/dpad` na F1-05 (fica só o stick esquerdo): o d-pad horizontal é do `CycleTool` e mover o Tomás ao trocar de ferramenta era um conflito.
+  - `Gameplay`: Move (Vector2), Run (Button/Hold), Crouch, Interact, **InteractHold** (mesmos bindings do Interact, sem interação do Input System anexada — F1-03; `PlayerInteractor` mede o tempo premido à mão contra `IInteractable.HoldDuration` por alvo. A API documentada para isto seria a interação *Hold* nativa com `ApplyParameterOverride("hold:duration", ...)`, mas confirmou-se ao vivo, nesta versão do Input System, que o override fica registado mas não altera o tempo real de disparo — daí a medição manual. Mantém-se uma ação separada do `Interact` partilhado com `Pushable`/`RoomConnection`, só para isolamento de responsabilidade, não por causa da interação), Lantern (toggle), LanternFocus (hold), **LanternAim** (Vector2 — F1-04; `<Mouse>/delta` no grupo `KeyboardMouse`, `<Gamepad>/rightStick` no grupo `Gamepad` — deslocamento relativo do rato ou direção absoluta do stick, interpretado de forma diferente conforme `IInputService.CurrentDevice`, nunca os dois ao mesmo tempo; ver §5.9 para o porquê de ser delta e não posição), UseTool, CycleTool (axis — scroll do rato, **Z/X** (F1-05) e `<Gamepad>/dpad/x`), CallBeatriz, Pause, **Backpack** (F1-05; `I` / `<Gamepad>/select`), **GuestBook** (F2-03; só teclado, `J` — no comando o livro abre-se a partir da mochila com `TabRight`), **DebugMenu** (F1-06, só tem efeito com `AURORA_DEV`; `F9` / `<Gamepad>/rightStickPress`). O `Move` deixou de ter `<Gamepad>/dpad` na F1-05 (fica só o stick esquerdo): o d-pad horizontal é do `CycleTool` e mover o Tomás ao trocar de ferramenta era um conflito.
   - `Mechanism` (F1-05): Direction (Vector2: WASD/setas, stick esquerdo, d-pad), Confirm (`E`/`Espaço`/`buttonSouth`), Cancel (`Esc`/`Backspace`/`buttonEast`). Ativo só no `InputContext.Mechanism`, enquanto o Tomás desmonta algo.
-  - `UI`: mantém os nomes e tipos do mapa predefinido (exigido pelo UI Toolkit). Acrescentar só `Back` alternativo e `TabLeft/TabRight` — e, como exceção de desenvolvimento, `DebugMenu` (F1-06), para o menu de save abrir também a partir do menu principal. `Submit` tem também `E`/`Espaço` no teclado (F1-05).
+  - `UI`: mantém os nomes e tipos do mapa predefinido (exigido pelo UI Toolkit). Acrescentar só `Back` alternativo e `TabLeft/TabRight` (`[`/`]`, `Z`/`X` desde a F2-03 e LB/RB) — e, como exceção de desenvolvimento, `DebugMenu` (F1-06), para o menu de save abrir também a partir do menu principal. `Submit` tem também `E`/`Espaço` no teclado (F1-05).
   - `Dialogue`: Advance, Skip, ChooseUp/Down.
   - `Cutscene`: Skip (hold).
 - **Control Schemes:** `KeyboardMouse`, `Gamepad`. Steam Deck/Steam Input entram como Gamepad.
@@ -293,7 +304,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 ## 7. Persistência
 
 - Formato: JSON (Newtonsoft) com `saveVersion` e migrações.
-- Conteúdo: slot, timestamp, ala/sala atual, ponto de checkpoint, inventário (ids), memórias (ids), `WorldFlags`, estado de Beatriz, tempo jogado.
+- Conteúdo: slot, timestamp, ala/sala atual, ponto de checkpoint, inventário (ids), `WorldFlags` (inclui memórias, páginas do livro e salas visitadas; a lista `Memories` do `SaveData` fica por usar), estado de Beatriz, tempo jogado.
 - **Checkpoints automáticos** ao entrar em salas marcadas e após cada confronto. Sem save manual em qualquer sítio (mantém tensão); 3 slots.
 - PC: `Application.persistentDataPath`. Steam: mesmo ficheiro + Steam Auto-Cloud.
 - Web: `persistentDataPath` (IndexedDB via IDBFS) + `FS.syncfs` depois de cada escrita (§5.11). Confirmar que o ficheiro persiste após recarregar a página (teste manual obrigatório na feature de save).

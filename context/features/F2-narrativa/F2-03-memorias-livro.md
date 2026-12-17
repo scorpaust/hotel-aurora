@@ -1,5 +1,5 @@
 # F2-03 — Memórias e livro de hóspedes
-**Estado:** TODO · **Depende de:** F2-01 · **Assemblies:** Aurora.Narrative, Aurora.UI
+**Estado:** REVIEW · **Depende de:** F2-01 · **Assemblies:** Aurora.Narrative, Aurora.UI
 
 ## Objetivo
 As memórias são a moeda da história. Recuperá-las desbloqueia cenas, verdade sobre os monstros e progressão. O livro de hóspedes reúne tudo.
@@ -12,7 +12,7 @@ O hotel rouba memórias "uma noite de cada vez". Cada confronto devolve uma. Tom
 **Não inclui:** conteúdo final de cada memória (F5/F6 preenchem).
 
 ## Especificação
-1. `MemoryDefinition`: id, ala, título/descrição localizados, fragmentos necessários (0–3), `Timeline` ou cena de memória, flags resultantes, fotografia (sprite).
+1. `MemoryDefinition`: id, ala, título/descrição localizados, fragmentos necessários (1–5; a memória do Tomás tem 5), `Timeline` ou cena de memória, flags resultantes, fotografia (sprite).
 2. Tipos: **Memória de hóspede** (de um boss — revela quem foi), **Memória do Tomás** (a noite esquecida, 5 partes ao longo do jogo), **Memória do fundador** (final).
 3. Recuperar → notificação (fotografia a revelar) → se completa, toca cena; regista em `WorldFlags`.
 4. **Cena de memória:** a sala muda para a versão do passado (paleta quente, sem ameaça); o jogador anda livremente 30–90 s; termina por gatilho.
@@ -20,15 +20,17 @@ O hotel rouba memórias "uma noite de cada vez". Cada confronto devolve uma. Tom
 6. Planta: salas visitadas por andar, gerada a partir de `RoomDefinition` + flags de visita.
 
 ## Critérios de aceitação
-- [ ] Recolher 3 fragmentos de teste completa uma memória e toca a cena.
-- [ ] Livro mostra entradas certas conforme flags, navegável só com gamepad.
-- [ ] Planta atualiza ao visitar uma sala nova.
-- [ ] Tudo persiste no save.
+- [x] Recolher 3 fragmentos de teste completa uma memória e toca a cena.
+- [x] Livro mostra entradas certas conforme flags, navegável só com gamepad.
+- [x] Planta atualiza ao visitar uma sala nova.
+- [x] Tudo persiste no save.
 
 ## Testes
 - EditMode: desbloqueio de entradas por flags; progresso de fragmentos.
 - PlayMode: cena de memória entra e sai sem perder estado.
 
 ## Registo
+- 2026-12-17 — Implementada (`codespec.md` §5.15). 9 imagens no Unity AI (81 pontos): as 5 fotografias da memória do Tomás, conforme os momentos das F5/F6, o livro, o papel da planta, o fragmento e a Receção do passado. Decisões do utilizador: passado em sépia. Textos provisórios. A cena do passado é jogável e não usa Timeline.
+- 2026-12-17 — Testes: EditMode 167/167, PlayMode 53/53 (`GuestBookTests`, `GuestBookPlayModeTests`). Confirmado em jogo (`Logs/f203_sheet.png`, `Logs/f203b_sheet.png`). *Save During Play* do Cinemachine desligado no Editor, a pedido do utilizador: sujava a cena com a posição da câmara. Falta o teste à mão do utilizador.
 
 ## Ideias

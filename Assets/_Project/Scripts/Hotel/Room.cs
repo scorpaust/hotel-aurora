@@ -1,6 +1,8 @@
 #nullable enable
 
 using System.Collections.Generic;
+using Aurora.Core;
+using Aurora.Gameplay;
 using UnityEngine;
 
 namespace Aurora.Hotel
@@ -17,6 +19,8 @@ namespace Aurora.Hotel
 
         [SerializeField] private RoomDefinition? _definition;
         [SerializeField] private Collider2D? _bounds;
+
+        private string? _visitedFlag;
 
         public string Id => _definition != null ? _definition.Id : string.Empty;
         public RoomDefinition? Definition => _definition;
@@ -63,6 +67,19 @@ namespace Aurora.Hotel
         }
 
         private void OnEnable() => Register();
+
+        // Stay, not Enter: the flags service may not exist yet on the first frame, and a loaded
+        // save can replace every flag while he is standing here. Costs one lookup per step.
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            if (string.IsNullOrEmpty(Id) || !Services.TryGet<IWorldFlagsService>(out var flags) ||
+                PlayerController.Current == null || other.gameObject != PlayerController.Current.gameObject)
+                return;
+
+            _visitedFlag ??= RoomFlags.Visited(Id);
+            if (flags.GetFlag(_visitedFlag) == 0)
+                flags.SetFlag(_visitedFlag, 1);
+        }
 
         private void OnDisable() => Unregister();
 

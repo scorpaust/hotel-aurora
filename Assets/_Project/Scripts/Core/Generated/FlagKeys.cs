@@ -26,5 +26,11 @@ namespace Aurora.Core
         public const string BeatrizLanternaPrimeira = "beatriz.lanterna.primeira";
         /// <summary>Sandbox / test flag.</summary>
         public const string SandboxF202Passagem = "sandbox.f2_02.passagem";
+        /// <summary>Her name can be read in the guest book (F6-06); blank until then.</summary>
+        public const string BeatrizNomeLido = "beatriz.nome.lido";
+        /// <summary>Sandbox / test flag.</summary>
+        public const string SandboxF203Hospede = "sandbox.f2_03.hospede";
+        /// <summary>Sandbox / test flag.</summary>
+        public const string SandboxF203Nota = "sandbox.f2_03.nota";
     }
 }

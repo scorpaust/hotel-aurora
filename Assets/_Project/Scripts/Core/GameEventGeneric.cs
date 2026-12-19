@@ -8,24 +8,26 @@ namespace Aurora.Core
 {
     public abstract class GameEvent<T> : ScriptableObject
     {
-        private readonly List<Action<T>> _listeners = new();
+        private List<Action<T>>? _listeners;
+
+        private List<Action<T>> Listeners => _listeners ??= EventChannel<Action<T>>.For(this);
 
         public void Raise(T value)
         {
-            var snapshot = _listeners.ToArray();
+            var snapshot = Listeners.ToArray();
             foreach (var listener in snapshot)
                 listener?.Invoke(value);
         }
 
         public void Register(Action<T> listener)
         {
-            if (!_listeners.Contains(listener))
-                _listeners.Add(listener);
+            if (!Listeners.Contains(listener))
+                Listeners.Add(listener);
         }
 
         public void Unregister(Action<T> listener)
         {
-            _listeners.Remove(listener);
+            Listeners.Remove(listener);
         }
     }
 }

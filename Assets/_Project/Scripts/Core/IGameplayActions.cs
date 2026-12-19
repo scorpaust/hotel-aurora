@@ -19,6 +19,7 @@ namespace Aurora.Core
         InputAction CallBeatriz { get; }
         InputAction Pause { get; }
         InputAction Backpack { get; }
+        InputAction GuestBook { get; }
         InputAction DebugMenu { get; }
     }
 }

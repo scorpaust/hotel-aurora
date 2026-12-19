@@ -202,9 +202,12 @@ namespace Aurora.Tests.PlayMode
             so.ApplyModifiedPropertiesWithoutUndo();
 
             Press(_keyboard.wKey);
-            for (var i = 0; i < 30; i++)
+            // By height, not by a number of frames: in a slow Editor 30 frames took him past the
+            // top while still climbing, which (rightly) lets him off, and the test failed.
+            for (var i = 0; i < 600 && _instance.transform.position.y < startPos.y + 1.7f; i++)
                 yield return null;
             Release(_keyboard.wKey);
+            yield return null;
 
             // Reached the top and let go of Up — without sideways-exit this used to pin the
             // player in stair mode forever, unresponsive to A/D (reported as "fica preso no ar").

@@ -346,6 +346,142 @@ MonoBehaviour:
     m_Localized: "Aquece. J\xE1 nem me lembrava."
     m_Metadata:
       m_Items: []
+  - m_Id: 1580218550542336
+    m_Localized: "Mem\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148672
+    m_Localized: "H\xF3spedes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148673
+    m_Localized: Notas do pai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148674
+    m_Localized: Planta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148675
+    m_Localized: "Ainda n\xE3o recuperei nenhuma fotografia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148676
+    m_Localized: "Ningu\xE9m assinou esta p\xE1gina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148677
+    m_Localized: "Ainda n\xE3o encontrei nada dele."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148678
+    m_Localized: "Ainda n\xE3o conhe\xE7o nenhuma sala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148679
+    m_Localized: Falta esta fotografia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148680
+    m_Localized: "Virar a p\xE1gina: Z / X ou LB / RB   \xB7   Fechar: Esc ou B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148681
+    m_Localized: "R\xE9s do ch\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148682
+    m_Localized: "1.\xBA andar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148683
+    m_Localized: A noite esquecida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148684
+    m_Localized: "De m\xE3o dada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148685
+    m_Localized: "Eu e o pai na rece\xE7\xE3o. N\xE3o me lembro de aqui ter estado. Ele lembrava-se."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148686
+    m_Localized: Uma cama feita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148687
+    m_Localized: "Ele arranjou-me uma cama para eu dormir no hotel. Disse que era s\xF3 por uma noite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148688
+    m_Localized: "Pequeno-almo\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148689
+    m_Localized: "A cozinha cheia de sol. O pai ao fog\xE3o, a rir-se de qualquer coisa que eu disse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148690
+    m_Localized: A entrada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148691
+    m_Localized: "Entr\xE1mos os dois. Eu sa\xED. Porque \xE9 que nunca perguntei por ele aqui?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148692
+    m_Localized: O que ele apagou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148693
+    m_Localized: "N\xE3o me esqueci dele. Foi ele que me fez esquecer, para o hotel n\xE3o me levar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148694
+    m_Localized: Beatriz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148695
+    m_Localized: "J\xE1 n\xE3o tem medo de ler o pr\xF3prio nome."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148696
+    m_Localized: "H\xF3spede de teste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148697
+    m_Localized: "P\xE1gina provis\xF3ria, s\xF3 para a sandbox. As dos h\xF3spedes verdadeiros chegam com cada um deles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148698
+    m_Localized: Nota de teste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148699
+    m_Localized: "\xABSe a luz piscar tr\xEAs vezes, n\xE3o atendas o telefone.\xBB A letra \xE9 a do pai. (Texto provis\xF3rio.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148700
+    m_Localized: Sala A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148701
+    m_Localized: Sala B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148702
+    m_Localized: Sala C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148703
+    m_Localized: Anexo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148704
+    m_Localized: Oficina
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

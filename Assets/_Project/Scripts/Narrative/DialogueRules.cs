@@ -18,9 +18,6 @@ namespace Aurora.Narrative
             _inventory = inventory;
         }
 
-        /// <summary>Set by the memories feature (F2-03) when a memory is recovered.</summary>
-        public static string MemoryFlagKey(string memoryId) => $"memoria.{memoryId}.recuperada";
-
         public bool AllHold(IReadOnlyList<DialogueCondition> conditions)
         {
             for (var i = 0; i < conditions.Count; i++)
@@ -37,7 +34,7 @@ namespace Aurora.Narrative
             DialogueConditionType.FlagEquals => _flags.GetFlag(condition.Key) == condition.Value,
             DialogueConditionType.FlagAtLeast => _flags.GetFlag(condition.Key) >= condition.Value,
             DialogueConditionType.HasItem => _inventory != null && _inventory.Has(condition.Key),
-            DialogueConditionType.HasMemory => _flags.GetFlag(MemoryFlagKey(condition.Key)) > 0,
+            DialogueConditionType.HasMemory => _flags.GetFlag(MemoryDefinition.CompleteFlagOf(condition.Key)) > 0,
             _ => false
         };
 

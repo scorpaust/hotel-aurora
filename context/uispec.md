@@ -63,7 +63,7 @@ Fundo: fachada do Aurora à noite, janelas a acender uma a uma. Opções: **Cont
 Overlay que pausa o jogo. Mochila aberta vista de cima; ferramentas em grelha; objetos-chave numa bolsa à parte. Selecionar = descrição + "Equipar". Navegação em grelha com gamepad.
 
 ### 3.6 Livro de hóspedes (diário / colecionáveis)
-Abas: **Memórias** (fotografias recuperadas), **Hóspedes** (quem eram os monstros, desbloqueado ao descobrir), **Notas do pai** (avisos encontrados), **Planta** (mapa por andar, salas visitadas). Páginas viram com `TabLeft/TabRight`.
+Abas: **Memórias** (fotografias recuperadas), **Hóspedes** (quem eram os monstros, desbloqueado ao descobrir), **Notas do pai** (avisos encontrados), **Planta** (mapa por andar, salas visitadas). Páginas viram com `TabLeft/TabRight`. Abre com `J`, ou a partir da mochila com `TabRight` (também no comando, até haver menu de pausa). Fotografias e cenas do passado em sépia; o resto do jogo em cinzentos.
 
 ### 3.7 Pausa
 Retomar, Livro de hóspedes, Opções, Voltar ao último checkpoint, Menu principal. Sempre legível, sem distorção.

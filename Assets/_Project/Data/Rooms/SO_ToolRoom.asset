@@ -16,3 +16,11 @@ MonoBehaviour:
   _displayName: Tool Room (F1-05)
   _hasPastLayer: 0
   _flow: {fileID: 0}
+  _nameKey: sala.teste.ferramentas
+  _floor: 0
+  _planRect:
+    serializedVersion: 2
+    x: 0.08
+    y: 0.4
+    width: 0.22
+    height: 0.22

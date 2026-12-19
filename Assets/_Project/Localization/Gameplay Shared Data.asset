@@ -343,6 +343,142 @@ MonoBehaviour:
     m_Key: beatriz.luz.3
     m_Metadata:
       m_Items: []
+  - m_Id: 1580218550542336
+    m_Key: ui.book.memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148672
+    m_Key: ui.book.guests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148673
+    m_Key: ui.book.notes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148674
+    m_Key: ui.book.plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148675
+    m_Key: ui.book.memories.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148676
+    m_Key: ui.book.guests.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148677
+    m_Key: ui.book.notes.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148678
+    m_Key: ui.book.plan.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148679
+    m_Key: ui.book.photo_missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148680
+    m_Key: ui.book.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148681
+    m_Key: ui.book.floor.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148682
+    m_Key: ui.book.floor.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148683
+    m_Key: memoria.tomas.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148684
+    m_Key: memoria.tomas.1.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148685
+    m_Key: memoria.tomas.1.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148686
+    m_Key: memoria.tomas.2.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148687
+    m_Key: memoria.tomas.2.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148688
+    m_Key: memoria.tomas.3.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148689
+    m_Key: memoria.tomas.3.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148690
+    m_Key: memoria.tomas.4.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148691
+    m_Key: memoria.tomas.4.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148692
+    m_Key: memoria.tomas.5.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148693
+    m_Key: memoria.tomas.5.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148694
+    m_Key: livro.beatriz.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148695
+    m_Key: livro.beatriz.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148696
+    m_Key: livro.teste_hospede.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148697
+    m_Key: livro.teste_hospede.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148698
+    m_Key: livro.teste_nota.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148699
+    m_Key: livro.teste_nota.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148700
+    m_Key: sala.teste.a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148701
+    m_Key: sala.teste.b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148702
+    m_Key: sala.teste.c
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148703
+    m_Key: sala.teste.d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1580218693148704
+    m_Key: sala.teste.ferramentas
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

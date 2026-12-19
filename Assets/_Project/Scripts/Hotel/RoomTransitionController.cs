@@ -24,6 +24,10 @@ namespace Aurora.Hotel
 
         public bool IsTransitioning { get; private set; }
 
+        private void OnEnable() => PlayerController.Warped += CutCamera;
+
+        private void OnDisable() => PlayerController.Warped -= CutCamera;
+
         private void Start()
         {
             Services.Register<IRoomTransitionService>(this);
@@ -82,6 +86,13 @@ namespace Aurora.Hotel
 
             gameState.SetState(GameState.Playing);
             IsTransitioning = false;
+        }
+
+        /// <summary>Without this the camera's damping pans across everything between the two places.</summary>
+        private void CutCamera()
+        {
+            if (_confiner != null && _confiner.ComponentOwner != null)
+                _confiner.ComponentOwner.PreviousStateIsValid = false;
         }
 
         private async Awaitable UnloadPreviousAlaIfLeftAsync(

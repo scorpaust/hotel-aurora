@@ -1,6 +1,7 @@
 #nullable enable
 
 using Aurora.Core;
+using Aurora.Narrative;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -19,7 +20,8 @@ namespace Aurora.UI
     ///   is the single source of truth), pulsing at ~1 Hz (uispec: nothing above 3 Hz)
     /// - memory recovered: card slides in, stays, slides out (event carries the title key)
     /// - checkpoint: "Progresso guardado", 1.5 s
-    /// - item picked up: 2 s (Tomás's comments moved to AmbientBubblePanel in F2-01)
+    /// - item picked up: 2 s, unless it went straight into the hand, which the tag already says
+    ///   (Tomás's comments moved to AmbientBubblePanel in F2-01)
     ///
     /// The interaction prompt (F1-03) stays its own UIDocument on the same SO_HUDPanelSettings,
     /// i.e. the same HUD panel; it follows a world position every frame, these do not.
@@ -67,6 +69,7 @@ namespace Aurora.UI
         private Label _toolLabel = null!;
         private VisualElement _lantern = null!;
         private VisualElement _memory = null!;
+        private VisualElement _memoryPhoto = null!;
         private Label _memoryHeading = null!;
         private Label _memoryTitle = null!;
         private VisualElement _checkpoint = null!;
@@ -76,6 +79,7 @@ namespace Aurora.UI
 
         private IInventoryService? _inventory;
         private IGameStateService? _gameState;
+        private MemoryJournal? _journal;
 
         private float _toolRemaining;
         private float _checkpointRemaining;
@@ -117,6 +121,7 @@ namespace Aurora.UI
             _toolLabel = root.Q<Label>("tool-label");
             _lantern = root.Q<VisualElement>("lantern");
             _memory = root.Q<VisualElement>("memory");
+            _memoryPhoto = root.Q<VisualElement>("memory-photo");
             _memoryHeading = root.Q<Label>("memory-heading");
             _memoryTitle = root.Q<Label>("memory-title");
             _checkpoint = root.Q<VisualElement>("checkpoint");
@@ -150,8 +155,12 @@ namespace Aurora.UI
             if (_gameState != null)
                 _gameState.StateChanged -= OnStateChanged;
 
+            if (_journal != null)
+                _journal.FragmentRecovered -= OnFragmentRecovered;
+
             _inventory = null;
             _gameState = null;
+            _journal = null;
         }
 
         private void Update()
@@ -200,6 +209,12 @@ namespace Aurora.UI
                 _gameState.StateChanged += OnStateChanged;
                 SetDanger(gameState.CurrentState == GameState.Chase);
             }
+
+            if (_journal == null && Services.TryGet<MemoryJournal>(out var journal))
+            {
+                _journal = journal;
+                _journal.FragmentRecovered += OnFragmentRecovered;
+            }
         }
 
         private static void Tick(ref float remaining, VisualElement element, float dt)
@@ -230,6 +245,13 @@ namespace Aurora.UI
 
             RedrawTool();
             Show(_tool, ref _toolRemaining, _toolDuration);
+
+            // Picked up straight into the hand (ItemAdded comes first): the tag already says so.
+            if (_thoughtRemaining > 0f && _thoughtKey == tool.NameKey)
+            {
+                _thoughtRemaining = 0f;
+                _thought.RemoveFromClassList(VisibleClass);
+            }
         }
 
         private void OnItemAdded(ItemDefinition item) => ShowThought(item.NameKey);
@@ -250,8 +272,18 @@ namespace Aurora.UI
             Show(_checkpoint, ref _checkpointRemaining, _checkpointDuration);
         }
 
-        private void ShowMemory(string titleKey)
+        private void OnFragmentRecovered(MemoryDefinition memory, int index)
         {
+            var fragment = memory.Fragments[index];
+            ShowMemory(fragment.TitleKey, fragment.Photo);
+        }
+
+        /// <summary>From the event alone (the dev menu): the USS stand-in photograph.</summary>
+        private void ShowMemory(string titleKey) => ShowMemory(titleKey, null);
+
+        private void ShowMemory(string titleKey, Sprite? photo)
+        {
+            _memoryPhoto.style.backgroundImage = photo != null ? new StyleBackground(photo) : StyleKeyword.Null;
             _memoryTitleKey = titleKey;
             _memoryHeading.text = UiText.Get("ui.hud.memory.heading");
             _memoryTitle.text = UiText.Get(titleKey);

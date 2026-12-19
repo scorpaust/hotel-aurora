@@ -34,6 +34,7 @@ namespace Aurora.Editor
         private const string GateFlagKey = "f1_02.test.gate";
         internal const string RootName = "RoomPlayground";
 
+        private const string EndWallsName = "EndWalls";
         internal const float RoomWidth = 24f;
         private const float RoomHeight = 10f;
         private const float RoomSpacing = 30f; // room width + a 6-unit gap
@@ -374,6 +375,54 @@ namespace Aurora.Editor
             spawnGo.transform.localPosition = new Vector3(RoomWidth / 2f, 0.78f, 0f);
             var spawn = spawnGo.AddComponent<RoomSpawnPoint>();
             spawn.SetId(spawnId);
+
+            CreateEndWalls(roomObject.transform);
+        }
+
+        /// <summary>
+        /// Solid walls just outside both ends of a room. Without them Tomás walks past the edge
+        /// while the confined camera stays behind, and he and Beatriz simply vanish.
+        /// </summary>
+        private static void CreateEndWalls(Transform room)
+        {
+            var existing = room.Find(EndWallsName);
+            if (existing != null)
+                Object.DestroyImmediate(existing.gameObject);
+
+            var walls = new GameObject(EndWallsName).transform;
+            walls.SetParent(room, false);
+            var size = new Vector2(1f, RoomHeight);
+            foreach (var x in new[] { -size.x / 2f, RoomWidth + size.x / 2f })
+            {
+                var wall = new GameObject(x < 0f ? "Wall_Left" : "Wall_Right") { layer = LayerMask.NameToLayer("Environment") };
+                wall.transform.SetParent(walls, false);
+                wall.transform.localPosition = new Vector3(x, RoomHeight / 2f, 0f);
+                wall.AddComponent<BoxCollider2D>().size = size;
+                CreateColoredQuad("Visual", wall.transform, Vector2.zero, size, RoomDColor, 1f);
+            }
+        }
+
+        /// <summary>Adds the end walls to the rooms already in the sandbox and the annex, leaving everything else as it is.</summary>
+        [MenuItem("Aurora/Level Generator/Add Room End Walls")]
+        public static void AddEndWallsToExistingRooms()
+        {
+            if (!TryPrepareSandboxScene())
+                return;
+
+            AddEndWalls(EditorSceneManager.GetActiveScene());
+            var annex = EditorSceneManager.OpenScene(AnnexScenePath, OpenSceneMode.Additive);
+            AddEndWalls(annex);
+            EditorSceneManager.CloseScene(annex, removeScene: true);
+        }
+
+        private static void AddEndWalls(UnityEngine.SceneManagement.Scene scene)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            foreach (var room in root.GetComponentsInChildren<Room>(true))
+                CreateEndWalls(room.transform);
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
         }
 
         internal static RoomConnection CreateConnectionZoneAt(Transform roomParent, string name, Vector2 localPosition)

@@ -20,7 +20,8 @@ namespace Aurora.UI
     ///   is the single source of truth), pulsing at ~1 Hz (uispec: nothing above 3 Hz)
     /// - memory recovered: card slides in, stays, slides out (event carries the title key)
     /// - checkpoint: "Progresso guardado", 1.5 s
-    /// - item picked up: 2 s (Tomás's comments moved to AmbientBubblePanel in F2-01)
+    /// - item picked up: 2 s, unless it went straight into the hand, which the tag already says
+    ///   (Tomás's comments moved to AmbientBubblePanel in F2-01)
     ///
     /// The interaction prompt (F1-03) stays its own UIDocument on the same SO_HUDPanelSettings,
     /// i.e. the same HUD panel; it follows a world position every frame, these do not.
@@ -244,6 +245,13 @@ namespace Aurora.UI
 
             RedrawTool();
             Show(_tool, ref _toolRemaining, _toolDuration);
+
+            // Picked up straight into the hand (ItemAdded comes first): the tag already says so.
+            if (_thoughtRemaining > 0f && _thoughtKey == tool.NameKey)
+            {
+                _thoughtRemaining = 0f;
+                _thought.RemoveFromClassList(VisibleClass);
+            }
         }
 
         private void OnItemAdded(ItemDefinition item) => ShowThought(item.NameKey);

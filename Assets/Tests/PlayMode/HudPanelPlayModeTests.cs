@@ -109,6 +109,18 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator PickedUpTool_ShowsOneNotice_NotTwo()
+        {
+            yield return null;
+            _inventory.AddItem(_screwdriver); // the first tool goes straight into the hand
+            Assert.IsTrue(_hud.IsShowing(HudPanel.Element.Tool));
+            Assert.IsFalse(_hud.IsShowing(HudPanel.Element.Thought), "the tag already says it");
+
+            _inventory.AddItem(_pliers); // this one only goes into the backpack
+            Assert.IsTrue(_hud.IsShowing(HudPanel.Element.Thought));
+        }
+
+        [UnityTest]
         public IEnumerator Chase_TurnsTheVignetteOn_AndLeavingTurnsItOff()
         {
             yield return null;

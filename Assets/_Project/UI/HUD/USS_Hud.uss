@@ -189,13 +189,14 @@
 }
 
 /* --- Tomás's comment / item picked up: pencil on torn notepaper (until the F2 balloon) --- */
+/* Low enough to stay under the characters' feet (~230px up): it must never cover them. */
 .hud__thought {
     position: absolute;
-    bottom: 150px;
+    bottom: 16px;
     left: 50%;
-    width: 600px;
-    height: 212px;
-    margin-left: -300px;
+    width: 480px;
+    height: 170px;
+    margin-left: -240px;
     background-image: url("Art/SPR_HudTornPaper.png");
     -unity-background-scale-mode: stretch-to-fill;
     justify-content: center;

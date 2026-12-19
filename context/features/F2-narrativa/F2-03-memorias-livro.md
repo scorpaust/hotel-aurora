@@ -1,5 +1,5 @@
 # F2-03 — Memórias e livro de hóspedes
-**Estado:** REVIEW · **Depende de:** F2-01 · **Assemblies:** Aurora.Narrative, Aurora.UI
+**Estado:** DONE · **Depende de:** F2-01 · **Assemblies:** Aurora.Narrative, Aurora.UI
 
 ## Objetivo
 As memórias são a moeda da história. Recuperá-las desbloqueia cenas, verdade sobre os monstros e progressão. O livro de hóspedes reúne tudo.
@@ -38,5 +38,6 @@ O hotel rouba memórias "uma noite de cada vez". Cada confronto devolve uma. Tom
 - 2026-12-19 — Corrigidos, a pedido do utilizador, os dois defeitos visuais antigos: a câmara corta em vez de deslizar quando o Tomás é teletransportado (`PlayerController.Warped`) e o botão de ecrã inteiro da página passou para o canto superior esquerdo. EditMode 168/168, PlayMode 55/55. Falta confirmar no build Web.
 - 2026-12-19 — Build Web do commit `d028774` confirmado no Edge (`Logs/wn_s1.png` a `wn_s3.png`): a câmara corta ao mudar de sala, "Progresso guardado" inteiro, etiqueta e papel sem tapar as personagens, aviso da lanterna a sobreaquecer. Comando não testado no browser. Falta o teste à mão do utilizador.
 - 2026-12-19 — O utilizador voltou a ver as personagens desaparecer depois de apanhar a chave. Percurso completo repetido no browser: apanhar a chave não as esconde, mas as salas da sandbox não tinham parede nas pontas e, andando para a direita, o Tomás saía da sala e a câmara ficava (desde a F1-02). Paredes acrescentadas às 5 salas (**Aurora/Level Generator/Add Room End Walls**), com teste. EditMode 170/170, PlayMode 55/55 (`HoldingLessThanDuration_ThenReleasing_Cancels` falhou uma vez e passou na seguinte). Por confirmar com o utilizador que era isto, e no build Web.
+- 2026-12-19 — Testada no browser pelo utilizador, que deu o OK para fechar: DONE. Ficam por confirmar no próximo build Web as paredes das salas da sandbox e o comando.
 
 ## Ideias

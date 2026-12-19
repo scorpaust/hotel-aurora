@@ -1,5 +1,6 @@
 #nullable enable
 
+using System;
 using Aurora.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -59,6 +60,9 @@ namespace Aurora.Gameplay
         /// service can warp Tomás without Aurora.Gameplay having to reference Aurora.Hotel.</summary>
         public static PlayerController? Current { get; private set; }
 
+        /// <summary>Raised after a teleport, so the camera can cut to the new place instead of panning there.</summary>
+        public static event Action? Warped;
+
         /// <summary>Used by PlayerInteractor to bias its detection circle in front of Tomás.</summary>
         public bool FacingRight => _motor.FacingRight;
 
@@ -81,11 +85,12 @@ namespace Aurora.Gameplay
                 Current = null;
         }
 
-        /// <summary>Teleports the player, bypassing physics — used by room transitions.</summary>
+        /// <summary>Teleports the player, bypassing physics — used by room transitions and memory scenes.</summary>
         public void WarpTo(Vector2 position)
         {
             _rigidbody.position = position;
             transform.position = position;
+            Warped?.Invoke();
         }
 
         private void Update()

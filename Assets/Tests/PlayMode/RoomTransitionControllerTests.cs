@@ -3,6 +3,7 @@ using Aurora.Core;
 using Aurora.Gameplay;
 using Aurora.Hotel;
 using NUnit.Framework;
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -84,6 +85,28 @@ namespace Aurora.Tests.PlayMode
             Assert.AreEqual(11f, _player.transform.position.x, 0.01f);
 
             Object.Destroy(connectionGo);
+        }
+
+        [UnityTest]
+        public IEnumerator Warp_CutsTheCamera_InsteadOfPanningThere()
+        {
+            var brain = new GameObject("Brain", typeof(Camera), typeof(CinemachineBrain));
+            var cameraGo = new GameObject("Vcam");
+            var vcam = cameraGo.AddComponent<CinemachineCamera>();
+            vcam.Follow = _player.transform;
+            cameraGo.AddComponent<CinemachinePositionComposer>().Damping = new Vector3(5f, 5f, 5f);
+            var confiner = cameraGo.AddComponent<CinemachineConfiner2D>();
+            _controllerGo.GetComponent<RoomTransitionController>().Configure(confiner, null, null, 0.01f);
+            yield return null;
+            yield return null;
+
+            _player.GetComponent<PlayerController>().WarpTo(new Vector2(100f, 0.78f));
+            yield return null;
+            yield return null;
+
+            Assert.AreEqual(100f, vcam.State.GetFinalPosition().x, 0.5f);
+            Object.Destroy(brain);
+            Object.Destroy(cameraGo);
         }
 
         [UnityTest]

@@ -30,10 +30,12 @@
 | **Web** | WebGL2 (predefinido). WebGPU só como opção futura, nunca obrigatório. Build ≤ 60 MB comprimido no carregamento inicial (conteúdo extra via Addressables). Memória ≤ 1 GB. Sem threads. Teclado+rato e gamepad (Gamepad API). |
 | **PC Windows** | Build IL2CPP x64. Teclado+rato, Xbox/PlayStation/Steam Deck. 60 fps em hardware integrado modesto. |
 | **Steam** | Integração por trás de interface (`IPlatformServices`), ativa só com `STEAM_BUILD`. Achievements, Cloud Save, Rich Presence, Steam Input via Input System. |
+| **Android** (decisão de 2026-12-20) | IL2CPP ARM64, Android 8.0 (API 26) ou superior, distribuído no Google Play. **Só em paisagem** (as duas orientações de paisagem, nunca retrato). Toque com o comando no ecrã de §6.1; comandos Bluetooth entram como Gamepad. 30 fps estáveis num telemóvel de gama média; a mesma regra de memória do Web (≤ 1 GB). Pacote inicial pequeno e o resto por Addressables, como no Web. Notch e cantos arredondados respeitados (safe area). Pausa automática quando a app vai para segundo plano. |
 
 Defines de compilação:
 - `UNITY_WEBGL` (automático) — caminhos específicos do browser.
-- `STEAM_BUILD` — ativa Steamworks. Nunca presente em builds Web.
+- `STEAM_BUILD` — ativa Steamworks. Nunca presente em builds Web nem Android.
+- `UNITY_ANDROID` (automático) — só para o que o Android não partilha com as outras plataformas (ciclo de vida da app, safe area); nunca espalhado pelo gameplay.
 - `AURORA_DEV` — cheats, consola de debug, saltar níveis. Nunca em release.
 
 ---
@@ -305,7 +307,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
   - `UI`: mantém os nomes e tipos do mapa predefinido (exigido pelo UI Toolkit). Acrescentar só `Back` alternativo e `TabLeft/TabRight` (`[`/`]`, `Z`/`X` desde a F2-03 e LB/RB) — e, como exceção de desenvolvimento, `DebugMenu` (F1-06), para o menu de save abrir também a partir do menu principal. `Submit` tem também `E`/`Espaço` no teclado (F1-05).
   - `Dialogue`: Advance, Skip, ChooseUp/Down.
   - `Cutscene`: Skip (hold).
-- **Control Schemes:** `KeyboardMouse`, `Gamepad`. Steam Deck/Steam Input entram como Gamepad.
+- **Control Schemes:** `KeyboardMouse`, `Gamepad`. Steam Deck/Steam Input entram como Gamepad. O comando tátil do Android (§6.1) também entra como Gamepad.
 - Interações: usar `Hold`, `Tap`, `MultiTap` do Input System em vez de temporizadores manuais.
 - **Rebinding** em runtime com `PerformInteractiveRebinding`; overrides gravados como JSON (`SaveBindingOverridesAsJson`) nas definições.
 - **Ícones de prompt** dependentes do dispositivo ativo (teclado, Xbox, PlayStation, Deck) via `InputUser`/`onActionChange`.
@@ -313,6 +315,14 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - Web: pedir foco do canvas no primeiro clique; não depender de `Escape` (o browser usa-o para sair do fullscreen) — `Pause` também em `P`/`Tab`.
 
 ---
+
+### 6.1 Comando tátil (Android)
+
+- **O gameplay não sabe que há toque.** O comando no ecrã alimenta um Gamepad virtual do Input System, por isso as ações, os mapas e o código de gameplay ficam iguais. `IInputService.CurrentDevice` ganha o tipo `Touch`, para os prompts e a ajuda mostrarem os símbolos do comando tátil. A API exata (dispositivo virtual com eventos de estado, ou os `OnScreenControl` do Input System) é escolhida e confirmada na F4-07.
+- Desenhado em **UI Toolkit**, como o resto da UI (`uispec.md` §3.11). Só aparece quando o último input foi toque e desaparece ao usar um comando físico.
+- Cada contexto de input mostra só os seus controlos: Gameplay (stick, correr, agachar, interagir, lanterna, foco, ferramenta, Beatriz, mochila, pausa), Mechanism (direções, confirmar, desistir), UI e Dialogue (toque direto nos elementos).
+- Mira da lanterna no toque: arrastar na metade direita do ecrã, com a mesma regra de deslocamento relativo do rato (§5.9).
+- Vibração com `Handheld.Vibrate` ou equivalente, com a mesma opção para desligar do rumble.
 
 ## 7. Persistência
 

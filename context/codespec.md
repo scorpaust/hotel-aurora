@@ -137,6 +137,8 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `DialogueRunner` / `AmbientLineQueue` / `MemoryJournal` | Conversa em curso, fila de balões (§5.13) e memórias recuperadas (§5.15). Classes de `Aurora.Narrative`, registadas pelo `NarrativeBootstrap`. |
 | `IRoomLocator` | Diz em que sala está um ponto, para o `Gameplay` não referenciar o `Hotel`. Implementado por `RoomLocator` (Hotel), registado pelo `RoomTransitionController`. |
 | `IInventoryService` | Ferramentas (máx. 6) + objetos-chave e a ferramenta ativa (§5.10). Implementado por `Inventory` (Core, lógica pura), registado no `GameBootstrap`. |
+| `NoiseSystem` | Leva cada ruído aos inimigos ao alcance (§5.17). Classe pura de `Core`, registada no `GameBootstrap`. |
+| `ICameraDirector` | Enquadramento pedido pelo gameplay (largura por sala, zoom e espreitar do esconderijo, §5.17). Implementado por `CameraDirector` (Hotel), na câmara da sala. |
 
 ### 5.3 Comunicação
 - **Eventos via ScriptableObject** (`GameEvent`, `GameEvent<T>`) para comunicação entre sistemas desacoplados (ex.: `OnMemoryRecovered`, `OnHotelEventTriggered`). **Nos builds, cada asset usado pelo Boot e por uma cena Addressable existe em duplicado** (uma cópia no executável, outra no pacote); no Editor há só uma. Por isso os ouvintes são partilhados pelo nome do asset (`EventChannel`, F2-03) — os nomes dos eventos têm de ser únicos — e qualquer outro SO que atravesse essa fronteira tem de ser comparado por `Id`, nunca por referência.
@@ -296,6 +298,18 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **CSV:** `Aurora/Localization/Export CSV` e `Import CSV`, um ficheiro por tabela em `Localization/` (raiz do projeto), UTF-8 com BOM. Importar acrescenta chaves e tabelas, nunca apaga; textos com `{0}` ficam Smart.
 - **Relatório:** `Aurora/Localization/Report`. Erros: sem tradução, variáveis diferentes, chave repetida ou inexistente. Avisos: chave órfã, tradução com mais de 140 % do original. O teste `Project_HasNothingToReport` exige-o vazio.
 - **Aurora/Setup/F2-04 Localization** (idempotente): cria o idioma inglês, importa os CSV e põe o `LocalizationBootstrap` no Boot.
+
+### 5.17 Esconderijos e furtividade (F3-01)
+
+- **Lógica pura em `Core/Stealth`:** `Perception` (medidor de suspeita 0–1 e estados `Idle → Suspicious (0,3) → Searching (0,6) → Alert (1)`), `PerceptionSettings` (vive no `EnemyDefinition`), `StealthVisibility`, `BreathHold`, `Noise`/`NoiseKind`/`NoiseSystem`. Números de partida do Realizador, para afinar a jogar.
+- **Visibilidade:** escondido 0; agachado 0 no escuro e 0,5 na luz; de pé 0,35 no escuro e 1 na luz; a correr ×1,25; lanterna acesa 2,5 (substitui tudo). "Luz" = dentro de uma `LitZone`. Multiplicada pela distância (1 até 2 u, 0,4 no limite da visão).
+- **Justiça (regras do Realizador):** nunca visto através de paredes (linha de vista do olho, a 1,4 u, ao centro e à cabeça do Tomás); a visão (5 u) é sempre menor que meia largura da câmara menos 0,5, por isso as salas com furtividade têm câmara mais larga (`Room` com tamanho próprio, 3,2 na sandbox); antes de Alert há sempre pelo menos 0,4 s legíveis de suspeita, exceto encontrão (≤ 0,6 u); o ruído sozinho nunca dá Alert; nada é aleatório. O medidor vê-se no corpo do inimigo (inclina-se), não no HUD.
+- **Ruído:** um evento por passo (`PlayerStealth`): andar 2 u (`Quiet`), correr 5 u (`Loud`), agachado nenhum; `FloorSurface` multiplica (madeira velha ×1,5, vidro ×2 e sempre `Loud`), com teto de 8 u. `FallingObject`: 6 u. Uma parede pelo meio corta o alcance para metade. As distâncias de ruído e de "perto" medem-se ao longo do chão.
+- **`HidingSpot`** (`IInteractable`, `interact.hide`): entrar demora 0,4 s (até lá conta como de pé); a câmara aperta ×0,85 e `Move` espreita 2 u (o armário mostra a porta entreaberta). Toque curto (< 0,2 s) sai; segurar prende a respiração (`BreathHold`: só com um inimigo a 3 u ou menos, até 4 s; soltar com ele a 1,5 u ou menos, ou ficar sem ar, é um arquejo `Gasp` que dá Alert de perto; 1,5 s de recuperação). Escondido sem prender, com um inimigo a 1,5 u ou menos, a respiração ouve-se. A lanterna apaga-se ao entrar e volta como estava ao sair.
+- **Esconderijos conhecidos:** definidos no `HidingSpot` (com sinal no mundo, como marcas no chão) ou aprendidos quando o inimigo vê o Tomás entrar. O inimigo verifica-os ao passar e ao procurar; **prender a respiração salva também aí**.
+- **`StealthEnemy`** (Hotel, `INoiseListener`): patrulha entre pontos (1,4 u/s, 2 s em cada ponta), desconfiado pára e vira-se, à procura vai ao último ponto conhecido (1,8 u/s), olha para os dois lados e verifica esconderijos; em Alert levanta `SO_EnemyAlerted` e, até à F3-02, fica 3 s a olhar e volta a procurar. Gizmos do cone e do encontrão.
+- **Som:** `AudioClip` diretos (passos, esconderijo, respiração, sinais do inimigo) até o `IAudioService` da F4-03.
+- **Aurora/Setup/F3-01 Stealth** (idempotente) cria os dados do inimigo de teste, o evento, os passos no prefab do Tomás e a sub-árvore `StealthPlayground` (sala em x=260, porta na RoomA). **Aurora/Level Generator/Add Camera Director** liga o diretor de câmara à câmara da sandbox existente.
 
 ## 6. Input (Input System — moderno)
 

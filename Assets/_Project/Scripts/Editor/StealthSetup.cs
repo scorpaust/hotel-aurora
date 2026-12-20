@@ -23,7 +23,9 @@ namespace Aurora.Editor
         private const string RoomId = "StealthRoom";
         private const string SpawnId = "Spawn_Stealth";
         private const float OriginX = 260f;
-        private const float CameraSize = 3.2f; // half width 5.7 > sight 5 + 0.5: never seen from off screen
+        private const float CameraSize = 3.2f;
+        // Where feet touch the floor: Tomás stands at the spawn height (0.78) with his feet 0.04 below it.
+        private const float Ground = 0.74f; // half width 5.7 > sight 5 + 0.5: never seen from off screen
         private const string Sfx = "Assets/_Project/Audio/SFX/";
         private const string Sprites = "Assets/_Project/Art/Sprites/";
         private const string EnemyPath = "Assets/_Project/Data/Enemies/SO_Enemy_Zombie.asset";
@@ -124,8 +126,9 @@ namespace Aurora.Editor
         {
             var go = new GameObject(name);
             go.transform.SetParent(room, false);
-            var size = new Vector2(toX - fromX, name.StartsWith("Light") ? 4f : 0.3f);
-            go.transform.localPosition = new Vector3((fromX + toX) / 2f, size.y / 2f, 0f);
+            // Floors reach up past his feet, or his collider never touches them.
+            var size = new Vector2(toX - fromX, name.StartsWith("Light") ? 4f : 0.6f);
+            go.transform.localPosition = new Vector3((fromX + toX) / 2f, Ground + size.y / 2f - 0.15f, 0f);
             var box = go.AddComponent<BoxCollider2D>();
             box.isTrigger = true;
             box.size = size;
@@ -138,7 +141,7 @@ namespace Aurora.Editor
         {
             var go = new GameObject(name) { layer = layer };
             go.transform.SetParent(room, false);
-            go.transform.localPosition = new Vector3(x, 0f, 0f);
+            go.transform.localPosition = new Vector3(x, Ground, 0f);
             var box = go.AddComponent<BoxCollider2D>();
             box.isTrigger = true;
             box.size = new Vector2(0.8f, 1.2f);
@@ -172,7 +175,7 @@ namespace Aurora.Editor
         {
             var go = new GameObject("Knock_Vase");
             go.transform.SetParent(room, false);
-            go.transform.localPosition = new Vector3(x, 1.1f, 0f);
+            go.transform.localPosition = new Vector3(x, Ground + 0.4f, 0f);
             var box = go.AddComponent<BoxCollider2D>();
             box.isTrigger = true;
             box.size = new Vector2(0.6f, 1.4f);
@@ -189,13 +192,13 @@ namespace Aurora.Editor
             {
                 var point = new GameObject($"Patrol_{px:0}").transform;
                 point.SetParent(room, false);
-                point.localPosition = new Vector3(px, 0f, 0f);
+                point.localPosition = new Vector3(px, Ground, 0f);
                 return point;
             }).ToArray();
 
             var go = new GameObject("Enemy_Zombie") { layer = LayerMask.NameToLayer("Enemy") };
             go.transform.SetParent(room, false);
-            go.transform.localPosition = new Vector3(14f, 0f, 0f);
+            go.transform.localPosition = new Vector3(14f, Ground + 0.04f, 0f); // same pivot as Tomás
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ZombiePrefabPath), go.transform);
             visual.name = "Visual";
             visual.transform.localPosition = Vector3.zero;

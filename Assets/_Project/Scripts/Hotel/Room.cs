@@ -19,6 +19,8 @@ namespace Aurora.Hotel
 
         [SerializeField] private RoomDefinition? _definition;
         [SerializeField] private Collider2D? _bounds;
+        [Tooltip("F3-01: orthographic size while Tomás is here; 0 = the camera's default. Stealth rooms are wider so nobody is seen from off screen.")]
+        [SerializeField] private float _cameraSize;
 
         private string? _visitedFlag;
 
@@ -32,6 +34,11 @@ namespace Aurora.Hotel
         /// right after AddComponent&lt;Room&gt;() (where OnEnable already ran with no
         /// definition set) still end up correctly registered.
         /// </summary>
+        public float CameraSize => _cameraSize;
+
+        /// <summary>Editor tooling only.</summary>
+        public void SetCameraSize(float orthographicSize) => _cameraSize = orthographicSize;
+
         public void Configure(RoomDefinition definition, Collider2D bounds)
         {
             Unregister();
@@ -79,6 +86,13 @@ namespace Aurora.Hotel
             _visitedFlag ??= RoomFlags.Visited(Id);
             if (flags.GetFlag(_visitedFlag) == 0)
                 flags.SetFlag(_visitedFlag, 1);
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (PlayerController.Current != null && other.gameObject == PlayerController.Current.gameObject &&
+                Services.TryGet<ICameraDirector>(out var camera))
+                camera.SetRoomSize(_cameraSize);
         }
 
         private void OnDisable() => Unregister();

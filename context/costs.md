@@ -7,7 +7,7 @@
 
 | Sistema | Plano | Saldo | Lido em |
 |---|---|---|---|
-| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 131 000 (0 usados) | 2026-12-20 |
+| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | ~130 957 (42,8 usados segundo o MCP no lote F3-01; `account_get_usage` ainda mostrava 0 usados logo a seguir) | 2026-12-20 |
 | Unity AI | — | por ler | — |
 | Meshy | — | por ler (reserva) | — |
 
@@ -27,3 +27,15 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 
 | Data | Feature | Sistema | Pedido | Custo | Resultado (usado / refeito / descartado) | Ficheiro |
 |---|---|---|---|---|---|---|
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Footstep_WoodOld_01..04 | 5,0 | usado | Assets/_Project/Audio/SFX/SFX_Footstep_WoodOld_01..04.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Footstep_Run_01..05 | 3,3 | usado | Assets/_Project/Audio/SFX/SFX_Footstep_Run_01..05.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Footstep_Glass_01..04 | 5,0 | usado | Assets/_Project/Audio/SFX/SFX_Footstep_Glass_01..04.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Hide_WardrobeOpen + SFX_Hide_WardrobeClose | 5,0 | usado | Assets/_Project/Audio/SFX/SFX_Hide_WardrobeOpen.wav, SFX_Hide_WardrobeClose.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Hide_BedSlide | 2,5 | usado | Assets/_Project/Audio/SFX/SFX_Hide_BedSlide.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Breath_Hold (+ SFX_Breath_ReleaseSafe: expiração inaudível, não extraída) | 10,0 | usado | Assets/_Project/Audio/SFX/SFX_Breath_Hold.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Breath_Gasp | 2,0 | usado | Assets/_Project/Audio/SFX/SFX_Breath_Gasp.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Enemy_Suspicious | 3,3 | usado | Assets/_Project/Audio/SFX/SFX_Enemy_Suspicious.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Enemy_Alert | 3,3 | usado | Assets/_Project/Audio/SFX/SFX_Enemy_Alert.wav |
+| 2026-12-20 | F3-01 | ElevenLabs | SFX_Object_FallLoud | 3,3 | usado | Assets/_Project/Audio/SFX/SFX_Object_FallLoud.wav |
+| 2026-12-20 | F3-01 | Unity AI | SPR_HidingWardrobe (folha 2 frames, Nano Banana 3, 3 referências) | 9 pontos | usado | `Assets/_Project/Art/Sprites/SPR_HidingWardrobe.png` |
+| 2026-12-20 | F3-01 | Unity AI | SPR_HidingBed (Nano Banana 3, 3 referências) | 9 pontos | usado (por aprovar pelo Diretor Criativo) | `Assets/_Project/Art/Sprites/SPR_HidingBed.png` |

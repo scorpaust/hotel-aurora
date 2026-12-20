@@ -304,6 +304,7 @@ namespace Aurora.Editor
             // following" over a short test.
             composer.Damping = new Vector3(0.15f, 0.3f, 0f);
             var confiner = vcamGo.AddComponent<CinemachineConfiner2D>();
+            vcamGo.AddComponent<CameraDirector>().Configure(vcam, composer);
             confiner.BoundingShape2D = roomObjA.GetComponent<Collider2D>();
 
             var fadeOut = AssetDatabase.LoadAssetAtPath<GameEvent>(FadeOutEventPath);
@@ -400,6 +401,27 @@ namespace Aurora.Editor
                 wall.AddComponent<BoxCollider2D>().size = size;
                 CreateColoredQuad("Visual", wall.transform, Vector2.zero, size, RoomDColor, 1f);
             }
+        }
+
+        /// <summary>F3-01: puts the CameraDirector on the existing playground camera, leaving the rest as it is.</summary>
+        [MenuItem("Aurora/Level Generator/Add Camera Director")]
+        public static void AddCameraDirector()
+        {
+            if (!TryPrepareSandboxScene())
+                return;
+
+            var vcam = GameObject.Find($"{RootName}/CM_RoomCamera");
+            if (vcam == null)
+            {
+                Debug.LogError("[RoomPlaygroundBuilder] CM_RoomCamera not found.");
+                return;
+            }
+
+            if (!vcam.TryGetComponent<CameraDirector>(out var director))
+                director = vcam.AddComponent<CameraDirector>();
+            director.Configure(vcam.GetComponent<CinemachineCamera>(), vcam.GetComponent<CinemachinePositionComposer>());
+            EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
         }
 
         /// <summary>Adds the end walls to the rooms already in the sandbox and the annex, leaving everything else as it is.</summary>

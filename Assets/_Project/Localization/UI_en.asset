@@ -268,6 +268,14 @@ MonoBehaviour:
     m_Localized: 1st floor
     m_Metadata:
       m_Items: []
+  - m_Id: 335717646848000
+    m_Localized: Hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335717760094208
+    m_Localized: Knock over
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

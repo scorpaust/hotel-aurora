@@ -56,6 +56,13 @@ namespace Aurora.Gameplay
                 (gameState.CurrentState != GameState.Playing && gameState.CurrentState != GameState.Chase))
                 return;
 
+            // F3-01: inside a hiding spot, Interact belongs to the spot (get out, hold the breath).
+            if (_player != null && _player.IsHidden)
+            {
+                CurrentTarget = null;
+                return;
+            }
+
             _retargetTimer -= Time.deltaTime;
             if (_retargetTimer <= 0f)
             {

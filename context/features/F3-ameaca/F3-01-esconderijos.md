@@ -1,5 +1,5 @@
 # F3-01 — Esconderijos e furtividade
-**Estado:** TODO · **Depende de:** F1-03 · **Assemblies:** Aurora.Gameplay
+**Estado:** DOING · **Depende de:** F1-03 · **Assemblies:** Aurora.Gameplay
 
 ## Objetivo
 Sem combate, a defesa do Tomás é não ser visto nem ouvido. Esconderijos e ruído dão ao jogador controlo sobre o medo.

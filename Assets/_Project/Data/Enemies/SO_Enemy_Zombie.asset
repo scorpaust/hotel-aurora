@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2731c027b70d57749a5449f48a7c1771, type: 3}
+  m_Name: SO_Enemy_Zombie
+  m_EditorClassIdentifier: Aurora.Hotel::Aurora.Hotel.EnemyDefinition
+  _id: zombie_test
+  _displayName: zombie_test
+  _animatorController: {fileID: 0}
+  _previewSprite: {fileID: 0}
+  _difficulty: 1
+  _identityProp: {fileID: 0}
+  _moveSpeed: 1.4
+  _searchSpeed: 1.8
+  _perception:
+    _sightRange: 5
+    _sightHalfAngle: 35
+    _eyeHeight: 1.4
+    _contactDistance: 0.6
+    _gainPerSecond: 1.2
+    _decayDelaySeconds: 1.5
+    _decayPerSecond: 0.2
+    _suspiciousAt: 0.3
+    _searchingAt: 0.6
+    _minSuspiciousBeforeAlert: 0.4
+    _quietNoiseBump: 0.3
+    _quietNoiseCap: 0.55
+    _gaspAlertDistance: 1.5
+    _suspiciousMinSeconds: 2.5
+    _searchMaxSeconds: 10
+    _alertHoldSeconds: 3

@@ -259,6 +259,14 @@ MonoBehaviour:
     m_Key: ui.book.floor.1
     m_Metadata:
       m_Items: []
+  - m_Id: 335717646848000
+    m_Key: interact.hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335717760094208
+    m_Key: interact.knock
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

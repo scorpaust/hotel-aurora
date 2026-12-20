@@ -63,6 +63,8 @@ namespace Aurora.Gameplay
         private LanternHeat? _heat;
 
         private bool _isOn;
+        private bool _wasHidden;
+        private bool _wasOnBeforeHiding;
         private bool _wasOverheated;
         private float _focusBlend;
         private Vector3 _visualBaseScale = Vector3.one;
@@ -114,7 +116,17 @@ namespace Aurora.Gameplay
             if (_input == null && !Services.TryGet<IInputService>(out _input))
                 return;
 
-            if (_input.Gameplay.Lantern.WasPressedThisFrame())
+            // F3-01: a lit lantern inside a wardrobe would give Tomás away; it goes out while he hides.
+            var hidden = _player.IsHidden;
+            if (hidden && !_wasHidden)
+                _wasOnBeforeHiding = _isOn;
+            else if (!hidden && _wasHidden)
+                _isOn = _wasOnBeforeHiding;
+            _wasHidden = hidden;
+
+            if (hidden)
+                _isOn = false;
+            else if (_input.Gameplay.Lantern.WasPressedThisFrame())
                 _isOn = !_isOn;
 
             var focusHeld = _isOn && _input.Gameplay.LanternFocus.IsPressed();

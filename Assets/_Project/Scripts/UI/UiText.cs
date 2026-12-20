@@ -1,70 +1,47 @@
 #nullable enable
 
 using System;
+using Aurora.Core;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
-using UnityEngine.Localization.Tables;
 
 namespace Aurora.UI
 {
     /// <summary>
-    /// Minimal key -> text lookup over the "Gameplay" String Table (brought forward from F2-04
-    /// so the F1-05 UI is readable). The table is loaded asynchronously once and then read
-    /// synchronously — no WaitForCompletion, which the Web build does not support. Until it has
-    /// loaded (first frames) or when a key has no entry, the key itself is returned, so nothing
-    /// ever shows the package's "No translation found" text. F2-04 replaces this with the real
-    /// ILocalizationService (EN, locale switching, preloading in Boot).
+    /// Shorthand for the panels over the one LocalizationService (F2-04). Until the texts have
+    /// loaded (only when playing a scene straight from the Editor), or when a key has no entry, the
+    /// key itself is returned; Loaded then tells the panels to redraw.
     /// </summary>
     public static class UiText
     {
-        private const string TableName = "Gameplay";
+        private static LocalizationService? _service;
 
-        private static StringTable? _table;
-        private static bool _loading;
+        public static LocalizationService Service => _service ??= new LocalizationService();
 
-        /// <summary>Raised once the table is available, so panels that already drew keys can redraw.</summary>
-        public static event Action? Loaded;
+        /// <summary>Raised when the texts are available and every time the language changes.</summary>
+        public static event Action? Loaded
+        {
+            add => Service.Changed += value;
+            remove => Service.Changed -= value;
+        }
 
-        public static bool IsLoaded => _table != null;
+        public static int Version => Service.Version;
 
+        internal static string SavedLocale =>
+            Services.TryGet<ISettingsService>(out var settings) ? settings.LocaleCode : string.Empty;
+
+        /// <summary>For scenes and tests without Boot; otherwise LocalizationBootstrap has already started it.</summary>
         public static void Preload()
         {
-            if (_table != null || _loading)
-                return;
-
-            _loading = true;
-            var operation = LocalizationSettings.StringDatabase.GetTableAsync(TableName);
-            operation.Completed += handle =>
-            {
-                _loading = false;
-                _table = handle.Result;
-                if (_table != null)
-                    Loaded?.Invoke();
-            };
+            if (Service.Version == 0)
+                Service.Start(SavedLocale);
         }
 
-        public static string Get(string key)
-        {
-            if (string.IsNullOrEmpty(key))
-                return string.Empty;
+        public static string Get(string key) => Service.Get(key);
 
-            if (_table == null)
-            {
-                Preload();
-                return key;
-            }
-
-            var entry = _table.GetEntry(key);
-            return entry != null && !string.IsNullOrEmpty(entry.Value) ? entry.GetLocalizedString() : key;
-        }
+        public static string Format(string key, params object[] arguments) => Service.Format(key, arguments);
 
         // Domain reload is disabled in this project: statics survive between Play sessions.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            _table = null;
-            _loading = false;
-            Loaded = null;
-        }
+        private static void ResetStatics() => _service = null;
     }
 }

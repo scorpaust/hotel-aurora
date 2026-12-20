@@ -68,13 +68,13 @@ namespace Aurora.UI
             for (var i = 0; i < MaxChoices; i++)
                 _choiceLabels.Add(root.Q<Label>($"choice-{i}"));
 
-            UiText.Loaded += Draw;
+            UiText.Loaded += Redraw;
             UiText.Preload();
         }
 
         private void OnDisable()
         {
-            UiText.Loaded -= Draw;
+            UiText.Loaded -= Redraw;
             if (_runner != null)
             {
                 _runner.LineChanged -= Draw;
@@ -167,6 +167,23 @@ namespace Aurora.UI
 
             _typewriter.Start(UiText.Get(node.LineKey));
             _line.text = _typewriter.Text;
+        }
+
+        /// <summary>Another language mid-conversation: a line already read stays complete, with the same choice.</summary>
+        private void Redraw()
+        {
+            if (_runner is not { IsRunning: true })
+                return;
+
+            var wasComplete = IsVisible && _typewriter.IsComplete;
+            var selected = _selected;
+            Draw();
+            if (!wasComplete)
+                return;
+
+            CompleteLine();
+            if (_choicesShown)
+                Select(selected);
         }
 
         private void CompleteLine()

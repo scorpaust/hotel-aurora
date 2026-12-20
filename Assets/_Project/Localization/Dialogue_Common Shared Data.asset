@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogue_Common Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Dialogue_Common
+  m_TableCollectionNameGuidString: ed0b1e7d3c3fa6c45903ec30b3394f25
+  m_Entries:
+  - m_Id: 6968795136
+    m_Key: speaker.tomas.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7132372992
+    m_Key: speaker.beatriz.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7149150208
+    m_Key: beatriz.luz.primeira.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7149150209
+    m_Key: beatriz.luz.primeira.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7157538816
+    m_Key: beatriz.luz.primeira.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7157538817
+    m_Key: beatriz.luz.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7157538818
+    m_Key: beatriz.luz.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7157538819
+    m_Key: beatriz.luz.3
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2848083015879622656
+  references:
+    version: 2
+    RefIds:
+    - rid: 2848083015879622656
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797729685671

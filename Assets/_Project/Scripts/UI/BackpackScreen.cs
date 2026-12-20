@@ -15,7 +15,7 @@ namespace Aurora.UI
     /// Navigation is driven by the project's own UI action map through IInputService rather
     /// than UI Toolkit's focus system, so it follows the input contexts exactly like the rest
     /// of the game (and cells are never focusable, so nothing double-moves). Text comes from the
-    /// "Gameplay" String Table through UiText; the UXML labels carry their key as text.
+    /// String Tables through UiText; the UXML labels carry their key as text.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class BackpackScreen : UIScreen
@@ -68,12 +68,14 @@ namespace Aurora.UI
 
             // Remember each static label's key (its UXML text) so it can be (re)translated.
             root.Query<Label>().ForEach(label => label.userData ??= label.text);
+            UiText.Loaded += OnTextsChanged;
             UiText.Preload();
             ApplyVisibility();
         }
 
         private void OnDisable()
         {
+            UiText.Loaded -= OnTextsChanged;
             if (_inventory != null)
                 _inventory.ToolEquipped -= OnToolEquipped;
             Hide();
@@ -262,6 +264,12 @@ namespace Aurora.UI
 
             _selected = Mathf.Clamp(index, 0, _cells.Count - 1);
             RefreshCellStates();
+        }
+
+        private void OnTextsChanged()
+        {
+            if (IsVisible)
+                Rebuild();
         }
 
         private void EquipSelected()

@@ -5,6 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Aurora.Editor",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
         "Aurora.Core",
         "Aurora.Input",
         "Aurora.Hotel",

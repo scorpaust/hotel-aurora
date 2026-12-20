@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GuestBook_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: d6a25b3d19a5af44c9653fa4c324d37e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2325700608
+    m_Localized: Beatriz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2459918336
+    m_Localized: She's no longer afraid to read her own name.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112640
+    m_Localized: Test guest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112641
+    m_Localized: A placeholder page, for the sandbox only. The real guests' pages arrive with each of them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112642
+    m_Localized: Test note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112643
+    m_Localized: "\u201CIf the light blinks three times, don't answer the phone.\u201D It's Dad's handwriting. (Placeholder text.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112644
+    m_Localized: Room A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112645
+    m_Localized: Room B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112646
+    m_Localized: Room C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112647
+    m_Localized: Annex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112648
+    m_Localized: Workshop
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

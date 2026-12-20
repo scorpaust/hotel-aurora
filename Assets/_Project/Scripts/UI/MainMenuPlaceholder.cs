@@ -8,6 +8,8 @@ namespace Aurora.UI
     [RequireComponent(typeof(UIDocument))]
     public sealed class MainMenuPlaceholder : MonoBehaviour
     {
+        private Label _title = null!;
+
         private void OnEnable()
         {
             var root = GetComponent<UIDocument>().rootVisualElement;
@@ -15,11 +17,16 @@ namespace Aurora.UI
             root.style.alignItems = Align.Center;
             root.style.justifyContent = Justify.Center;
 
-            var label = new Label("Hotel Aurora")
+            _title = new Label(UiText.Get("ui.game.title"))
             {
                 style = { color = Color.white, fontSize = 48 }
             };
-            root.Add(label);
+            root.Add(_title);
+            UiText.Loaded += Redraw;
         }
+
+        private void OnDisable() => UiText.Loaded -= Redraw;
+
+        private void Redraw() => _title.text = UiText.Get("ui.game.title");
     }
 }

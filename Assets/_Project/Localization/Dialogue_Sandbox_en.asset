@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogue_Sandbox_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: a06de0406d9f4ef43a825593e1da403b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2334089216
+    m_Localized: A guest with a lantern! And me without a minute to fix my hair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780992
+    m_Localized: "Who's there? I\u2026 I can see the wall through you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780993
+    m_Localized: How observant. Do you want the truth, or the short answer?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780994
+    m_Localized: The truth.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780995
+    m_Localized: The short one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780996
+    m_Localized: My name is Beatriz. It's been a long time since anyone asked me anything.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780997
+    m_Localized: Beatriz. See? Short and charming.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780998
+    m_Localized: All right. I'll keep looking.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780999
+    m_Localized: Thank you for asking and meaning it. That's rare around here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413781000
+    m_Localized: Off you go, man of few words. The hotel talks enough for two.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413781001
+    m_Localized: Mind the rug. It remembers everyone.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

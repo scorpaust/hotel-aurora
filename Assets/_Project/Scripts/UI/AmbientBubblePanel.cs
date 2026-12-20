@@ -30,7 +30,7 @@ namespace Aurora.UI
         private AmbientLineQueue? _queue;
         private Camera? _camera;
         private int _shownLine = -1;
-        private bool _shownLoaded;
+        private int _shownTexts = -1;
 
         public bool IsVisible { get; private set; }
         public string Text => _label.text;
@@ -83,10 +83,10 @@ namespace Aurora.UI
             if (!IsVisible)
                 return;
 
-            if (_shownLine != queue.StartedCount || _shownLoaded != UiText.IsLoaded)
+            if (_shownLine != queue.StartedCount || _shownTexts != UiText.Version)
             {
                 _shownLine = queue.StartedCount;
-                _shownLoaded = UiText.IsLoaded;
+                _shownTexts = UiText.Version;
                 _label.text = UiText.Get(line!.Value.LineKey);
             }
 

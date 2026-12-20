@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Aurora.Narrative;
 using UnityEditor;
 using UnityEditor.Localization;
@@ -17,7 +18,6 @@ namespace Aurora.Editor
     public static class DialogueGraphValidator
     {
         private const int MaxChoices = 4; // uispec.md §3.4
-        private const string TableName = "Gameplay";
 
         [MenuItem("Aurora/Validate Dialogues")]
         public static void ValidateMenuItem()
@@ -47,23 +47,23 @@ namespace Aurora.Editor
             return null;
         }
 
-        /// <summary>The text of a key in the first language, or null if any language lacks it.</summary>
+        /// <summary>The Portuguese text of a key, or null if any language lacks it.</summary>
         public static string? FindText(string key)
         {
-            var collection = LocalizationEditorSettings.GetStringTableCollection(TableName);
-            if (collection == null || string.IsNullOrEmpty(key))
+            if (string.IsNullOrEmpty(key))
                 return null;
 
-            string? first = null;
-            foreach (var table in collection.StringTables)
+            foreach (var collection in LocalizationEditorSettings.GetStringTableCollections())
             {
-                var entry = table.GetEntry(key);
-                if (entry == null || string.IsNullOrWhiteSpace(entry.Value))
-                    return null;
-                first ??= entry.Value;
+                if (collection.SharedData.GetEntry(key) == null)
+                    continue;
+
+                var texts = collection.StringTables.Select(t => t.GetEntry(key)?.Value).ToList();
+                return texts.Any(string.IsNullOrWhiteSpace) ? null : collection.StringTables
+                    .First(t => t.LocaleIdentifier.Code == Aurora.UI.LocalizationService.SourceLocale).GetEntry(key).Value;
             }
 
-            return first;
+            return null;
         }
 
         public static bool TextExists(string key) => FindText(key) != null;

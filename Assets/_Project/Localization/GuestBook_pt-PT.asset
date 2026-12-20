@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GuestBook_pt-PT
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-PT
+  m_SharedData: {fileID: 11400000, guid: d6a25b3d19a5af44c9653fa4c324d37e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2325700608
+    m_Localized: Beatriz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2459918336
+    m_Localized: "J\xE1 n\xE3o tem medo de ler o pr\xF3prio nome."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112640
+    m_Localized: "H\xF3spede de teste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112641
+    m_Localized: "P\xE1gina provis\xF3ria, s\xF3 para a sandbox. As dos h\xF3spedes verdadeiros chegam com cada um deles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112642
+    m_Localized: Nota de teste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112643
+    m_Localized: "\xABSe a luz piscar tr\xEAs vezes, n\xE3o atendas o telefone.\xBB A letra \xE9 a do pai. (Texto provis\xF3rio.)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112644
+    m_Localized: Sala A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112645
+    m_Localized: Sala B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112646
+    m_Localized: Sala C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112647
+    m_Localized: Anexo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2464112648
+    m_Localized: Oficina
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

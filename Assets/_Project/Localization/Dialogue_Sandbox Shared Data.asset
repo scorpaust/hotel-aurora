@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogue_Sandbox Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Dialogue_Sandbox
+  m_TableCollectionNameGuidString: a06de0406d9f4ef43a825593e1da403b
+  m_Entries:
+  - m_Id: 2334089216
+    m_Key: dialogo.teste.ola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780992
+    m_Key: dialogo.teste.quem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780993
+    m_Key: dialogo.teste.pergunta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780994
+    m_Key: dialogo.teste.escolha.verdade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780995
+    m_Key: dialogo.teste.escolha.curta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780996
+    m_Key: dialogo.teste.verdade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780997
+    m_Key: dialogo.teste.curta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780998
+    m_Key: dialogo.teste.continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413780999
+    m_Key: dialogo.teste.fim_verdade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413781000
+    m_Key: dialogo.teste.fim_curta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2413781001
+    m_Key: ambiente.teste.beatriz
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2848083015879622657
+  references:
+    version: 2
+    RefIds:
+    - rid: 2848083015879622657
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797729688554

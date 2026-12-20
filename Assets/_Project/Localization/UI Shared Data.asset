@@ -1,0 +1,272 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 5675031cef17e1541880a35979639aae
+  m_Entries:
+  - m_Id: 2271174656
+    m_Key: interact.pickup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975296
+    m_Key: interact.disassemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975297
+    m_Key: interact.examine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975298
+    m_Key: interact.switch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975299
+    m_Key: interact.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975300
+    m_Key: interact.door.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975301
+    m_Key: interact.stairwell.climb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975302
+    m_Key: interact.elevator.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975303
+    m_Key: interact.passage.enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975304
+    m_Key: interact.generic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975305
+    m_Key: interact.talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975306
+    m_Key: interact.ghost_passage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975307
+    m_Key: interact.with_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975308
+    m_Key: mechanism.step.up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975309
+    m_Key: mechanism.step.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975310
+    m_Key: mechanism.step.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975311
+    m_Key: mechanism.step.right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975312
+    m_Key: mechanism.step.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975313
+    m_Key: mechanism.cancel.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975314
+    m_Key: ui.game.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975315
+    m_Key: ui.backpack.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975316
+    m_Key: ui.backpack.tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975317
+    m_Key: ui.backpack.pouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975318
+    m_Key: ui.backpack.equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975319
+    m_Key: ui.backpack.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975320
+    m_Key: ui.backpack.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975321
+    m_Key: ui.tool.in_hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975322
+    m_Key: ui.checkpoint.saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975323
+    m_Key: ui.hud.memory.heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975324
+    m_Key: ui.debug.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975325
+    m_Key: ui.debug.slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975326
+    m_Key: ui.debug.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975327
+    m_Key: ui.debug.save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975328
+    m_Key: ui.debug.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975329
+    m_Key: ui.debug.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975330
+    m_Key: ui.debug.sandbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975331
+    m_Key: ui.debug.saved_at
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975332
+    m_Key: ui.debug.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975333
+    m_Key: ui.debug.flags
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975334
+    m_Key: ui.debug.result.saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975335
+    m_Key: ui.debug.result.loaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975336
+    m_Key: ui.debug.result.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975337
+    m_Key: ui.debug.result.deleted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975338
+    m_Key: ui.debug.result.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169600
+    m_Key: ui.debug.result.saved_no_room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169601
+    m_Key: ui.debug.chase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169602
+    m_Key: ui.debug.memory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169603
+    m_Key: language.pt-PT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169604
+    m_Key: language.en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169605
+    m_Key: ui.book.memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169606
+    m_Key: ui.book.guests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169607
+    m_Key: ui.book.notes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169608
+    m_Key: ui.book.plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169609
+    m_Key: ui.book.memories.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169610
+    m_Key: ui.book.guests.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169611
+    m_Key: ui.book.notes.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169612
+    m_Key: ui.book.plan.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169613
+    m_Key: ui.book.photo_missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169614
+    m_Key: ui.book.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169615
+    m_Key: ui.book.floor.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169616
+    m_Key: ui.book.floor.1
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2848083015879622662
+  references:
+    version: 2
+    RefIds:
+    - rid: 2848083015879622662
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1797729696528

@@ -107,6 +107,7 @@ namespace Aurora.UI
             }
 
             _openRequested?.Register(OpenAt);
+            UiText.Loaded += OnTextsChanged;
             UiText.Preload();
             ApplyVisibility();
         }
@@ -114,6 +115,7 @@ namespace Aurora.UI
         private void OnDisable()
         {
             _openRequested?.Unregister(OpenAt);
+            UiText.Loaded -= OnTextsChanged;
             Hide();
             if (Current == this)
                 Current = null;
@@ -206,9 +208,7 @@ namespace Aurora.UI
 
         public override void FocusFirst()
         {
-            _footer.text = UiText.Get("ui.book.footer");
-            for (var i = 0; i < _tabs.Count; i++)
-                _tabs[i].text = UiText.Get(TabKeys[i]);
+            DrawFrame();
 
             var entryId = _openAt;
             _openAt = string.Empty;
@@ -223,6 +223,25 @@ namespace Aurora.UI
             var index = _pages.FindIndex(p => p.Id == entryId);
             if (index >= 0)
                 Select(index);
+        }
+
+        private void DrawFrame()
+        {
+            _footer.text = UiText.Get("ui.book.footer");
+            for (var i = 0; i < _tabs.Count; i++)
+                _tabs[i].text = UiText.Get(TabKeys[i]);
+        }
+
+        /// <summary>Another language with the book open: same tab, same page.</summary>
+        private void OnTextsChanged()
+        {
+            if (!IsVisible)
+                return;
+
+            var selected = SelectedIndex;
+            DrawFrame();
+            OpenTab(CurrentTab);
+            Select(selected);
         }
 
         private void ApplyVisibility()

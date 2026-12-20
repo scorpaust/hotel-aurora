@@ -1,5 +1,5 @@
 # F2-04 — Localização PT-PT / EN
-**Estado:** TODO · **Depende de:** F2-01 · **Assemblies:** Aurora.Core, Aurora.UI, Aurora.Narrative
+**Estado:** DOING · **Depende de:** F2-01 · **Assemblies:** Aurora.Core, Aurora.UI, Aurora.Narrative
 
 ## Objetivo
 Todo o texto do jogo vem do pacote Localization; PT-PT é a língua de origem, EN completo antes do vertical slice público.

@@ -353,6 +353,7 @@ GameObject:
   - component: {fileID: 1662307960}
   - component: {fileID: 1662307961}
   - component: {fileID: 1662307962}
+  - component: {fileID: 1662307963}
   m_Layer: 0
   m_Name: GameBootstrap
   m_TagString: Untagged
@@ -424,6 +425,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd444af3d58239244b977e3a04a2cd32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aurora.Narrative::Aurora.Narrative.NarrativeBootstrap
+--- !u!114 &1662307963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662307957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf2172d66fd5da34e87c37ccf9b1676e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.LocalizationBootstrap
 --- !u!1 &1773992189
 GameObject:
   m_ObjectHideFlags: 0

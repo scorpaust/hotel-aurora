@@ -15,8 +15,44 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Portuguese (Portugal)
   m_GUID: 17ec6df085c3ecd4b8192ea9ab0b13c9
   m_SerializeEntries:
-  - m_GUID: d4de54aa3007af44689bd610a66e5e5f
-    m_Address: Gameplay_pt-PT
+  - m_GUID: 064e908185c9808468dcae240d912258
+    m_Address: Items_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ee84f6843096734387800a82289ac99
+    m_Address: Dialogue_Common_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b7b4aa80121f4e409aab5aa71da44cc
+    m_Address: GuestBook_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 42b7427dedbd1e148a68641de5805a0d
+    m_Address: Dialogue_Sandbox_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 55029eeb4d5edd0408763586a15c34f8
+    m_Address: UI_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63665d16388e52641b56a398bdfce277
+    m_Address: Memories_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c1cdb709ad96774aa25fd3fc5285819
+    m_Address: Hints_pt-PT
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-pt-PT

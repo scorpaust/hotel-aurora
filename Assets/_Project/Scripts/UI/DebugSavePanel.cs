@@ -35,7 +35,8 @@ namespace Aurora.UI
             Sandbox,
             // F1-11: no chases (F3-02) or memories (F2-03) yet — these let the HUD be tested.
             Chase,
-            Memory
+            Memory,
+            Language // F2-04: until the options menu exists (F4-01)
         }
 
         private static readonly Row[] Rows = (Row[])Enum.GetValues(typeof(Row));
@@ -105,7 +106,16 @@ namespace Aurora.UI
             _panel.Add(_flags);
 
             root.Add(_panel);
+            UiText.Loaded += OnTextsChanged;
             UiText.Preload();
+        }
+
+        private void OnDisable() => UiText.Loaded -= OnTextsChanged;
+
+        private void OnTextsChanged()
+        {
+            if (_visible)
+                Refresh();
         }
 
         private void Update()
@@ -147,6 +157,12 @@ namespace Aurora.UI
                     break;
                 case CardinalDirection.Right when Rows[_selected] == Row.Slot:
                     ChangeSlot(1);
+                    break;
+                case CardinalDirection.Left when Rows[_selected] == Row.Language:
+                    ChangeLanguage(-1);
+                    break;
+                case CardinalDirection.Right when Rows[_selected] == Row.Language:
+                    ChangeLanguage(1);
                     break;
             }
 
@@ -192,6 +208,16 @@ namespace Aurora.UI
             Refresh();
         }
 
+        private static void ChangeLanguage(int delta)
+        {
+            if (!Services.TryGet<ILocalizationService>(out var texts) || !texts.IsReady)
+                return;
+
+            var locales = texts.AvailableLocales.ToList();
+            var next = (locales.IndexOf(texts.LocaleCode) + delta + locales.Count) % locales.Count;
+            _ = texts.SetLocaleAsync(locales[next]);
+        }
+
         private async void Activate(Row row)
         {
             if (_busy || !Services.TryGet<ISaveService>(out var saves))
@@ -233,6 +259,9 @@ namespace Aurora.UI
                     case Row.Memory:
                         SetVisible(false);
                         _memoryRecovered?.Raise(_testMemoryTitleKey);
+                        break;
+                    case Row.Language:
+                        ChangeLanguage(1);
                         break;
                 }
             }
@@ -289,15 +318,18 @@ namespace Aurora.UI
             for (var i = 0; i < Rows.Length; i++)
             {
                 _rowLabels[i].EnableInClassList("debug-save__row--selected", i == _selected);
-                _rowLabels[i].text = Rows[i] == Row.Slot
-                    ? $"{UiText.Get("ui.debug.slot")}  ◀ {slot} ▶"
-                    : UiText.Get(RowKey(Rows[i]));
+                _rowLabels[i].text = Rows[i] switch
+                {
+                    Row.Slot => UiText.Format("ui.debug.slot", slot),
+                    Row.Language => UiText.Format("ui.debug.language", UiText.Get($"language.{UiText.Service.LocaleCode}")),
+                    _ => UiText.Get(RowKey(Rows[i]))
+                };
             }
 
             _builder.Clear();
             var summary = saves?.GetSummary(slot);
             _builder.Append(summary != null
-                ? $"{UiText.Get("ui.debug.saved_at")} {summary.TimestampUtc} · {summary.RoomId} · {summary.PlayTimeSeconds:0}s"
+                ? UiText.Format("ui.debug.saved_at", summary.TimestampUtc, summary.RoomId, Mathf.RoundToInt(summary.PlayTimeSeconds))
                 : UiText.Get("ui.debug.empty_slot"));
             if (!string.IsNullOrEmpty(_lastResultKey))
                 _builder.Append('\n').Append(UiText.Get(_lastResultKey));

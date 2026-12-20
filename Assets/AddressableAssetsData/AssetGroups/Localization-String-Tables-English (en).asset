@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-String-Tables-English (en)
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Localization-String-Tables-English (en)
+  m_GUID: 1dc0f74625004ba46aba0f13a7ee6b0b
+  m_SerializeEntries:
+  - m_GUID: 01c6ebaec058d6a42a76541ba67ef838
+    m_Address: Items_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6862e7acbed903142b9e2b3cffff376a
+    m_Address: Dialogue_Common_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76744d6833f97dd4cb4548bc3d9ad2b7
+    m_Address: UI_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8718be1e921c7bd4488ee4ef2ce69186
+    m_Address: Dialogue_Sandbox_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e1efa78e5cc55f459e01a9c9bc07271
+    m_Address: Memories_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d56d1878e3bd7ce478f6a2ad2526c5d8
+    m_Address: GuestBook_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fab7c57208a3a4e49b4b28a5bc2b7eaa
+    m_Address: Hints_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 9cf00ee7f48957b4b8bc27099b14246b, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 9114154965293eb49943a41084ea83c7, type: 2}
+    - {fileID: 11400000, guid: 6aa1b65dd9a02684f8b4acd68dc911c7, type: 2}
+    - {fileID: 11400000, guid: 0b019e890cc64d147945c65e2b002535, type: 2}
+    m_SchemaDisplayOrder:
+    - Localization-String-Tables-English (en)_BundledAssetGroupSchema
+    - Localization-String-Tables-English (en)_ContentUpdateGroupSchema
+    - Localization-String-Tables-English (en)_LocalizationGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

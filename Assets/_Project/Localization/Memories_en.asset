@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Memories_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: d0c0c2ce0cd96fe4593d13197b88fdbc, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2271174656
+    m_Localized: An old photograph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837952
+    m_Localized: The forgotten night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837953
+    m_Localized: Hand in hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837954
+    m_Localized: Dad and me in reception. I don't remember ever being here. He did.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837955
+    m_Localized: A made bed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837956
+    m_Localized: He made up a bed so I could sleep at the hotel. Just for one night, he said.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837957
+    m_Localized: Breakfast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837958
+    m_Localized: The kitchen full of sunlight. Dad at the stove, laughing at something I'd said.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837959
+    m_Localized: The way in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837960
+    m_Localized: We both went in. I came out. Why did I never ask about him here?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837961
+    m_Localized: What he erased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837962
+    m_Localized: I didn't forget him. He made me forget, so the hotel wouldn't take me.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

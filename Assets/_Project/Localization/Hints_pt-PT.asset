@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Hints_pt-PT
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-PT
+  m_SharedData: {fileID: 11400000, guid: 246ad58b74753034b98e088f47f1b71e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1788829696
+    m_Localized: Preciso de uma chave de fendas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075904
+    m_Localized: Preciso de um alicate.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075905
+    m_Localized: Preciso de fita isoladora.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075906
+    m_Localized: "Aqui n\xE3o vejo nada. E olha que eu vejo atrav\xE9s das paredes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075907
+    m_Localized: "H\xE1 uma porta ali atr\xE1s que cheira a ferrugem. Cheirava, quando eu tinha nariz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075908
+    m_Localized: "A porta da esquerda! H\xE1 ferramentas l\xE1 dentro. Leva-as."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075909
+    m_Localized: "Isto n\xE3o foi sempre assim. A tua lanterna \xE9 que sabe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075910
+    m_Localized: "Aponta a lanterna para aqui e mant\xE9m o foco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075911
+    m_Localized: Parede grossa, fenda estreita. Para ti, claro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1902075912
+    m_Localized: "Encosta-te \xE0 fenda e pede-me. Eu passo e abro do outro lado."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

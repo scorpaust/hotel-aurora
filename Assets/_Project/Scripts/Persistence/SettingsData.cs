@@ -11,7 +11,8 @@ namespace Aurora.Persistence
         public const int CurrentVersion = 1;
 
         public int SettingsVersion { get; set; } = CurrentVersion;
-        public string LocaleCode { get; set; } = "pt-PT";
+        /// <summary>Empty = the player has not chosen: follow the system or browser (F2-04).</summary>
+        public string LocaleCode { get; set; } = string.Empty;
         public string BindingOverridesJson { get; set; } = string.Empty;
         public float MasterVolume { get; set; } = 1f;
     }

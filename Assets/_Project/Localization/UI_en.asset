@@ -1,0 +1,283 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 5675031cef17e1541880a35979639aae, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 2848083015879622664
+  m_TableData:
+  - m_Id: 2271174656
+    m_Localized: Pick up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975296
+    m_Localized: Take apart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975297
+    m_Localized: Examine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975298
+    m_Localized: Activate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975299
+    m_Localized: Open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975300
+    m_Localized: Open door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975301
+    m_Localized: Climb stairs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975302
+    m_Localized: Take the lift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975303
+    m_Localized: Enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975304
+    m_Localized: Interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975305
+    m_Localized: Talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975306
+    m_Localized: Ask Beatriz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975307
+    m_Localized: "{0} \xB7 {1}"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 2417975308
+    m_Localized: "\u2191"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975309
+    m_Localized: "\u2193"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975310
+    m_Localized: "\u2190"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975311
+    m_Localized: "\u2192"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975312
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975313
+    m_Localized: Esc / B to give up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975314
+    m_Localized: Hotel Aurora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975315
+    m_Localized: Backpack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975316
+    m_Localized: Tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975317
+    m_Localized: Pouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975318
+    m_Localized: Equip (E / A)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975319
+    m_Localized: 'Back: Esc / B'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975320
+    m_Localized: In hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975321
+    m_Localized: 'In hand: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 2417975322
+    m_Localized: Progress saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975323
+    m_Localized: Memory recovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975324
+    m_Localized: "Debug \xB7 Save"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975325
+    m_Localized: "Slot  \u25C0 {0} \u25B6"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 2417975326
+    m_Localized: "Language  \u25C0 {0} \u25B6"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 2417975327
+    m_Localized: Save now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975328
+    m_Localized: Load (back to checkpoint)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975329
+    m_Localized: Delete slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975330
+    m_Localized: Open the sandbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975331
+    m_Localized: "Saved: {0} \xB7 {1} \xB7 {2}s"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 2417975332
+    m_Localized: Empty slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975333
+    m_Localized: 'World flags:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975334
+    m_Localized: Saved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975335
+    m_Localized: Loaded.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975336
+    m_Localized: Nothing to load in this slot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975337
+    m_Localized: Slot deleted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2417975338
+    m_Localized: "Failed \u2014 see the console."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169600
+    m_Localized: 'Saved, but with no room: you haven''t reached a checkpoint this session.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169601
+    m_Localized: Chase (on/off)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169602
+    m_Localized: Simulate recovered memory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169603
+    m_Localized: "Portugu\xEAs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169604
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169605
+    m_Localized: Memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169606
+    m_Localized: Guests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169607
+    m_Localized: Dad's notes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169608
+    m_Localized: Floor plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169609
+    m_Localized: I haven't recovered any photographs yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169610
+    m_Localized: Nobody has signed this page.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169611
+    m_Localized: I haven't found anything of his yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169612
+    m_Localized: I don't know any of the rooms yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169613
+    m_Localized: This photograph is missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169614
+    m_Localized: "Turn the page: Z / X or LB / RB   \xB7   Close: Esc or B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169615
+    m_Localized: Ground floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2422169616
+    m_Localized: 1st floor
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 2848083015879622664
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2417975307
+        - id: 2417975321
+        - id: 2417975325
+        - id: 2417975326
+        - id: 2417975331

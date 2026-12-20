@@ -114,7 +114,7 @@ UI → (Core, Input, Narrative, Gameplay via eventos)
 ### 5.1 Arranque
 - `Boot.unity` contém `GameBootstrap`, que cria e regista os serviços por ordem e depois carrega `MainMenu` aditivamente.
 - O mesmo `GameObject` tem também `PlatformBootstrap` (`Aurora.Platform`), que regista `IPlatformServices` em `Start()` — nunca em `Awake()`, para correr sempre depois do `Services.Reset()` do `GameBootstrap`, já que `Aurora.Input` não referencia `Aurora.Platform` (ver §4) e por isso não pode registar este serviço diretamente.
-- Também no mesmo `GameObject`: `PersistenceBootstrap` (`Aurora.Persistence`, F1-06), que regista `ISaveService` em `Start()` pelo mesmo motivo. O Boot tem ainda `DEV_DebugSavePanel` (menu de desenvolvimento, §5.11), que se autodestrói sem `AURORA_DEV`, o `HUD` (§5.12, F1-11), a caixa de diálogo `Dialogue` e o balão `AmbientBubble` (§5.13, F2-01), presentes em todas as cenas. `NarrativeBootstrap` (`Aurora.Narrative`) segue o mesmo padrão do `PersistenceBootstrap`.
+- Também no mesmo `GameObject`: `PersistenceBootstrap` (`Aurora.Persistence`, F1-06), que regista `ISaveService` em `Start()` pelo mesmo motivo. O Boot tem ainda `DEV_DebugSavePanel` (menu de desenvolvimento, §5.11), que se autodestrói sem `AURORA_DEV`, o `HUD` (§5.12, F1-11), a caixa de diálogo `Dialogue` e o balão `AmbientBubble` (§5.13, F2-01), presentes em todas as cenas. `NarrativeBootstrap` (`Aurora.Narrative`) segue o mesmo padrão do `PersistenceBootstrap`. `LocalizationBootstrap` (`Aurora.UI`, F2-04) corre depois deles, e o `GameBootstrap` só abre o menu principal com os textos carregados.
 - Em Editor, ao dar Play em qualquer cena, um `[RuntimeInitializeOnLoadMethod]` garante que `Boot` é carregada primeiro (play-from-anywhere).
 
 ### 5.2 Serviços
@@ -127,7 +127,8 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `ISaveService` | Guardar/carregar slots; abstrai disco vs IndexedDB vs Steam Cloud. Implementado por `SaveService` (`Aurora.Persistence`, F1-06, §5.11). |
 | `ISceneService` | Carregamento aditivo via Addressables, ecrãs de transição. |
 | `IAudioService` | Música por camadas, SFX, ambiente, snapshots do mixer. |
-| `ILocalizationService` | Wrapper fino sobre o pacote Localization. |
+| `ILocalizationService` | Textos no idioma do jogador (§5.16). Implementado por `LocalizationService` (`Aurora.UI`), registado pelo `LocalizationBootstrap`. |
+| `ISettingsService` | Definições do jogador, fora do progresso; por agora só o idioma. Implementado por `SettingsService` (`Aurora.Persistence`), registado pelo `PersistenceBootstrap`. |
 | `IPlatformServices` | Achievements, cloud, presence. Implementações: `NullPlatform`, `WebPlatform`, `SteamPlatform`. |
 | `IWorldFlagsService` | Flags do mundo (§5.5). `WorldFlagsService` guarda-as em memória; o `SaveService` exporta-as/repõe-nas (`Snapshot`/`ReplaceAll`). |
 | `IRoomTransitionService` | Orquestra uma transição entre salas/alas (§5.7). Implementado por `RoomTransitionController` (Hotel). |
@@ -216,7 +217,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - `Mechanism` (Gameplay, `IInteractable`): exige um `ItemDefinition` (ou nenhum). Sem ele, levanta um `GameEventString` (`SO_TomasThought`) com `MissingCommentKey` e não abre. Com ele, equipa-o e troca o input para o contexto **`Mechanism`** (mapa próprio) — o Tomás fica parado, mas o jogo **não pausa** (o estado continua `Playing`/`Chase`). Se outro sistema tirar o contexto (transição, cutscene), a tentativa cai. Enquanto corre, o prompt da F1-03 mostra a sequência inteira, um símbolo por toque (feitos esbatidos, o seguinte a negrito/sublinhado), e a indicação para desistir. No fim: `WorldFlag`, `GameEvent` e `UnityEvent`.
 - `PlayerInteractor` só age em `Playing`/`Chase`: o contexto `Pause` mantém o mapa Gameplay ligado por baixo do UI, e `UI/Submit` partilha o `buttonSouth` com `Interact`.
 - UI: `UIScreen` (base com `Show`/`Hide`/`FocusFirst`; ainda sem `UIRouter` — só há um overlay) → `BackpackScreen` (`UXML_Backpack`/`USS_Backpack`, `SO_OverlayPanelSettings`, sortingOrder 10): `Backpack` abre (só em `Playing`) e põe `Paused`; navegação pelo mapa UI através do `IInputService` (`GridNavigator`, puro, 3 colunas: 6 ranhuras de ferramentas + bolsa por baixo), não pelo foco do UI Toolkit (células nunca focáveis, para não haver movimento duplo); `Submit` equipa; `Back`/`Cancel`/`Backpack` fecha. (O `ThoughtToastPanel` provisório desta feature foi substituído pelo `HudPanel` na F1-11, §5.12.)
-- **Textos (antecipado da F2-04, a pedido do utilizador):** pacote Localization configurado com o locale **pt-PT** (único, `SpecificLocaleSelector`) e a String Table `Gameplay` (`Assets/_Project/Localization`) com as chaves usadas até agora (verbos de interação, itens, comentários do Tomás, mochila, passos da sequência). `UiText` (`Aurora.UI`) carrega a tabela por `GetTableAsync` e lê-a de forma síncrona — nunca `WaitForCompletion`, que o Web não suporta; sem entrada (ou antes de carregar) devolve a própria chave. O prompt, o toast e a mochila usam-no; o prompt acrescenta o nome do item de um `PickUp` e a ferramenta exigida por um `Mechanism`. A F2-04 acrescenta EN, troca de idioma e o `ILocalizationService` real (pré-carregado no Boot). Os textos vivem só na tabela, nunca em código.
+- **Textos:** ver §5.16 (F2-04).
 - Tema: `UI/Themes/Aurora.tss` importa o tema runtime por omissão do Unity e define as variáveis de `uispec.md` §1; usado por `SO_HUDPanelSettings` e `SO_OverlayPanelSettings`.
 - Sandbox: sub-árvore `ToolPlayground` (`ToolPlaygroundBuilder`, menu **Aurora/Level Generator/Build Tool Playground (F1-05)**): `Room_ToolRoom` em x=150, entrada pela porta `Door_ToToolRoom` (fisicamente no lado esquerdo da `RoomA`, mas pertence a esta sub-árvore) através do `RoomTransitionController` real.
 
@@ -281,6 +282,18 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **`GuestBookScreen`** (Boot, `SO_OverlayPanelSettings`, pausa): Memórias, Hóspedes, Notas do pai, Planta. Uma fotografia em falta diz que falta; a página da Beatriz (`BlankUntilUnlocked`, flag `beatriz.nome.lido`) não diz nada. A planta desenha as `RoomDefinition` (`IPlanRoom`: piso e retângulo 0..1) já visitadas e marca a sala atual.
 - **Cor:** o jogo é em cinzentos; as fotografias e o passado são em **sépia**.
 - **Aurora/Setup/F2-03 Guest Book** (idempotente) cria os dados, o livro no Boot e a sub-árvore `MemoryPlayground` (RoomA).
+
+### 5.16 Localização (F2-04)
+
+- **Idiomas:** `pt-PT` (origem) e `en` (inglês britânico: *lift*, *ground floor*). "Aurora", "Tomás" e "Beatriz" não se traduzem.
+- **Tabelas** em `Assets/_Project/Localization`, uma por tema: `UI`, `Items`, `Memories`, `GuestBook`, `Hints`, `Dialogue_Common` e uma `Dialogue_<Ala>` por ala. Uma tabela nova tem de entrar em `LocalizationService.TableNames` (há um teste). As chaves são únicas em **todas** as tabelas, porque o código procura só pela chave.
+- `LocalizationService` (`Aurora.UI`) carrega todas as tabelas com `GetTableAsync` e lê-as de forma síncrona. Nunca `WaitForCompletion` nem `handle.Task`, que o Web não suporta. O português é carregado por baixo do idioma escolhido: um texto por traduzir aparece em português, nunca como chave. `UiText` é o atalho dos painéis.
+- **Arranque** (`LocaleChooser`, puro): idioma guardado → idioma do sistema ou do browser → `pt-PT`. No Web só conta `Application.systemLanguage`.
+- **Troca:** `ILocalizationService.SetLocaleAsync(code)` muda, guarda em `settings.json` e levanta `Changed`. Todo o painel que mostre texto subscreve `UiText.Loaded` ou compara `UiText.Version`. Até à F4-01, troca-se no menu de debug (F9).
+- **Variáveis:** `UiText.Format(key, …)` com `{0}`, `{1}`. Nunca juntar pedaços de frase em código.
+- **CSV:** `Aurora/Localization/Export CSV` e `Import CSV`, um ficheiro por tabela em `Localization/` (raiz do projeto), UTF-8 com BOM. Importar acrescenta chaves e tabelas, nunca apaga; textos com `{0}` ficam Smart.
+- **Relatório:** `Aurora/Localization/Report`. Erros: sem tradução, variáveis diferentes, chave repetida ou inexistente. Avisos: chave órfã, tradução com mais de 140 % do original. O teste `Project_HasNothingToReport` exige-o vazio.
+- **Aurora/Setup/F2-04 Localization** (idempotente): cria o idioma inglês, importa os CSV e põe o `LocalizationBootstrap` no Boot.
 
 ## 6. Input (Input System — moderno)
 

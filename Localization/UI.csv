@@ -1,0 +1,62 @@
+﻿Key,pt-PT,en
+interact.pickup,Apanhar,Pick up
+interact.disassemble,Desmontar,Take apart
+interact.examine,Examinar,Examine
+interact.switch,Acionar,Activate
+interact.open,Abrir,Open
+interact.door.open,Abrir porta,Open door
+interact.stairwell.climb,Subir escadas,Climb stairs
+interact.elevator.use,Usar elevador,Take the lift
+interact.passage.enter,Entrar,Enter
+interact.generic,Interagir,Interact
+interact.talk,Falar,Talk
+interact.ghost_passage,Pedir à Beatriz,Ask Beatriz
+interact.with_item,{0} · {1},{0} · {1}
+mechanism.step.up,↑,↑
+mechanism.step.down,↓,↓
+mechanism.step.left,←,←
+mechanism.step.right,→,→
+mechanism.step.confirm,Confirmar,Confirm
+mechanism.cancel.hint,Esc / B para desistir,Esc / B to give up
+ui.game.title,Hotel Aurora,Hotel Aurora
+ui.backpack.title,Mochila,Backpack
+ui.backpack.tools,Ferramentas,Tools
+ui.backpack.pouch,Bolsa,Pouch
+ui.backpack.equip,Equipar (E / A),Equip (E / A)
+ui.backpack.back,Voltar: Esc / B,Back: Esc / B
+ui.backpack.equipped,Na mão,In hand
+ui.tool.in_hand,Na mão: {0},In hand: {0}
+ui.checkpoint.saved,Progresso guardado,Progress saved
+ui.hud.memory.heading,Memória recuperada,Memory recovered
+ui.debug.title,Debug · Save,Debug · Save
+ui.debug.slot,Slot  ◀ {0} ▶,Slot  ◀ {0} ▶
+ui.debug.language,Idioma  ◀ {0} ▶,Language  ◀ {0} ▶
+ui.debug.save,Guardar agora,Save now
+ui.debug.load,Carregar (voltar ao checkpoint),Load (back to checkpoint)
+ui.debug.delete,Apagar slot,Delete slot
+ui.debug.sandbox,Abrir a sandbox,Open the sandbox
+ui.debug.saved_at,Guardado: {0} · {1} · {2}s,Saved: {0} · {1} · {2}s
+ui.debug.empty_slot,Slot vazio,Empty slot
+ui.debug.flags,Flags do mundo:,World flags:
+ui.debug.result.saved,Guardado.,Saved.
+ui.debug.result.loaded,Carregado.,Loaded.
+ui.debug.result.empty,Nada para carregar neste slot.,Nothing to load in this slot.
+ui.debug.result.deleted,Slot apagado.,Slot deleted.
+ui.debug.result.failed,Falhou — ver consola.,Failed — see the console.
+ui.debug.result.saved_no_room,"Guardado, mas sem sala: ainda não passaste por um checkpoint nesta sessão.","Saved, but with no room: you haven't reached a checkpoint this session."
+ui.debug.chase,Perseguição (ligar/desligar),Chase (on/off)
+ui.debug.memory,Simular memória recuperada,Simulate recovered memory
+language.pt-PT,Português,Português
+language.en,English,English
+ui.book.memories,Memórias,Memories
+ui.book.guests,Hóspedes,Guests
+ui.book.notes,Notas do pai,Dad's notes
+ui.book.plan,Planta,Floor plan
+ui.book.memories.empty,Ainda não recuperei nenhuma fotografia.,I haven't recovered any photographs yet.
+ui.book.guests.empty,Ninguém assinou esta página.,Nobody has signed this page.
+ui.book.notes.empty,Ainda não encontrei nada dele.,I haven't found anything of his yet.
+ui.book.plan.empty,Ainda não conheço nenhuma sala.,I don't know any of the rooms yet.
+ui.book.photo_missing,Falta esta fotografia,This photograph is missing
+ui.book.footer,Virar a página: Z / X ou LB / RB   ·   Fechar: Esc ou B,Turn the page: Z / X or LB / RB   ·   Close: Esc or B
+ui.book.floor.0,Rés do chão,Ground floor
+ui.book.floor.1,1.º andar,1st floor

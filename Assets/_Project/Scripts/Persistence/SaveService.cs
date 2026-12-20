@@ -76,7 +76,7 @@ namespace Aurora.Persistence
             _busy = true;
             try
             {
-                await RunStorageAsync(() => _store.Save(data));
+                await StorageTask.RunAsync(() => _store.Save(data));
             }
             catch (Exception e)
             {
@@ -105,7 +105,7 @@ namespace Aurora.Persistence
             _busy = true;
             try
             {
-                await RunStorageAsync(() => outcome = _store.Load(slot, out data));
+                await StorageTask.RunAsync(() => outcome = _store.Load(slot, out data));
             }
             finally
             {
@@ -152,7 +152,7 @@ namespace Aurora.Persistence
         public async Awaitable DeleteAsync(int slot)
         {
             slot = Mathf.Clamp(slot, 1, SlotCount);
-            await RunStorageAsync(() => _store.Delete(slot));
+            await StorageTask.RunAsync(() => _store.Delete(slot));
             _summaries[slot] = null;
         }
 
@@ -259,29 +259,5 @@ namespace Aurora.Persistence
 
         private static SaveSummary ToSummary(SaveData data) =>
             new(data.Slot, data.TimestampUtc, data.RoomId, data.PlayTimeSeconds);
-
-        private static async Awaitable RunStorageAsync(Action work)
-        {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            work();
-            WebSaveSync.Flush();
-            await Awaitable.NextFrameAsync();
-#else
-            await Awaitable.BackgroundThreadAsync();
-            Exception? failure = null;
-            try
-            {
-                work();
-            }
-            catch (Exception e)
-            {
-                failure = e;
-            }
-
-            await Awaitable.MainThreadAsync();
-            if (failure != null)
-                throw failure;
-#endif
-        }
     }
 }

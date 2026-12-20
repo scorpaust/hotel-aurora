@@ -11,7 +11,7 @@ namespace Aurora.UI
 {
     /// <summary>
     /// HUD prompt following PlayerInteractor's current target in screen space (F1-03 spec
-    /// item 4). Text comes from the "Gameplay" String Table through UiText (F1-05); the button
+    /// item 4). Text comes from the String Tables through UiText; the button
     /// icon is a text placeholder until F4-02, as the spec itself allows. F1-05 also names the
     /// item of a PickUp, the tool a Mechanism needs and, while one runs, its whole sequence
     /// with progress — rebuilt only when that state changes, never per frame.
@@ -32,6 +32,7 @@ namespace Aurora.UI
         private string _text = string.Empty;
         private IInteractable? _textTarget;
         private int _textSignature = int.MinValue;
+        private int _textVersion = -1;
 
         private void OnEnable()
         {
@@ -134,14 +135,15 @@ namespace Aurora.UI
             var mechanism = target as Mechanism;
             var sequence = mechanism != null && mechanism.IsRunning ? mechanism.Sequence : null;
             var signature = sequence == null
-                ? (UiText.IsLoaded ? 1 : 0)
-                : 2 + (UiText.IsLoaded ? 1 : 0) + sequence.CurrentStepIndex * 16 + sequence.CurrentStepPresses * 1024;
+                ? 0
+                : 1 + sequence.CurrentStepIndex * 16 + sequence.CurrentStepPresses * 1024;
 
-            if (ReferenceEquals(target, _textTarget) && signature == _textSignature)
+            if (ReferenceEquals(target, _textTarget) && signature == _textSignature && _textVersion == UiText.Version)
                 return _text;
 
             _textTarget = target;
             _textSignature = signature;
+            _textVersion = UiText.Version;
             _builder.Clear();
 
             if (sequence != null)
@@ -155,8 +157,7 @@ namespace Aurora.UI
 
         private void AppendVerb(IInteractable target)
         {
-            _builder.Append(UiText.Get(target.VerbKey));
-
+            var verb = UiText.Get(target.VerbKey);
             var item = target switch
             {
                 PickUp pickUp => pickUp.Item,
@@ -164,8 +165,7 @@ namespace Aurora.UI
                 _ => null
             };
 
-            if (item != null)
-                _builder.Append(" · ").Append(UiText.Get(item.NameKey));
+            _builder.Append(item != null ? UiText.Format("interact.with_item", verb, UiText.Get(item.NameKey)) : verb);
         }
 
         /// <summary>

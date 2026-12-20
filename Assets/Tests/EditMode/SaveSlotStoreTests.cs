@@ -101,7 +101,7 @@ namespace Aurora.Tests.EditMode
         [Test]
         public void Settings_LiveInTheirOwnFile_AndDefaultWhenMissing()
         {
-            Assert.AreEqual("pt-PT", _store.LoadSettings().LocaleCode);
+            Assert.IsEmpty(_store.LoadSettings().LocaleCode, "not chosen yet: follow the system");
 
             _store.SaveSettings(new SettingsData { LocaleCode = "en", MasterVolume = 0.4f });
             _store.Delete(1);

@@ -15,8 +15,38 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: 4d23b6d7a8f61424d9d1ec979bdd19d3
   m_SerializeEntries:
-  - m_GUID: 6ef03881375fb2c41a577d27992d047e
-    m_Address: Assets/_Project/Localization/Gameplay Shared Data.asset
+  - m_GUID: 246ad58b74753034b98e088f47f1b71e
+    m_Address: Assets/_Project/Localization/Hints Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5675031cef17e1541880a35979639aae
+    m_Address: Assets/_Project/Localization/UI Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a06de0406d9f4ef43a825593e1da403b
+    m_Address: Assets/_Project/Localization/Dialogue_Sandbox Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d07db4d7017482a4daecbbd23cf1bf12
+    m_Address: Assets/_Project/Localization/Items Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0c0c2ce0cd96fe4593d13197b88fdbc
+    m_Address: Assets/_Project/Localization/Memories Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6a25b3d19a5af44c9653fa4c324d37e
+    m_Address: Assets/_Project/Localization/GuestBook Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ed0b1e7d3c3fa6c45903ec30b3394f25
+    m_Address: Assets/_Project/Localization/Dialogue_Common Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

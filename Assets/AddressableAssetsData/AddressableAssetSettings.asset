@@ -72,6 +72,7 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 50583ebdec251b14689d6a94ce4850cb, type: 2}
+  - {fileID: 11400000, guid: 83182bef608b5aa42a2c39b058e0b591, type: 2}
   - {fileID: 11400000, guid: 460aa5452d74589449ca82f6536111fe, type: 2}
   - {fileID: 11400000, guid: 9bebd85f1a104654cbd64e70bff686fc, type: 2}
   - {fileID: 11400000, guid: e9f3bb53b425b84499c9ed56115d0100, type: 2}
@@ -119,6 +120,7 @@ MonoBehaviour:
     - default
     - Locale
     - Locale-pt-PT
+    - Locale-en
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 7e902cbca1789a94c8c4e74d37e75243, type: 2}

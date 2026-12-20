@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Memories_pt-PT
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-PT
+  m_SharedData: {fileID: 11400000, guid: d0c0c2ce0cd96fe4593d13197b88fdbc, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2271174656
+    m_Localized: Uma fotografia antiga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837952
+    m_Localized: A noite esquecida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837953
+    m_Localized: "De m\xE3o dada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837954
+    m_Localized: "Eu e o pai na rece\xE7\xE3o. N\xE3o me lembro de aqui ter estado. Ele lembrava-se."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837955
+    m_Localized: Uma cama feita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837956
+    m_Localized: "Ele arranjou-me uma cama para eu dormir no hotel. Disse que era s\xF3 por uma noite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837957
+    m_Localized: "Pequeno-almo\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837958
+    m_Localized: "A cozinha cheia de sol. O pai ao fog\xE3o, a rir-se de qualquer coisa que eu disse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837959
+    m_Localized: A entrada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837960
+    m_Localized: "Entr\xE1mos os dois. Eu sa\xED. Porque \xE9 que nunca perguntei por ele aqui?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837961
+    m_Localized: O que ele apagou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2371837962
+    m_Localized: "N\xE3o me esqueci dele. Foi ele que me fez esquecer, para o hotel n\xE3o me levar."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

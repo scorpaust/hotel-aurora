@@ -31,8 +31,20 @@ namespace Aurora.Input
                 return;
             }
 
+            await WaitForTextsAsync();
             await sceneService.LoadAdditiveAsync(MainMenuSceneName, destroyCancellationToken);
             gameStateService.SetState(GameState.MainMenu);
+        }
+
+        /// <summary>
+        /// The menu must never show text keys, so its texts load first (F2-04). The service is
+        /// registered by LocalizationBootstrap.Start() and is ready even if loading fails.
+        /// </summary>
+        private async Awaitable WaitForTextsAsync()
+        {
+            await Awaitable.NextFrameAsync(destroyCancellationToken);
+            while (Services.TryGet<ILocalizationService>(out var texts) && !texts.IsReady)
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
         }
 
         /// <summary>

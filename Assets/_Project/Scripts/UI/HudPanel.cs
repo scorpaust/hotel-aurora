@@ -339,7 +339,7 @@ namespace Aurora.UI
         private void RedrawTool()
         {
             if (!string.IsNullOrEmpty(_toolNameKey))
-                _toolLabel.text = UiText.Get("ui.tool.in_hand") + " " + UiText.Get(_toolNameKey);
+                _toolLabel.text = UiText.Format("ui.tool.in_hand", UiText.Get(_toolNameKey));
         }
     }
 }

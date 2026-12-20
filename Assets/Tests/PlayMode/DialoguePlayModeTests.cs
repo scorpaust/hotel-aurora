@@ -156,6 +156,36 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator ChangingLanguage_MidConversation_KeepsTheLineAndTheChoice()
+        {
+            yield return SwitchTo("pt-PT");
+            yield return StartTalking();
+            yield return ReadLine("ola");
+            yield return ReadLine("quem");
+            yield return Tap(_gamepad.buttonSouth); // completes the question
+            yield return Tap(_gamepad.dpad.down);
+            Assert.AreEqual("Que observador. Queres a verdade, ou a resposta curta?", _dialogue.LineText);
+
+            yield return SwitchTo("en");
+
+            Assert.AreEqual("How observant. Do you want the truth, or the short answer?", _dialogue.LineText);
+            Assert.IsFalse(_dialogue.IsTyping, "what was already read is not typed again");
+            Assert.AreEqual(1, _dialogue.SelectedChoice);
+            Assert.AreEqual("The short one.", _dialogueObject.GetComponent<UIDocument>().rootVisualElement.Q<Label>("choice-1").text);
+
+            yield return Tap(_gamepad.buttonSouth);
+            Assert.AreEqual(2, _flags.GetFlag(ToneFlag), "the choice still works");
+        }
+
+        private static IEnumerator SwitchTo(string code)
+        {
+            UiText.Service.Start(code); // not SetLocaleAsync: that would save it in the real settings
+            while (!UiText.Service.IsReady)
+                yield return null;
+            Assert.AreEqual(code, UiText.Service.LocaleCode);
+        }
+
+        [UnityTest]
         public IEnumerator HoldingSkip_GoesToTheChoice()
         {
             yield return StartTalking();

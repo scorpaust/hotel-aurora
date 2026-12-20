@@ -1,6 +1,6 @@
 # Hotel Aurora — O Último Hóspede
 
-Jogo 2D narrativo de terror/aventura (vista lateral) em Unity 6000.6.x, para **Web (WebGL2)** e **PC (Windows, depois Steam)**.
+Jogo 2D narrativo de terror/aventura (vista lateral) em Unity 6000.6.x, para **Web (WebGL2)**, **PC (Windows, depois Steam)** e **Android** (só em paisagem).
 
 Este ficheiro é só o ponto de entrada. As regras vivem em `context/`, na raiz do projeto.
 
@@ -15,6 +15,8 @@ Este ficheiro é só o ponto de entrada. As regras vivem em `context/`, na raiz 
 - `context/features/README.md` — mapa de fases e estado de cada feature.
 - `context/features/<fase>/<feature>.md` — **lê apenas a feature ativa** antes de começar. Não carregues as outras.
 - A história completa está na descrição do projeto; o resumo jogável está em `context/codespec.md` §1.
+- `context/aitroop.md` — a equipa de agentes, custos e decisões de 2026-12-20 (áudio e vídeo pela ElevenLabs, Android). Lê antes de planear uma feature com assets, custos ou plataformas.
+- `context/ai_instructions.md` — instruções de cada agente; lê só a secção do agente que vais chamar.
 
 ## Como trabalhar numa feature
 

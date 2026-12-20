@@ -83,6 +83,17 @@ Rolam sobre o livro de hóspedes a fechar. No final, a chave de latão com o nom
 
 ---
 
+### 3.11 Comando tátil (Android)
+Só no Android e **só em paisagem**. Um comando que mete medo, mas que se usa sem pensar. Desenho a cargo do Diretor Criativo (`ai_instructions.md` §7), com arte pelo Operador Unity AI.
+
+- **Direção visual:** peças do próprio hotel, a apodrecer. O stick é um mostrador de latão manchado (como o de um elevador antigo) cujo ponteiro segue o dedo; os botões são objetos do hotel: uma fechadura (interagir), a lanterna do pai (lanterna e foco), uma chave de quarto (ferramenta), um sino da receção (pausa), o reflexo pálido da Beatriz num vidro (chamar a Beatriz), a mochila (inventário).
+- **O comando reage ao hotel:** em perseguição (`Chase`), o bolor e as veias da vinheta de perigo (§3.3) sobem pelas bordas dos botões e o latão escurece; com a lanterna a sobreaquecer, o botão da lanterna racha como o ícone do HUD. Nunca pisca mais de 3 vezes por segundo e nunca tapa a ação.
+- **Mão:** em repouso fica semitransparente para não tapar o jogo; ao tocar, acende-se em latão.
+- **Medidas:** cada alvo com pelo menos 9 mm (48 dp) e 8 dp de espaço entre alvos; stick à esquerda, ações à direita, ao alcance dos polegares, dentro da safe area.
+- **Acessibilidade (nas Opções, §3.8):** tamanho (80–150 %), opacidade, trocar os lados (canhotos), mover e redimensionar cada controlo, "segurar vs alternar" para correr, agachar e foco, desligar o tremor e os efeitos de perigo do comando.
+- **Prompts:** com toque, os prompts mostram o mesmo objeto do botão (a fechadura, a chave…), não letras nem botões de comando.
+- **Ecrãs com menu** (mochila, livro, pausa, diálogo): toque direto nos elementos; o comando de gameplay esconde-se.
+
 ## 4. Implementação
 
 - Um `UIDocument` por camada: `HUD`, `Overlay` (mochila/livro/pausa), `Dialogue`, `System` (loading, toasts).
@@ -90,4 +101,4 @@ Rolam sobre o livro de hóspedes a fechar. No final, a chave de latão com o nom
 - Estilos em `UI/Themes/Aurora.tss` com as variáveis da §1. Nenhuma cor literal em USS fora do tema.
 - Bindings ao estado via eventos (`GameEvent`) ou runtime data binding do UI Toolkit; a UI nunca altera gameplay diretamente — envia pedidos aos serviços.
 - `PanelSettings` com Scale Mode *Scale With Screen Size*, referência 1920×1080, match 0.5.
-- Testar em 16:9, 16:10 (Steam Deck) e 21:9; safe area respeitada.
+- Testar em 16:9, 16:10 (Steam Deck) e 21:9; safe area respeitada. No Android, também em 19.5:9 e 20:9 (telemóveis), só em paisagem, com notch.

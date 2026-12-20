@@ -58,6 +58,7 @@ Objetivo: Tomás a andar numa sala de teste, com lanterna, ferramentas e checkpo
 | F4-04 | [Cutscenes (Timeline)](F4-sistemas/F4-04-cutscenes.md) | F1-01 | TODO |
 | F4-05 | [Vídeo e gráficos](F4-sistemas/F4-05-video-graficos.md) | F4-01 | TODO |
 | F4-06 | [Créditos](F4-sistemas/F4-06-creditos.md) | F4-01 | TODO |
+| F4-07 | [Comando tátil (Android)](F4-sistemas/F4-07-comando-tatil.md) | F4-01, F4-02 | TODO |
 
 ## Fase 5 — Vertical slice
 Objetivo: os primeiros ~40 min completos e polidos. **Primeira build pública no Web (itch.io ou página própria).**
@@ -83,7 +84,8 @@ Objetivo: os primeiros ~40 min completos e polidos. **Primeira build pública no
 |---|---|---|---|
 | F7-01 | [Otimização Web](F7-lancamento/F7-01-otimizacao-web.md) | F6-06 | TODO |
 | F7-02 | [Integração Steam](F7-lancamento/F7-02-steam.md) | F6-06 | TODO |
-| F7-03 | [Polimento, QA e release](F7-lancamento/F7-03-qa-release.md) | F7-01, F7-02 | TODO |
+| F7-04 | [Android e Google Play](F7-lancamento/F7-04-android.md) | F6-06, F4-07 | TODO |
+| F7-03 | [Polimento, QA e release](F7-lancamento/F7-03-qa-release.md) | F7-01, F7-02, F7-04 | TODO |
 
 ---
 

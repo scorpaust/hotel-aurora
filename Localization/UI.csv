@@ -60,3 +60,10 @@ ui.book.photo_missing,Falta esta fotografia,This photograph is missing
 ui.book.footer,Virar a página: Z / X ou LB / RB   ·   Fechar: Esc ou B,Turn the page: Z / X or LB / RB   ·   Close: Esc or B
 ui.book.floor.0,Rés do chão,Ground floor
 ui.book.floor.1,1.º andar,1st floor
+interact.hide,Esconder,Hide
+interact.knock,Derrubar,Knock over
+interact.leave,Toque: sair,Tap: leave
+interact.hold_breath,Segurar: prender a respiração,Hold: hold your breath
+interact.holding_breath,A prender a respiração,Holding your breath
+ui.stealth.out_of_breath,Já não aguentas…,Running out of air…
+ui.stealth.breath_heard,Ouvem-te respirar!,They hear you breathe!

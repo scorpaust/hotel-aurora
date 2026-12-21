@@ -66,6 +66,17 @@ namespace Aurora.Gameplay
         /// <summary>Used by PlayerInteractor to bias its detection circle in front of Tomás.</summary>
         public bool FacingRight => _motor.FacingRight;
 
+        public bool IsMoving => _motor.IsMoving;
+        public bool IsRunning => _motor.IsRunning;
+        public bool IsCrouching => _motor.IsCrouching;
+
+        /// <summary>The hiding spot Tomás is in (F3-01), or null.</summary>
+        public HidingSpot? HiddenIn { get; private set; }
+        public bool IsHidden => HiddenIn != null;
+
+        private SpriteRenderer[] _renderers = Array.Empty<SpriteRenderer>();
+        private Vector2 _positionBeforeHiding;
+
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody2D>();
@@ -75,6 +86,37 @@ namespace Aurora.Gameplay
 
             _standingColliderSize = _collider.size;
             _standingColliderOffset = _collider.offset;
+            _renderers = GetComponentsInChildren<SpriteRenderer>(true);
+        }
+
+        /// <summary>F3-01: in a hiding spot Tomás is out of sight and cannot move; he comes out where he went in.</summary>
+        public void EnterHiding(HidingSpot spot)
+        {
+            HiddenIn = spot;
+            _positionBeforeHiding = _rigidbody.position;
+            _motor.Tick(0f, false, false, true, 0f);
+        }
+
+        /// <summary>Called by the hiding spot once he is fully inside.</summary>
+        public void ConcealBody() => SetVisible(false);
+
+        public void ExitHiding()
+        {
+            if (HiddenIn == null)
+                return;
+
+            HiddenIn = null;
+            SetVisible(true);
+            _rigidbody.position = _positionBeforeHiding;
+        }
+
+        private void SetVisible(bool visible)
+        {
+            foreach (var renderer in _renderers)
+            {
+                if (renderer != null)
+                    renderer.enabled = visible;
+            }
         }
 
         private void OnEnable() => Current = this;
@@ -100,6 +142,9 @@ namespace Aurora.Gameplay
 
             if (!Services.TryGet<IGameStateService>(out var gameState) || !IsControllable(gameState.CurrentState))
                 return;
+
+            if (IsHidden)
+                return; // HidingSpot reads Move for peeking
 
             var move = _input.Gameplay.Move.ReadValue<Vector2>();
 

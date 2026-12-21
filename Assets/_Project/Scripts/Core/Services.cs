@@ -35,6 +35,13 @@ namespace Aurora.Core
             return false;
         }
 
+        /// <summary>Removes <paramref name="instance"/> if it is still the registered one (a destroyed scene object).</summary>
+        public static void Unregister<T>(T instance) where T : class
+        {
+            if (Registry.TryGetValue(typeof(T), out var current) && ReferenceEquals(current, instance))
+                Registry.Remove(typeof(T));
+        }
+
         public static void Reset()
         {
             Registry.Clear();

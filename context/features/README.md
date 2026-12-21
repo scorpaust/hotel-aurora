@@ -45,7 +45,7 @@ Objetivo: Tomás a andar numa sala de teste, com lanterna, ferramentas e checkpo
 ## Fase 3 — O hotel caça
 | ID | Feature | Depende de | Estado |
 |---|---|---|---|
-| F3-01 | [Esconderijos e furtividade](F3-ameaca/F3-01-esconderijos.md) | F1-03 | TODO |
+| F3-01 | [Esconderijos e furtividade](F3-ameaca/F3-01-esconderijos.md) | F1-03 | DONE |
 | F3-02 | [Perseguições](F3-ameaca/F3-02-perseguicoes.md) | F3-01, F1-06 | TODO |
 | F3-03 | [Eventos do hotel vivo](F3-ameaca/F3-03-hotel-vivo.md) | F3-02 | TODO |
 

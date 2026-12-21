@@ -259,6 +259,34 @@ MonoBehaviour:
     m_Key: ui.book.floor.1
     m_Metadata:
       m_Items: []
+  - m_Id: 335717646848000
+    m_Key: interact.hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335717760094208
+    m_Key: interact.knock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343072652513280
+    m_Key: interact.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343072769953792
+    m_Key: interact.hold_breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343072769953793
+    m_Key: interact.holding_breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343072769953794
+    m_Key: ui.stealth.out_of_breath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343072769953795
+    m_Key: ui.stealth.breath_heard
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

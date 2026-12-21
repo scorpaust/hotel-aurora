@@ -30,7 +30,7 @@ namespace Aurora.UI
 
         private readonly StringBuilder _builder = new();
         private string _text = string.Empty;
-        private IInteractable? _textTarget;
+        private object? _textTarget;
         private int _textSignature = int.MinValue;
         private int _textVersion = -1;
 
@@ -97,6 +97,12 @@ namespace Aurora.UI
 
         private void Update()
         {
+            if (PlayerController.Current != null && PlayerController.Current.HiddenIn is { } spot)
+            {
+                ShowHidden(spot);
+                return;
+            }
+
             var target = _interactor.CurrentTarget;
             var camera = ResolveCamera();
             // "as Component" + "!= null" (Unity's overloaded null check) rather than an "is"
@@ -128,6 +134,45 @@ namespace Aurora.UI
             var x = viewportPoint.x * containerSize.x;
             var y = (1f - viewportPoint.y) * containerSize.y;
             _panel.style.translate = new Translate(x, y);
+        }
+
+        /// <summary>
+        /// F3-01: inside a hiding spot the prompt says how to get out and how to hold the breath,
+        /// shows the air left while holding it, and warns when an enemy can hear him breathing —
+        /// the visual side of what the breath sounds tell (uispec §3.8).
+        /// </summary>
+        private void ShowHidden(HidingSpot spot)
+        {
+            var camera = ResolveCamera();
+            var visible = camera != null && spot.IsFullyInside && IsPromptAllowed();
+            _panel.style.opacity = visible ? 1f : 0f;
+            if (!visible)
+                return;
+
+            var signature = 100000 + (spot.IsHoldingBreath ? 1 : 0) + (spot.IsStraining ? 2 : 0) + (spot.IsBreathingAudible ? 4 : 0);
+            if (!ReferenceEquals(spot, _textTarget) || signature != _textSignature || _textVersion != UiText.Version)
+            {
+                _textTarget = spot;
+                _textSignature = signature;
+                _textVersion = UiText.Version;
+                _builder.Clear();
+                if (spot.IsHoldingBreath)
+                    _builder.Append(UiText.Get(spot.IsStraining ? "ui.stealth.out_of_breath" : "interact.holding_breath"));
+                else
+                    _builder.Append(UiText.Get("interact.leave")).Append("  ·  ").Append(UiText.Get("interact.hold_breath"));
+                if (spot.IsBreathingAudible)
+                    _builder.Append('\n').Append("<b>").Append(UiText.Get("ui.stealth.breath_heard")).Append("</b>");
+                _text = _builder.ToString();
+                _verbLabel.text = _text;
+            }
+
+            _holdTrack.style.display = spot.IsHoldingBreath ? DisplayStyle.Flex : DisplayStyle.None;
+            if (spot.IsHoldingBreath)
+                _holdFill.style.width = Length.Percent(spot.Breath01 * 100f);
+
+            var containerSize = _root.layout.size;
+            var viewportPoint = camera!.WorldToViewportPoint(spot.transform.position + Vector3.up * 0.8f);
+            _panel.style.translate = new Translate(viewportPoint.x * containerSize.x, (1f - viewportPoint.y) * containerSize.y);
         }
 
         private string ResolveText(IInteractable target)

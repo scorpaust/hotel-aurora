@@ -18,6 +18,8 @@ GameObject:
   - component: {fileID: 3549216715730377939}
   - component: {fileID: 7798646929701166655}
   - component: {fileID: 2328865756276514194}
+  - component: {fileID: 7517673653876829023}
+  - component: {fileID: 6157970192992653917}
   m_Layer: 8
   m_Name: PFB_TomasPreview
   m_TagString: Player
@@ -293,6 +295,134 @@ MonoBehaviour:
   m_EditorClassIdentifier: Aurora.Narrative::Aurora.Narrative.SpeakerAnchor
   _speakerId: tomas
   _offset: {x: 0, y: 0.59000003}
+--- !u!82 &7517673653876829023
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000267625921154520}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &6157970192992653917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000267625921154520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ccf5a887ab3cd49b714cb7f08c668b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.Gameplay::Aurora.Gameplay.PlayerStealth
+  _walkStride: 0.55
+  _runStride: 0.85
+  _walkNoiseRadius: 2
+  _runNoiseRadius: 5
+  _maxNoiseRadius: 8
+  _audio: {fileID: 7517673653876829023}
+  _walkSteps:
+  - {fileID: 8300000, guid: 51cc9641b45c05148b109f64b75196c8, type: 3}
+  - {fileID: 8300000, guid: 058862a22977c55408ec07e94f99b11c, type: 3}
+  - {fileID: 8300000, guid: b94260b93fca92b4cb15d789fb49a978, type: 3}
+  - {fileID: 8300000, guid: c81e153c64c07024f8fdd69cec2478cc, type: 3}
+  _runSteps:
+  - {fileID: 8300000, guid: 0101ba2aebfa3584c86ad2b53f333141, type: 3}
+  - {fileID: 8300000, guid: 288e850cd865e2e4da5f5040d4dff46a, type: 3}
+  - {fileID: 8300000, guid: 0b51210fb5bfd1447bc7b0a4e0ad8dc9, type: 3}
+  - {fileID: 8300000, guid: e52cb488d828de84189aef2400bcfc7a, type: 3}
+  - {fileID: 8300000, guid: 2221d85b8b9111c4ca0336334de865fc, type: 3}
+  _walkVolume: 0.45
+  _runVolume: 0.9
 --- !u!1 &6355780647191121056
 GameObject:
   m_ObjectHideFlags: 0

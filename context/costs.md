@@ -7,7 +7,7 @@
 
 | Sistema | Plano | Saldo | Lido em |
 |---|---|---|---|
-| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | ~130 957 (42,8 usados segundo o MCP no lote F3-01; `account_get_usage` ainda mostrava 0 usados logo a seguir) | 2026-12-20 |
+| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 959 segundo `account_get_usage` (41 usados; ainda não inclui os 3,3 do SFX_Breath_ReleaseSafe, por isso ~130 956) | 2026-12-21 |
 | Unity AI | — | por ler | — |
 | Meshy | — | por ler (reserva) | — |
 
@@ -40,3 +40,4 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 | 2026-12-20 | F3-01 | Unity AI | SPR_HidingWardrobe (folha 2 frames, Nano Banana 3, 3 referências) | 9 pontos | usado | `Assets/_Project/Art/Sprites/SPR_HidingWardrobe.png` |
 | 2026-12-20 | F3-01 | Unity AI | SPR_HidingBed (Nano Banana 3, 3 referências) | 9 pontos | usado (por aprovar pelo Diretor Criativo) | `Assets/_Project/Art/Sprites/SPR_HidingBed.png` |
 | 2026-12-20 | F3-01 | Unity AI | SPR_HidingBed (refeita) | 9 | usado | Assets/_Project/Art/Sprites/SPR_HidingBed.png |
+| 2026-12-21 | F3-01 | ElevenLabs | SFX_Breath_ReleaseSafe | 3,3 | usado | Assets/_Project/Audio/SFX/SFX_Breath_ReleaseSafe.wav |

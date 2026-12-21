@@ -16,7 +16,11 @@ namespace Aurora.Core
 
         void ClearFocus();
 
-        /// <summary>A room's own camera width (orthographic size); 0 = the camera's default.</summary>
-        void SetRoomSize(float orthographicSize);
+        /// <summary>
+        /// How much of the room must be visible on each side of Tomás (units); 0 = the camera's
+        /// default. The camera widens for narrow screens (16:10, a small browser window), so an
+        /// enemy's sight always fits on screen.
+        /// </summary>
+        void SetRoomMinHalfWidth(float halfWidth);
     }
 }

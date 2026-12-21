@@ -154,6 +154,34 @@ namespace Aurora.Tests.EditMode
             Assert.AreEqual(BreathResult.None, new BreathHold().Tick(0.1f, true, 10f));
         }
 
+        [Test]
+        public void PerceptionPaths_AllocateNothing()
+        {
+            var perception = NewPerception();
+            var breath = new BreathHold();
+            var system = new NoiseSystem();
+            var listener = new Listener { ListeningPosition = Vector2.one };
+            system.Register(listener);
+            var noise = new Noise(Vector2.zero, 5f, NoiseKind.Quiet);
+
+            void Frame(int i)
+            {
+                var visibility = StealthVisibility.Of(false, i % 2 == 0, i % 3 == 0, false, false) * StealthVisibility.DistanceFactor(3f, 5f);
+                perception.Tick(Step, visibility, Player);
+                perception.Hear(noise, 2f);
+                system.Emit(noise);
+                system.NearestListenerDistance(Vector2.zero);
+                breath.Tick(Step, i % 5 != 0, 1f);
+            }
+
+            for (var i = 0; i < 100; i++)
+                Frame(i); // warm up (JIT)
+            var before = System.GC.GetAllocatedBytesForCurrentThread();
+            for (var i = 0; i < 10000; i++)
+                Frame(i);
+            Assert.AreEqual(0, System.GC.GetAllocatedBytesForCurrentThread() - before, "bytes allocated in 10 000 frames");
+        }
+
         private sealed class Listener : INoiseListener
         {
             public Vector2 ListeningPosition { get; set; }

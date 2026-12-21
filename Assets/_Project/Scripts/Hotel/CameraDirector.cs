@@ -19,7 +19,9 @@ namespace Aurora.Hotel
         [SerializeField] private float _easeOutSeconds = 0.25f;
 
         private float _defaultSize;
-        private float _roomSize;
+        private float _minHalfWidth;
+        private CinemachineConfiner2D? _confiner;
+        private float _lastSize;
         private float _zoom = 1f;
         private float _targetZoom = 1f;
         private Vector2 _offset;
@@ -30,15 +32,28 @@ namespace Aurora.Hotel
         private void Awake()
         {
             if (_camera != null)
-                _defaultSize = _roomSize = _camera.Lens.OrthographicSize;
+            {
+                _defaultSize = _camera.Lens.OrthographicSize;
+                _confiner = _camera.GetComponent<CinemachineConfiner2D>();
+            }
             if (_composer != null)
                 _baseOffset = _composer.TargetOffset;
         }
 
         private void Start() => Services.Register<ICameraDirector>(this);
 
-        /// <summary>0 = the camera's own size.</summary>
-        public void SetRoomSize(float orthographicSize) => _roomSize = orthographicSize > 0f ? orthographicSize : _defaultSize;
+        private void OnDestroy() => Services.Unregister<ICameraDirector>(this);
+
+        public void SetRoomMinHalfWidth(float halfWidth) => _minHalfWidth = Mathf.Max(0f, halfWidth);
+
+        private float RoomSize()
+        {
+            if (_minHalfWidth <= 0f)
+                return _defaultSize;
+            var output = ActiveCameraResolver.Resolve(null);
+            var aspect = output != null && output.aspect > 0f ? output.aspect : 16f / 9f;
+            return Mathf.Max(_defaultSize, _minHalfWidth / aspect);
+        }
 
         public void SetFocus(float zoom, Vector2 offset)
         {
@@ -64,9 +79,14 @@ namespace Aurora.Hotel
             _zoom = Mathf.MoveTowards(_zoom, _targetZoom, step);
             _offset = Vector2.MoveTowards(_offset, _targetOffset, step * 2f);
 
+            var roomSize = RoomSize();
             var lens = _camera.Lens;
-            lens.OrthographicSize = Mathf.MoveTowards(lens.OrthographicSize, _roomSize * _zoom, step * _roomSize);
+            lens.OrthographicSize = Mathf.MoveTowards(lens.OrthographicSize, roomSize * _zoom, step * roomSize);
             _camera.Lens = lens;
+            // The confiner caches the lens: tell it when the size changed (Cinemachine docs).
+            if (_confiner != null && !Mathf.Approximately(lens.OrthographicSize, _lastSize))
+                _confiner.InvalidateLensCache();
+            _lastSize = lens.OrthographicSize;
             if (_composer != null)
                 _composer.TargetOffset = _baseOffset + (Vector3)_offset;
         }

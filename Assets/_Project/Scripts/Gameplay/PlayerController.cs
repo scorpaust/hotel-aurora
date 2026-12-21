@@ -95,8 +95,10 @@ namespace Aurora.Gameplay
             HiddenIn = spot;
             _positionBeforeHiding = _rigidbody.position;
             _motor.Tick(0f, false, false, true, 0f);
-            SetVisible(false);
         }
+
+        /// <summary>Called by the hiding spot once he is fully inside.</summary>
+        public void ConcealBody() => SetVisible(false);
 
         public void ExitHiding()
         {

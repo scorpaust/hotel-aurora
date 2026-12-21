@@ -19,8 +19,8 @@ namespace Aurora.Hotel
 
         [SerializeField] private RoomDefinition? _definition;
         [SerializeField] private Collider2D? _bounds;
-        [Tooltip("F3-01: orthographic size while Tomás is here; 0 = the camera's default. Stealth rooms are wider so nobody is seen from off screen.")]
-        [SerializeField] private float _cameraSize;
+        [Tooltip("F3-01: units visible on each side of Tomás while he is here; 0 = the camera's default. In stealth rooms, at least the enemies' sight + 0.5, so nobody is seen from off screen.")]
+        [SerializeField] private float _minVisibleHalfWidth;
 
         private string? _visitedFlag;
 
@@ -28,16 +28,17 @@ namespace Aurora.Hotel
         public RoomDefinition? Definition => _definition;
         public Collider2D? Bounds => _bounds;
 
+        public float MinVisibleHalfWidth => _minVisibleHalfWidth;
+
+        /// <summary>Editor tooling only.</summary>
+        public void SetMinVisibleHalfWidth(float halfWidth) => _minVisibleHalfWidth = halfWidth;
+
         /// <summary>
         /// Editor-authoring helper — lets tooling set these private fields without
         /// SerializedObject. Re-registers under the new Id: callers that invoke this
         /// right after AddComponent&lt;Room&gt;() (where OnEnable already ran with no
         /// definition set) still end up correctly registered.
         /// </summary>
-        public float CameraSize => _cameraSize;
-
-        /// <summary>Editor tooling only.</summary>
-        public void SetCameraSize(float orthographicSize) => _cameraSize = orthographicSize;
 
         public void Configure(RoomDefinition definition, Collider2D bounds)
         {
@@ -92,7 +93,7 @@ namespace Aurora.Hotel
         {
             if (PlayerController.Current != null && other.gameObject == PlayerController.Current.gameObject &&
                 Services.TryGet<ICameraDirector>(out var camera))
-                camera.SetRoomSize(_cameraSize);
+                camera.SetRoomMinHalfWidth(_minVisibleHalfWidth);
         }
 
         private void OnDisable() => Unregister();

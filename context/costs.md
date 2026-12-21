@@ -39,3 +39,4 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 | 2026-12-20 | F3-01 | ElevenLabs | SFX_Object_FallLoud | 3,3 | usado | Assets/_Project/Audio/SFX/SFX_Object_FallLoud.wav |
 | 2026-12-20 | F3-01 | Unity AI | SPR_HidingWardrobe (folha 2 frames, Nano Banana 3, 3 referências) | 9 pontos | usado | `Assets/_Project/Art/Sprites/SPR_HidingWardrobe.png` |
 | 2026-12-20 | F3-01 | Unity AI | SPR_HidingBed (Nano Banana 3, 3 referências) | 9 pontos | usado (por aprovar pelo Diretor Criativo) | `Assets/_Project/Art/Sprites/SPR_HidingBed.png` |
+| 2026-12-20 | F3-01 | Unity AI | SPR_HidingBed (refeita) | 9 | usado | Assets/_Project/Art/Sprites/SPR_HidingBed.png |

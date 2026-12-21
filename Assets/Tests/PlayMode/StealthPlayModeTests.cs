@@ -93,6 +93,29 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator WithRealKeys_TheTapThatGetsHimInDoesNotGetHimOut_AndATapGetsHimOut()
+        {
+            // The spot just in front of Tomás, where PlayerInteractor looks; the enemy far away.
+            _enemyObject.transform.position = Origin + new Vector3(20f, -0.78f, 0f);
+            _tomas.transform.position = _spotObject.transform.position + new Vector3(-0.4f, 0.78f, 0f);
+            yield return Wait(0.3f); // PlayerInteractor re-targets at 10 Hz
+
+            Press(_keyboard.eKey);
+            yield return null;
+            yield return Wait(0.08f);
+            Release(_keyboard.eKey);
+            yield return Wait(0.6f);
+            Assert.IsTrue(_spot.IsFullyInside, "a normal tap gets him in and he stays in");
+
+            Press(_keyboard.eKey);
+            yield return Wait(0.08f);
+            Release(_keyboard.eKey);
+            yield return null;
+            yield return null;
+            Assert.IsFalse(_spot.IsOccupied, "a tap inside gets him out");
+        }
+
+        [UnityTest]
         public IEnumerator HiddenBehindIt_IsNotNoticed()
         {
             yield return HideBehindTheEnemy();

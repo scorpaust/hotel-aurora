@@ -55,6 +55,8 @@ namespace Aurora.Gameplay
         private float _pressedSeconds;
         private bool _pressStartedInside;
         private float _breathingTimer;
+        private int _enteredFrame = -1;
+        private bool _concealed;
 
         public string VerbKey => _verbKey;
         public InteractionKind Kind => InteractionKind.Press;
@@ -65,6 +67,9 @@ namespace Aurora.Gameplay
         public bool IsHoldingBreath => _breath.IsHolding;
         public bool IsStraining => _breath.IsStraining;
         public float Breath01 => _breath.Remaining01;
+
+        /// <summary>Inside, not holding the breath, and an enemy close enough to hear it.</summary>
+        public bool IsBreathingAudible { get; private set; }
 
         /// <summary>The breath prompt: shown as soon as Interact is held inside (so a tap and a hold never look alike).</summary>
         public bool IsBreathPromptVisible => IsOccupied && _pressStartedInside;
@@ -91,6 +96,8 @@ namespace Aurora.Gameplay
             _insideSeconds = 0f;
             _breath.Reset();
             _pressStartedInside = false; // the press that got him in must not get him out
+            _enteredFrame = Time.frameCount;
+            _concealed = false;
             _breathingTimer = _breathingInterval;
             player.EnterHiding(this);
             Play(_enterClip);
@@ -113,8 +120,16 @@ namespace Aurora.Gameplay
                 return;
 
             _insideSeconds += Time.deltaTime;
+            if (IsFullyInside && !_concealed)
+            {
+                _concealed = true;
+                _occupant.ConcealBody(); // he stays visible (and visible to enemies) while getting in
+            }
+
             var actions = _input.Gameplay;
-            if (actions.Interact.WasPressedThisFrame())
+            // The press that got him in can still read as "pressed this frame" here, depending on
+            // script order: ignore that frame, and anything before he is fully inside.
+            if (actions.Interact.WasPressedThisFrame() && Time.frameCount != _enteredFrame && IsFullyInside)
             {
                 _pressStartedInside = true;
                 _pressedSeconds = 0f;
@@ -164,7 +179,8 @@ namespace Aurora.Gameplay
                 BreathChanged?.Invoke(result);
 
             // Not holding it with someone right outside: he can be heard breathing.
-            if (_breath.IsHolding || enemyDistance > _breath.AudibleDistance)
+            IsBreathingAudible = IsFullyInside && !_breath.IsHolding && enemyDistance <= _breath.AudibleDistance;
+            if (!IsBreathingAudible)
             {
                 _breathingTimer = _breathingInterval;
                 return;
@@ -198,6 +214,7 @@ namespace Aurora.Gameplay
             _occupant = null;
             _breath.Reset();
             _pressStartedInside = false;
+            IsBreathingAudible = false;
             player.ExitHiding();
             Play(_exitClip);
             if (_renderer != null && _closedSprite != null)

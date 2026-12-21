@@ -62,3 +62,8 @@ ui.book.floor.0,Rés do chão,Ground floor
 ui.book.floor.1,1.º andar,1st floor
 interact.hide,Esconder,Hide
 interact.knock,Derrubar,Knock over
+interact.leave,Toque: sair,Tap: leave
+interact.hold_breath,Segurar: prender a respiração,Hold: hold your breath
+interact.holding_breath,A prender a respiração,Holding your breath
+ui.stealth.out_of_breath,Já não aguentas…,Running out of air…
+ui.stealth.breath_heard,Ouvem-te respirar!,They hear you breathe!

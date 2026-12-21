@@ -25,7 +25,7 @@ namespace Aurora.Gameplay
         [SerializeField] private AudioSource? _audio;
         [SerializeField] private AudioClip[] _walkSteps = System.Array.Empty<AudioClip>();
         [SerializeField] private AudioClip[] _runSteps = System.Array.Empty<AudioClip>();
-        [SerializeField, Range(0f, 1f)] private float _walkVolume = 0.45f;
+        [SerializeField, Range(0f, 1f)] private float _walkVolume = 0.3f;
         [SerializeField, Range(0f, 1f)] private float _runVolume = 0.9f;
 
         private PlayerController _player = null!;
@@ -103,7 +103,8 @@ namespace Aurora.Gameplay
             if (_audio != null && clips.Length > 0)
             {
                 _stepIndex = (_stepIndex + 1) % clips.Length;
-                _audio.PlayOneShot(clips[_stepIndex], running ? _runVolume : _walkVolume);
+                var volume = _floor != null && _floor.Steps.Length > 0 ? _floor.Volume : running ? _runVolume : _walkVolume;
+                _audio.PlayOneShot(clips[_stepIndex], volume);
             }
         }
 

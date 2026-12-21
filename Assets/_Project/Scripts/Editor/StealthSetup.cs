@@ -23,7 +23,7 @@ namespace Aurora.Editor
         private const string RoomId = "StealthRoom";
         private const string SpawnId = "Spawn_Stealth";
         private const float OriginX = 260f;
-        private const float CameraSize = 3.2f;
+        private const float MinVisibleHalfWidth = 5.7f; // sight 5 + 0.5 + margin: never seen from off screen, on any screen shape
         // Where feet touch the floor: Tomás stands at the spawn height (0.78) with his feet 0.04 below it.
         private const float Ground = 0.74f; // half width 5.7 > sight 5 + 0.5: never seen from off screen
         private const string Sfx = "Assets/_Project/Audio/SFX/";
@@ -90,7 +90,7 @@ namespace Aurora.Editor
             var roomDefinition = RoomPlaygroundBuilder.CreateRoomDefinition(RoomId, "Stealth Room (F3-01)");
             RoomPlaygroundBuilder.CreateRoom(roomDefinition, new Vector2(OriginX, 0f), SpawnId, RoomColor, out var room);
             room.transform.SetParent(root);
-            room.GetComponent<Room>().SetCameraSize(CameraSize);
+            room.GetComponent<Room>().SetMinVisibleHalfWidth(MinVisibleHalfWidth);
             var spawn = room.GetComponentsInChildren<RoomSpawnPoint>().First();
             spawn.transform.localPosition = new Vector3(1.5f, 0.78f, 0f);
 
@@ -100,11 +100,11 @@ namespace Aurora.Editor
             var doorBack = RoomPlaygroundBuilder.CreateConnectionZoneAt(room.transform, "Door_Back", new Vector2(0.5f, 1.3f));
             doorBack.Configure(RoomConnectionType.Door, new RoomDestination("RoomA", "Spawn_A"));
 
-            CreateZone<FloorSurface>(room.transform, "Floor_CreakingWood", 11f, 14f, WoodColor, 0.55f)
-                .Configure(1.5f, false, Clips("SFX_Footstep_WoodOld"));
-            CreateZone<FloorSurface>(room.transform, "Floor_BrokenGlass", 22f, 23.6f, GlassColor, 0.55f)
-                .Configure(2f, true, Clips("SFX_Footstep_Glass"));
-            CreateZone<LitZone>(room.transform, "Light_Lamp", 15f, 18f, LightColor, 0.18f);
+            CreateZone<FloorSurface>(room.transform, "Floor_CreakingWood", 11f, 14f, 0.6f, WoodColor, 0.55f)
+                .Configure(1.5f, false, Clips("SFX_Footstep_WoodOld"), 1f);
+            CreateZone<FloorSurface>(room.transform, "Floor_BrokenGlass", 22f, 23.6f, 0.6f, GlassColor, 0.55f)
+                .Configure(2f, true, Clips("SFX_Footstep_Glass"), 1f);
+            CreateZone<LitZone>(room.transform, "Light_Lamp", 15f, 18f, 4f, LightColor, 0.18f);
 
             var trigger = LayerMask.NameToLayer("Trigger");
             CreateSpot(room.transform, "Hide_Wardrobe", 9f, trigger, new string[0], "SPR_HidingWardrobe",
@@ -122,12 +122,12 @@ namespace Aurora.Editor
             EditorSceneManager.SaveScene(sandbox);
         }
 
-        private static T CreateZone<T>(Transform room, string name, float fromX, float toX, Color color, float alpha) where T : Component
+        private static T CreateZone<T>(Transform room, string name, float fromX, float toX, float height, Color color, float alpha) where T : Component
         {
             var go = new GameObject(name);
             go.transform.SetParent(room, false);
             // Floors reach up past his feet, or his collider never touches them.
-            var size = new Vector2(toX - fromX, name.StartsWith("Light") ? 4f : 0.6f);
+            var size = new Vector2(toX - fromX, height);
             go.transform.localPosition = new Vector3((fromX + toX) / 2f, Ground + size.y / 2f - 0.15f, 0f);
             var box = go.AddComponent<BoxCollider2D>();
             box.isTrigger = true;

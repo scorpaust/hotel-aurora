@@ -17,5 +17,15 @@ namespace Aurora.Core
         bool TolerantChase { get; }
 
         void SetTolerantChase(bool value);
+
+        /// <summary>F3-03 comfort hook (F4-02 shows it): no light ever goes fully dark, no full-screen flashes.</summary>
+        bool ReduceFlashes { get; }
+
+        void SetReduceFlashes(bool value);
+
+        /// <summary>F3-03 comfort hook (F4-02 shows it): no camera shake; objects shake instead.</summary>
+        bool ReduceCameraShake { get; }
+
+        void SetReduceCameraShake(bool value);
     }
 }

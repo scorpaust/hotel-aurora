@@ -369,6 +369,65 @@ MonoBehaviour:
     m_Localized: You are one of the household now, sir.
     m_Metadata:
       m_Items: []
+  - m_Id: 936624386330625
+    m_Localized: Open vent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330626
+    m_Localized: Call the lift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330627
+    m_Localized: 'Reduce flashes: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 936624386330628
+    m_Localized: 'Reduce shake: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 936624386330629
+    m_Localized: 'Force event: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 936624386330630
+    m_Localized: Event fired.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330631
+    m_Localized: No such event in this room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330632
+    m_Localized: bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330633
+    m_Localized: voices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330634
+    m_Localized: mirror
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330635
+    m_Localized: changing corridor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330636
+    m_Localized: folding stair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330637
+    m_Localized: frightened lift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330638
+    m_Localized: collapsing room
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -383,3 +442,6 @@ MonoBehaviour:
         - id: 2417975326
         - id: 2417975331
         - id: 884906629910530
+        - id: 936624386330627
+        - id: 936624386330628
+        - id: 936624386330629

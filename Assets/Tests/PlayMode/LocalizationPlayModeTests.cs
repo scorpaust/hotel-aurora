@@ -17,6 +17,10 @@ namespace Aurora.Tests.PlayMode
             public void SetLocaleCode(string code) => LocaleCode = code;
             public bool TolerantChase { get; private set; }
             public void SetTolerantChase(bool value) => TolerantChase = value;
+            public bool ReduceFlashes { get; private set; }
+            public void SetReduceFlashes(bool value) => ReduceFlashes = value;
+            public bool ReduceCameraShake { get; private set; }
+            public void SetReduceCameraShake(bool value) => ReduceCameraShake = value;
         }
 
         private ISettingsService? _realSettings;

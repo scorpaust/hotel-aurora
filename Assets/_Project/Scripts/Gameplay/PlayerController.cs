@@ -74,6 +74,27 @@ namespace Aurora.Gameplay
         public HidingSpot? HiddenIn { get; private set; }
         public bool IsHidden => HiddenIn != null;
 
+        /// <summary>F3-03: the stair being climbed now, if any, and how far up (0 bottom, 1 top).</summary>
+        public StairZone? ClimbingStair => _activeStairZone;
+        public float StairProgress => _motor.StairProgress;
+
+        private float _slideSpeed;
+        private float _staggerSeconds;
+        private float _staggerRemaining;
+
+        /// <summary>
+        /// F3-03 folding stair: he slides to the bottom of the stair he is on, then staggers a moment
+        /// without control. False if he is not on a stair.
+        /// </summary>
+        public bool SlideDownStairs(float speed, float staggerSeconds)
+        {
+            if (_activeStairZone == null)
+                return false;
+            _slideSpeed = Mathf.Max(0.1f, speed);
+            _staggerSeconds = staggerSeconds;
+            return true;
+        }
+
         private SpriteRenderer[] _renderers = Array.Empty<SpriteRenderer>();
         private Vector2 _positionBeforeHiding;
 
@@ -130,6 +151,7 @@ namespace Aurora.Gameplay
         /// <summary>Teleports the player, bypassing physics — used by room transitions and memory scenes.</summary>
         public void WarpTo(Vector2 position)
         {
+            _slideSpeed = 0f; // a warp ends any slide (load, memory scene, door)
             _rigidbody.position = position;
             transform.position = position;
             Warped?.Invoke();
@@ -148,11 +170,25 @@ namespace Aurora.Gameplay
 
             var move = _input.Gameplay.Move.ReadValue<Vector2>();
 
+            if (_slideSpeed > 0f && _activeStairZone != null)
+            {
+                Slide(_activeStairZone);
+                UpdateAnimator();
+                return;
+            }
+
+            if (_staggerRemaining > 0f)
+            {
+                _staggerRemaining -= Time.deltaTime;
+                move = Vector2.zero;
+            }
+
             if (_activeStairZone != null)
             {
                 TickOnStairs(_activeStairZone, move.x, move.y);
             }
-            else if (_overlappingStairZone != null && Mathf.Abs(move.y) > StairIntentDeadzone)
+            else if (_overlappingStairZone != null &&
+                     (Mathf.Abs(move.y) > StairIntentDeadzone || WalksOntoSteps(_overlappingStairZone, move.x)))
             {
                 _activeStairZone = _overlappingStairZone;
                 _motor.EnterStairs(_activeStairZone.ProjectProgress(_rigidbody.position));
@@ -246,9 +282,53 @@ namespace Aurora.Gameplay
                 _rigidbody.MovePosition(_rigidbody.position + direction * allowedDistance);
         }
 
+        private void Slide(StairZone zone)
+        {
+            _motor.TickOnStairs(-1f, _slideSpeed, zone.Length, Time.deltaTime);
+            _rigidbody.MovePosition(zone.PositionAt(_motor.StairProgress));
+            if (_motor.StairProgress > 0f)
+                return;
+            _slideSpeed = 0f;
+            _staggerRemaining = _staggerSeconds;
+            _activeStairZone = null;
+            _motor.ExitStairs();
+        }
+
+        /// <summary>
+        /// F3-03: a flight of steps (not a ladder) is taken just by walking into it from its bottom
+        /// or its top, as in any side view — nobody presses Up to climb stairs.
+        /// </summary>
+        private bool WalksOntoSteps(StairZone zone, float moveX)
+        {
+            if (zone.Kind != StairKind.Steps || Mathf.Abs(moveX) <= StairIntentDeadzone)
+                return false;
+            var direction = Mathf.Sign(zone.Top.x - zone.Bottom.x);
+            if (direction == 0f)
+                return false;
+            var progress = zone.ProjectProgress(_rigidbody.position);
+            return (progress <= 0.15f && moveX * direction > 0f) || (progress >= 0.85f && moveX * direction < 0f);
+        }
+
         private void TickOnStairs(StairZone zone, float moveX, float moveY)
         {
             _isPushing = false;
+
+            if (zone.Kind == StairKind.Steps)
+            {
+                // Steps: walking along them climbs or descends; off at either end by walking on.
+                var direction = Mathf.Sign(zone.Top.x - zone.Bottom.x);
+                var climb = Mathf.Clamp(moveY + (Mathf.Abs(moveX) > StairIntentDeadzone ? moveX * direction : 0f), -1f, 1f);
+                _motor.TickOnStairs(climb, zone.ClimbSpeed, zone.Length, Time.deltaTime);
+                if ((_motor.StairProgress >= 1f && climb > 0f) || (_motor.StairProgress <= 0f && climb < 0f))
+                {
+                    _activeStairZone = null;
+                    _motor.ExitStairs();
+                    return;
+                }
+
+                _rigidbody.MovePosition(zone.PositionAt(_motor.StairProgress));
+                return;
+            }
 
             // Horizontal intent always means "let me off" — from anywhere on the stair, not
             // just exactly at an end. Climb progress rarely lands on exactly 0/1 (frame timing
@@ -293,6 +373,7 @@ namespace Aurora.Gameplay
             if (_activeStairZone == zone)
             {
                 _activeStairZone = null;
+                _slideSpeed = 0f;
                 _motor.ExitStairs();
             }
         }

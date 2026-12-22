@@ -62,6 +62,22 @@ MonoBehaviour:
     m_Localized: Oficina
     m_Metadata:
       m_Items: []
+  - m_Id: 936637346729984
+    m_Localized: Curto, curto, longo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947712
+    m_Localized: "\xB7 \xB7 \u2014 Curto, curto, longo, como a minha lanterna. Onde uma luz piscar assim, o caminho \xE9 seguro. Confia nela, n\xE3o no hotel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947713
+    m_Localized: "Fa\xEDscas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947714
+    m_Localized: "Se j\xE1 seguiste as luzes, sabes que n\xE3o s\xE3o avaria. Uma tomada a faiscar tamb\xE9m n\xE3o: deixei-te l\xE1 alguma coisa."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -359,6 +359,62 @@ MonoBehaviour:
     m_Key: hotel.caught.12
     m_Metadata:
       m_Items: []
+  - m_Id: 936624386330625
+    m_Key: interact.vent.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330626
+    m_Key: interact.lift.call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330627
+    m_Key: ui.debug.reduce_flashes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330628
+    m_Key: ui.debug.reduce_shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330629
+    m_Key: ui.debug.force_event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330630
+    m_Key: ui.debug.result.event_forced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330631
+    m_Key: ui.debug.result.no_event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330632
+    m_Key: ui.debug.event.Bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330633
+    m_Key: ui.debug.event.Voices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330634
+    m_Key: ui.debug.event.Mirror
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330635
+    m_Key: ui.debug.event.ChangingCorridor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330636
+    m_Key: ui.debug.event.FoldingStair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330637
+    m_Key: ui.debug.event.FearfulLift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330638
+    m_Key: ui.debug.event.CollapsingRoom
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

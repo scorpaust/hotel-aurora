@@ -369,6 +369,65 @@ MonoBehaviour:
     m_Localized: "O senhor j\xE1 faz parte da casa."
     m_Metadata:
       m_Items: []
+  - m_Id: 936624386330625
+    m_Localized: Abrir conduta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330626
+    m_Localized: Chamar o elevador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330627
+    m_Localized: 'Reduzir flashes: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 936624386330628
+    m_Localized: 'Reduzir tremor: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 936624386330629
+    m_Localized: "For\xE7ar evento: {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 936624386330630
+    m_Localized: Evento disparado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330631
+    m_Localized: "N\xE3o h\xE1 esse evento nesta sala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330632
+    m_Localized: campainha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330633
+    m_Localized: vozes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330634
+    m_Localized: espelho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330635
+    m_Localized: corredor que muda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330636
+    m_Localized: escada que se dobra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330637
+    m_Localized: elevador com medo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936624386330638
+    m_Localized: quarto que se desfaz
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -383,3 +442,6 @@ MonoBehaviour:
         - id: 2417975326
         - id: 2417975331
         - id: 884906629910530
+        - id: 936624386330627
+        - id: 936624386330628
+        - id: 936624386330629

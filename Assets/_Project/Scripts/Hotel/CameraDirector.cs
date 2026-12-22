@@ -28,6 +28,9 @@ namespace Aurora.Hotel
         private Vector2 _targetOffset;
         private Vector3 _baseOffset;
         private bool _focused;
+        private float _shakeAmplitude;
+        private float _shakeSeconds;
+        private float _shakeRemaining;
 
         private void Awake()
         {
@@ -62,6 +65,13 @@ namespace Aurora.Hotel
             _targetOffset = offset;
         }
 
+        public void Shake(float amplitude, float seconds)
+        {
+            _shakeAmplitude = Mathf.Max(_shakeRemaining > 0f ? _shakeAmplitude : 0f, amplitude);
+            _shakeSeconds = Mathf.Max(0.01f, seconds);
+            _shakeRemaining = _shakeSeconds;
+        }
+
         public void ClearFocus()
         {
             _focused = false;
@@ -87,8 +97,17 @@ namespace Aurora.Hotel
             if (_confiner != null && !Mathf.Approximately(lens.OrthographicSize, _lastSize))
                 _confiner.InvalidateLensCache();
             _lastSize = lens.OrthographicSize;
+            var shake = Vector2.zero;
+            if (_shakeRemaining > 0f)
+            {
+                _shakeRemaining -= Time.deltaTime;
+                var fade = Mathf.Clamp01(_shakeRemaining / _shakeSeconds);
+                var t = Time.time;
+                shake = new Vector2(Mathf.Sin(t * 37f), Mathf.Sin(t * 29f + 1.3f)) * (_shakeAmplitude * fade);
+            }
+
             if (_composer != null)
-                _composer.TargetOffset = _baseOffset + (Vector3)_offset;
+                _composer.TargetOffset = _baseOffset + (Vector3)(_offset + shake);
         }
 
         /// <summary>Editor tooling only.</summary>

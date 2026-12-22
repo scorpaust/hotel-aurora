@@ -10,3 +10,7 @@ sala.teste.b,Sala B,Room B
 sala.teste.c,Sala C,Room C
 sala.teste.d,Anexo,Annex
 sala.teste.ferramentas,Oficina,Workshop
+livro.pai_luzes.titulo,"Curto, curto, longo","Short, short, long"
+livro.pai_luzes.texto,"· · — Curto, curto, longo, como a minha lanterna. Onde uma luz piscar assim, o caminho é seguro. Confia nela, não no hotel.","· · — Short, short, long, like my lantern. Wherever a light blinks like that, the way is safe. Trust it, not the hotel."
+livro.pai_faiscas.titulo,Faíscas,Sparks
+livro.pai_faiscas.texto,"Se já seguiste as luzes, sabes que não são avaria. Uma tomada a faiscar também não: deixei-te lá alguma coisa.","If you've followed the lights, you know they aren't faulty. Nor is a sparking socket: I've left you something there."

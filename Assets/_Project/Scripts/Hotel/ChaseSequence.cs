@@ -90,7 +90,7 @@ namespace Aurora.Hotel
         public int CatchesThisRun => _catchesThisRun;
         public string DoneFlag => $"perseguicao.{_id}.concluida";
         public string CaughtCountFlag => $"perseguicao.{_id}.apanhado";
-        public const string TotalCaughtFlag = "perseguicao.apanhado.total";
+        public const string TotalCaughtFlag = HotelCaught.TotalCaughtFlag;
 
         private float Direction => _escapeDirection.x < 0f ? -1f : 1f;
 
@@ -179,6 +179,24 @@ namespace Aurora.Hotel
             }
         }
 
+        /// <summary>
+        /// F3-03: a scripted start (the collapsing room), without a start line. False if it cannot
+        /// start now (already running or won, not in Playing, the tool missing).
+        /// </summary>
+        public bool StartNow()
+        {
+            if (_phase != Phase.Armed)
+                return false;
+            if (_gameState == null && Services.TryGet<IGameStateService>(out var found))
+                _gameState = found;
+            if (_gameState == null || _gameState.CurrentState != GameState.Playing || !CanArm())
+                return false;
+            _gameState.StateChanged -= OnStateChanged;
+            _gameState.StateChanged += OnStateChanged;
+            Begin(_gameState);
+            return _phase == Phase.Running;
+        }
+
         private bool CanArm()
         {
             if (Services.TryGet<IWorldFlagsService>(out var flags) && flags.GetFlag(DoneFlag) != 0)
@@ -264,9 +282,7 @@ namespace Aurora.Hotel
             var lineKey = _caughtLineKeys.Length > 0 ? _caughtLineKeys[0] : string.Empty;
             if (Services.TryGet<IWorldFlagsService>(out var flags))
             {
-                var total = flags.Increment(TotalCaughtFlag);
-                lineKey = CaughtLines.Pick(_caughtLineKeys, total,
-                    key => key != _lockedLineKey || flags.GetFlag(_lockedLineFlag) != 0);
+                lineKey = HotelCaught.NextLine(_caughtLineKeys, _lockedLineKey, _lockedLineFlag);
 #if AURORA_DEV
                 // Local telemetry for tuning (spec item 7): catches per chase, dev builds only.
                 var count = flags.Increment(CaughtCountFlag);
@@ -297,6 +313,8 @@ namespace Aurora.Hotel
             _phase = Phase.Running;
             _restarted?.Raise();
             _gameState.SetState(GameState.Chase);
+            if (Services.TryGet<IHotelDirector>(out var director))
+                director.Restarted();
             // The return lines are light, but they are Beatriz greeting him back, so they pass the chase's no-jokes filter.
             if (BeatrizController.Current is { } beatriz && _returnLineKeys.Length > 0)
                 beatriz.Say(_returnLineKeys[(_catchesThisRun - 1) % _returnLineKeys.Length], true);

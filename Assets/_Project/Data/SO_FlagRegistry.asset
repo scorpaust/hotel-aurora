@@ -49,3 +49,31 @@ MonoBehaviour:
     Description: 'F3-02 test chase: times caught (dev telemetry).'
   - Key: perseguicao.apanhado.total
     Description: 'Times caught in any chase: picks the hotel''s line.'
+  - Key: hotel.corredor.teste.mudou
+    Description: F3-03 living hotel (sandbox).
+  - Key: quarto.teste.chave
+    Description: F3-03 living hotel (sandbox).
+  - Key: quarto.teste.desfeito
+    Description: F3-03 living hotel (sandbox).
+  - Key: pai.aviso.teste.reconhecido
+    Description: F3-03 living hotel (sandbox).
+  - Key: livro.pai_luzes.encontrada
+    Description: F3-03 living hotel (sandbox).
+  - Key: pai.aviso.teste.conduta
+    Description: F3-03 living hotel (sandbox).
+  - Key: pai.aviso.teste.fita
+    Description: F3-03 living hotel (sandbox).
+  - Key: elevador.teste.assustado
+    Description: F3-03 living hotel (sandbox).
+  - Key: hotel.aviso.escada
+    Description: F3-03 living hotel (sandbox).
+  - Key: hotel.aviso.elevador
+    Description: F3-03 living hotel (sandbox).
+  - Key: hotel.aviso.quarto
+    Description: F3-03 living hotel (sandbox).
+  - Key: beatriz.luzes.vistas
+    Description: F3-03 living hotel (sandbox).
+  - Key: beatriz.corredor.visto
+    Description: F3-03 living hotel (sandbox).
+  - Key: perseguicao.quarto_teste.concluida
+    Description: F3-03 living hotel (sandbox).

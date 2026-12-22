@@ -114,6 +114,37 @@ namespace Aurora.Tests.PlayMode
             Assert.IsTrue(animator.GetBool("IsCrouching"));
         }
 
+        // F3-03: a flight of steps is climbed just by walking into it (side view), and left by walking on.
+        [UnityTest]
+        public IEnumerator WalkingRightIntoSteps_ClimbsThem_AndWalksOffAtTheTop()
+        {
+            const int triggerLayer = 11;
+            var startPos = _instance.transform.position;
+
+            var zoneObject = new GameObject("TestSteps") { layer = triggerLayer, tag = "Stairs" };
+            var zoneCollider = zoneObject.AddComponent<BoxCollider2D>();
+            zoneCollider.isTrigger = true;
+            zoneCollider.size = new Vector2(2.4f, 1.6f);
+            zoneObject.transform.position = startPos + new Vector3(1.1f, 0.5f, 0f);
+            var zone = zoneObject.AddComponent<StairZone>();
+            var so = new SerializedObject(zone);
+            so.FindProperty("_kind").enumValueIndex = (int)StairKind.Steps;
+            so.FindProperty("_bottomLocalOffset").vector2Value = new Vector2(-1.1f, -0.5f);
+            so.FindProperty("_topLocalOffset").vector2Value = new Vector2(0.9f, 0.5f);
+            so.FindProperty("_climbSpeed").floatValue = 4f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            Press(_keyboard.dKey);
+            for (var i = 0; i < 90; i++)
+                yield return null;
+            Release(_keyboard.dKey);
+            Object.Destroy(zoneObject);
+
+            Assert.Greater(_instance.transform.position.y, startPos.y + 0.9f, "climbed the steps without pressing Up");
+            Assert.Greater(_instance.transform.position.x, startPos.x + 1.9f, "and walked off at the top");
+            Assert.IsFalse(_instance.GetComponent<Animator>().GetBool("OnStairs"));
+        }
+
         [UnityTest]
         public IEnumerator ClimbingLadderToTop_ThenContinuingUp_ExitsCleanlyOntoGround()
         {

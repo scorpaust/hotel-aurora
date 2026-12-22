@@ -7,7 +7,7 @@
 
 | Sistema | Plano | Saldo | Lido em |
 |---|---|---|---|
-| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 924 segundo `account_get_usage` (76 usados; 44 antes do lote de SFX da F3-02, que custou 32) | 2026-12-22 |
+| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 873 segundo `account_get_usage` (127 usados; o lote de SFX da F3-03 custou 51 até agora, mais 1 pendente) | 2026-12-22 |
 | Unity AI | — | por ler | — |
 | Meshy | — | por ler (reserva) | — |
 
@@ -53,3 +53,22 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 | 2026-12-21 | F3-02 | Unity AI | SPR_ChaseLuggageTrolley (folha 2 frames, Nano Banana 3, 3 referências; gerado a 2026-12-22; o 1.º pedido das 02:06 parou no upload sem cobrança) | 9 | usado | Assets/_Project/Art/Sprites/SPR_ChaseLuggageTrolley.png |
 | 2026-12-21 | F3-02 | Unity AI | SPR_ChaseLiftGate (folha 2 frames, Nano Banana 3, 4 referências incl. SPR_ItemScrewdriver; gerado a 2026-12-22) | 9 | usado | Assets/_Project/Art/Sprites/SPR_ChaseLiftGate.png |
 | 2026-12-21 | F3-02 | Unity AI | SPR_CaughtRegisterCard (Nano Banana 3, 4 referências da arte do HUD; gerado a 2026-12-22) | 9 | usado | Assets/_Project/UI/Caught/Art/SPR_CaughtRegisterCard.png |
+| 2026-12-22 | F3-03 | Unity AI | SPR_FoldingStairPieces (folha de 3 peças, Nano Banana 3, 3 referências; amostra; o 1.º pedido das 14:56 parou em "Uploading references" antes de ser enviado, sem cobrança) | 9 | usado (racha retocada à mão) | Assets/_Project/Art/Sprites/SPR_FoldingStairPieces.png |
+| 2026-12-22 | F3-03 | Unity AI | SPR_FearfulLift (folha de 3 peças, Nano Banana 3, 3 referências) | 9 | usado (riscas do mostrador e ponteiro retocados à mão) | Assets/_Project/Art/Sprites/SPR_FearfulLift.png |
+| 2026-12-22 | F3-03 | Unity AI | SPR_HauntedMirror (folha 2 frames, Nano Banana 3, 3 referências) | 9 | usado (racha redesenhada à mão sobre o vidro do frame 1) | Assets/_Project/Art/Sprites/SPR_HauntedMirror.png |
+| 2026-12-22 | F3-03 | Unity AI | SPR_ElectricalHint (folha 4 frames, Nano Banana 3, 3 referências) | 9 | usado (tomadas repintadas à mão a 8×8; braço da arandela acesa igualado ao da apagada) | Assets/_Project/Art/Sprites/SPR_ElectricalHint.png |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Stair_Fold (amostra; flow "F3-03 SFX") | 4 | usado | Assets/_Project/Audio/SFX/SFX_Stair_Fold.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Stair_Slide | 2 | usado | Assets/_Project/Audio/SFX/SFX_Stair_Slide.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Lift_Tremble_Loop (loop do modelo ligado) | 7 | usado | Assets/_Project/Audio/SFX/SFX_Lift_Tremble_Loop.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Lift_FloorRefuse | 2 | usado | Assets/_Project/Audio/SFX/SFX_Lift_FloorRefuse.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Lift_DoorsWarn | 2 | usado | Assets/_Project/Audio/SFX/SFX_Lift_DoorsWarn.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Lift_DoorsCrush | 2 | usado | Assets/_Project/Audio/SFX/SFX_Lift_DoorsCrush.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Mirror_Desync | 5 | usado | Assets/_Project/Audio/SFX/SFX_Mirror_Desync.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Hotel_Settle | 4 | usado | Assets/_Project/Audio/SFX/SFX_Hotel_Settle.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Room_Collapse | 7 | usado | Assets/_Project/Audio/SFX/SFX_Room_Collapse.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Reception_Bell | 3 | usado | Assets/_Project/Audio/SFX/SFX_Reception_Bell.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Light_Buzz_Loop (loop do modelo ligado) | 5 | usado | Assets/_Project/Audio/SFX/SFX_Light_Buzz_Loop.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Socket_Spark | 2 | usado | Assets/_Project/Audio/SFX/SFX_Socket_Spark.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Whisper_Name_01 (modelo de SFX, não TTS) | 3 | usado (inteligibilidade por confirmar de ouvido) | Assets/_Project/Audio/SFX/SFX_Whisper_Name_01.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Whisper_Name_02 (modelo de SFX, não TTS) | 3 | usado (inteligibilidade por confirmar de ouvido) | Assets/_Project/Audio/SFX/SFX_Whisper_Name_02.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Light_Click (pedido feito às 15:04; ainda "pending" na ElevenLabs às ~15:40, ainda não cobrado; não repetido) | 1 (anunciado, por cobrar) | pendente | — |

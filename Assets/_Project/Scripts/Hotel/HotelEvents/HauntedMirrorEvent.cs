@@ -32,6 +32,8 @@ namespace Aurora.Hotel
         [SerializeField] private GameObject? _solutionPast;
         [SerializeField] private float _solutionHoldSeconds = 1.5f;
         [SerializeField] private float _maxDelay = 0.4f;
+        [Tooltip("How much of Tomás's walk shows across the glass (a narrow mirror seen at an angle).")]
+        [SerializeField] private float _glassSpan = 0.15f;
         [SerializeField] private AudioSource? _audio;
         [SerializeField] private AudioClip? _desyncClip;
 
@@ -104,8 +106,7 @@ namespace Aurora.Hotel
                 // It keeps walking after he stopped.
                 _walkOnTime -= dt;
                 _lastX += _walkVelocity * dt;
-                if (_reflection != null)
-                    _reflection.transform.position = new Vector3(_lastX, _reflection.transform.position.y, _reflection.transform.position.z);
+                Place(_lastX);
                 if (_walkOnTime <= 0f)
                     _stareTime = 3f;
                 return;
@@ -155,9 +156,18 @@ namespace Aurora.Hotel
                 return;
             _lastX = pose.X;
             _reflection.sprite = pose.Sprite;
-            _reflection.flipX = pose.FlipX;
+            _reflection.flipX = !pose.FlipX; // a mirror: facing back at him
+            Place(pose.X);
+        }
+
+        /// <summary>Mirrored across the glass and compressed into it, so it is never hidden behind him.</summary>
+        private void Place(float playerX)
+        {
+            if (_reflection == null)
+                return;
+            var centre = transform.position.x;
             var p = _reflection.transform.position;
-            _reflection.transform.position = new Vector3(pose.X, p.y, p.z);
+            _reflection.transform.position = new Vector3(centre + (centre - playerX) * _glassSpan, p.y, p.z);
         }
 
         /// <summary>Editor tooling and tests only.</summary>

@@ -45,7 +45,8 @@ namespace Aurora.Core
         public HotelEventKind? LastKind { get; private set; }
 
         /// <summary>Advances time and moves the tension (does not fire anything).</summary>
-        public void Tick(float deltaTime, in HotelDirectorInput input)
+        /// <param name="riseScale">Sandbox testing only: makes the tension build faster (1 = the game's pace).</param>
+        public void Tick(float deltaTime, in HotelDirectorInput input, float riseScale = 1f)
         {
             Now += deltaTime;
             GlobalCooldown = Mathf.Max(0f, GlobalCooldown - deltaTime);
@@ -60,11 +61,11 @@ namespace Aurora.Core
             }
             else
             {
-                Tension += RoomRisePerSecond * deltaTime;
+                Tension += RoomRisePerSecond * riseScale * deltaTime;
             }
 
             if (input.RevealingPast)
-                Tension += RevealRisePerSecond * deltaTime; // the hotel answers whoever remembers
+                Tension += RevealRisePerSecond * riseScale * deltaTime; // the hotel answers whoever remembers
 
             Tension = Mathf.Clamp(Tension, 0f, input.CalmRoom ? CalmCap : 1f);
         }

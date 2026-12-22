@@ -36,7 +36,6 @@ namespace Aurora.Editor
         private const string CatalogPath = "Assets/_Project/Data/SO_GuestBookCatalog.asset";
         private const string MemoriesFolder = "Assets/_Project/Data/Memories/";
         private const string TapePath = "Assets/_Project/Data/Items/SO_Item_ElectricalTape.asset";
-        private const string BrassKeyPath = "Assets/_Project/Data/Items/SO_Item_BrassKey.asset";
 
         private const string CorridorFlag = "hotel.corredor.teste.mudou";
         private const string CollapseKeyFlag = "quarto.teste.chave";
@@ -165,7 +164,8 @@ namespace Aurora.Editor
 
             var directorGo = new GameObject("HotelDirector");
             directorGo.transform.SetParent(root, false);
-            directorGo.AddComponent<HotelDirector>().Configure(new[] { "HE_Electrical" });
+            // Sandbox: tension builds 6x faster and the dev overlay shows it, so events come while testing.
+            directorGo.AddComponent<HotelDirector>().Configure(new[] { "HE_Electrical" }, tensionRiseScale: 6f, showOverlay: true);
 
             var sandbox = EditorSceneManager.GetActiveScene();
             EditorSceneManager.MarkSceneDirty(sandbox);
@@ -332,7 +332,9 @@ namespace Aurora.Editor
             }
 
             var top = 3f + stepCount * run;
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Landing", room, new Vector2(top + 3f, Ground + stepCount * rise - 0.02f), new Vector2(6f, 0.08f), WoodColor, 1f);
+            // The landing runs to the far door, so walking on at the top never looks like walking on air.
+            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Landing", room, new Vector2((top + RoomWidth) / 2f, Ground + stepCount * rise - 0.02f),
+                new Vector2(RoomWidth - top, 0.08f), WoodColor, 1f);
             if (pieces.Length > 2)
                 for (var i = 0; i < 4; i++)
                     SpriteChild(room, $"Visual_Rail_{i}", pieces[2], new Vector2(3.2f + i * 0.48f, Ground + 0.32f + i * 0.3f), -3);
@@ -423,7 +425,7 @@ namespace Aurora.Editor
 
             var reflection = new GameObject("Reflection").AddComponent<SpriteRenderer>();
             reflection.transform.SetParent(go.transform, false);
-            reflection.transform.localPosition = new Vector3(0f, 0.04f, 0f);
+            reflection.transform.localPosition = new Vector3(0f, 0.12f, 0f);
             reflection.color = new Color(0.82f, 0.84f, 0.9f, 0.75f);
             reflection.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
             reflection.sortingOrder = -3;
@@ -458,9 +460,15 @@ namespace Aurora.Editor
 
         private static void Collapse(Transform room, HotelEventDefinition definition, GameEventString? caught, GameEvent? restarted)
         {
-            var key = Zone(room, "PickUp_RoomKey", new Vector2(4f, 1f), new Vector2(0.4f, 0.4f));
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual", key.transform, Vector2.zero, new Vector2(0.3f, 0.3f), BrassColor, 1f);
-            key.AddComponent<PickUp>().Configure(AssetDatabase.LoadAssetAtPath<ItemDefinition>(BrassKeyPath), CollapseKeyFlag);
+            // The room's own key: taking it only sets the flag (no inventory, so it can never be refused).
+            var key = Zone(room, "RoomKey", new Vector2(4f, Ground + 0.15f), new Vector2(0.5f, 0.5f));
+            RoomPlaygroundBuilder.CreateColoredQuad("Visual", key.transform, Vector2.zero, new Vector2(0.08f, 0.04f), BrassColor, 1f);
+            var keySwitch = key.AddComponent<Switch>();
+            var keySo = new SerializedObject(keySwitch);
+            keySo.FindProperty("_verbKey").stringValue = "interact.pickup";
+            keySo.FindProperty("_flagKey").stringValue = CollapseKeyFlag;
+            keySo.FindProperty("_toggles").boolValue = false;
+            keySo.ApplyModifiedPropertiesWithoutUndo();
 
             var restart = new GameObject("Point_Restart").transform;
             restart.SetParent(room, false);
@@ -511,7 +519,9 @@ namespace Aurora.Editor
             go.transform.SetParent(room, false);
             go.transform.localPosition = new Vector3(12f, Ground + 1.6f, 0f);
             var dust = Dust(go.transform, Vector2.zero, new Vector2(22f, 0.3f));
-            Event<CollapsingRoomEvent>(go, definition).Configure(CollapseKeyFlag, CollapseDoneFlag, sequence, dust, Audio(go), Clip("SFX_Room_Collapse"));
+            var collapse = Event<CollapsingRoomEvent>(go, definition);
+            collapse.Configure(CollapseKeyFlag, CollapseDoneFlag, sequence, dust, Audio(go), Clip("SFX_Room_Collapse"));
+            collapse.ConfigureObjective(key);
         }
 
         private static void Voices(Transform room, HotelEventDefinition bell, HotelEventDefinition voices)

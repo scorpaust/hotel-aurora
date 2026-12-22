@@ -187,7 +187,8 @@ namespace Aurora.Gameplay
             {
                 TickOnStairs(_activeStairZone, move.x, move.y);
             }
-            else if (_overlappingStairZone != null && Mathf.Abs(move.y) > StairIntentDeadzone)
+            else if (_overlappingStairZone != null &&
+                     (Mathf.Abs(move.y) > StairIntentDeadzone || WalksOntoSteps(_overlappingStairZone, move.x)))
             {
                 _activeStairZone = _overlappingStairZone;
                 _motor.EnterStairs(_activeStairZone.ProjectProgress(_rigidbody.position));
@@ -293,9 +294,41 @@ namespace Aurora.Gameplay
             _motor.ExitStairs();
         }
 
+        /// <summary>
+        /// F3-03: a flight of steps (not a ladder) is taken just by walking into it from its bottom
+        /// or its top, as in any side view — nobody presses Up to climb stairs.
+        /// </summary>
+        private bool WalksOntoSteps(StairZone zone, float moveX)
+        {
+            if (zone.Kind != StairKind.Steps || Mathf.Abs(moveX) <= StairIntentDeadzone)
+                return false;
+            var direction = Mathf.Sign(zone.Top.x - zone.Bottom.x);
+            if (direction == 0f)
+                return false;
+            var progress = zone.ProjectProgress(_rigidbody.position);
+            return (progress <= 0.15f && moveX * direction > 0f) || (progress >= 0.85f && moveX * direction < 0f);
+        }
+
         private void TickOnStairs(StairZone zone, float moveX, float moveY)
         {
             _isPushing = false;
+
+            if (zone.Kind == StairKind.Steps)
+            {
+                // Steps: walking along them climbs or descends; off at either end by walking on.
+                var direction = Mathf.Sign(zone.Top.x - zone.Bottom.x);
+                var climb = Mathf.Clamp(moveY + (Mathf.Abs(moveX) > StairIntentDeadzone ? moveX * direction : 0f), -1f, 1f);
+                _motor.TickOnStairs(climb, zone.ClimbSpeed, zone.Length, Time.deltaTime);
+                if ((_motor.StairProgress >= 1f && climb > 0f) || (_motor.StairProgress <= 0f && climb < 0f))
+                {
+                    _activeStairZone = null;
+                    _motor.ExitStairs();
+                    return;
+                }
+
+                _rigidbody.MovePosition(zone.PositionAt(_motor.StairProgress));
+                return;
+            }
 
             // Horizontal intent always means "let me off" — from anywhere on the stair, not
             // just exactly at an end. Climb progress rarely lands on exactly 0/1 (frame timing

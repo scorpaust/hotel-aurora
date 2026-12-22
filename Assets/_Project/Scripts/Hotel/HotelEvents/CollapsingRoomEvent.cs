@@ -26,6 +26,8 @@ namespace Aurora.Hotel
         [SerializeField] private AudioClip? _collapseClip;
         [SerializeField] private string[] _warningKeys = { "beatriz.event.room.01", "beatriz.event.room.02" };
         [SerializeField] private Vector2 _exitDirection = Vector2.right;
+        [Tooltip("The thing that triggers it (the room key): hidden once taken.")]
+        [SerializeField] private GameObject? _objective;
 
         private bool _chaseStarted;
         private float _retryAt;
@@ -58,6 +60,8 @@ namespace Aurora.Hotel
 
             if (string.IsNullOrEmpty(_triggerFlag) || !Services.TryGet<IWorldFlagsService>(out var world))
                 return;
+            if (_objective != null && _objective.activeSelf && world.GetFlag(_triggerFlag) != 0)
+                _objective.SetActive(false);
             if (world.GetFlag(_triggerFlag) == 0 || world.GetFlag(_doneFlag) != 0 || Time.time < _retryAt)
                 return;
             // Never while hidden (the chase could not start) and never mid-conversation or memory.
@@ -100,6 +104,9 @@ namespace Aurora.Hotel
                 Finish();
             }
         }
+
+        /// <summary>Editor tooling only.</summary>
+        public void ConfigureObjective(GameObject objective) => _objective = objective;
 
         /// <summary>Editor tooling only.</summary>
         public void Configure(string triggerFlag, string doneFlag, ChaseSequence chase, ParticleSystem? dust, AudioSource? audio, AudioClip? collapse)

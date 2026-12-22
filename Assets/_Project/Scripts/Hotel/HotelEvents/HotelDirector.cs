@@ -25,6 +25,8 @@ namespace Aurora.Hotel
         [SerializeField] private string[] _calmRooms = System.Array.Empty<string>();
         [Tooltip("Dev: show the tension, cooldowns and last events on screen (AURORA_DEV only).")]
         [SerializeField] private bool _showOverlay;
+        [Tooltip("Sandbox testing only: the tension builds this many times faster. 1 in a real wing.")]
+        [SerializeField, Min(1f)] private float _tensionRiseScale = 1f;
 
         private readonly HotelDirectorLogic _logic = new();
         private readonly List<HotelEvent> _candidates = new();
@@ -76,7 +78,7 @@ namespace Aurora.Hotel
 
             var input = ReadInput(player);
             TrackRoom(player);
-            _logic.Tick(Time.deltaTime, input);
+            _logic.Tick(Time.deltaTime, input, _tensionRiseScale);
             if (!input.CanFire)
                 return;
 
@@ -248,6 +250,11 @@ namespace Aurora.Hotel
 #endif
 
         /// <summary>Editor tooling only.</summary>
-        public void Configure(string[] calmRooms) => _calmRooms = calmRooms;
+        public void Configure(string[] calmRooms, float tensionRiseScale = 1f, bool showOverlay = false)
+        {
+            _calmRooms = calmRooms;
+            _tensionRiseScale = tensionRiseScale;
+            _showOverlay = showOverlay;
+        }
     }
 }

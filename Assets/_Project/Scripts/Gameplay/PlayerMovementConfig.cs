@@ -19,6 +19,8 @@ namespace Aurora.Gameplay
         [Header("Breath (running stamina)")]
         [SerializeField] private float _breathDuration = 4f;
         [SerializeField] private float _breathRecoveryRate = 1f;
+        [Tooltip("Out of breath, he can run again only once this much has come back (even with Run still held).")]
+        [SerializeField, Range(0f, 1f)] private float _breathResumeFraction = 0.3f;
 
         [Header("Falling")]
         [SerializeField] private float _maxSafeFallDistance = 2f;
@@ -30,6 +32,7 @@ namespace Aurora.Gameplay
         public float DecelerationTime => _decelerationTime;
         public float BreathDuration => _breathDuration;
         public float BreathRecoveryRate => _breathRecoveryRate;
+        public float BreathResumeFraction => _breathResumeFraction;
         public float MaxSafeFallDistance => _maxSafeFallDistance;
     }
 }

@@ -67,5 +67,24 @@ namespace Aurora.Tests.PlayMode
             Set(_gamepad.leftStick, Vector2.zero);
             yield return null;
         }
+
+        // F3-02: a door switches the input to Cutscene and back; a Shift held through it must still run.
+        [UnityTest]
+        public IEnumerator HeldRun_SurvivesAContextSwitch()
+        {
+            _service.SetContext(InputContext.Gameplay);
+            Press(_keyboard.leftShiftKey);
+            yield return null;
+            Assert.IsTrue(_service.Gameplay.Run.IsPressed());
+
+            _service.SetContext(InputContext.Cutscene);
+            yield return null;
+            _service.SetContext(InputContext.Gameplay);
+            yield return null;
+            yield return null;
+
+            Assert.IsTrue(_service.Gameplay.Run.IsPressed(), "still running after the door, without pressing again");
+            Release(_keyboard.leftShiftKey);
+        }
     }
 }

@@ -39,3 +39,13 @@ MonoBehaviour:
     Description: Sandbox / test flag.
   - Key: sandbox.f2_03.nota
     Description: Sandbox / test flag.
+  - Key: perseguicao.teste.grade
+    Description: 'F3-02 test chase: lift gate jammed (cleared on every restart).'
+  - Key: perseguicao.teste.chave_fendas
+    Description: 'F3-02 test chase: screwdriver picked up in the chase corridor.'
+  - Key: perseguicao.teste.concluida
+    Description: 'F3-02 test chase: won.'
+  - Key: perseguicao.teste.apanhado
+    Description: 'F3-02 test chase: times caught (dev telemetry).'
+  - Key: perseguicao.apanhado.total
+    Description: 'Times caught in any chase: picks the hotel''s line.'

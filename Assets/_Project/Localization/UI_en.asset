@@ -296,6 +296,79 @@ MonoBehaviour:
     m_Localized: They hear you breathe!
     m_Metadata:
       m_Items: []
+  - m_Id: 884906424389632
+    m_Localized: Shut the door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910528
+    m_Localized: Jam the gate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910529
+    m_Localized: Knock the trolley over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910530
+    m_Localized: 'Tolerant chase: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 884906634104832
+    m_Localized: on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104833
+    m_Localized: off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104834
+    m_Localized: Your room is still available.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104835
+    m_Localized: Your stay has been extended.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104836
+    m_Localized: Room service is on its way up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104837
+    m_Localized: We regret. Check-out has been postponed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104838
+    m_Localized: Your name is already in the guest book.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104839
+    m_Localized: There will be no wake-up call. Do rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104840
+    m_Localized: Your luggage has already been taken up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104841
+    m_Localized: Do come again. Better still, stay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104842
+    m_Localized: The Aurora never forgets a guest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104843
+    m_Localized: Nobody stays just the one night.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104844
+    m_Localized: The management thanks you for your custom.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104845
+    m_Localized: You are one of the household now, sir.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -309,3 +382,4 @@ MonoBehaviour:
         - id: 2417975325
         - id: 2417975326
         - id: 2417975331
+        - id: 884906629910530

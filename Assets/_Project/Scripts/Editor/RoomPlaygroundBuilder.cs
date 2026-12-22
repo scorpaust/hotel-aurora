@@ -346,7 +346,8 @@ namespace Aurora.Editor
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
         }
 
-        internal static void CreateRoom(RoomDefinition definition, Vector2 origin, string spawnId, Color color, out GameObject roomObject)
+        internal static void CreateRoom(RoomDefinition definition, Vector2 origin, string spawnId, Color color, out GameObject roomObject,
+            float width = RoomWidth)
         {
             roomObject = new GameObject($"Room_{definition.Id}");
             roomObject.transform.position = origin;
@@ -357,8 +358,8 @@ namespace Aurora.Editor
             // even though it's working correctly (confirmed live at 6x4 and 10x6).
             var bounds = roomObject.AddComponent<BoxCollider2D>();
             bounds.isTrigger = true;
-            bounds.size = new Vector2(RoomWidth, RoomHeight);
-            bounds.offset = new Vector2(RoomWidth / 2f, RoomHeight / 2f);
+            bounds.size = new Vector2(width, RoomHeight);
+            bounds.offset = new Vector2(width / 2f, RoomHeight / 2f);
 
             var room = roomObject.AddComponent<Room>();
             room.Configure(definition, bounds);
@@ -366,25 +367,25 @@ namespace Aurora.Editor
             // Visible floor strip so the room's extent and "ground" read at a glance — no more
             // guessing at invisible colliders (the previous version had none of this, hence the
             // need to drop in manual squares just to see what was going on).
-            CreateColoredQuad("Visual_Floor", roomObject.transform, new Vector2(RoomWidth / 2f, 0.4f), new Vector2(RoomWidth, 1.6f), color, 0.6f);
+            CreateColoredQuad("Visual_Floor", roomObject.transform, new Vector2(width / 2f, 0.4f), new Vector2(width, 1.6f), color, 0.6f);
 
             // Horizontally centered, not corner-hugging — near an edge, the confiner correctly
             // clamps the camera away from the target to avoid showing outside the room, which
             // looks like "not following" if that's the very first thing a player sees.
             var spawnGo = new GameObject($"Spawn_{definition.Id}");
             spawnGo.transform.SetParent(roomObject.transform);
-            spawnGo.transform.localPosition = new Vector3(RoomWidth / 2f, 0.78f, 0f);
+            spawnGo.transform.localPosition = new Vector3(width / 2f, 0.78f, 0f);
             var spawn = spawnGo.AddComponent<RoomSpawnPoint>();
             spawn.SetId(spawnId);
 
-            CreateEndWalls(roomObject.transform);
+            CreateEndWalls(roomObject.transform, width);
         }
 
         /// <summary>
         /// Solid walls just outside both ends of a room. Without them Tomás walks past the edge
         /// while the confined camera stays behind, and he and Beatriz simply vanish.
         /// </summary>
-        private static void CreateEndWalls(Transform room)
+        private static void CreateEndWalls(Transform room, float width = RoomWidth)
         {
             var existing = room.Find(EndWallsName);
             if (existing != null)
@@ -393,7 +394,7 @@ namespace Aurora.Editor
             var walls = new GameObject(EndWallsName).transform;
             walls.SetParent(room, false);
             var size = new Vector2(1f, RoomHeight);
-            foreach (var x in new[] { -size.x / 2f, RoomWidth + size.x / 2f })
+            foreach (var x in new[] { -size.x / 2f, width + size.x / 2f })
             {
                 var wall = new GameObject(x < 0f ? "Wall_Left" : "Wall_Right") { layer = LayerMask.NameToLayer("Environment") };
                 wall.transform.SetParent(walls, false);

@@ -59,8 +59,34 @@ namespace Aurora.Tests.EditMode
                 _motor.Tick(1f, true, false, true, 1f / 60f);
 
             Assert.IsFalse(_motor.IsRunning);
-            Assert.AreEqual(0f, _motor.BreathFraction01, 0.01f);
+            Assert.Less(_motor.BreathFraction01, _config.BreathResumeFraction, "still out of breath");
             Assert.AreEqual(_config.WalkSpeed, _motor.Velocity.x, 0.01f);
+        }
+
+        // F3-02: holding Run while out of breath used to stop the recovery for good.
+        [Test]
+        public void Tick_OutOfBreath_RecoversWithRunStillHeld_AndRunsAgain()
+        {
+            var ticks = Mathf.CeilToInt(_config.BreathDuration * 60f) + 2;
+            for (var i = 0; i < ticks; i++)
+                _motor.Tick(1f, true, false, true, 1f / 60f);
+            Assert.IsFalse(_motor.IsRunning);
+
+            var resumeTicks = Mathf.CeilToInt(_config.BreathDuration * _config.BreathResumeFraction / _config.BreathRecoveryRate * 60f) + 2;
+            for (var i = 0; i < resumeTicks; i++)
+                _motor.Tick(1f, true, false, true, 1f / 60f);
+            Assert.IsTrue(_motor.IsRunning, "runs again without letting go of Run");
+        }
+
+        [Test]
+        public void Tick_Tireless_NeverRunsOutOfBreath()
+        {
+            var ticks = Mathf.CeilToInt(_config.BreathDuration * 60f) * 3;
+            for (var i = 0; i < ticks; i++)
+                _motor.Tick(1f, true, false, true, 1f / 60f, tireless: true);
+
+            Assert.IsTrue(_motor.IsRunning);
+            Assert.AreEqual(1f, _motor.BreathFraction01, 0.01f);
         }
 
         [Test]

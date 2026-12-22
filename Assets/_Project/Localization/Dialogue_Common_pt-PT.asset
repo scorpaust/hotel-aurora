@@ -50,6 +50,42 @@ MonoBehaviour:
     m_Localized: "Aquece. J\xE1 nem me lembrava."
     m_Metadata:
       m_Items: []
+  - m_Id: 884921096065024
+    m_Localized: "Voltaste. O hotel detesta perder h\xF3spedes. Eu tamb\xE9m."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472000
+    m_Localized: "Respira. Eu j\xE1 n\xE3o preciso, mas tu sim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472001
+    m_Localized: "Quase apanhado. Bem-vindo ao clube do \xABquase\xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472002
+    m_Localized: Pregaste-me um susto. E o fantasma aqui sou eu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666304
+    m_Localized: "Outra vez. Agora corre como se fosse a s\xE9rio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666305
+    m_Localized: "Por aqui! N\xE3o pares!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666306
+    m_Localized: A porta! Fecha-a!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666307
+    m_Localized: "N\xE3o olhes para tr\xE1s. Corre!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666308
+    m_Localized: "Est\xE1 quase aqui. Mais depressa!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

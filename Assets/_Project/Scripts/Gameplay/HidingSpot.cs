@@ -85,7 +85,9 @@ namespace Aurora.Gameplay
                 _learnedBy.Add(enemyId);
         }
 
-        public bool CanInteract(InteractionContext context) => !IsOccupied;
+        // F3-02: no hiding in a chase — the chaser has seen him; running is the answer.
+        public bool CanInteract(InteractionContext context) =>
+            !IsOccupied && !(Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState == GameState.Chase);
 
         public void Interact(InteractionContext context)
         {

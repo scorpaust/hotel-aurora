@@ -43,7 +43,7 @@ namespace Aurora.Hotel
         }
 
         private static bool CanSaveIn(GameState state) =>
-            state == GameState.Playing || state == GameState.Chase || state == GameState.Transition;
+            state == GameState.Playing || state == GameState.Transition; // never mid-chase (F3-02)
 
         private void OnTriggerExit2D(Collider2D other)
         {

@@ -165,7 +165,7 @@ namespace Aurora.Gameplay
                 var interactHeld = _input.Gameplay.Interact.IsPressed();
                 var canStand = CanStandUp();
 
-                _motor.Tick(move.x, runHeld, crouchHeld, canStand, Time.deltaTime);
+                _motor.Tick(move.x, runHeld, crouchHeld, canStand, Time.deltaTime, gameState.CurrentState == GameState.Chase);
 
                 ApplyColliderShape();
                 ApplyMovement(interactHeld);

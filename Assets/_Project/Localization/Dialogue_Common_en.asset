@@ -50,6 +50,42 @@ MonoBehaviour:
     m_Localized: It's warm. I'd forgotten.
     m_Metadata:
       m_Items: []
+  - m_Id: 884921096065024
+    m_Localized: You're back. The hotel hates losing guests. So do I.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472000
+    m_Localized: Breathe. I don't need to any more, but you do.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472001
+    m_Localized: "Almost caught. Welcome to the \u201Calmost\u201D club."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472002
+    m_Localized: You gave me a fright. And I'm meant to be the ghost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666304
+    m_Localized: Again. This time, run like you mean it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666305
+    m_Localized: This way! Don't stop!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666306
+    m_Localized: The door! Shut it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666307
+    m_Localized: Don't look back. Run!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666308
+    m_Localized: Nearly on us. Faster!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -7,7 +7,7 @@
 
 | Sistema | Plano | Saldo | Lido em |
 |---|---|---|---|
-| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 959 segundo `account_get_usage` (41 usados; ainda não inclui os 3,3 do SFX_Breath_ReleaseSafe, por isso ~130 956) | 2026-12-21 |
+| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 924 segundo `account_get_usage` (76 usados; 44 antes do lote de SFX da F3-02, que custou 32) | 2026-12-22 |
 | Unity AI | — | por ler | — |
 | Meshy | — | por ler (reserva) | — |
 
@@ -41,3 +41,15 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 | 2026-12-20 | F3-01 | Unity AI | SPR_HidingBed (Nano Banana 3, 3 referências) | 9 pontos | usado (por aprovar pelo Diretor Criativo) | `Assets/_Project/Art/Sprites/SPR_HidingBed.png` |
 | 2026-12-20 | F3-01 | Unity AI | SPR_HidingBed (refeita) | 9 | usado | Assets/_Project/Art/Sprites/SPR_HidingBed.png |
 | 2026-12-21 | F3-01 | ElevenLabs | SFX_Breath_ReleaseSafe | 3,3 | usado | Assets/_Project/Audio/SFX/SFX_Breath_ReleaseSafe.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Chaser_Step_01..04 | 5 | usado | Assets/_Project/Audio/SFX/SFX_Chaser_Step_01..04.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Chaser_Breath_Loop | 8 | usado | Assets/_Project/Audio/SFX/SFX_Chaser_Breath_Loop.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Door_Slam | 2 | usado | Assets/_Project/Audio/SFX/SFX_Door_Slam.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Door_Bang | 3 | usado | Assets/_Project/Audio/SFX/SFX_Door_Bang.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Trolley_Fall | 3 | usado | Assets/_Project/Audio/SFX/SFX_Trolley_Fall.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Gate_Jam | 3 | usado | Assets/_Project/Audio/SFX/SFX_Gate_Jam.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Chase_Stinger | 5 | usado | Assets/_Project/Audio/SFX/SFX_Chase_Stinger.wav |
+| 2026-12-22 | F3-02 | ElevenLabs | SFX_Caught | 3 | usado | Assets/_Project/Audio/SFX/SFX_Caught.wav |
+| 2026-12-21 | F3-02 | Unity AI | SPR_ChaseDoor (folha 2 frames, Nano Banana 3, 3 referências; amostra; gerado a 2026-12-22) | 9 | usado | Assets/_Project/Art/Sprites/SPR_ChaseDoor.png |
+| 2026-12-21 | F3-02 | Unity AI | SPR_ChaseLuggageTrolley (folha 2 frames, Nano Banana 3, 3 referências; gerado a 2026-12-22; o 1.º pedido das 02:06 parou no upload sem cobrança) | 9 | usado | Assets/_Project/Art/Sprites/SPR_ChaseLuggageTrolley.png |
+| 2026-12-21 | F3-02 | Unity AI | SPR_ChaseLiftGate (folha 2 frames, Nano Banana 3, 4 referências incl. SPR_ItemScrewdriver; gerado a 2026-12-22) | 9 | usado | Assets/_Project/Art/Sprites/SPR_ChaseLiftGate.png |
+| 2026-12-21 | F3-02 | Unity AI | SPR_CaughtRegisterCard (Nano Banana 3, 4 referências da arte do HUD; gerado a 2026-12-22) | 9 | usado | Assets/_Project/UI/Caught/Art/SPR_CaughtRegisterCard.png |

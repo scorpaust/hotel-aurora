@@ -67,3 +67,21 @@ interact.hold_breath,Segurar: prender a respiração,Hold: hold your breath
 interact.holding_breath,A prender a respiração,Holding your breath
 ui.stealth.out_of_breath,Já não aguentas…,Running out of air…
 ui.stealth.breath_heard,Ouvem-te respirar!,They hear you breathe!
+interact.chase.door,Fechar a porta,Shut the door
+interact.chase.gate,Encravar a grade,Jam the gate
+interact.chase.trolley,Derrubar o carrinho,Knock the trolley over
+ui.debug.tolerant,Perseguição tolerante: {0},Tolerant chase: {0}
+ui.debug.toggle_on,ligada,on
+ui.debug.toggle_off,desligada,off
+hotel.caught.01,O seu quarto ainda está disponível.,Your room is still available.
+hotel.caught.02,A sua estadia foi prolongada.,Your stay has been extended.
+hotel.caught.03,O serviço de quartos já vai a caminho.,Room service is on its way up.
+hotel.caught.04,Lamentamos. O check-out foi adiado.,We regret. Check-out has been postponed.
+hotel.caught.05,O seu nome já consta do livro de hóspedes.,Your name is already in the guest book.
+hotel.caught.06,Não haverá chamada de despertar. Descanse.,There will be no wake-up call. Do rest.
+hotel.caught.07,A sua bagagem já foi levada para cima.,Your luggage has already been taken up.
+hotel.caught.08,Volte sempre. Ou melhor: fique.,"Do come again. Better still, stay."
+hotel.caught.09,O Aurora nunca esquece um hóspede.,The Aurora never forgets a guest.
+hotel.caught.10,Ninguém fica só uma noite.,Nobody stays just the one night.
+hotel.caught.11,A gerência agradece a sua preferência.,The management thanks you for your custom.
+hotel.caught.12,O senhor já faz parte da casa.,"You are one of the household now, sir."

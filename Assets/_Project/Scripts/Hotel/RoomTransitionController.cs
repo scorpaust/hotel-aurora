@@ -20,6 +20,7 @@ namespace Aurora.Hotel
         [SerializeField] private GameEvent? _fadeInRequested;
         [SerializeField] private float _fadeDuration = 0.25f;
 
+        private readonly RoomLocator _locator = new();
         private string? _currentAlaSceneName;
 
         public bool IsTransitioning { get; private set; }
@@ -31,7 +32,7 @@ namespace Aurora.Hotel
         private void Start()
         {
             Services.Register<IRoomTransitionService>(this);
-            Services.Register<IRoomLocator>(new RoomLocator());
+            Services.Register<IRoomLocator>(_locator);
         }
 
         /// <summary>Editor-authoring helper — lets tooling set these private fields without SerializedObject.</summary>
@@ -52,6 +53,8 @@ namespace Aurora.Hotel
                 return;
 
             IsTransitioning = true;
+            // F3-02: a chase goes on in the next room; anything else comes back to Playing.
+            var returnTo = gameState.CurrentState == GameState.Chase ? GameState.Chase : GameState.Playing;
             gameState.SetState(GameState.Transition);
 
             var destination = ResolveDestination(request);
@@ -84,8 +87,23 @@ namespace Aurora.Hotel
             _fadeInRequested?.Raise();
             await Awaitable.WaitForSecondsAsync(_fadeDuration, cancellationToken);
 
-            gameState.SetState(GameState.Playing);
+            gameState.SetState(returnTo);
             IsTransitioning = false;
+        }
+
+        public bool PlaceInstantly(Vector2 position)
+        {
+            if (PlayerController.Current is not { } player || !Room.TryGetById(_locator.FindRoomId(position), out var room))
+                return false;
+
+            player.WarpTo(position);
+            if (_confiner != null && room.Bounds != null)
+            {
+                _confiner.BoundingShape2D = room.Bounds;
+                _confiner.InvalidateBoundingShapeCache();
+            }
+
+            return true;
         }
 
         /// <summary>Without this the camera's damping pans across everything between the two places.</summary>

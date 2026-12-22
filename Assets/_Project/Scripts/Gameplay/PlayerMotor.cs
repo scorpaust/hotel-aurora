@@ -14,6 +14,7 @@ namespace Aurora.Gameplay
 
         private float _currentSpeedX;
         private float _breathRemaining;
+        private bool _winded;
 
         public PlayerMotor(PlayerMovementConfig config)
         {
@@ -38,19 +39,33 @@ namespace Aurora.Gameplay
         /// <param name="runHeld">Run action held.</param>
         /// <param name="crouchHeld">Crouch action held.</param>
         /// <param name="canStand">False when a ceiling (conduct/low furniture) prevents standing up.</param>
-        public void Tick(float moveX, bool runHeld, bool crouchHeld, bool canStand, float deltaTime)
+        /// <param name="tireless">F3-02: in a chase, adrenaline — running never runs out of breath.</param>
+        public void Tick(float moveX, bool runHeld, bool crouchHeld, bool canStand, float deltaTime, bool tireless = false)
         {
             IsCrouching = crouchHeld || !canStand;
 
             var wantsToMove = Mathf.Abs(moveX) > 0.0001f;
             var wantsToRun = runHeld && !IsCrouching && wantsToMove;
 
-            if (wantsToRun && _breathRemaining > 0f)
-                _breathRemaining = Mathf.Max(0f, _breathRemaining - deltaTime);
-            else if (!wantsToRun)
-                _breathRemaining = Mathf.Min(_config.BreathDuration, _breathRemaining + _config.BreathRecoveryRate * deltaTime);
+            // Out of breath, he gets it back even with Run still held (holding it never traps him
+            // walking), and runs again only past BreathResumeFraction, so he never flickers
+            // between running and walking.
+            if (_winded && _breathRemaining >= _config.BreathDuration * _config.BreathResumeFraction)
+                _winded = false;
 
-            IsRunning = wantsToRun && _breathRemaining > 0f;
+            var canRun = wantsToRun && !_winded && (tireless || _breathRemaining > 0f);
+            if (canRun && !tireless)
+            {
+                _breathRemaining = Mathf.Max(0f, _breathRemaining - deltaTime);
+                if (_breathRemaining <= 0f)
+                    _winded = true;
+            }
+            else if (!canRun)
+            {
+                _breathRemaining = Mathf.Min(_config.BreathDuration, _breathRemaining + _config.BreathRecoveryRate * deltaTime);
+            }
+
+            IsRunning = canRun;
             BreathFraction01 = _config.BreathDuration > 0f ? _breathRemaining / _config.BreathDuration : 1f;
 
             var targetSpeed = IsCrouching ? _config.CrouchSpeed : IsRunning ? _config.RunSpeed : _config.WalkSpeed;

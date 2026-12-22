@@ -1,5 +1,5 @@
 # F3-03 — Eventos do hotel vivo
-**Estado:** TODO · **Depende de:** F3-02 · **Assemblies:** Aurora.Hotel
+**Estado:** DOING · **Depende de:** F3-02 · **Assemblies:** Aurora.Hotel
 
 ## Objetivo
 O próprio edifício é um antagonista. Um diretor de eventos dispara armadilhas e anomalias com ritmo, para que o hotel pareça vivo sem se tornar previsível nem cansativo.

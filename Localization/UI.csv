@@ -85,3 +85,17 @@ hotel.caught.09,O Aurora nunca esquece um hóspede.,The Aurora never forgets a g
 hotel.caught.10,Ninguém fica só uma noite.,Nobody stays just the one night.
 hotel.caught.11,A gerência agradece a sua preferência.,The management thanks you for your custom.
 hotel.caught.12,O senhor já faz parte da casa.,"You are one of the household now, sir."
+interact.vent.open,Abrir conduta,Open vent
+interact.lift.call,Chamar o elevador,Call the lift
+ui.debug.reduce_flashes,Reduzir flashes: {0},Reduce flashes: {0}
+ui.debug.reduce_shake,Reduzir tremor: {0},Reduce shake: {0}
+ui.debug.force_event,Forçar evento: {0},Force event: {0}
+ui.debug.result.event_forced,Evento disparado.,Event fired.
+ui.debug.result.no_event,Não há esse evento nesta sala.,No such event in this room.
+ui.debug.event.Bell,campainha,bell
+ui.debug.event.Voices,vozes,voices
+ui.debug.event.Mirror,espelho,mirror
+ui.debug.event.ChangingCorridor,corredor que muda,changing corridor
+ui.debug.event.FoldingStair,escada que se dobra,folding stair
+ui.debug.event.FearfulLift,elevador com medo,frightened lift
+ui.debug.event.CollapsingRoom,quarto que se desfaz,collapsing room

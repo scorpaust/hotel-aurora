@@ -59,6 +59,22 @@ MonoBehaviour:
     m_Key: sala.teste.ferramentas
     m_Metadata:
       m_Items: []
+  - m_Id: 936637346729984
+    m_Key: livro.pai_luzes.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947712
+    m_Key: livro.pai_luzes.texto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947713
+    m_Key: livro.pai_faiscas.titulo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947714
+    m_Key: livro.pai_faiscas.texto
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -32,5 +32,43 @@ namespace Aurora.Core
         public const string SandboxF203Hospede = "sandbox.f2_03.hospede";
         /// <summary>Sandbox / test flag.</summary>
         public const string SandboxF203Nota = "sandbox.f2_03.nota";
+        /// <summary>F3-02 test chase: lift gate jammed (cleared on every restart).</summary>
+        public const string PerseguicaoTesteGrade = "perseguicao.teste.grade";
+        /// <summary>F3-02 test chase: screwdriver picked up in the chase corridor.</summary>
+        public const string PerseguicaoTesteChaveFendas = "perseguicao.teste.chave_fendas";
+        /// <summary>F3-02 test chase: won.</summary>
+        public const string PerseguicaoTesteConcluida = "perseguicao.teste.concluida";
+        /// <summary>F3-02 test chase: times caught (dev telemetry).</summary>
+        public const string PerseguicaoTesteApanhado = "perseguicao.teste.apanhado";
+        /// <summary>Times caught in any chase: picks the hotel's line.</summary>
+        public const string PerseguicaoApanhadoTotal = "perseguicao.apanhado.total";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string HotelCorredorTesteMudou = "hotel.corredor.teste.mudou";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string QuartoTesteChave = "quarto.teste.chave";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string QuartoTesteDesfeito = "quarto.teste.desfeito";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string PaiAvisoTesteReconhecido = "pai.aviso.teste.reconhecido";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string LivroPaiLuzesEncontrada = "livro.pai_luzes.encontrada";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string PaiAvisoTesteConduta = "pai.aviso.teste.conduta";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string PaiAvisoTesteFita = "pai.aviso.teste.fita";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string ElevadorTesteAssustado = "elevador.teste.assustado";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string HotelAvisoEscada = "hotel.aviso.escada";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string HotelAvisoElevador = "hotel.aviso.elevador";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string HotelAvisoQuarto = "hotel.aviso.quarto";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string BeatrizLuzesVistas = "beatriz.luzes.vistas";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string BeatrizCorredorVisto = "beatriz.corredor.visto";
+        /// <summary>F3-03 living hotel (sandbox).</summary>
+        public const string PerseguicaoQuartoTesteConcluida = "perseguicao.quarto_teste.concluida";
     }
 }

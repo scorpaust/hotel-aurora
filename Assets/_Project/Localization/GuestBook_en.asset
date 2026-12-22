@@ -62,6 +62,22 @@ MonoBehaviour:
     m_Localized: Workshop
     m_Metadata:
       m_Items: []
+  - m_Id: 936637346729984
+    m_Localized: Short, short, long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947712
+    m_Localized: "\xB7 \xB7 \u2014 Short, short, long, like my lantern. Wherever a light blinks like that, the way is safe. Trust it, not the hotel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947713
+    m_Localized: Sparks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936637480947714
+    m_Localized: 'If you''ve followed the lights, you know they aren''t faulty. Nor is a sparking socket: I''ve left you something there.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

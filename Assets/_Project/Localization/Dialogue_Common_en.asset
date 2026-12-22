@@ -86,6 +86,42 @@ MonoBehaviour:
     m_Localized: Nearly on us. Faster!
     m_Metadata:
       m_Items: []
+  - m_Id: 936645877944320
+    m_Localized: Get off the stairs!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882304
+    m_Localized: It's folding! Get off!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882305
+    m_Localized: The doors!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882306
+    m_Localized: Get out of the lift!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882307
+    m_Localized: Run! The door!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882308
+    m_Localized: Don't stop! Get to the door!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882309
+    m_Localized: This wasn't here. I swear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882310
+    m_Localized: Wasn't me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882311
+    m_Localized: "Those lights always blink the same way\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

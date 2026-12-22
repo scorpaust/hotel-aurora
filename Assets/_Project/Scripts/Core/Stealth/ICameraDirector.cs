@@ -22,5 +22,8 @@ namespace Aurora.Core
         /// enemy's sight always fits on screen.
         /// </summary>
         void SetRoomMinHalfWidth(float halfWidth);
+
+        /// <summary>F3-03: a short tremor that fades out. Callers skip it with "reduce camera shake".</summary>
+        void Shake(float amplitude, float seconds);
     }
 }

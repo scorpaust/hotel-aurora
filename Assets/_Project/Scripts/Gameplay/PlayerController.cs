@@ -74,6 +74,27 @@ namespace Aurora.Gameplay
         public HidingSpot? HiddenIn { get; private set; }
         public bool IsHidden => HiddenIn != null;
 
+        /// <summary>F3-03: the stair being climbed now, if any, and how far up (0 bottom, 1 top).</summary>
+        public StairZone? ClimbingStair => _activeStairZone;
+        public float StairProgress => _motor.StairProgress;
+
+        private float _slideSpeed;
+        private float _staggerSeconds;
+        private float _staggerRemaining;
+
+        /// <summary>
+        /// F3-03 folding stair: he slides to the bottom of the stair he is on, then staggers a moment
+        /// without control. False if he is not on a stair.
+        /// </summary>
+        public bool SlideDownStairs(float speed, float staggerSeconds)
+        {
+            if (_activeStairZone == null)
+                return false;
+            _slideSpeed = Mathf.Max(0.1f, speed);
+            _staggerSeconds = staggerSeconds;
+            return true;
+        }
+
         private SpriteRenderer[] _renderers = Array.Empty<SpriteRenderer>();
         private Vector2 _positionBeforeHiding;
 
@@ -147,6 +168,19 @@ namespace Aurora.Gameplay
                 return; // HidingSpot reads Move for peeking
 
             var move = _input.Gameplay.Move.ReadValue<Vector2>();
+
+            if (_slideSpeed > 0f && _activeStairZone != null)
+            {
+                Slide(_activeStairZone);
+                UpdateAnimator();
+                return;
+            }
+
+            if (_staggerRemaining > 0f)
+            {
+                _staggerRemaining -= Time.deltaTime;
+                move = Vector2.zero;
+            }
 
             if (_activeStairZone != null)
             {
@@ -244,6 +278,18 @@ namespace Aurora.Gameplay
             var allowedDistance = hit.collider != null ? Mathf.Max(0f, hit.distance - SkinWidth) : distance;
             if (allowedDistance > 0f)
                 _rigidbody.MovePosition(_rigidbody.position + direction * allowedDistance);
+        }
+
+        private void Slide(StairZone zone)
+        {
+            _motor.TickOnStairs(-1f, _slideSpeed, zone.Length, Time.deltaTime);
+            _rigidbody.MovePosition(zone.PositionAt(_motor.StairProgress));
+            if (_motor.StairProgress > 0f)
+                return;
+            _slideSpeed = 0f;
+            _staggerRemaining = _staggerSeconds;
+            _activeStairZone = null;
+            _motor.ExitStairs();
         }
 
         private void TickOnStairs(StairZone zone, float moveX, float moveY)

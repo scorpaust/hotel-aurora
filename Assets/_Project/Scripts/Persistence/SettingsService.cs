@@ -40,6 +40,28 @@ namespace Aurora.Persistence
             _ = SaveAsync();
         }
 
+        public bool ReduceFlashes => _data.ReduceFlashes;
+
+        public void SetReduceFlashes(bool value)
+        {
+            if (_data.ReduceFlashes == value)
+                return;
+
+            _data.ReduceFlashes = value;
+            _ = SaveAsync();
+        }
+
+        public bool ReduceCameraShake => _data.ReduceCameraShake;
+
+        public void SetReduceCameraShake(bool value)
+        {
+            if (_data.ReduceCameraShake == value)
+                return;
+
+            _data.ReduceCameraShake = value;
+            _ = SaveAsync();
+        }
+
         private async Awaitable SaveAsync()
         {
             try

@@ -74,8 +74,16 @@ namespace Aurora.Hotel
                 _visualBaseScale = new Vector2(Mathf.Abs(_visual.localScale.x), _visual.localScale.y);
         }
 
+        private static readonly System.Collections.Generic.List<StealthEnemy> Instances = new();
+
+        /// <summary>F3-03: the hotel director keeps danger away from a suspicious enemy.</summary>
+        public static System.Collections.Generic.IReadOnlyList<StealthEnemy> All => Instances;
+
+        private void OnEnable() => Instances.Add(this);
+
         private void OnDisable()
         {
+            Instances.Remove(this);
             _noise?.Unregister(this);
             _registered = false;
         }

@@ -86,6 +86,42 @@ MonoBehaviour:
     m_Localized: "Est\xE1 quase aqui. Mais depressa!"
     m_Metadata:
       m_Items: []
+  - m_Id: 936645877944320
+    m_Localized: Sai da escada!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882304
+    m_Localized: "Est\xE1 a dobrar-se! Sai!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882305
+    m_Localized: As portas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882306
+    m_Localized: Sai do elevador!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882307
+    m_Localized: Corre! A porta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882308
+    m_Localized: "N\xE3o pares! Para a porta!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882309
+    m_Localized: "Isto n\xE3o era aqui. Juro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882310
+    m_Localized: "N\xE3o fui eu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 936646070882311
+    m_Localized: "Aquelas luzes piscam sempre da mesma maneira\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

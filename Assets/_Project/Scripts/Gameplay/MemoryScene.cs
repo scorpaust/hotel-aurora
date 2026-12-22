@@ -43,10 +43,18 @@ namespace Aurora.Gameplay
 
         public bool IsPlaying { get; private set; }
 
+        private static readonly System.Collections.Generic.List<MemoryScene> Instances = new();
+
+        /// <summary>F3-03: the hotel director holds its breath while any memory scene plays.</summary>
+        public static System.Collections.Generic.IReadOnlyList<MemoryScene> All => Instances;
+
         private void Awake() => _past.SetActive(false);
+
+        private void OnEnable() => Instances.Add(this);
 
         private void OnDisable()
         {
+            Instances.Remove(this);
             if (IsPlaying)
                 RestorePresent();
         }

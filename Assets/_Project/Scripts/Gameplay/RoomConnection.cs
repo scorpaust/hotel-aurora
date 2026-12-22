@@ -22,6 +22,9 @@ namespace Aurora.Gameplay
         [SerializeField] private int _conditionRequiredValue;
         [SerializeField] private RoomDestination _fallbackDestination;
 
+        [Tooltip("F3-02: in a chase, Tomás goes through just by running into it — nobody stops to press a key with something behind him.")]
+        [SerializeField] private bool _walkThroughInChase;
+
         private void Reset()
         {
             GetComponent<BoxCollider2D>().isTrigger = true;
@@ -58,6 +61,22 @@ namespace Aurora.Gameplay
         public bool CanInteract(InteractionContext context) => true;
 
         public void Interact(InteractionContext context) => Activate();
+
+        private void OnTriggerEnter2D(Collider2D other) => WalkThrough(other);
+
+        // Also while already inside (the chase may start, or come back from a door, with him in it).
+        private void OnTriggerStay2D(Collider2D other) => WalkThrough(other);
+
+        private void WalkThrough(Collider2D other)
+        {
+            if (!_walkThroughInChase || !other.TryGetComponent<PlayerController>(out _))
+                return;
+            if (Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState == GameState.Chase)
+                Activate();
+        }
+
+        /// <summary>Editor tooling only.</summary>
+        public void ConfigureWalkThroughInChase(bool value) => _walkThroughInChase = value;
 
         public void Activate()
         {

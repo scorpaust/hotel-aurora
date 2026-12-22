@@ -110,11 +110,14 @@ namespace Aurora.Editor
             doorIn.Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom", "Spawn_ChaseRoom"));
             var doorBack = RoomPlaygroundBuilder.CreateConnectionZoneAt(room1, "Door_Back", new Vector2(0.5f, 1.3f));
             doorBack.Configure(RoomConnectionType.Door, new RoomDestination("RoomA", "Spawn_A"));
-            // Forward doors only: back doors would lead the chase the wrong way.
-            RoomPlaygroundBuilder.CreateConnectionZoneAt(room1, "Door_ToLobby", new Vector2(RoomWidth - 0.5f, 1.3f))
-                .Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom2", "Spawn_ChaseRoom2"));
-            RoomPlaygroundBuilder.CreateConnectionZoneAt(room2, "Door_ToService", new Vector2(RoomWidth - 0.5f, 1.3f))
-                .Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom3", "Spawn_ChaseRoom3"));
+            // Forward doors only: back doors would lead the chase the wrong way. In the chase they are
+            // gone through just by running into them (outside it, E as usual).
+            var toLobby = RoomPlaygroundBuilder.CreateConnectionZoneAt(room1, "Door_ToLobby", new Vector2(RoomWidth - 0.5f, 1.3f));
+            toLobby.Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom2", "Spawn_ChaseRoom2"));
+            toLobby.ConfigureWalkThroughInChase(true);
+            var toService = RoomPlaygroundBuilder.CreateConnectionZoneAt(room2, "Door_ToService", new Vector2(RoomWidth - 0.5f, 1.3f));
+            toService.Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom3", "Spawn_ChaseRoom3"));
+            toService.ConfigureWalkThroughInChase(true);
             RoomPlaygroundBuilder.CreateConnectionZoneAt(room3, "Door_Out", new Vector2(RoomWidth - 0.5f, 1.3f))
                 .Configure(RoomConnectionType.Door, new RoomDestination("RoomA", "Spawn_A"));
             // Each forward door is lit: the way on reads without HUD.

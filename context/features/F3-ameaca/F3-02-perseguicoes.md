@@ -32,6 +32,7 @@ Bosses que perseguem pelos corredores; o hotel a desfazer-se atrás do Tomás; a
 
 ## Registo
 - 2026-12-22 — Implementada (codespec §5.18). Desenho do apanhado pelo Realizador, Diretor Criativo e Dramaturgo; 12 frases do hotel, 5 falas de regresso e 4 avisos da Beatriz. Arte Unity AI (porta, grade, carrinho, cartão de registo: 36 pontos) e 8 sons ElevenLabs (32 créditos). Revisão do Guardião da Qualidade recusou a primeira versão (um corredor de 72 u em vez de 3 salas, perseguição presa se outro sistema mudasse o estado, corridas no apanhado, só fuga para a direita): corrigido — perseguições atravessam salas (`Chase → Transition → Chase`, o perseguidor entra atrás pela porta), saída limpa quando interrompida, fuga nos dois sentidos, vitória também por flag ("fechar Y"), telemetria só em `AURORA_DEV`, ecrã do apanhado ~2 s. EditMode 207/207, PlayMode 69/69. Visto no Editor: sala 1 com o perseguidor atrás, porta para a sala 2 a meio da perseguição, ecrã do apanhado.
+- 2026-12-22 — Teste do utilizador: depois de fechar a porta não percebeu como seguir (era preciso parar e carregar **E** na porta do fundo) e era sempre apanhado contra a parede. As portas para a frente passam a atravessar-se a correr durante a perseguição.
 
 ## Ideias
 - Música da perseguição (item 2 da ficha): fica para a F4-03; por agora só o stinger.

@@ -32,7 +32,7 @@ namespace Aurora.Core
         [SerializeField] private float _catchDistance = 0.6f;
 
         [Header("Start")]
-        [SerializeField] private float _startBehind = 5f; // on screen at the start, with the camera leading the way
+        [SerializeField] private float _startBehind = 4.5f; // on screen at the start, with the camera leading the way
         [SerializeField] private float _startDelaySeconds = 1f;
 
         [Header("Tolerant mode (accessibility)")]

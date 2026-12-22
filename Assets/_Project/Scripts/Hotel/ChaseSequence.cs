@@ -49,7 +49,7 @@ namespace Aurora.Hotel
         [Header("Direction without HUD")]
         [SerializeField] private Vector2 _escapeDirection = Vector2.right;
         [Tooltip("The camera frames this far ahead of Tomás, so he sees where to run.")]
-        [SerializeField] private float _cameraLead = 1.5f;
+        [SerializeField] private float _cameraLead = 1f;
 
         [Header("Caught")]
         [SerializeField] private string[] _caughtLineKeys = Array.Empty<string>();

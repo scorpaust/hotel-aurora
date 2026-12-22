@@ -30,7 +30,7 @@ namespace Aurora.Editor
         private const float RoomWidth = 24f;
         private const float RoomStep = 26f; // 24 u rooms with a 2 u gap, one after the other along x
         private const float DoorInX = 20f; // RoomA local x: free between the ghost passage and the stealth door
-        private const float MinVisibleHalfWidth = 7f; // the chaser starts 6 behind: on screen at the start
+        private const float MinVisibleHalfWidth = 5.7f; // same framing as the stealth room; the chaser starts 4.5 behind, on screen
         private const float Ground = 0.74f;
         private const string Sfx = "Assets/_Project/Audio/SFX/";
         private const string Sprites = "Assets/_Project/Art/Sprites/";

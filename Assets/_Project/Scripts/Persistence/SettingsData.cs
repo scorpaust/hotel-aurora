@@ -13,6 +13,7 @@ namespace Aurora.Persistence
         public int SettingsVersion { get; set; } = CurrentVersion;
         /// <summary>Empty = the player has not chosen: follow the system or browser (F2-04).</summary>
         public string LocaleCode { get; set; } = string.Empty;
+        public bool TolerantChase { get; set; }
         public string BindingOverridesJson { get; set; } = string.Empty;
         public float MasterVolume { get; set; } = 1f;
     }

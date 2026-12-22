@@ -1,0 +1,67 @@
+/* Caught screen (F3-02, uispec.md §3.9). Ink rises over the game (0.35 s), the guest registration
+   card settles in the middle with the hotel's line typed on it, then everything lifts as the chase
+   restarts. Under 3 s in all; nothing flashes. Colours only via Aurora.tss variables. */
+.caught {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--aurora-ink);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-in;
+}
+
+.caught--visible {
+    opacity: 1;
+    transition-timing-function: ease-out;
+}
+
+/* The registration card (already tilted in the art): arrives a moment after the ink and settles.
+   The line sits on the empty ruled lines, clear of the key at the bottom right. */
+.caught__card {
+    width: 960px;
+    height: 600px;
+    align-items: center;
+    justify-content: center;
+    padding: 150px 280px 200px 250px;
+    background-image: url("Art/SPR_CaughtRegisterCard.png");
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0;
+    translate: 0 24px;
+    transition-property: opacity, translate;
+    transition-duration: 0.25s, 0.6s;
+    transition-timing-function: ease-out, ease-out;
+}
+
+.caught--visible .caught__card {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.25s, 0.25s;
+}
+
+/* The hotel's line, in ink on the card: the letters close up as it settles. */
+.caught__line {
+    font-size: 40px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    -unity-font-style: italic;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: var(--aurora-ink);
+    letter-spacing: 6px;
+    rotate: -4deg; /* follows the card's tilt */
+    opacity: 0;
+    transition-property: opacity, letter-spacing;
+    transition-duration: 0.5s, 0.9s;
+    transition-timing-function: ease-out, ease-out;
+}
+
+.caught--visible .caught__line {
+    opacity: 1;
+    letter-spacing: 0;
+    transition-delay: 0.45s, 0.45s;
+}

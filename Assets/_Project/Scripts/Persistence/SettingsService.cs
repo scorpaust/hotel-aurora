@@ -29,6 +29,17 @@ namespace Aurora.Persistence
             _ = SaveAsync();
         }
 
+        public bool TolerantChase => _data.TolerantChase;
+
+        public void SetTolerantChase(bool value)
+        {
+            if (_data.TolerantChase == value)
+                return;
+
+            _data.TolerantChase = value;
+            _ = SaveAsync();
+        }
+
         private async Awaitable SaveAsync()
         {
             try

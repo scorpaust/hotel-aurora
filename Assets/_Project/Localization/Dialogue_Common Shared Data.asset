@@ -47,6 +47,42 @@ MonoBehaviour:
     m_Key: beatriz.luz.3
     m_Metadata:
       m_Items: []
+  - m_Id: 884921096065024
+    m_Key: beatriz.caught.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472000
+    m_Key: beatriz.caught.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472001
+    m_Key: beatriz.caught.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921385472002
+    m_Key: beatriz.caught.04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666304
+    m_Key: beatriz.caught.05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666305
+    m_Key: beatriz.chase.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666306
+    m_Key: beatriz.chase.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666307
+    m_Key: beatriz.chase.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884921389666308
+    m_Key: beatriz.chase.04
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

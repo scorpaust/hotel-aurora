@@ -12,5 +12,10 @@ namespace Aurora.Core
         string LocaleCode { get; }
 
         void SetLocaleCode(string code);
+
+        /// <summary>F3-02 accessibility: chasers 15 % slower and a more generous rubber band.</summary>
+        bool TolerantChase { get; }
+
+        void SetTolerantChase(bool value);
     }
 }

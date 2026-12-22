@@ -287,6 +287,78 @@ MonoBehaviour:
     m_Key: ui.stealth.breath_heard
     m_Metadata:
       m_Items: []
+  - m_Id: 884906424389632
+    m_Key: interact.chase.door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910528
+    m_Key: interact.chase.gate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910529
+    m_Key: interact.chase.trolley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910530
+    m_Key: ui.debug.tolerant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104832
+    m_Key: ui.debug.toggle_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104833
+    m_Key: ui.debug.toggle_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104834
+    m_Key: hotel.caught.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104835
+    m_Key: hotel.caught.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104836
+    m_Key: hotel.caught.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104837
+    m_Key: hotel.caught.04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104838
+    m_Key: hotel.caught.05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104839
+    m_Key: hotel.caught.06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104840
+    m_Key: hotel.caught.07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104841
+    m_Key: hotel.caught.08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104842
+    m_Key: hotel.caught.09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104843
+    m_Key: hotel.caught.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104844
+    m_Key: hotel.caught.11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104845
+    m_Key: hotel.caught.12
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

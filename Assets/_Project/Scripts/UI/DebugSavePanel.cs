@@ -36,7 +36,8 @@ namespace Aurora.UI
             // F1-11: no chases (F3-02) or memories (F2-03) yet — these let the HUD be tested.
             Chase,
             Memory,
-            Language // F2-04: until the options menu exists (F4-01)
+            Language, // F2-04: until the options menu exists (F4-01)
+            Tolerant // F3-02: tolerant chase, until the options menu exists (F4-01)
         }
 
         private static readonly Row[] Rows = (Row[])Enum.GetValues(typeof(Row));
@@ -252,6 +253,10 @@ namespace Aurora.UI
                         SetVisible(false);
                         await OpenSandboxAsync();
                         break;
+                    case Row.Tolerant:
+                        if (Services.TryGet<ISettingsService>(out var settings))
+                            settings.SetTolerantChase(!settings.TolerantChase);
+                        break;
                     case Row.Chase:
                         SetVisible(false);
                         ToggleChase();
@@ -322,6 +327,8 @@ namespace Aurora.UI
                 {
                     Row.Slot => UiText.Format("ui.debug.slot", slot),
                     Row.Language => UiText.Format("ui.debug.language", UiText.Get($"language.{UiText.Service.LocaleCode}")),
+                    Row.Tolerant => UiText.Format("ui.debug.tolerant", UiText.Get(
+                        Services.TryGet<ISettingsService>(out var tolerant) && tolerant.TolerantChase ? "ui.debug.toggle_on" : "ui.debug.toggle_off")),
                     _ => UiText.Get(RowKey(Rows[i]))
                 };
             }

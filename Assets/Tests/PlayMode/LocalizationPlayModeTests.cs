@@ -15,6 +15,8 @@ namespace Aurora.Tests.PlayMode
         {
             public string LocaleCode { get; private set; } = string.Empty;
             public void SetLocaleCode(string code) => LocaleCode = code;
+            public bool TolerantChase { get; private set; }
+            public void SetTolerantChase(bool value) => TolerantChase = value;
         }
 
         private ISettingsService? _realSettings;

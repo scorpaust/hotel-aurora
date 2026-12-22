@@ -1,5 +1,5 @@
 # F3-02 — Perseguições
-**Estado:** TODO · **Depende de:** F3-01, F1-06 · **Assemblies:** Aurora.Gameplay, Aurora.Hotel
+**Estado:** DOING · **Depende de:** F3-01, F1-06 · **Assemblies:** Aurora.Gameplay, Aurora.Hotel
 
 ## Objetivo
 Sequências de fuga tensas mas justas: o jogador sabe sempre para onde ir, falha perto do checkpoint e recomeça em segundos.

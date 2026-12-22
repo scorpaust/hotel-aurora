@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Caught.uss" />
+    <!-- Caught (F3-02): ink over everything, a guest registration card, one line from the hotel. -->
+    <ui:VisualElement name="caught" class="caught" picking-mode="Ignore">
+        <ui:VisualElement class="caught__card" picking-mode="Ignore">
+            <ui:Label name="caught-line" class="caught__line" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

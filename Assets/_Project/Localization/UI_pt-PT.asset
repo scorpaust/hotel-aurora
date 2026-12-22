@@ -296,6 +296,79 @@ MonoBehaviour:
     m_Localized: Ouvem-te respirar!
     m_Metadata:
       m_Items: []
+  - m_Id: 884906424389632
+    m_Localized: Fechar a porta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910528
+    m_Localized: Encravar a grade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910529
+    m_Localized: Derrubar o carrinho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906629910530
+    m_Localized: "Persegui\xE7\xE3o tolerante: {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 884906634104832
+    m_Localized: ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104833
+    m_Localized: desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104834
+    m_Localized: "O seu quarto ainda est\xE1 dispon\xEDvel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104835
+    m_Localized: A sua estadia foi prolongada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104836
+    m_Localized: "O servi\xE7o de quartos j\xE1 vai a caminho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104837
+    m_Localized: Lamentamos. O check-out foi adiado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104838
+    m_Localized: "O seu nome j\xE1 consta do livro de h\xF3spedes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104839
+    m_Localized: "N\xE3o haver\xE1 chamada de despertar. Descanse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104840
+    m_Localized: "A sua bagagem j\xE1 foi levada para cima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104841
+    m_Localized: 'Volte sempre. Ou melhor: fique.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104842
+    m_Localized: "O Aurora nunca esquece um h\xF3spede."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104843
+    m_Localized: "Ningu\xE9m fica s\xF3 uma noite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104844
+    m_Localized: "A ger\xEAncia agradece a sua prefer\xEAncia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 884906634104845
+    m_Localized: "O senhor j\xE1 faz parte da casa."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -309,3 +382,4 @@ MonoBehaviour:
         - id: 2417975325
         - id: 2417975326
         - id: 2417975331
+        - id: 884906629910530

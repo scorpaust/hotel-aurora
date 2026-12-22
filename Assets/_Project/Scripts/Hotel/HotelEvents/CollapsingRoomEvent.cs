@@ -28,6 +28,7 @@ namespace Aurora.Hotel
         [SerializeField] private Vector2 _exitDirection = Vector2.right;
 
         private bool _chaseStarted;
+        private float _retryAt;
 
         public override HotelEventKind DefaultKind => HotelEventKind.CollapsingRoom;
         public override bool Scripted => true;
@@ -57,9 +58,10 @@ namespace Aurora.Hotel
 
             if (string.IsNullOrEmpty(_triggerFlag) || !Services.TryGet<IWorldFlagsService>(out var world))
                 return;
-            if (world.GetFlag(_triggerFlag) == 0 || world.GetFlag(_doneFlag) != 0)
+            if (world.GetFlag(_triggerFlag) == 0 || world.GetFlag(_doneFlag) != 0 || Time.time < _retryAt)
                 return;
-            if (Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState == GameState.Playing)
+            // Never while hidden (the chase could not start) and never mid-conversation or memory.
+            if (WorldAllowsStart() && PlayerController.Current is { IsHidden: false })
                 Begin();
         }
 
@@ -84,9 +86,14 @@ namespace Aurora.Hotel
                 WarnFirstTimes(_warningKeys, "hotel.aviso.quarto");
                 BeatrizController.Current?.SetEscapeDirection(_exitDirection);
                 await Awaitable.WaitForSecondsAsync(0.5f, token);
-                _chaseStarted = _chase != null && _chase.StartNow();
+                var stillDue = Services.TryGet<IWorldFlagsService>(out var flags) &&
+                               flags.GetFlag(_triggerFlag) != 0 && flags.GetFlag(_doneFlag) == 0;
+                _chaseStarted = stillDue && _chase != null && _chase.StartNow();
                 if (!_chaseStarted)
+                {
+                    _retryAt = Time.time + 5f; // could not start (a load, hidden): try again later, never in a loop
                     Finish();
+                }
             }
             catch (OperationCanceledException)
             {

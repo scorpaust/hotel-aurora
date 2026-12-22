@@ -19,10 +19,14 @@ namespace Aurora.Hotel
     {
         public const float ArmSeconds = 20f;
 
+        /// <summary>After standing down unused, it stays out of the director's choice this long.</summary>
+        public const float DisarmedRestSeconds = 30f;
+
         private static readonly List<HotelEvent> Active = new();
         private HotelEventTuning? _defaultTuning;
         private string? _roomId;
         private float _armedUntil = -1f;
+        private float _restUntil = -1f;
 
         [SerializeField] private HotelEventDefinition? _definition;
 
@@ -40,7 +44,38 @@ namespace Aurora.Hotel
         public bool IsBusy => IsArmed || IsRunning;
 
         /// <summary>The room it lives in (looked up once, by position).</summary>
-        public string RoomId => _roomId ??= Room.FindAt(transform.position)?.Id ?? string.Empty;
+        public string RoomId
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(_roomId))
+                    _roomId = Room.FindAt(transform.position)?.Id; // not cached while the room is not registered yet
+                return _roomId ?? string.Empty;
+            }
+        }
+
+        /// <summary>Stood down unused a moment ago: let the room's other events have their turn.</summary>
+        public bool Resting => Time.time < _restUntil;
+
+        /// <summary>
+        /// Whether anything may start now: Playing, no memory scene, no load restoring. An armed
+        /// danger waits through a conversation or a memory instead of starting in the middle of it.
+        /// </summary>
+        public static bool WorldAllowsStart()
+        {
+            if (!Services.TryGet<IGameStateService>(out var gameState) || gameState.CurrentState != GameState.Playing)
+                return false;
+            if (Services.TryGet<ISaveService>(out var saves) && saves.IsRestoring)
+                return false;
+            var scenes = MemoryScene.All;
+            for (var i = 0; i < scenes.Count; i++)
+            {
+                if (scenes[i] != null && scenes[i].IsPlaying)
+                    return false;
+            }
+
+            return true;
+        }
 
         protected static bool ReduceFlashes => Services.TryGet<ISettingsService>(out var s) && s.ReduceFlashes;
         protected static bool ReduceCameraShake => Services.TryGet<ISettingsService>(out var s) && s.ReduceCameraShake;
@@ -82,12 +117,13 @@ namespace Aurora.Hotel
                 return;
             if (Time.time > _armedUntil)
             {
-                _armedUntil = -1f; // nobody came: stand down, costs nothing
+                _armedUntil = -1f; // nobody came: stand down, costs nothing, rests a while
+                _restUntil = Time.time + DisarmedRestSeconds;
                 OnDisarmed();
                 return;
             }
 
-            if (ShouldStartWhileArmed())
+            if (WorldAllowsStart() && ShouldStartWhileArmed())
             {
                 _armedUntil = -1f;
                 Begin();

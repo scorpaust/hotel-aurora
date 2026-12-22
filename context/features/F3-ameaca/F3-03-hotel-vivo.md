@@ -1,5 +1,5 @@
 # F3-03 — Eventos do hotel vivo
-**Estado:** DOING · **Depende de:** F3-02 · **Assemblies:** Aurora.Hotel
+**Estado:** REVIEW · **Depende de:** F3-02 · **Assemblies:** Aurora.Hotel
 
 ## Objetivo
 O próprio edifício é um antagonista. Um diretor de eventos dispara armadilhas e anomalias com ritmo, para que o hotel pareça vivo sem se tornar previsível nem cansativo.
@@ -24,17 +24,21 @@ O próprio edifício é um antagonista. Um diretor de eventos dispara armadilhas
 4. Todos os eventos respeitam "reduzir flashes" e "reduzir tremor de câmara" (F4-02).
 
 ## Critérios de aceitação
-- [ ] Os 6 eventos funcionam isolados numa sala de teste.
-- [ ] Com o diretor ativo 10 min numa ala de teste: nenhum evento repetido seguido, nenhum durante diálogo.
-- [ ] Corredor que muda altera o destino sem o jogador ver a troca.
-- [ ] Aviso elétrico leva a uma ferramenta escondida.
+- [x] Os 6 eventos funcionam isolados numa sala de teste. *(9 salas na sandbox; falta o teste do utilizador)*
+- [ ] Com o diretor ativo 10 min numa ala de teste: nenhum evento repetido seguido, nenhum durante diálogo. *(simulação EditMode: 11 eventos, 3 perigosos, sem repetições nem eventos em diálogo; falta a sessão real)*
+- [ ] Corredor que muda altera o destino sem o jogador ver a troca. *(falta o teste do utilizador)*
+- [ ] Aviso elétrico leva a uma ferramenta escondida. *(falta o teste do utilizador)*
 
 ## Testes
 - EditMode: elegibilidade e cooldowns do diretor.
 - PlayMode: elevador esmaga se o jogador ficar; não esmaga se sair.
 
 ## Registo
+- 2026-12-22 — Implementada (codespec §5.19). Desenho do Realizador (ritmo, eventos segundo a segundo, sandbox), brief do Diretor Criativo, textos do Dramaturgo (avisos e comentários da Beatriz, duas notas do pai). Arte Unity AI: escada, elevador, espelho, lâmpada/tomada (36 pontos); 14 sons ElevenLabs (51 créditos; o clique da lâmpada ficou pendente na ElevenLabs, sem custo). Sussurro "quase Tomás" pelo modelo de SFX, sem voz de personagem (decisão do utilizador). Desvios: ritmo afinado na simulação (ambiente custo 0,15–0,2, cooldown global 45/60 s em vez de 25/45 s — com os números originais os perigos nunca aconteciam); eventos montados pelo construtor sem prefab próprio; a "ala de teste" são as 9 salas com o diretor ativo. Revisão do Guardião da Qualidade: corrigidos alocações por frame, perigo armado a arrancar em diálogo/memória, diretor preso num perigo armado (descanso de 30 s ao desarmar, só a sala atual bloqueia), apanhado do elevador interrompido, quarto que se desfaz em ciclo, deslize da escada preso, registo duplicado dos scriptados, buffer do espelho, recusa do elevador, 30 s de calma depois da viagem inofensiva. EditMode 219/219, PlayMode 73/73. Visto no Editor: escada, elevador, espelhos, sala elétrica.
 
 ## Ideias
+- Acessibilidade (uispec §3.8): legenda/indicador visual para a campainha e os sussurros ("[sussurro ao longe, à esquerda]") quando existir a opção na F4-02.
+- `SFX_Light_Buzz_Loop` (pago) ainda não está ligado: serve às luzes frias do hotel (o contrário do pai) quando houver lâmpadas do hotel a falhar.
+- Com duas alas carregadas ao mesmo tempo haveria dois diretores sobre a mesma lista de eventos: um diretor por ala ativa só.
 - Eventos que respondem à forma de jogar (quem usa muito a lanterna vê mais espelhos).
 - A mobília decorativa da `SCN_PrototypeSandbox` (F1-08, Registo 2026-10-24) já tem `BoxCollider2D isTrigger` na layer `Trigger` só por não bloquear o jogador — podem servir de gatilho de exemplo para sustos/sugestões ambientais sem reconstruir a cena.

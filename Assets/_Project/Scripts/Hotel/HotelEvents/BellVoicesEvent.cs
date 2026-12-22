@@ -10,7 +10,7 @@ namespace Aurora.Hotel
 {
     /// <summary>
     /// The reception bell, or a whisper that almost says his name (F3-03, harmless). The bell rings
-    /// from the desk's side (or off screen), and every other time rings again 2–4 s later. The
+    /// from the desk's side (or off screen), and every other time rings again 2 s later. The
     /// whisper comes from the side opposite to where he is going; every other time Beatriz says it
     /// was not her. Never a noise for enemies: nobody reacts, and it is never mistaken for steps.
     /// </summary>

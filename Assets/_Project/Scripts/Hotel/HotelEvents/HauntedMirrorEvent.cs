@@ -16,7 +16,7 @@ namespace Aurora.Hotel
     /// </summary>
     public sealed class HauntedMirrorEvent : HotelEvent
     {
-        private const int BufferSize = 64;
+        private const int BufferSize = 256; // 0.4 s even above 600 fps
 
         private struct Pose
         {
@@ -146,7 +146,7 @@ namespace Aurora.Hotel
                     return pose;
             }
 
-            return _poses[_head];
+            return _poses[(_head + 1) % BufferSize]; // the oldest it has
         }
 
         private void Show(in Pose pose)

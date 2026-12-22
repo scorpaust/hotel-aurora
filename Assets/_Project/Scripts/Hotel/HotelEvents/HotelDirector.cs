@@ -24,7 +24,7 @@ namespace Aurora.Hotel
         [Tooltip("Rooms (ids) where tension never passes 0.3: only ambient things happen there.")]
         [SerializeField] private string[] _calmRooms = System.Array.Empty<string>();
         [Tooltip("Dev: show the tension, cooldowns and last events on screen (AURORA_DEV only).")]
-        [SerializeField] private bool _showOverlay = true;
+        [SerializeField] private bool _showOverlay;
 
         private readonly HotelDirectorLogic _logic = new();
         private readonly List<HotelEvent> _candidates = new();
@@ -88,8 +88,7 @@ namespace Aurora.Hotel
 
         private HotelDirectorInput ReadInput(PlayerController player)
         {
-            var playing = Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState == GameState.Playing;
-            var memory = MemorySceneRunning();
+            var allowed = HotelEvent.WorldAllowsStart();
             var restoring = Services.TryGet<ISaveService>(out var saves) && saves.IsRestoring;
             if (restoring)
                 _wasRestoring = true;
@@ -110,7 +109,7 @@ namespace Aurora.Hotel
             var anyBusy = AnyEventBusy();
             return new HotelDirectorInput
             {
-                CanFire = playing && !memory && !restoring && !anyBusy,
+                CanFire = allowed && !anyBusy,
                 DangerBlocked = player.IsHidden || busyWithTool || suspicious,
                 BubblesQuiet = _bubbleQuiet >= BubbleQuietSeconds,
                 Hidden = player.IsHidden,
@@ -122,22 +121,13 @@ namespace Aurora.Hotel
         private static bool LanternRevealing(PlayerController player) =>
             player.TryGetComponent<LanternController>(out var lantern) && lantern.IsRevealing;
 
-        private static bool MemorySceneRunning()
-        {
-            foreach (var scene in MemoryScene.All)
-            {
-                if (scene != null && scene.IsPlaying)
-                    return true;
-            }
-
-            return false;
-        }
-
         private bool EnemySuspiciousNearby(PlayerController player)
         {
             var any = false;
-            foreach (var enemy in StealthEnemy.All)
+            var enemies = StealthEnemy.All;
+            for (var i = 0; i < enemies.Count; i++)
             {
+                var enemy = enemies[i];
                 if (enemy == null || ((Vector2)enemy.transform.position - (Vector2)player.transform.position).sqrMagnitude > NearEnemyDistance * NearEnemyDistance)
                     continue;
                 if (enemy.State == AwarenessState.Alert)
@@ -150,11 +140,13 @@ namespace Aurora.Hotel
             return any || _sinceAlert < EnemyCalmSecondsAfterAlert;
         }
 
-        private static bool AnyEventBusy()
+        /// <summary>Only the events of Tomás's room hold the director back (not one armed elsewhere).</summary>
+        private bool AnyEventBusy()
         {
-            foreach (var hotelEvent in HotelEvent.All)
+            var events = HotelEvent.All;
+            for (var i = 0; i < events.Count; i++)
             {
-                if (hotelEvent.IsBusy)
+                if (events[i].IsBusy && events[i].RoomId == _roomId)
                     return true;
             }
 
@@ -179,15 +171,20 @@ namespace Aurora.Hotel
             _candidates.Clear();
             _kinds.Clear();
             _tunings.Clear();
-            foreach (var hotelEvent in HotelEvent.All)
+            var events = HotelEvent.All;
+            for (var i = 0; i < events.Count; i++)
             {
+                var hotelEvent = events[i];
+                // Scripted events report themselves (RecordScripted): never counted twice.
+                if (hotelEvent.Scripted)
+                    continue;
                 if (!_subscribed.Contains(hotelEvent))
                 {
                     _subscribed.Add(hotelEvent);
                     hotelEvent.Happened += OnHappened;
                 }
 
-                if (hotelEvent.Scripted || hotelEvent.RoomId != _roomId || !hotelEvent.CanTrigger)
+                if (hotelEvent.RoomId != _roomId || hotelEvent.Resting || !hotelEvent.CanTrigger)
                     continue;
                 _candidates.Add(hotelEvent);
                 _kinds.Add(hotelEvent.Kind);
@@ -213,9 +210,11 @@ namespace Aurora.Hotel
         public bool Force(HotelEventKind kind)
         {
             GatherCandidates();
-            foreach (var hotelEvent in HotelEvent.All)
+            var events = HotelEvent.All;
+            for (var i = 0; i < events.Count; i++)
             {
-                if (hotelEvent.Kind != kind || hotelEvent.RoomId != _roomId || hotelEvent.IsBusy)
+                var hotelEvent = events[i];
+                if (hotelEvent.Kind != kind || hotelEvent.RoomId != _roomId || hotelEvent.IsBusy || hotelEvent.Scripted)
                     continue;
                 if (!_subscribed.Contains(hotelEvent))
                 {

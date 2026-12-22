@@ -26,6 +26,7 @@ namespace Aurora.Hotel
 
         private Camera? _camera;
         private float _away;
+        private string? _visitedKey;
 
         public override HotelEventKind DefaultKind => HotelEventKind.ChangingCorridor;
         public string FlagKey => _flagKey;
@@ -36,7 +37,7 @@ namespace Aurora.Hotel
             {
                 if (!Services.TryGet<IWorldFlagsService>(out var flags) || flags.GetFlag(_flagKey) != 0)
                     return false;
-                if (!string.IsNullOrEmpty(_usualRoomId) && flags.GetFlag(RoomFlags.Visited(_usualRoomId)) == 0)
+                if (!string.IsNullOrEmpty(_usualRoomId) && flags.GetFlag(_visitedKey ??= RoomFlags.Visited(_usualRoomId)) == 0)
                     return false;
                 return _away >= _minSecondsAway && OffScreen();
             }

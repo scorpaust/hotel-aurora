@@ -151,6 +151,7 @@ namespace Aurora.Gameplay
         /// <summary>Teleports the player, bypassing physics — used by room transitions and memory scenes.</summary>
         public void WarpTo(Vector2 position)
         {
+            _slideSpeed = 0f; // a warp ends any slide (load, memory scene, door)
             _rigidbody.position = position;
             transform.position = position;
             Warped?.Invoke();
@@ -339,6 +340,7 @@ namespace Aurora.Gameplay
             if (_activeStairZone == zone)
             {
                 _activeStairZone = null;
+                _slideSpeed = 0f;
                 _motor.ExitStairs();
             }
         }

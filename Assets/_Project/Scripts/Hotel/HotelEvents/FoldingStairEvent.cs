@@ -50,8 +50,10 @@ namespace Aurora.Hotel
 
         private bool EnemyNear(Vector2 point)
         {
-            foreach (var enemy in StealthEnemy.All)
+            var enemies = StealthEnemy.All;
+            for (var i = 0; i < enemies.Count; i++)
             {
+                var enemy = enemies[i];
                 if (enemy != null && ((Vector2)enemy.transform.position - point).sqrMagnitude <= _enemyClearance * _enemyClearance)
                     return true;
             }

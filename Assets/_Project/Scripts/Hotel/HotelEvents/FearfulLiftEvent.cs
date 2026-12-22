@@ -59,16 +59,22 @@ namespace Aurora.Hotel
         private float _warmIntensity = 1f;
         private bool _caughtRunning;
         private CancellationTokenSource? _cancel;
+        private string? _scaredFlag;
+        private float _calmUntil;
 
         public override HotelEventKind DefaultKind => HotelEventKind.FearfulLift;
-        public string ScaredFlag => $"elevador.{_id}.assustado";
+        public string ScaredFlag => _scaredFlag ??= $"elevador.{_id}.assustado";
         public bool IsHarmlessRunning { get; private set; }
         public bool DoorsClosed { get; private set; }
         public bool CrushedHim { get; private set; }
 
         /// <summary>Only once its harmless first ride has taught what it does.</summary>
         public override bool CanTrigger =>
-            _cabin != null && !IsHarmlessRunning && Services.TryGet<IWorldFlagsService>(out var flags) && flags.GetFlag(ScaredFlag) != 0;
+            _cabin != null && !IsHarmlessRunning && Time.time >= _calmUntil &&
+            Services.TryGet<IWorldFlagsService>(out var flags) && flags.GetFlag(ScaredFlag) != 0;
+
+        /// <summary>After its harmless ride it stays calm this long, so the lesson is never followed straight by the trap.</summary>
+        public const float CalmAfterRideSeconds = 30f;
 
         private void Awake()
         {
@@ -113,6 +119,7 @@ namespace Aurora.Hotel
         private async Awaitable HarmlessAsync(CancellationToken token)
         {
             IsHarmlessRunning = true;
+            var refused = false;
             if (_trembleLoop != null)
                 _trembleLoop.Play();
             ShakeCamera(0.05f, _harmlessSeconds);
@@ -129,8 +136,12 @@ namespace Aurora.Hotel
                     else if (_cabinVisual != null)
                         _cabinVisual.localPosition = new Vector3(Mathf.Sin(t * 9f) * 0.01f, 0f, 0f);
                     Waver(t);
-                    if (Mathf.Abs(phase - 0.6f) < Time.deltaTime / _harmlessSeconds && _audio != null && _refuseClip != null)
-                        _audio.PlayOneShot(_refuseClip);
+                    if (!refused && phase >= 0.6f)
+                    {
+                        refused = true;
+                        if (_audio != null && _refuseClip != null)
+                            _audio.PlayOneShot(_refuseClip);
+                    }
                     await Awaitable.NextFrameAsync(token);
                 }
             }
@@ -151,6 +162,7 @@ namespace Aurora.Hotel
                 }
 
                 IsHarmlessRunning = false;
+                _calmUntil = Time.time + CalmAfterRideSeconds;
             }
 
             if (Services.TryGet<IWorldFlagsService>(out var flags))
@@ -241,7 +253,10 @@ namespace Aurora.Hotel
             {
                 await Awaitable.WaitForSecondsAsync(_resetAtSeconds, _cancel.Token);
                 if (!_caughtRunning || gameState.CurrentState != GameState.GameOver)
+                {
+                    Interrupted();
                     return;
+                }
                 SetDoors(0f);
                 if (_restartPoint != null &&
                     (!Services.TryGet<IRoomTransitionService>(out var rooms) || !rooms.PlaceInstantly(_restartPoint.position)))
@@ -254,12 +269,25 @@ namespace Aurora.Hotel
             }
 
             if (!_caughtRunning || gameState.CurrentState != GameState.GameOver)
+            {
+                Interrupted();
                 return;
+            }
+
             _caughtRunning = false;
             _restarted?.Raise();
             gameState.SetState(GameState.Playing);
             if (Services.TryGet<IHotelDirector>(out var director))
                 director.Restarted();
+        }
+
+        /// <summary>Something else left GameOver (a load, the main menu): lift the screen, never stuck.</summary>
+        private void Interrupted()
+        {
+            if (!_caughtRunning)
+                return;
+            _caughtRunning = false;
+            _restarted?.Raise();
         }
 
         /// <summary>Interrupted (unloaded, a load): lift the screen and leave the game playable.</summary>

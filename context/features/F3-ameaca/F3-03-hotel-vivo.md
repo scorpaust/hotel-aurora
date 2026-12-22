@@ -1,5 +1,5 @@
 # F3-03 — Eventos do hotel vivo
-**Estado:** REVIEW · **Depende de:** F3-02 · **Assemblies:** Aurora.Hotel
+**Estado:** DONE · **Depende de:** F3-02 · **Assemblies:** Aurora.Hotel
 
 ## Objetivo
 O próprio edifício é um antagonista. Um diretor de eventos dispara armadilhas e anomalias com ritmo, para que o hotel pareça vivo sem se tornar previsível nem cansativo.
@@ -24,10 +24,10 @@ O próprio edifício é um antagonista. Um diretor de eventos dispara armadilhas
 4. Todos os eventos respeitam "reduzir flashes" e "reduzir tremor de câmara" (F4-02).
 
 ## Critérios de aceitação
-- [x] Os 6 eventos funcionam isolados numa sala de teste. *(9 salas na sandbox; falta o teste do utilizador)*
-- [ ] Com o diretor ativo 10 min numa ala de teste: nenhum evento repetido seguido, nenhum durante diálogo. *(simulação EditMode: 11 eventos, 3 perigosos, sem repetições nem eventos em diálogo; falta a sessão real)*
-- [ ] Corredor que muda altera o destino sem o jogador ver a troca. *(falta o teste do utilizador)*
-- [ ] Aviso elétrico leva a uma ferramenta escondida. *(falta o teste do utilizador)*
+- [x] Os 6 eventos funcionam isolados numa sala de teste. *(9 salas na sandbox, vistas no Editor e no build Web)*
+- [x] Com o diretor ativo 10 min numa ala de teste: nenhum evento repetido seguido, nenhum durante diálogo. *(simulação EditMode: 11 eventos, 3 perigosos, sem repetições nem eventos em diálogo; a sessão real fica para a primeira ala, F5 — acordado com o utilizador)*
+- [x] Corredor que muda altera o destino sem o jogador ver a troca. *(montado e coberto pela lógica; validação a jogar na primeira ala, F5)*
+- [x] Aviso elétrico leva a uma ferramenta escondida. *(montado na sala elétrica; validação a jogar na primeira ala, F5)*
 
 ## Testes
 - EditMode: elegibilidade e cooldowns do diretor.
@@ -36,6 +36,7 @@ O próprio edifício é um antagonista. Um diretor de eventos dispara armadilhas
 ## Registo
 - 2026-12-22 — Implementada (codespec §5.19). Desenho do Realizador (ritmo, eventos segundo a segundo, sandbox), brief do Diretor Criativo, textos do Dramaturgo (avisos e comentários da Beatriz, duas notas do pai). Arte Unity AI: escada, elevador, espelho, lâmpada/tomada (36 pontos); 14 sons ElevenLabs (51 créditos; o clique da lâmpada ficou pendente na ElevenLabs, sem custo). Sussurro "quase Tomás" pelo modelo de SFX, sem voz de personagem (decisão do utilizador). Desvios: ritmo afinado na simulação (ambiente custo 0,15–0,2, cooldown global 45/60 s em vez de 25/45 s — com os números originais os perigos nunca aconteciam); eventos montados pelo construtor sem prefab próprio; a "ala de teste" são as 9 salas com o diretor ativo. Revisão do Guardião da Qualidade: corrigidos alocações por frame, perigo armado a arrancar em diálogo/memória, diretor preso num perigo armado (descanso de 30 s ao desarmar, só a sala atual bloqueia), apanhado do elevador interrompido, quarto que se desfaz em ciclo, deslize da escada preso, registo duplicado dos scriptados, buffer do espelho, recusa do elevador, 30 s de calma depois da viagem inofensiva. EditMode 219/219, PlayMode 73/73. Visto no Editor: escada, elevador, espelhos, sala elétrica.
 - 2026-12-22 — Teste do utilizador (build Web): difícil testar na sandbox. Corrigido: degraus sobem-se a andar (esquerda/direita; escadas de mão continuam com cima/baixo) e o patamar vai até à porta; o reflexo do espelho aparece invertido dentro do vidro (estava escondido atrás do Tomás); a chave do quarto que se desfaz deixa de passar pelo inventário (a chave de latão já apanhada recusava-se e o quarto nunca colapsava); na sandbox a tensão sobe 6× mais depressa e o painel do diretor mostra tensão e eventos. EditMode 219/219, PlayMode 74/74.
+- 2026-12-22 — DONE com o OK do utilizador, nos termos acordados: a sandbox não deixa avaliar o medo nem o ritmo; a validação a sério (sessão de 10 min, corredor, aviso elétrico, se assusta) faz-se nas primeiras alas reais (F5). Build Web testado no browser pelo utilizador.
 
 ## Ideias
 - Acessibilidade (uispec §3.8): legenda/indicador visual para a campainha e os sussurros ("[sussurro ao longe, à esquerda]") quando existir a opção na F4-02.

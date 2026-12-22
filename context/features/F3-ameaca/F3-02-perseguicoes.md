@@ -37,6 +37,7 @@ Bosses que perseguem pelos corredores; o hotel a desfazer-se atrás do Tomás; a
 - 2026-12-22 — Teste do utilizador: só corria se largasse e voltasse a carregar o Shift. Causa real: o fôlego (4 s) esgotava-se e, com o Shift premido, nunca recuperava. Agora: sem fôlego recupera mesmo com o Shift premido e volta a correr a 30 % (`BreathResumeFraction`); em `Chase` a adrenalina não gasta fôlego (o elástico conta com o Tomás a correr). EditMode 209/209, PlayMode 70/70.
 
 ## Ideias
+- **Jogo a sério (pedido do utilizador, 2026-12-22):** a sandbox é placeholder; as perseguições das alas (F5/F6, fuga final) têm de ser visualmente realistas — cenário, luz e personagens finais, o perseguidor com arte e animação próprias, obstáculos integrados no cenário (não sprites soltos), e a passagem entre salas e o fim da perseguição (regresso/continuação) encenados, não só uma porta iluminada.
 - Música da perseguição (item 2 da ficha): fica para a F4-03; por agora só o stinger.
 - Aproximação do perseguidor fora do ecrã só se ouve (passos, respiração): indicador visual de som nas Opções de acessibilidade (F4-01).
 - Os passos do perseguidor (ElevenLabs) saíram como um arrastar contínuo; refazer (~5 créditos) se não convencerem a jogar.

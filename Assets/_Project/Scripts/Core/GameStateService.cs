@@ -20,8 +20,8 @@ namespace Aurora.Core
             [GameState.Paused] = new[] { GameState.Playing, GameState.Chase, GameState.MainMenu },
             [GameState.Dialogue] = new[] { GameState.Playing },
             [GameState.Cutscene] = new[] { GameState.Playing },
-            [GameState.Chase] = new[] { GameState.Playing, GameState.Paused, GameState.GameOver },
-            [GameState.Transition] = new[] { GameState.Playing },
+            [GameState.Chase] = new[] { GameState.Playing, GameState.Paused, GameState.GameOver, GameState.Transition },
+            [GameState.Transition] = new[] { GameState.Playing, GameState.Chase }, // F3-02: a chase goes on through doors
             [GameState.GameOver] = new[] { GameState.Playing, GameState.Chase, GameState.MainMenu }
         };
 

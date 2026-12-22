@@ -1,5 +1,5 @@
 # F3-02 — Perseguições
-**Estado:** DOING · **Depende de:** F3-01, F1-06 · **Assemblies:** Aurora.Gameplay, Aurora.Hotel
+**Estado:** REVIEW · **Depende de:** F3-01, F1-06 · **Assemblies:** Aurora.Gameplay, Aurora.Hotel
 
 ## Objetivo
 Sequências de fuga tensas mas justas: o jogador sabe sempre para onde ir, falha perto do checkpoint e recomeça em segundos.
@@ -21,16 +21,21 @@ Bosses que perseguem pelos corredores; o hotel a desfazer-se atrás do Tomás; a
 7. Telemetria local (dev): número de mortes por perseguição para afinação.
 
 ## Critérios de aceitação
-- [ ] Perseguição de teste com 3 salas, 1 porta para fechar e 1 obstáculo com ferramenta.
-- [ ] Ser apanhado recomeça em ≤ 3 s com estado limpo.
-- [ ] Modo tolerante altera a dificuldade de forma percetível.
-- [ ] A direção correta é legível sem HUD (luz, Beatriz, composição).
+- [x] Perseguição de teste com 3 salas, 1 porta para fechar e 1 obstáculo com ferramenta.
+- [x] Ser apanhado recomeça em ≤ 3 s com estado limpo.
+- [ ] Modo tolerante altera a dificuldade de forma percetível. *(15 % mais lento testado; falta o teste do utilizador)*
+- [ ] A direção correta é legível sem HUD (luz, Beatriz, composição). *(falta o teste do utilizador)*
 
 ## Testes
 - EditMode: cálculo do elástico.
 - PlayMode: apanhado → respawn → estado `Chase` reiniciado.
 
 ## Registo
+- 2026-12-22 — Implementada (codespec §5.18). Desenho do apanhado pelo Realizador, Diretor Criativo e Dramaturgo; 12 frases do hotel, 5 falas de regresso e 4 avisos da Beatriz. Arte Unity AI (porta, grade, carrinho, cartão de registo: 36 pontos) e 8 sons ElevenLabs (32 créditos). Revisão do Guardião da Qualidade recusou a primeira versão (um corredor de 72 u em vez de 3 salas, perseguição presa se outro sistema mudasse o estado, corridas no apanhado, só fuga para a direita): corrigido — perseguições atravessam salas (`Chase → Transition → Chase`, o perseguidor entra atrás pela porta), saída limpa quando interrompida, fuga nos dois sentidos, vitória também por flag ("fechar Y"), telemetria só em `AURORA_DEV`, ecrã do apanhado ~2 s. EditMode 207/207, PlayMode 69/69. Visto no Editor: sala 1 com o perseguidor atrás, porta para a sala 2 a meio da perseguição, ecrã do apanhado.
 
 ## Ideias
+- Música da perseguição (item 2 da ficha): fica para a F4-03; por agora só o stinger.
+- Aproximação do perseguidor fora do ecrã só se ouve (passos, respiração): indicador visual de som nas Opções de acessibilidade (F4-01).
+- Os passos do perseguidor (ElevenLabs) saíram como um arrastar contínuo; refazer (~5 créditos) se não convencerem a jogar.
+- Ligar o Alert do `StealthEnemy` a uma perseguição quando um boss o pedir (F5/F6).
 - Arte de armadilhas/obstáculos interativos (picos, lâminas, prateleiras a cair, etc.): o Haunted Hotel Asset Pack não tem nada reaproveitável para isto — decidido em F1-08 (2026-10-18) adiar para aqui. Preparar um brief para o Unity AI Assistant (mesmo estilo/técnica usada em F1-07 para o Tomás e os inimigos: paleta e contorno consistentes, pivot/baseline alinhado, slicing com margem transparente) quando esta feature arrancar.

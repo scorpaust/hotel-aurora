@@ -16,22 +16,21 @@ namespace Aurora.Editor
 {
     /// <summary>
     /// "Aurora/Setup/F3-02 Chase": the chase events, the caught screen on Boot and the
-    /// ChasePlayground sub-tree of the sandbox. One long corridor (72 u at x=308) in three parts
-    /// (corridor, lift lobby, service passage) so the camera can show the chaser behind Tomás the
-    /// whole way; a door in RoomA leads in. Layout from the director: screwdriver at 5, start line
-    /// at 9, a door to shut at 23, a lift gate to jam with the screwdriver at 42, a luggage
-    /// trolley to knock over at 54, the way out at 69.5. Rebuilds only its own sub-tree.
+    /// ChasePlayground sub-tree of the sandbox: three rooms one after the other along x (corridor,
+    /// lift lobby, service passage; 24 u each from x=308), joined by doors, reached by a door in
+    /// RoomA. Layout from the director: screwdriver, start line, a door to shut (room 1), a lift gate
+    /// to jam with the screwdriver (room 2), a luggage trolley to knock over and the lit way out
+    /// (room 3). Rebuilds only its own sub-tree.
     /// </summary>
     public static class ChaseSetup
     {
         private const string RootName = "ChasePlayground";
-        private const string RoomId = "ChaseRoom";
-        private const string SpawnId = "Spawn_Chase";
         private const string ChaseId = "teste";
         private const float OriginX = 308f;
-        private const float RoomWidth = 72f;
+        private const float RoomWidth = 24f;
+        private const float RoomStep = 26f; // 24 u rooms with a 2 u gap, one after the other along x
         private const float DoorInX = 20f; // RoomA local x: free between the ghost passage and the stealth door
-        private const float MinVisibleHalfWidth = 8f; // chaser starts 6 behind: always on screen at the start
+        private const float MinVisibleHalfWidth = 7f; // the chaser starts 6 behind: on screen at the start
         private const float Ground = 0.74f;
         private const string Sfx = "Assets/_Project/Audio/SFX/";
         private const string Sprites = "Assets/_Project/Art/Sprites/";
@@ -102,55 +101,53 @@ namespace Aurora.Editor
                 Object.DestroyImmediate(existing);
 
             var root = new GameObject(RootName).transform;
-            var roomDefinition = RoomPlaygroundBuilder.CreateRoomDefinition(RoomId, "Chase Corridor (F3-02)");
-            RoomPlaygroundBuilder.CreateRoom(roomDefinition, new Vector2(OriginX, 0f), SpawnId, CorridorColor, out var roomObject, RoomWidth);
-            var room = roomObject.transform;
-            room.SetParent(root);
-            roomObject.GetComponent<Room>().SetMinVisibleHalfWidth(MinVisibleHalfWidth);
-            var spawn = roomObject.GetComponentsInChildren<RoomSpawnPoint>().First();
-            spawn.transform.localPosition = new Vector3(1.5f, 0.78f, 0f);
-
-            // Three parts, told apart by the floor: corridor, lift lobby, service passage.
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Floor_Lobby", room, new Vector2(40f, 0.4f), new Vector2(20f, 1.6f), LobbyColor, 0.6f);
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Floor_Service", room, new Vector2(61f, 0.4f), new Vector2(22f, 1.6f), ServiceColor, 0.6f);
-            Arch(room, "Arch_Lobby", 30f);
-            Arch(room, "Arch_Service", 50f);
+            var room1 = Room(root, "ChaseRoom", "Chase 1 · Corridor (F3-02)", 0, CorridorColor);
+            var room2 = Room(root, "ChaseRoom2", "Chase 2 · Lift lobby (F3-02)", 1, LobbyColor);
+            var room3 = Room(root, "ChaseRoom3", "Chase 3 · Service passage (F3-02)", 2, ServiceColor);
 
             var doorIn = RoomPlaygroundBuilder.CreateConnectionZoneAt(root, "Door_ToChaseRoom",
                 new Vector2(RoomPlaygroundBuilder.PlaygroundOriginX + DoorInX, 1.3f));
-            doorIn.Configure(RoomConnectionType.Door, new RoomDestination(RoomId, SpawnId));
-            var doorBack = RoomPlaygroundBuilder.CreateConnectionZoneAt(room, "Door_Back", new Vector2(0.5f, 1.3f));
+            doorIn.Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom", "Spawn_ChaseRoom"));
+            var doorBack = RoomPlaygroundBuilder.CreateConnectionZoneAt(room1, "Door_Back", new Vector2(0.5f, 1.3f));
             doorBack.Configure(RoomConnectionType.Door, new RoomDestination("RoomA", "Spawn_A"));
-            var doorOut = RoomPlaygroundBuilder.CreateConnectionZoneAt(room, "Door_Out", new Vector2(RoomWidth - 0.5f, 1.3f));
-            doorOut.Configure(RoomConnectionType.Door, new RoomDestination("RoomA", "Spawn_A"));
+            // Forward doors only: back doors would lead the chase the wrong way.
+            RoomPlaygroundBuilder.CreateConnectionZoneAt(room1, "Door_ToLobby", new Vector2(RoomWidth - 0.5f, 1.3f))
+                .Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom2", "Spawn_ChaseRoom2"));
+            RoomPlaygroundBuilder.CreateConnectionZoneAt(room2, "Door_ToService", new Vector2(RoomWidth - 0.5f, 1.3f))
+                .Configure(RoomConnectionType.Door, new RoomDestination("ChaseRoom3", "Spawn_ChaseRoom3"));
+            RoomPlaygroundBuilder.CreateConnectionZoneAt(room3, "Door_Out", new Vector2(RoomWidth - 0.5f, 1.3f))
+                .Configure(RoomConnectionType.Door, new RoomDestination("RoomA", "Spawn_A"));
+            // Each forward door is lit: the way on reads without HUD.
+            Lamp(room1, "Lamp_DoorToLobby", RoomWidth - 0.5f, 2.2f, 0.8f);
+            Lamp(room2, "Lamp_DoorToService", RoomWidth - 0.5f, 2.2f, 0.8f);
 
             var screwdriver = AssetDatabase.LoadAssetAtPath<ItemDefinition>(ScrewdriverPath);
-            PickUp(room, 5f, screwdriver);
+            PickUp(room1, 3f, screwdriver);
 
-            var startLine = Marker(room, "Line_Start", 9f);
-            var restartPoint = Marker(room, "Point_Restart", 10f);
-            restartPoint.localPosition = new Vector3(10f, 0.78f, 0f);
-            var finishLine = Marker(room, "Line_Finish", 69.5f);
-            // The way out reads without HUD: a lit doorway at the end of the corridor.
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual_ExitGlow", room, new Vector2(70.5f, Ground + 1.1f), new Vector2(1.6f, 2.2f), LightColor, 0.35f);
-            Lamp(room, "Lamp_Exit", 70.5f, 2.2f, 1.1f);
+            var startLine = Marker(room1, "Line_Start", 6f);
+            var restartPoint = Marker(room1, "Point_Restart", 7f);
+            restartPoint.localPosition = new Vector3(7f, 0.78f, 0f);
+            var finishLine = Marker(room3, "Line_Finish", 20f);
+            RoomPlaygroundBuilder.CreateColoredQuad("Visual_ExitGlow", room3, new Vector2(22f, Ground + 1.1f), new Vector2(1.6f, 2.2f), LightColor, 0.35f);
+            Lamp(room3, "Lamp_Exit", 22f, 2.2f, 1.1f);
 
             var thought = AssetDatabase.LoadAssetAtPath<GameEventString>(ThoughtEventPath);
-            var door = Obstacle(room, "Obstacle_Door", 23f, "interact.chase.door", 3f, null, "SPR_ChaseDoor",
+            var door = Obstacle(room1, "Obstacle_Door", 16f, "interact.chase.door", 3f, null, "SPR_ChaseDoor",
                 new Vector2(0.6f, 1.1f), Clip("SFX_Door_Slam"), Clip("SFX_Door_Bang"), spentIsIdle: true);
-            var gateMechanism = GateMechanism(room, 42f, screwdriver, thought);
-            var gate = Obstacle(room, "Obstacle_LiftGate", 42f, "interact.chase.gate", 4f, gateMechanism, "SPR_ChaseLiftGate",
+            door.ConfigureHint("beatriz.chase.02");
+            var gateMechanism = GateMechanism(room2, 12f, screwdriver, thought);
+            var gate = Obstacle(room2, "Obstacle_LiftGate", 12f, "interact.chase.gate", 4f, gateMechanism, "SPR_ChaseLiftGate",
                 new Vector2(0.7f, 1.2f), Clip("SFX_Gate_Jam"), Clip("SFX_Door_Bang"), spentIsIdle: true);
-            var trolley = Obstacle(room, "Obstacle_Trolley", 54f, "interact.chase.trolley", 2f, null, "SPR_ChaseLuggageTrolley",
+            var trolley = Obstacle(room3, "Obstacle_Trolley", 8f, "interact.chase.trolley", 2f, null, "SPR_ChaseLuggageTrolley",
                 new Vector2(0.8f, 0.7f), Clip("SFX_Trolley_Fall"), Clip("SFX_Trolley_Fall"), spentIsIdle: false);
             // Each obstacle is lit, so the eye goes to it before Beatriz says a word.
-            Lamp(room, "Lamp_Door", 23f, 2.0f, 0.6f);
-            Lamp(room, "Lamp_Gate", 42f, 2.0f, 0.6f);
-            Lamp(room, "Lamp_Trolley", 54f, 2.0f, 0.6f);
+            Lamp(room1, "Lamp_Door", 16f, 2.0f, 0.6f);
+            Lamp(room2, "Lamp_Gate", 12f, 2.0f, 0.6f);
+            Lamp(room3, "Lamp_Trolley", 8f, 2.0f, 0.6f);
 
-            var chaser = CreateChaser(room);
+            var chaser = CreateChaser(room1);
             var sequenceGo = new GameObject("ChaseSequence");
-            sequenceGo.transform.SetParent(room, false);
+            sequenceGo.transform.SetParent(root, false);
             var audio = sequenceGo.AddComponent<AudioSource>();
             audio.playOnAwake = false;
             var sequence = sequenceGo.AddComponent<ChaseSequence>();
@@ -165,6 +162,16 @@ namespace Aurora.Editor
             EditorSceneManager.SaveScene(sandbox);
         }
 
+        private static Transform Room(Transform root, string id, string displayName, int index, Color color)
+        {
+            var definition = RoomPlaygroundBuilder.CreateRoomDefinition(id, displayName);
+            RoomPlaygroundBuilder.CreateRoom(definition, new Vector2(OriginX + index * RoomStep, 0f), $"Spawn_{id}", color, out var roomObject, RoomWidth);
+            roomObject.transform.SetParent(root);
+            roomObject.GetComponent<Room>().SetMinVisibleHalfWidth(MinVisibleHalfWidth);
+            roomObject.GetComponentsInChildren<RoomSpawnPoint>().First().transform.localPosition = new Vector3(1.5f, 0.78f, 0f);
+            return roomObject.transform;
+        }
+
         private static Transform Marker(Transform room, string name, float x)
         {
             var go = new GameObject(name);
@@ -173,16 +180,6 @@ namespace Aurora.Editor
             // Visible (rules.md §6) but quiet: a thin dark mark on the floor.
             RoomPlaygroundBuilder.CreateColoredQuad("Visual", go.transform, new Vector2(0f, 0.02f), new Vector2(0.06f, 0.04f), MarkColor, 1f);
             return go.transform;
-        }
-
-        private static void Arch(Transform room, string name, float x)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(room, false);
-            go.transform.localPosition = new Vector3(x, Ground, 0f);
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Left", go.transform, new Vector2(-0.9f, 1.3f), new Vector2(0.2f, 2.6f), WoodColor, 1f);
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Right", go.transform, new Vector2(0.9f, 1.3f), new Vector2(0.2f, 2.6f), WoodColor, 1f);
-            RoomPlaygroundBuilder.CreateColoredQuad("Visual_Top", go.transform, new Vector2(0f, 2.6f), new Vector2(2f, 0.2f), WoodColor, 1f);
         }
 
         private static void Lamp(Transform room, string name, float x, float height, float radius)

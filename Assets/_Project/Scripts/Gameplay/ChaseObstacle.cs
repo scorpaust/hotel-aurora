@@ -27,6 +27,9 @@ namespace Aurora.Gameplay
         [Tooltip("How long the chaser is held up (director: door 3 s, trolley 2 s, tool 4 s).")]
         [SerializeField] private float _delaySeconds = 3f;
 
+        [Tooltip("Beatriz's warning as Tomás nears it (\"The door! Shut it!\"). Empty = she says nothing.")]
+        [SerializeField] private string _hintLineKey = string.Empty;
+
         [Tooltip("Tool obstacles: blocks once this mechanism is done. Empty = used by pressing.")]
         [SerializeField] private Mechanism? _mechanism;
 
@@ -47,6 +50,7 @@ namespace Aurora.Gameplay
         public bool IsBlocking => _state == State.Blocking;
         public bool IsIdle => _state == State.Idle;
         public float DelaySeconds => _delaySeconds;
+        public string HintLineKey => _hintLineKey;
         public float X => transform.position.x;
 
         public string VerbKey => _verbKey;
@@ -120,6 +124,9 @@ namespace Aurora.Gameplay
             _blockingSprite = blocking;
             _spentSprite = spent;
         }
+
+        /// <summary>Editor tooling only.</summary>
+        public void ConfigureHint(string hintLineKey) => _hintLineKey = hintLineKey;
 
         /// <summary>Editor tooling only.</summary>
         public void ConfigureSounds(AudioSource? audio, AudioClip? block, AudioClip? breakThrough)

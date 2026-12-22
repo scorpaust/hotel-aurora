@@ -34,6 +34,8 @@ namespace Aurora.Tests.PlayMode
         [SetUp]
         public void SetUp()
         {
+            _caughtKey = null;
+            _restarts = 0;
             if (!Services.TryGet(out _state))
             {
                 _state = new GameStateService();
@@ -99,6 +101,8 @@ namespace Aurora.Tests.PlayMode
             if (_state.CurrentState == GameState.Chase || _state.CurrentState == GameState.GameOver)
                 _state.SetState(GameState.Playing);
             _flags.SetFlag(OwnedFlag, 0);
+            _flags.SetFlag("perseguicao.teste_pm.apanhado", 0);
+            _flags.SetFlag(ChaseSequence.TotalCaughtFlag, 0);
         }
 
         private void OnCaught(string key) => _caughtKey = key;
@@ -147,7 +151,6 @@ namespace Aurora.Tests.PlayMode
             Assert.IsTrue(_chaser.IsRunning);
             Assert.AreEqual(_sequence.Settings.StartBehind, _tomas.transform.position.x - _chaser.transform.position.x, 0.3f,
                 "the chaser starts behind him again");
-            Assert.AreEqual(1, _flags.GetFlag("perseguicao.teste_pm.apanhado") > 0 ? 1 : 0, "telemetry counted");
         }
 
         [UnityTest]
@@ -194,6 +197,66 @@ namespace Aurora.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.AreEqual(GameState.Playing, _state.CurrentState, "a won chase stays won");
+        }
+
+        [UnityTest]
+        public IEnumerator GoingThroughADoor_TheChaserComesInBehind_AndTheChaseGoesOn()
+        {
+            var player = _tomas.GetComponent<PlayerController>();
+            player.WarpTo(Origin + new Vector3(3f, 0f, 0f));
+            yield return null;
+            yield return null;
+            Assert.AreEqual(GameState.Chase, _state.CurrentState);
+
+            // A door: Transition while the room changes, then back to Chase (not Playing).
+            _state.SetState(GameState.Transition);
+            player.WarpTo(Origin + new Vector3(40f, 0f, 0f));
+            _state.SetState(GameState.Chase);
+            yield return null;
+
+            Assert.IsTrue(_sequence.IsRunning, "the chase goes on in the next room");
+            var gap = _tomas.transform.position.x - _chaser.transform.position.x;
+            Assert.GreaterOrEqual(gap, 2.9f, "never right on top of him");
+            Assert.LessOrEqual(gap, _sequence.Settings.StartBehind + 0.1f, "never left behind");
+        }
+
+        [UnityTest]
+        public IEnumerator SomethingElseEndsTheChase_ItStandsDownCleanly_AndRearms()
+        {
+            var player = _tomas.GetComponent<PlayerController>();
+            player.WarpTo(Origin + new Vector3(3f, 0f, 0f));
+            yield return null;
+            yield return null;
+            Assert.AreEqual(GameState.Chase, _state.CurrentState);
+
+            _state.SetState(GameState.Playing); // a load, the debug toggle
+            Assert.IsFalse(_sequence.IsRunning);
+            Assert.IsFalse(_chaser.gameObject.activeSelf, "the chaser is gone");
+            Assert.IsFalse(_sequence.IsDone, "not won");
+
+            yield return null;
+            yield return null;
+            Assert.AreEqual(GameState.Chase, _state.CurrentState, "still on the route: it starts again");
+        }
+
+        [UnityTest]
+        public IEnumerator InterruptedWhileCaught_LiftsTheScreen_AndLeavesTheGamePlayable()
+        {
+            var player = _tomas.GetComponent<PlayerController>();
+            player.WarpTo(Origin + new Vector3(3f, 0f, 0f));
+            yield return null;
+            yield return null;
+            player.WarpTo(new Vector3(_chaser.transform.position.x + 0.3f, Origin.y, 0f));
+            yield return null;
+            yield return null;
+            Assert.AreEqual(GameState.GameOver, _state.CurrentState);
+
+            _sequence.gameObject.SetActive(false); // the chase is unloaded mid-screen
+            Assert.AreEqual(1, _restarts, "the caught screen is told to lift");
+            Assert.AreEqual(GameState.Playing, _state.CurrentState, "never stuck in GameOver");
+
+            yield return new WaitForSeconds(2.6f);
+            Assert.AreEqual(GameState.Playing, _state.CurrentState, "the interrupted restart never comes back");
         }
     }
 }

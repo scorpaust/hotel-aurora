@@ -1,6 +1,6 @@
 /* Caught screen (F3-02, uispec.md §3.9). Ink rises over the game (0.35 s), the guest registration
    card settles in the middle with the hotel's line typed on it, then everything lifts as the chase
-   restarts. Under 3 s in all; nothing flashes. Colours only via Aurora.tss variables. */
+   restarts. The screen stays about 2 s (uispec §3.9), the line readable from ~0.6 s; nothing flashes. Colours only via Aurora.tss variables. */
 .caught {
     position: absolute;
     left: 0;
@@ -56,12 +56,12 @@
     rotate: -4deg; /* follows the card's tilt */
     opacity: 0;
     transition-property: opacity, letter-spacing;
-    transition-duration: 0.5s, 0.9s;
+    transition-duration: 0.3s, 0.5s;
     transition-timing-function: ease-out, ease-out;
 }
 
 .caught--visible .caught__line {
     opacity: 1;
     letter-spacing: 0;
-    transition-delay: 0.45s, 0.45s;
+    transition-delay: 0.3s, 0.3s;
 }

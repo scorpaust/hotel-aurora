@@ -52,7 +52,7 @@ Objetivo: Tomás a andar numa sala de teste, com lanterna, ferramentas e checkpo
 ## Fase 4 — Interface, áudio e acessibilidade
 | ID | Feature | Depende de | Estado |
 |---|---|---|---|
-| F4-01 | [Menus, pausa e opções](F4-sistemas/F4-01-menus-opcoes.md) | F1-06, F2-04 | REVIEW |
+| F4-01 | [Menus, pausa e opções](F4-sistemas/F4-01-menus-opcoes.md) | F1-06, F2-04 | DONE |
 | F4-02 | [Rebinding, prompts e acessibilidade](F4-sistemas/F4-02-rebinding-acessibilidade.md) | F4-01 | TODO |
 | F4-03 | [Áudio adaptativo](F4-sistemas/F4-03-audio.md) | F3-02 | TODO |
 | F4-04 | [Cutscenes (Timeline)](F4-sistemas/F4-04-cutscenes.md) | F1-01 | TODO |

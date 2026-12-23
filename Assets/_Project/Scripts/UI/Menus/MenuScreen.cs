@@ -36,6 +36,9 @@ namespace Aurora.UI
         /// <summary>Columns of the item grid; 1 is a plain list, where left/right adjust.</summary>
         protected virtual int Columns => 1;
 
+        /// <summary>False while something else has the player's keys (waiting for a new one, F4-02).</summary>
+        protected virtual bool ReadsNavigation => true;
+
         protected VisualElement Container { get; private set; } = null!;
         protected IInputService? InputService => _input;
 
@@ -106,7 +109,7 @@ namespace Aurora.UI
                 _input = input;
             }
 
-            if (!ReadsInput)
+            if (!ReadsInput || !ReadsNavigation)
             {
                 _held = CardinalDirection.None;
                 return;
@@ -211,12 +214,12 @@ namespace Aurora.UI
             var index = _items.IndexOf(item);
             item.Element.RegisterCallback<PointerEnterEvent>(_ =>
             {
-                if (ReadsInput && item.IsAvailable)
+                if (ReadsInput && ReadsNavigation && item.IsAvailable)
                     Select(index, true);
             });
             item.Element.RegisterCallback<ClickEvent>(e =>
             {
-                if (!ReadsInput)
+                if (!ReadsInput || !ReadsNavigation || !item.IsAvailable)
                     return;
                 Select(index);
                 // On a row that adjusts, the left half of its value goes down and the right half goes up.

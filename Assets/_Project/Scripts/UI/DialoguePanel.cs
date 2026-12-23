@@ -153,6 +153,7 @@ namespace Aurora.UI
 
             IsVisible = true;
             _dialogue.AddToClassList(VisibleClass);
+            SpokenText.Style(_dialogue);
 
             var speaker = _speakers != null ? _speakers.Find(node.SpeakerId) : null;
             var portrait = speaker != null ? speaker.GetPortrait(node.PortraitVariant) : null;

@@ -3,8 +3,7 @@
 namespace Aurora.Core
 {
     /// <summary>
-    /// Player settings, kept apart from progress (codespec.md §7). Only the language so far; F4-01
-    /// and F4-02 add the rest.
+    /// Player settings, kept apart from progress (codespec.md §7).
     /// </summary>
     public interface ISettingsService
     {
@@ -48,5 +47,53 @@ namespace Aurora.Core
         bool ReduceCameraShake { get; }
 
         void SetReduceCameraShake(bool value);
+
+        /// <summary>F4-02: each press switches it, instead of holding the button.</summary>
+        bool ToggleRun { get; }
+
+        void SetToggleRun(bool value);
+
+        bool ToggleCrouch { get; }
+
+        void SetToggleCrouch(bool value);
+
+        bool ToggleFocus { get; }
+
+        void SetToggleFocus(bool value);
+
+        /// <summary>Gamepad vibration, 0 (off) to 1.</summary>
+        float Vibration { get; }
+
+        void SetVibration(float value);
+
+        /// <summary>How big the player wants the UI; each screen grows only as far as it still fits.</summary>
+        float UiScale { get; }
+
+        void SetUiScale(float value);
+
+        /// <summary>Size of what characters say: 0 normal, 1 large, 2 very large.</summary>
+        int TextSize { get; }
+
+        void SetTextSize(int value);
+
+        /// <summary>Plain dark background behind what is said, instead of the paper.</summary>
+        bool PlainTextBackground { get; }
+
+        void SetPlainTextBackground(bool value);
+
+        /// <summary>The balloons also say who is talking.</summary>
+        bool BalloonNames { get; }
+
+        void SetBalloonNames(bool value);
+
+        /// <summary>An arrow at the edge of the screen for threats heard out of sight.</summary>
+        bool ThreatArrows { get; }
+
+        void SetThreatArrows(bool value);
+
+        /// <summary>The player's keys, as IInputBindings.Save wrote them; empty for the original ones.</summary>
+        string BindingOverrides { get; }
+
+        void SetBindingOverrides(string json);
     }
 }

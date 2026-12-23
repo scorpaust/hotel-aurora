@@ -165,3 +165,89 @@
     margin: 0;
     padding: 0;
 }
+
+.bubble__name {
+    display: none;
+    font-size: 24px;
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    color: var(--aurora-brass-dim);
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- The player's choices for what is said (F4-02, SpokenText) --- */
+.dialogue.spoken--large .dialogue__line {
+    font-size: 45px;
+}
+
+.dialogue.spoken--large .dialogue__choice {
+    font-size: 40px;
+}
+
+.dialogue.spoken--largest .dialogue__line {
+    font-size: 54px;
+}
+
+.dialogue.spoken--largest .dialogue__choice {
+    font-size: 46px;
+}
+
+.dialogue.spoken--large .dialogue__card {
+    height: 380px;
+}
+
+.dialogue.spoken--largest .dialogue__card {
+    height: 460px;
+}
+
+.dialogue.spoken--plain .dialogue__card,
+.bubble.spoken--plain {
+    background-image: none;
+    background-color: var(--aurora-ink);
+    border-width: 2px;
+    border-color: var(--aurora-paper);
+}
+
+.dialogue.spoken--plain .dialogue__line,
+.bubble.spoken--plain .bubble__label {
+    color: var(--aurora-paper);
+}
+
+.dialogue.spoken--plain .dialogue__name,
+.bubble.spoken--plain .bubble__name {
+    color: var(--aurora-light);
+}
+
+.bubble.spoken--plain {
+    height: auto;
+    min-height: 90px;
+    padding: 16px 28px;
+    margin-bottom: 16px;
+}
+
+.bubble.spoken--large {
+    width: 540px;
+    height: 226px;
+    padding: 16px 52px 70px 52px;
+}
+
+.bubble.spoken--large .bubble__label {
+    font-size: 35px;
+}
+
+.bubble.spoken--largest {
+    width: 660px;
+    height: 280px;
+    padding: 20px 62px 88px 62px;
+}
+
+.bubble.spoken--largest .bubble__label {
+    font-size: 42px;
+}
+
+.bubble.spoken--plain.spoken--large,
+.bubble.spoken--plain.spoken--largest {
+    height: auto;
+    padding: 18px 32px;
+}

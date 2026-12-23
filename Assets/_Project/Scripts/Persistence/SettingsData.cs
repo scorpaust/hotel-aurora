@@ -6,7 +6,7 @@ namespace Aurora.Persistence
 {
     /// <summary>
     /// Player settings, kept in their own file so a broken or deleted progress slot never takes
-    /// them along (codespec.md §7). F4-01/F4-02 fill in the actual options.
+    /// them along (codespec.md §7).
     /// </summary>
     public sealed class SettingsData
     {
@@ -22,5 +22,14 @@ namespace Aurora.Persistence
         public float MasterVolume { get; set; } = SettingsRange.DefaultVolume;
         public bool Fullscreen { get; set; } = true;
         public float LanternSensitivity { get; set; } = SettingsRange.DefaultSensitivity;
+        public bool ToggleRun { get; set; }
+        public bool ToggleCrouch { get; set; }
+        public bool ToggleFocus { get; set; }
+        public float Vibration { get; set; } = SettingsRange.DefaultVibration;
+        public float UiScale { get; set; } = SettingsRange.DefaultUiScale;
+        public int TextSize { get; set; }
+        public bool PlainTextBackground { get; set; }
+        public bool BalloonNames { get; set; }
+        public bool ThreatArrows { get; set; }
     }
 }

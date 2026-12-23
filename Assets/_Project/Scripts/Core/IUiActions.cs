@@ -17,6 +17,7 @@ namespace Aurora.Core
         InputAction ScrollWheel { get; }
         InputAction RightClick { get; }
         InputAction MiddleClick { get; }
+        InputAction ResetItem { get; }
         InputAction DebugMenu { get; }
     }
 }

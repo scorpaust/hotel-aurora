@@ -37,9 +37,6 @@ namespace Aurora.UI
             Chase,
             Memory,
             Language, // F2-04: until the options menu exists (F4-01)
-            Tolerant, // F3-02: tolerant chase, until the options menu exists (F4-01)
-            ReduceFlashes, // F3-03 comfort hooks, until F4-02
-            ReduceShake,
             ForceEvent // F3-03: fire a living-hotel event in this room, ignoring the tension
         }
 
@@ -269,21 +266,9 @@ namespace Aurora.UI
                         UIRouter.Current.CloseAll(resume: false);
                         await OpenSandboxAsync();
                         break;
-                    case Row.ReduceFlashes:
-                        if (Services.TryGet<ISettingsService>(out var flashes))
-                            flashes.SetReduceFlashes(!flashes.ReduceFlashes);
-                        break;
-                    case Row.ReduceShake:
-                        if (Services.TryGet<ISettingsService>(out var shake))
-                            shake.SetReduceCameraShake(!shake.ReduceCameraShake);
-                        break;
                     case Row.ForceEvent:
                         _lastResultKey = Services.TryGet<IHotelDirector>(out var director) && director.Force(EventKinds[_forcedKind])
                             ? "ui.debug.result.event_forced" : "ui.debug.result.no_event";
-                        break;
-                    case Row.Tolerant:
-                        if (Services.TryGet<ISettingsService>(out var settings))
-                            settings.SetTolerantChase(!settings.TolerantChase);
                         break;
                     case Row.Chase:
                         SetVisible(false);
@@ -355,13 +340,7 @@ namespace Aurora.UI
                 {
                     Row.Slot => UiText.Format("ui.debug.slot", slot),
                     Row.Language => UiText.Format("ui.debug.language", UiText.Get($"language.{UiText.Service.LocaleCode}")),
-                    Row.ReduceFlashes => UiText.Format("ui.debug.reduce_flashes", UiText.Get(
-                        Services.TryGet<ISettingsService>(out var rf) && rf.ReduceFlashes ? "ui.debug.toggle_on" : "ui.debug.toggle_off")),
-                    Row.ReduceShake => UiText.Format("ui.debug.reduce_shake", UiText.Get(
-                        Services.TryGet<ISettingsService>(out var rs) && rs.ReduceCameraShake ? "ui.debug.toggle_on" : "ui.debug.toggle_off")),
                     Row.ForceEvent => UiText.Format("ui.debug.force_event", UiText.Get($"ui.debug.event.{EventKinds[_forcedKind]}")),
-                    Row.Tolerant => UiText.Format("ui.debug.tolerant", UiText.Get(
-                        Services.TryGet<ISettingsService>(out var tolerant) && tolerant.TolerantChase ? "ui.debug.toggle_on" : "ui.debug.toggle_off")),
                     _ => UiText.Get(RowKey(Rows[i]))
                 };
             }

@@ -12,12 +12,17 @@ namespace Aurora.Input
         private readonly DialogueActionsAdapter _dialogue;
         private readonly CutsceneActionsAdapter _cutscene;
         private readonly MechanismActionsAdapter _mechanism;
+        private readonly InputBindings _bindings;
+        private readonly HeldControls _held;
 
         public IGameplayActions Gameplay => _gameplay;
         public IUiActions UI => _ui;
         public IDialogueActions Dialogue => _dialogue;
         public ICutsceneActions Cutscene => _cutscene;
         public IMechanismActions Mechanism => _mechanism;
+
+        public IInputBindings Bindings => _bindings;
+        public IHeldControls Held => _held;
 
         public InputContext CurrentContext { get; private set; }
         public InputDeviceKind CurrentDevice { get; private set; }
@@ -32,6 +37,8 @@ namespace Aurora.Input
             _dialogue = new DialogueActionsAdapter(_actions.Dialogue);
             _cutscene = new CutsceneActionsAdapter(_actions.Cutscene);
             _mechanism = new MechanismActionsAdapter(_actions.Mechanism);
+            _bindings = new InputBindings(_actions);
+            _held = new HeldControls(_gameplay);
 
             CurrentDevice = InputDeviceKind.KeyboardMouse;
 
@@ -54,6 +61,7 @@ namespace Aurora.Input
                     _actions.Gameplay.Enable();
                     break;
                 case InputContext.UI:
+                    _held.ReleaseAll();
                     _actions.UI.Enable();
                     break;
                 case InputContext.Dialogue:
@@ -77,6 +85,7 @@ namespace Aurora.Input
         public void Dispose()
         {
             InputSystem.onActionChange -= OnActionChange;
+            _bindings.Dispose();
 
             _actions.Gameplay.Disable();
             _actions.UI.Disable();
@@ -110,6 +119,9 @@ namespace Aurora.Input
 
             if (device is Gamepad)
             {
+                if (InputSystem.IsFirstLayoutBasedOnSecond(device.layout, "DualShockGamepad"))
+                    return InputDeviceKind.PlayStation;
+
                 var name = device.displayName ?? string.Empty;
 
                 if (name.IndexOf("Steam Deck", StringComparison.OrdinalIgnoreCase) >= 0)

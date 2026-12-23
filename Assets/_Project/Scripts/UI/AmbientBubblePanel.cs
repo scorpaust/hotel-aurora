@@ -26,6 +26,8 @@ namespace Aurora.UI
         private VisualElement _root = null!;
         private VisualElement _bubble = null!;
         private Label _label = null!;
+        private Label _name = null!;
+        [SerializeField] private SpeakerCatalog? _speakers;
 
         private AmbientLineQueue? _queue;
         private Camera? _camera;
@@ -42,6 +44,7 @@ namespace Aurora.UI
             _root.style.flexGrow = 1;
             _bubble = _root.Q<VisualElement>("bubble");
             _label = _root.Q<Label>("bubble-label");
+            _name = _root.Q<Label>("bubble-name");
 
             _thoughtEvent?.Register(OnThought);
             UiText.Preload();
@@ -88,9 +91,18 @@ namespace Aurora.UI
                 _shownLine = queue.StartedCount;
                 _shownTexts = UiText.Version;
                 _label.text = UiText.Get(line!.Value.LineKey);
+                DrawName(line.Value.SpeakerId);
             }
 
             Follow(line!.Value.SpeakerId);
+        }
+
+        private void DrawName(string speakerId)
+        {
+            SpokenText.Style(_bubble);
+            var speaker = SpokenText.ShowsBalloonNames && _speakers != null ? _speakers.Find(speakerId) : null;
+            _name.text = speaker != null ? UiText.Get(speaker.NameKey) : string.Empty;
+            _name.style.display = speaker != null ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void SetVisible(bool visible)

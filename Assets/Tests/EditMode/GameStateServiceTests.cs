@@ -16,6 +16,8 @@ namespace Aurora.Tests.EditMode
             public IDialogueActions Dialogue => null!;
             public ICutsceneActions Cutscene => null!;
             public IMechanismActions Mechanism => null!;
+            public IInputBindings Bindings => null!;
+            public IHeldControls Held => null!;
             public InputContext CurrentContext { get; private set; }
             public InputDeviceKind CurrentDevice => InputDeviceKind.KeyboardMouse;
 #pragma warning disable CS0067 // never raised: this fake never changes device

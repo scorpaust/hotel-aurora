@@ -5,15 +5,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Aurora.Core;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Aurora.UI
 {
     /// <summary>
-    /// Options (F4-01, uispec.md §3.8): audio, video, controls and language. Everything applies and is
-    /// saved as it changes. Only what really works is here: the music/effects volumes come with the
-    /// mixer (F4-03), rebinding and accessibility with F4-02, the rest of video with F4-05.
+    /// Options (F4-01, F4-02, uispec.md §3.8): audio, video, controls, accessibility and language. Everything
+    /// applies and is saved as it changes. Only what really works is here: the music/effects volumes
+    /// come with the mixer (F4-03), the rest of video with F4-05.
     /// </summary>
     public sealed class OptionsScreen : MenuScreen
     {
@@ -22,6 +21,7 @@ namespace Aurora.UI
             Audio,
             Video,
             Controls,
+            Access,
             Language
         }
 
@@ -29,47 +29,24 @@ namespace Aurora.UI
         private const string PageHiddenClass = "options__page--hidden";
         private const string SwitchOnClass = "menu-switch--on";
 
-        /// <summary>Controls whose own name is a phrase in English: said in the player's language. The rest ("E", "Shift", "LB") are what is printed on them.</summary>
-        private static readonly Dictionary<string, string> NamedControls = new()
-        {
-            ["<Gamepad>/leftStick"] = "ui.key.left_stick",
-            ["<Gamepad>/dpad/x"] = "ui.key.dpad",
-            ["<Gamepad>/start"] = "ui.key.start",
-            ["<Gamepad>/select"] = "ui.key.select",
-            ["<Mouse>/leftButton"] = "ui.key.mouse_left",
-            ["<Mouse>/rightButton"] = "ui.key.mouse_right",
-            ["<Mouse>/scroll/y"] = "ui.key.mouse_wheel"
-        };
-
-        private static readonly Dictionary<string, string> PlayStationControls = new()
-        {
-            ["<Gamepad>/buttonSouth"] = "ui.key.ps_cross",
-            ["<Gamepad>/buttonEast"] = "ui.key.ps_circle",
-            ["<Gamepad>/buttonWest"] = "ui.key.ps_square",
-            ["<Gamepad>/buttonNorth"] = "ui.key.ps_triangle"
-        };
-
         private static readonly Tab[] Tabs = (Tab[])Enum.GetValues(typeof(Tab));
+        private static readonly string[] TextSizeKeys = { "ui.options.text.normal", "ui.options.text.large", "ui.options.text.largest" };
 
         private readonly List<VisualElement> _tabs = new();
         private readonly List<VisualElement> _pages = new();
-        private readonly List<(Label label, Func<IGameplayActions, InputAction> action)> _bindings = new();
-        private VisualElement _volumeFill = null!;
-        private Label _volume = null!;
-        private VisualElement _sensitivityFill = null!;
-        private Label _sensitivity = null!;
-        private VisualElement _fullscreen = null!;
-        private Label _fullscreenText = null!;
-        private Label _language = null!;
+        private readonly List<Action> _drawRows = new();
         private bool _drawnFullscreen;
 
         protected override string ContainerName => "options";
         public Tab CurrentTab { get; private set; }
 
+        private static ISettingsService? Settings => Services.TryGet<ISettingsService>(out var settings) ? settings : null;
+
         protected override void Build()
         {
             _tabs.Clear();
             _pages.Clear();
+            _drawRows.Clear();
             foreach (var tab in Tabs)
             {
                 var element = Container.Q<VisualElement>($"tab-{tab.ToString().ToLowerInvariant()}");
@@ -79,81 +56,132 @@ namespace Aurora.UI
                         OpenTab(tab, true);
                 });
                 _tabs.Add(element);
-                _pages.Add(Container.Q<VisualElement>($"page-{tab.ToString().ToLowerInvariant()}"));
+                var page = Container.Q<VisualElement>($"page-{tab.ToString().ToLowerInvariant()}");
+                page.Clear();
+                _pages.Add(page);
             }
 
-            _volume = Container.Q<Label>("volume-value");
-            _volumeFill = Container.Q<VisualElement>("volume-fill");
-            _sensitivity = Container.Q<Label>("sensitivity-value");
-            _sensitivityFill = Container.Q<VisualElement>("sensitivity-fill");
-            _fullscreen = Container.Q<VisualElement>("fullscreen-switch");
-            _fullscreenText = Container.Q<Label>("fullscreen-value");
-            _language = Container.Q<Label>("language-value");
-            foreach (var label in new[] { _volume, _sensitivity, _fullscreenText, _language })
-                label.userData = string.Empty;
+            Slider(Tab.Audio, "ui.options.volume", s => s.MasterVolume, (s, step) => s.SetMasterVolume(s.MasterVolume + step * 0.05f), 0f, 1f);
 
-            Add(new MenuEntry(Container.Q<VisualElement>("row-volume"), adjust: ChangeVolume, available: () => CurrentTab == Tab.Audio));
-            Add(new MenuEntry(Container.Q<VisualElement>("row-fullscreen"), adjust: _ => ToggleFullscreen(), available: () => CurrentTab == Tab.Video));
-            Add(new MenuEntry(Container.Q<VisualElement>("row-sensitivity"), adjust: ChangeSensitivity, available: () => CurrentTab == Tab.Controls));
-            Add(new MenuEntry(Container.Q<VisualElement>("row-language"), adjust: ChangeLanguage, available: () => CurrentTab == Tab.Language));
+            Switch(Tab.Video, "ui.options.fullscreen", _ => Screen.fullScreen, (s, _) => SettingsApplier.SetFullscreen(s, !Screen.fullScreen));
+
+            Button(Tab.Controls, "ui.options.change_keys", () => Find<ControlsScreen>()?.Show());
+            Slider(Tab.Controls, "ui.options.sensitivity", s => s.LanternSensitivity, (s, step) => s.SetLanternSensitivity(s.LanternSensitivity + step * 0.1f),
+                SettingsRange.MinSensitivity, SettingsRange.MaxSensitivity);
+            Choice(Tab.Controls, "ui.controls.run", s => HoldKey(s.ToggleRun), (s, _) => s.SetToggleRun(!s.ToggleRun));
+            Choice(Tab.Controls, "ui.controls.crouch", s => HoldKey(s.ToggleCrouch), (s, _) => s.SetToggleCrouch(!s.ToggleCrouch));
+            Choice(Tab.Controls, "ui.controls.focus", s => HoldKey(s.ToggleFocus), (s, _) => s.SetToggleFocus(!s.ToggleFocus));
+            Slider(Tab.Controls, "ui.options.vibration", s => s.Vibration, ChangeVibration, 0f, 1f);
+
+            Slider(Tab.Access, "ui.options.ui_scale", s => s.UiScale, (s, step) => s.SetUiScale(s.UiScale + step * 0.1f),
+                SettingsRange.MinUiScale, SettingsRange.MaxUiScale);
+            Choice(Tab.Access, "ui.options.text_size", s => TextSizeKeys[s.TextSize],
+                (s, step) => s.SetTextSize((s.TextSize + step + SettingsRange.TextSizes) % SettingsRange.TextSizes));
+            Switch(Tab.Access, "ui.options.text_background", s => s.PlainTextBackground, (s, on) => s.SetPlainTextBackground(on));
+            Switch(Tab.Access, "ui.options.balloon_names", s => s.BalloonNames, (s, on) => s.SetBalloonNames(on));
+            Switch(Tab.Access, "ui.options.threat_arrows", s => s.ThreatArrows, (s, on) => s.SetThreatArrows(on));
+            Switch(Tab.Access, "ui.options.tolerant_chase", s => s.TolerantChase, (s, on) => s.SetTolerantChase(on));
+            Switch(Tab.Access, "ui.options.reduce_flashes", s => s.ReduceFlashes, (s, on) => s.SetReduceFlashes(on));
+            Switch(Tab.Access, "ui.options.reduce_shake", s => s.ReduceCameraShake, (s, on) => s.SetReduceCameraShake(on));
+
+            Choice(Tab.Language, "ui.options.language", _ => $"language.{UiText.Service.LocaleCode}", (_, step) => ChangeLanguage(step));
+
             Add(new MenuEntry(Container.Q<VisualElement>("options-reset"), AskReset));
             Add(new MenuEntry(Container.Q<VisualElement>("options-back"), Hide, isBack: true));
-            BuildControlList();
         }
 
-        protected override void OnDisable()
+        private static string HoldKey(bool toggles) => toggles ? "ui.options.toggle" : "ui.options.hold";
+
+        private VisualElement Row(Tab tab, string nameKey)
         {
-            if (InputService != null)
-                InputService.DeviceChanged -= OnDeviceChanged;
-            base.OnDisable();
+            var row = new VisualElement();
+            row.AddToClassList("menu-row");
+            row.Add(KeyLabel(nameKey, "menu-row__name"));
+            _pages[(int)tab].Add(row);
+            return row;
         }
 
-        /// <summary>What each control does, only to read: changing them is F4-02.</summary>
-        private void BuildControlList()
+        private static VisualElement Part(string className, VisualElement? parent = null)
         {
-            var list = Container.Q<VisualElement>("controls-list");
-            list.Clear();
-            _bindings.Clear();
-            Binding("ui.controls.move", g => g.Move);
-            Binding("ui.controls.run", g => g.Run);
-            Binding("ui.controls.crouch", g => g.Crouch);
-            Binding("ui.controls.interact", g => g.Interact);
-            Binding("ui.controls.lantern", g => g.Lantern);
-            Binding("ui.controls.focus", g => g.LanternFocus);
-            Binding("ui.controls.tool", g => g.CycleTool);
-            Binding("ui.controls.beatriz", g => g.CallBeatriz);
-            Binding("ui.controls.backpack", g => g.Backpack);
-            Binding("ui.controls.book", g => g.GuestBook);
-            Binding("ui.controls.pause", g => g.Pause);
+            var element = new VisualElement { pickingMode = PickingMode.Ignore };
+            element.AddToClassList(className);
+            parent?.Add(element);
+            return element;
+        }
 
-            void Binding(string key, Func<IGameplayActions, InputAction> action)
+        private void AddRow(Tab tab, VisualElement row, Action<ISettingsService, int> change) =>
+            Add(new MenuEntry(row, adjust: step =>
             {
-                var row = new VisualElement { pickingMode = PickingMode.Ignore };
-                row.AddToClassList("options__control");
-                row.Add(KeyLabel(key, "options__control-name"));
-                var value = ValueLabel("options__control-keys");
-                row.Add(value);
-                list.Add(row);
-                _bindings.Add((value, action));
-            }
-        }
+                if (Settings is not { } settings)
+                    return;
+                change(settings, step);
+                Refresh();
+            }, available: () => CurrentTab == tab));
 
-        public override void FocusFirst()
+        private void Slider(Tab tab, string nameKey, Func<ISettingsService, float> read, Action<ISettingsService, int> change, float min, float max)
         {
-            if (InputService != null)
+            var row = Row(tab, nameKey);
+            var value = Part("menu-value", row);
+            Part("menu-arrow", value).AddToClassList("menu-arrow--left");
+            var fill = Part("menu-slider__fill", Part("menu-slider", value));
+            Part("menu-slider__knob", fill);
+            Part("menu-arrow", value);
+            var number = ValueLabel("menu-row__number");
+            row.Add(number);
+            _drawRows.Add(() =>
             {
-                InputService.DeviceChanged -= OnDeviceChanged;
-                InputService.DeviceChanged += OnDeviceChanged;
-            }
-
-            OpenTab(Tab.Audio, false);
+                if (Settings is not { } settings)
+                    return;
+                var now = read(settings);
+                number.text = now <= 0f ? UiText.Get("ui.options.off") : UiText.Format("ui.options.percent", Mathf.RoundToInt(now * 100f));
+                fill.style.width = Length.Percent(Mathf.InverseLerp(min, max, now) * 100f);
+            });
+            AddRow(tab, row, change);
         }
 
-        private void OnDeviceChanged(InputDeviceKind kind)
+        private void Switch(Tab tab, string nameKey, Func<ISettingsService, bool> read, Action<ISettingsService, bool> set)
         {
-            if (IsVisible)
-                DrawBindings();
+            var row = Row(tab, nameKey);
+            var value = Part("menu-value", row);
+            value.AddToClassList("menu-value--switch");
+            var lever = Part("menu-switch", value);
+            var text = ValueLabel("menu-row__number");
+            row.Add(text);
+            _drawRows.Add(() =>
+            {
+                var on = Settings is { } settings && read(settings);
+                lever.EnableInClassList(SwitchOnClass, on);
+                text.text = UiText.Get(on ? "ui.options.on" : "ui.options.off");
+            });
+            AddRow(tab, row, (settings, _) => set(settings, !read(settings)));
         }
+
+        private void Choice(Tab tab, string nameKey, Func<ISettingsService, string> readKey, Action<ISettingsService, int> change)
+        {
+            var row = Row(tab, nameKey);
+            var value = Part("menu-value", row);
+            value.AddToClassList("menu-value--wide");
+            Part("menu-arrow", value).AddToClassList("menu-arrow--left");
+            var text = ValueLabel("menu-value__text");
+            value.Add(text);
+            Part("menu-arrow", value);
+            _drawRows.Add(() =>
+            {
+                if (Settings is { } settings)
+                    text.text = UiText.Get(readKey(settings));
+            });
+            AddRow(tab, row, change);
+        }
+
+        private void Button(Tab tab, string nameKey, Action open)
+        {
+            var row = Row(tab, nameKey);
+            row.AddToClassList("menu-row--button");
+            Part("menu-arrow", row);
+            Add(new MenuEntry(row, open, available: () => CurrentTab == tab));
+        }
+
+        public override void FocusFirst() => OpenTab(Tab.Audio, false);
 
         protected override void ReadExtraInput(IUiActions ui)
         {
@@ -184,81 +212,22 @@ namespace Aurora.UI
                 MenuSounds.PlayTab();
             else
                 WaitForNeutral();
-            Select((int)tab);
+            Select(MenuNavigator.First(Items.Count, i => Items[i].IsAvailable));
         }
 
         protected override void Refresh()
         {
-            if (Services.TryGet<ISettingsService>(out var settings))
-            {
-                var volume = Mathf.RoundToInt(settings.MasterVolume * 100f);
-                _volume.text = UiText.Format("ui.options.percent", volume);
-                _volumeFill.style.width = Length.Percent(volume);
-                var sensitivity = Mathf.RoundToInt(settings.LanternSensitivity * 100f);
-                _sensitivity.text = UiText.Format("ui.options.percent", sensitivity);
-                _sensitivityFill.style.width = Length.Percent(Mathf.InverseLerp(
-                    SettingsRange.MinSensitivity, SettingsRange.MaxSensitivity, settings.LanternSensitivity) * 100f);
-            }
-
             _drawnFullscreen = Screen.fullScreen;
-            _fullscreen.EnableInClassList(SwitchOnClass, _drawnFullscreen);
-            _fullscreenText.text = UiText.Get(_drawnFullscreen ? "ui.options.on" : "ui.options.off");
-            _language.text = UiText.Get($"language.{UiText.Service.LocaleCode}");
-            DrawBindings();
+            foreach (var draw in _drawRows)
+                draw();
         }
 
-        private void DrawBindings()
+        /// <summary>Felt as it changes, or the number means nothing.</summary>
+        private static void ChangeVibration(ISettingsService settings, int step)
         {
-            if (InputService == null)
-                return;
-            var group = InputService.CurrentDevice == InputDeviceKind.KeyboardMouse ? "KeyboardMouse" : "Gamepad";
-            foreach (var (label, action) in _bindings)
-                label.text = DisplayOf(action(InputService.Gameplay), group, InputService.CurrentDevice);
-        }
-
-        /// <summary>The first way to do it on this device; the others would only make the list unreadable.</summary>
-        private static string DisplayOf(InputAction action, string group, InputDeviceKind device)
-        {
-            for (var i = 0; i < action.bindings.Count; i++)
-            {
-                var binding = action.bindings[i];
-                if (binding.isPartOfComposite)
-                    continue;
-                var inGroup = binding.isComposite
-                    ? i + 1 < action.bindings.Count && (action.bindings[i + 1].groups ?? string.Empty).Contains(group)
-                    : (binding.groups ?? string.Empty).Contains(group);
-                if (!inGroup)
-                    continue;
-                var path = binding.effectivePath ?? string.Empty;
-                if (NamedControls.TryGetValue(path, out var key) || (device == InputDeviceKind.PlayStation && PlayStationControls.TryGetValue(path, out key)))
-                    return UiText.Get(key);
-                return action.GetBindingDisplayString(i, InputBinding.DisplayStringOptions.DontIncludeInteractions);
-            }
-
-            return UiText.Get("ui.options.no_key");
-        }
-
-        private void ChangeVolume(int step)
-        {
-            if (!Services.TryGet<ISettingsService>(out var settings))
-                return;
-            settings.SetMasterVolume(settings.MasterVolume + step * 0.05f);
-            Refresh();
-        }
-
-        private void ChangeSensitivity(int step)
-        {
-            if (!Services.TryGet<ISettingsService>(out var settings))
-                return;
-            settings.SetLanternSensitivity(settings.LanternSensitivity + step * 0.1f);
-            Refresh();
-        }
-
-        private void ToggleFullscreen()
-        {
-            if (Services.TryGet<ISettingsService>(out var settings))
-                SettingsApplier.SetFullscreen(settings, !Screen.fullScreen);
-            Refresh();
+            settings.SetVibration(settings.Vibration + step * 0.1f);
+            if (Services.TryGet<IVibrationService>(out var vibration))
+                vibration.Play(VibrationKind.Sample);
         }
 
         private static void ChangeLanguage(int step)
@@ -272,8 +241,11 @@ namespace Aurora.UI
 
         private void AskReset() => Find<ConfirmScreen>()?.Ask("ui.confirm.reset", "ui.confirm.reset.yes", () =>
         {
-            if (!Services.TryGet<ISettingsService>(out var settings))
+            if (Settings is not { } settings)
                 return;
+            // The keys first: the settings then keep them empty, instead of being told again.
+            if (Services.TryGet<IInputService>(out var input))
+                input.Bindings.ResetAll();
             settings.ResetToDefaults();
             if (Application.platform != RuntimePlatform.WebGLPlayer)
                 SettingsApplier.SetFullscreen(settings, true);

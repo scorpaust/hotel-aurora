@@ -1,4 +1,5 @@
 @import url("unity-theme://default");
+@import url("../Prompts/USS_Prompts.uss");
 
 /* uispec.md §1 — the only place colour literals may live. */
 :root {

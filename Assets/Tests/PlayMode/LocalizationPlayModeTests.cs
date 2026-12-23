@@ -29,6 +29,26 @@ namespace Aurora.Tests.PlayMode
             public void SetReduceFlashes(bool value) => ReduceFlashes = value;
             public bool ReduceCameraShake { get; private set; }
             public void SetReduceCameraShake(bool value) => ReduceCameraShake = value;
+            public bool ToggleRun => false;
+            public void SetToggleRun(bool value) { }
+            public bool ToggleCrouch => false;
+            public void SetToggleCrouch(bool value) { }
+            public bool ToggleFocus => false;
+            public void SetToggleFocus(bool value) { }
+            public bool PlainTextBackground => false;
+            public void SetPlainTextBackground(bool value) { }
+            public bool BalloonNames => false;
+            public void SetBalloonNames(bool value) { }
+            public bool ThreatArrows => false;
+            public void SetThreatArrows(bool value) { }
+            public float Vibration => 1f;
+            public void SetVibration(float value) { }
+            public float UiScale => 1f;
+            public void SetUiScale(float value) { }
+            public int TextSize => 0;
+            public void SetTextSize(int value) { }
+            public string BindingOverrides => string.Empty;
+            public void SetBindingOverrides(string json) { }
         }
 
         private ISettingsService? _realSettings;

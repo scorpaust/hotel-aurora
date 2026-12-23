@@ -39,6 +39,8 @@ namespace Aurora.UI
         private Label _itemName = null!;
         private Label _itemDescription = null!;
         private Label _equipHint = null!;
+        private Label _footer = null!;
+        private int _drawnPrompts = -1;
 
         private IInputService? _input;
         private IGameStateService? _gameState;
@@ -64,6 +66,7 @@ namespace Aurora.UI
             _itemName = root.Q<Label>("item-name");
             _itemDescription = root.Q<Label>("item-description");
             _equipHint = root.Q<Label>("equip-hint");
+            _footer = root.Q<Label>("footer");
 
             // Remember each static label's key (its UXML text) so it can be (re)translated.
             root.Query<Label>().ForEach(label => label.userData ??= label.text);
@@ -95,12 +98,15 @@ namespace Aurora.UI
                 return;
             }
 
+            if (_drawnPrompts != InputPrompts.Version)
+                RefreshCellStates();
+
             // The press that opened the backpack must not also close it.
             if (!ReadsInput)
                 return;
 
             if (input.UI.Back.WasPressedThisFrame() || input.UI.Cancel.WasPressedThisFrame() ||
-                input.Gameplay.Backpack.WasPressedThisFrame())
+                input.Gameplay.Backpack.WasPressedThisFrame() && !input.UI.Submit.WasPressedThisFrame())
             {
                 Hide();
                 return;
@@ -276,6 +282,8 @@ namespace Aurora.UI
 
         private void RefreshCellStates()
         {
+            _drawnPrompts = InputPrompts.Version;
+            _footer.text = UiText.Format("ui.backpack.back", InputPrompts.MenuBack);
             var activeId = _inventory?.ActiveTool?.Id;
             for (var i = 0; i < _cells.Count; i++)
             {
@@ -290,11 +298,11 @@ namespace Aurora.UI
             _itemName.text = item != null ? UiText.Get(item.NameKey) : string.Empty;
             _itemDescription.text = item != null ? UiText.Get(item.DescriptionKey) : string.Empty;
 
-            // Tools always show their state: "Equipar (E / A)" or, once in hand, "Na mão".
+            // Tools always show their state: "Equipar (Enter)" or, once in hand, "Na mão".
             var isTool = item != null && item.IsTool;
             var inHand = isTool && item!.Id == activeId;
             _equipHint.style.display = isTool ? DisplayStyle.Flex : DisplayStyle.None;
-            _equipHint.text = UiText.Get(inHand ? "ui.backpack.equipped" : "ui.backpack.equip");
+            _equipHint.text = inHand ? UiText.Get("ui.backpack.equipped") : UiText.Format("ui.backpack.equip", InputPrompts.MenuConfirm);
             _equipHint.EnableInClassList(EquipActiveClass, inHand);
         }
 

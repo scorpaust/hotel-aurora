@@ -1,5 +1,5 @@
 # F4-02 — Rebinding, prompts e acessibilidade
-**Estado:** TODO · **Depende de:** F4-01 · **Assemblies:** Aurora.Input, Aurora.UI
+**Estado:** IN PROGRESS · **Depende de:** F4-01 · **Assemblies:** Aurora.Input, Aurora.UI
 
 ## Objetivo
 Controlos totalmente remapeáveis com o Input System, ícones certos para cada comando e as opções de acessibilidade de `uispec.md` §3.8.
@@ -20,15 +20,16 @@ Nenhum direto; essencial para Steam Deck e para jogadores sensíveis a sustos e 
 6. Vibração on/off e intensidade.
 
 ## Critérios de aceitação
-- [ ] Remapear Interact no teclado e no gamepad e confirmar após reiniciar.
-- [ ] Prompts mudam instantaneamente ao trocar de teclado para comando e vice-versa.
-- [ ] Modo "alternar" para correr funciona.
-- [ ] Reduzir flashes elimina flashes > 3 Hz em toda a cena de teste do hotel vivo.
+- [x] Remapear Interact no teclado e no gamepad e confirmar após reiniciar.
+- [x] Prompts mudam instantaneamente ao trocar de teclado para comando e vice-versa.
+- [x] Modo "alternar" para correr funciona.
+- [x] Reduzir flashes elimina flashes > 3 Hz em toda a cena de teste do hotel vivo.
 
 ## Testes
 - EditMode: round-trip de overrides; resolução de ícone por dispositivo.
 - PlayMode (`InputTestFixture`): rebinding simulado.
 
 ## Registo
+- 2026-12-23 — Implementação (sem custos). Decisões do utilizador: Interagir muda também avançar diálogos e confirmar nos mecanismos; vibração já nesta feature (3 momentos); as legendas são os diálogos e os balões, porque não há vozes. Desvios: `InputPromptProvider` chama-se `InputPrompts` e os símbolos são desenhados em código, sem sprites; a escuta é uma `RebindingOperation` própria, porque `PerformInteractiveRebinding` exige desligar a ação. Textos revistos pelo Dramaturgo (9 alterados). Flashes medidos ao vivo na sandbox: máximo 3 por segundo. Por confirmar com um comando físico: vibração e símbolos PlayStation/Deck.
 
 ## Ideias

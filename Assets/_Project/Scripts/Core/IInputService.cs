@@ -12,6 +12,12 @@ namespace Aurora.Core
         ICutsceneActions Cutscene { get; }
         IMechanismActions Mechanism { get; }
 
+        /// <summary>The player's keys and buttons (F4-02).</summary>
+        IInputBindings Bindings { get; }
+
+        /// <summary>Run, crouch and focus as on/off, held or toggled (F4-02).</summary>
+        IHeldControls Held { get; }
+
         InputContext CurrentContext { get; }
         void SetContext(InputContext context);
 

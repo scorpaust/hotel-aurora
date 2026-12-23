@@ -770,6 +770,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "ResetItem",
+                    "type": "Button",
+                    "id": "7d1c3e52-0a4b-4b8e-9a51-5f0c2f6be101",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "DebugMenu",
                     "type": "Button",
                     "id": "3ca3a42e-8d70-4f80-9b1e-5c48e5a4e333",
@@ -781,6 +791,28 @@
                 }
             ],
             "bindings": [
+                {
+                    "name": "",
+                    "id": "7d1c3e52-0a4b-4b8e-9a51-5f0c2f6be102",
+                    "path": "<Keyboard>/delete",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "KeyboardMouse",
+                    "action": "ResetItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7d1c3e52-0a4b-4b8e-9a51-5f0c2f6be103",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "ResetItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
                 {
                     "name": "2DVector",
                     "id": "78db79cc-b7e1-405c-9585-a6c2c84ee6f0",

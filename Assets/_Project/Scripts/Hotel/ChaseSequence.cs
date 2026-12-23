@@ -293,6 +293,7 @@ namespace Aurora.Hotel
             _gameState?.SetState(GameState.GameOver);
             Play(_caughtClip);
             _caught?.Raise(lineKey);
+            HotelCaught.Vibrate(VibrationKind.Caught);
 
             try
             {

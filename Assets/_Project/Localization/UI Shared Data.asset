@@ -299,18 +299,6 @@ MonoBehaviour:
     m_Key: interact.chase.trolley
     m_Metadata:
       m_Items: []
-  - m_Id: 884906629910530
-    m_Key: ui.debug.tolerant
-    m_Metadata:
-      m_Items: []
-  - m_Id: 884906634104832
-    m_Key: ui.debug.toggle_on
-    m_Metadata:
-      m_Items: []
-  - m_Id: 884906634104833
-    m_Key: ui.debug.toggle_off
-    m_Metadata:
-      m_Items: []
   - m_Id: 884906634104834
     m_Key: hotel.caught.01
     m_Metadata:
@@ -365,14 +353,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 936624386330626
     m_Key: interact.lift.call
-    m_Metadata:
-      m_Items: []
-  - m_Id: 936624386330627
-    m_Key: ui.debug.reduce_flashes
-    m_Metadata:
-      m_Items: []
-  - m_Id: 936624386330628
-    m_Key: ui.debug.reduce_shake
     m_Metadata:
       m_Items: []
   - m_Id: 936624386330629
@@ -599,10 +579,6 @@ MonoBehaviour:
     m_Key: ui.options.reset
     m_Metadata:
       m_Items: []
-  - m_Id: 1066814521331750
-    m_Key: ui.controls.move
-    m_Metadata:
-      m_Items: []
   - m_Id: 1066814521331751
     m_Key: ui.controls.run
     m_Metadata:
@@ -621,10 +597,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1066814521331755
     m_Key: ui.controls.focus
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1066814521331756
-    m_Key: ui.controls.tool
     m_Metadata:
       m_Items: []
   - m_Id: 1066814521331757
@@ -695,10 +667,6 @@ MonoBehaviour:
     m_Key: ui.key.left_stick
     m_Metadata:
       m_Items: []
-  - m_Id: 1072469839826949
-    m_Key: ui.key.dpad
-    m_Metadata:
-      m_Items: []
   - m_Id: 1072469839826950
     m_Key: ui.key.start
     m_Metadata:
@@ -721,6 +689,166 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1072469839826955
     m_Key: ui.key.ps_triangle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071067217920
+    m_Key: ui.options.access
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544512
+    m_Key: ui.options.change_keys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544513
+    m_Key: ui.options.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544514
+    m_Key: ui.options.toggle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544515
+    m_Key: ui.options.vibration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544516
+    m_Key: ui.options.ui_scale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544517
+    m_Key: ui.options.text_size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544518
+    m_Key: ui.options.text.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544519
+    m_Key: ui.options.text.large
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544520
+    m_Key: ui.options.text.largest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544521
+    m_Key: ui.options.text_background
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544522
+    m_Key: ui.options.balloon_names
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544523
+    m_Key: ui.options.threat_arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544524
+    m_Key: ui.options.tolerant_chase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544525
+    m_Key: ui.options.reduce_flashes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544526
+    m_Key: ui.options.reduce_shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544527
+    m_Key: ui.controls.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544528
+    m_Key: ui.controls.action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544529
+    m_Key: ui.controls.keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544530
+    m_Key: ui.controls.gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544531
+    m_Key: ui.controls.up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544532
+    m_Key: ui.controls.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544533
+    m_Key: ui.controls.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544534
+    m_Key: ui.controls.right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544535
+    m_Key: ui.controls.tool_previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544536
+    m_Key: ui.controls.tool_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071268544537
+    m_Key: ui.controls.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738816
+    m_Key: ui.controls.press_key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738817
+    m_Key: ui.controls.press_button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738818
+    m_Key: ui.controls.reserved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738819
+    m_Key: ui.controls.taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738820
+    m_Key: ui.controls.swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738821
+    m_Key: ui.controls.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738822
+    m_Key: ui.confirm.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071272738823
+    m_Key: ui.key.space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071276933120
+    m_Key: ui.key.right_shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071276933121
+    m_Key: ui.key.right_ctrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071276933122
+    m_Key: ui.key.mouse_middle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071276933123
+    m_Key: ui.key.mouse_forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1419071276933124
+    m_Key: ui.key.mouse_back
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -1,5 +1,5 @@
 # F4-01 — Menus, pausa e opções
-**Estado:** DOING · **Depende de:** F1-06, F2-04 · **Assemblies:** Aurora.UI
+**Estado:** REVIEW · **Depende de:** F1-06, F2-04 · **Assemblies:** Aurora.UI
 
 ## Objetivo
 Todos os ecrãs de sistema de `uispec.md` §3 implementados em UI Toolkit, com o tema Aurora e navegação completa por gamepad.

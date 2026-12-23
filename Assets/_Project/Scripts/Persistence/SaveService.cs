@@ -93,6 +93,18 @@ namespace Aurora.Persistence
             return true;
         }
 
+        public async Awaitable<bool> StartNewGameAsync(int slot, RoomDestination start)
+        {
+            if (_busy)
+                return false;
+
+            // Written over the old one (which stays as .bak): if the write fails, nothing was lost.
+            SetActiveSlot(slot);
+            _playTimeBase = 0f;
+            _sessionStart = Time.realtimeSinceStartup;
+            return await SaveAsync(start);
+        }
+
         public async Awaitable<bool> LoadAsync(int slot)
         {
             if (_busy)

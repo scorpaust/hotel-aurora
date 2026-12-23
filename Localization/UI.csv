@@ -99,3 +99,80 @@ ui.debug.event.ChangingCorridor,corredor que muda,changing corridor
 ui.debug.event.FoldingStair,escada que se dobra,folding stair
 ui.debug.event.FearfulLift,elevador com medo,frightened lift
 ui.debug.event.CollapsingRoom,quarto que se desfaz,collapsing room
+ui.splash.warning,"Este jogo contém terror leve, sons súbitos, luzes a piscar, perseguições e temas de morte e perda.","This game contains mild horror, sudden sounds, flashing lights, chases and themes of death and loss."
+ui.splash.headphones,Recomendamos auscultadores.,Headphones recommended.
+ui.splash.any_key,Carregue em qualquer tecla ou botão,Press any key or button
+ui.menu.subtitle,O Último Hóspede,The Last Guest
+ui.menu.continue,Continuar,Continue
+ui.menu.new,Novo jogo,New game
+ui.menu.load,Carregar,Load
+ui.menu.options,Opções,Options
+ui.menu.credits,Créditos,Credits
+ui.menu.quit,Sair,Quit
+ui.pause.title,Pausa,Paused
+ui.pause.resume,Retomar,Resume
+ui.pause.book,Livro de hóspedes,Guest book
+ui.pause.checkpoint,Voltar ao último checkpoint,Back to the last checkpoint
+ui.pause.menu,Menu principal,Main menu
+ui.common.back,Voltar,Back
+ui.common.no,Não,No
+ui.slots.new,Escolha onde guardar o jogo,Choose where to save the game
+ui.slots.load,Carregar jogo,Load game
+ui.slots.number,Bagagem n.º {0},Luggage no. {0}
+ui.slots.empty,Vago,Vacant
+ui.slots.somewhere,Algures no Aurora,Somewhere in the Aurora
+ui.slots.time,{0} h {1} min,{0} h {1} min
+ui.slots.delete,Apagar,Delete
+ui.confirm.checkpoint,Voltar ao último checkpoint? Tudo o que fez desde então será perdido.,Go back to the last checkpoint? Everything you have done since then will be lost.
+ui.confirm.checkpoint.yes,Voltar ao checkpoint,Go to the checkpoint
+ui.confirm.menu,Ir para o menu principal? Tudo o que fez desde o último checkpoint será perdido.,Go to the main menu? Everything you have done since the last checkpoint will be lost.
+ui.confirm.menu.yes,Ir para o menu,Go to the menu
+ui.confirm.overwrite,"Já há um jogo guardado aqui. Se começar outro, este será apagado e não há forma de o recuperar.","There is already a saved game here. If you start another, this one will be deleted and there is no way to get it back."
+ui.confirm.overwrite.yes,Apagar e começar,Delete and start
+ui.confirm.delete,Apagar este jogo guardado? Não há forma de o recuperar.,Delete this saved game? There is no way to get it back.
+ui.confirm.delete.yes,Apagar o jogo,Delete the game
+ui.confirm.reset,"Repor todas as predefinições? Os valores atuais perdem-se, mas o idioma não muda.","Restore all defaults? Your current values will be lost, but the language stays."
+ui.confirm.reset.yes,Repor,Reset
+ui.options.audio,Áudio,Audio
+ui.options.video,Vídeo,Video
+ui.options.controls,Controlos,Controls
+ui.options.language,Idioma,Language
+ui.options.volume,Volume geral,Master volume
+ui.options.fullscreen,Ecrã inteiro,Fullscreen
+ui.options.sensitivity,Lanterna: sensibilidade do rato,Lantern: mouse sensitivity
+ui.options.percent,{0} %,{0}%
+ui.options.on,Ligado,On
+ui.options.off,Desligado,Off
+ui.options.no_key,—,—
+ui.options.reset,Repor predefinições,Restore defaults
+ui.controls.move,Andar,Walk
+ui.controls.run,Correr,Run
+ui.controls.crouch,Agachar,Crouch
+ui.controls.interact,Interagir,Interact
+ui.controls.lantern,Lanterna,Lantern
+ui.controls.focus,Focar a lanterna,Focus the lantern
+ui.controls.tool,Trocar de ferramenta,Switch tool
+ui.controls.beatriz,Chamar a Beatriz,Call Beatriz
+ui.controls.backpack,Mochila,Backpack
+ui.controls.book,Livro de hóspedes,Guest book
+ui.controls.pause,Pausa,Pause
+ui.loading,A abrir as portas…,Opening the doors…
+ui.credits.soon,Os créditos completos chegam com o fim da história.,The full credits arrive with the end of the story.
+ui.credits.fonts,"Tipos de letra: Limelight e Cormorant Garamond, sob licença OFL.","Typefaces: Limelight and Cormorant Garamond, under the OFL licence."
+ui.credits.art,Imagens feitas com Unity AI e sons com ElevenLabs.,Images made with Unity AI and sounds with ElevenLabs.
+ui.key.mouse_left,Botão esquerdo,Left button
+ui.key.mouse_right,Botão direito,Right button
+ui.key.mouse_wheel,Roda do rato,Mouse wheel
+ui.common.ok,Está bem,All right
+ui.slots.unreadable,Ilegível,Unreadable
+ui.error.game,Não foi possível abrir o jogo. O que estava guardado não foi alterado.,The game could not be opened. Whatever was saved has not been changed.
+ui.error.checkpoint,Não foi possível voltar ao checkpoint. O jogo continua onde estava.,Could not go back to the checkpoint. The game goes on where it was.
+ui.error.delete,Não foi possível apagar este jogo guardado.,This saved game could not be deleted.
+ui.key.left_stick,Alavanca esquerda,Left stick
+ui.key.dpad,Cruzeta,D-pad
+ui.key.start,Menu,Menu
+ui.key.select,Ver,View
+ui.key.ps_cross,Cruz,Cross
+ui.key.ps_circle,Círculo,Circle
+ui.key.ps_square,Quadrado,Square
+ui.key.ps_triangle,Triângulo,Triangle

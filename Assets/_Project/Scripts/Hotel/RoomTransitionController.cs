@@ -35,6 +35,13 @@ namespace Aurora.Hotel
             Services.Register<IRoomLocator>(_locator);
         }
 
+        /// <summary>F4-01: back in the menu its scene is gone, and the next game must wait for the new one.</summary>
+        private void OnDestroy()
+        {
+            Services.Unregister<IRoomTransitionService>(this);
+            Services.Unregister<IRoomLocator>(_locator);
+        }
+
         /// <summary>Editor-authoring helper — lets tooling set these private fields without SerializedObject.</summary>
         public void Configure(CinemachineConfiner2D? confiner, GameEvent? fadeOutRequested, GameEvent? fadeInRequested, float fadeDuration)
         {

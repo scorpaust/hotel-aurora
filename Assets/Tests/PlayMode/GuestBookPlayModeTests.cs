@@ -125,7 +125,10 @@ namespace Aurora.Tests.PlayMode
             while (Time.realtimeSinceStartup < end && _gameState.CurrentState == GameState.Playing)
                 yield return null;
             Set(_gamepad.leftStick, Vector2.zero);
-            yield return Wait(1.2f);
+            // The fades run on game time: a slow frame in the Editor must not decide this.
+            end = Time.realtimeSinceStartup + 8f;
+            while (Time.realtimeSinceStartup < end && (scene.IsPlaying || _gameState.CurrentState != GameState.Playing))
+                yield return null;
 
             Assert.IsFalse(scene.IsPlaying);
             Assert.IsFalse(past.activeSelf);

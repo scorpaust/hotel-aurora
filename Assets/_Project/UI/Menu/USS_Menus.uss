@@ -1,0 +1,600 @@
+/* System menus and main menu (F4-01, uispec.md §3.1–3.2, §3.7–3.8). Always reliable: no distortion.
+   Selection is always three signs at once (marker or thicker frame, brighter text, brass line),
+   never colour alone. Colours only via Aurora.tss. Frames stay under 860 px tall and 1700 px wide,
+   the usable area common to 16:9, 16:10 and 21:9. */
+
+.menu-screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--aurora-scrim);
+}
+
+.menu-screen--hidden {
+    display: none;
+}
+
+.menu-frame {
+    align-items: center;
+    background-color: var(--aurora-ink);
+    background-image: url("Art/SPR_MenuFrame.png");
+    /* 9-slice: the corner ornament is 272 px of the art, drawn at half size. */
+    -unity-slice-left: 272;
+    -unity-slice-right: 272;
+    -unity-slice-top: 272;
+    -unity-slice-bottom: 272;
+    -unity-slice-scale: 0.5px;
+    padding: 64px 88px 56px 88px;
+}
+
+.menu-frame--pause {
+    width: 760px;
+}
+
+.menu-frame--options {
+    width: 1240px;
+    height: 850px;
+}
+
+.menu-frame--confirm {
+    width: 900px;
+}
+
+.menu-title {
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    font-size: 52px;
+    color: var(--aurora-brass);
+    margin-bottom: 24px;
+    -unity-text-align: middle-center;
+}
+
+/* --- Lists: the brass key marks the one selected --- */
+.menu-list {
+    align-items: stretch;
+}
+
+.menu-option {
+    flex-direction: row;
+    align-items: center;
+    height: 66px;
+    padding-right: 24px;
+    border-bottom-width: 2px;
+    border-color: transparent;
+}
+
+.menu-option__key {
+    width: 52px;
+    height: 52px;
+    margin-right: 16px;
+    background-image: url("../HUD/Art/SPR_ItemBrassKey.png");
+    -unity-background-scale-mode: scale-to-fit;
+    rotate: -90deg;
+    opacity: 0;
+    translate: -14px 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.15s;
+}
+
+.menu-option__label {
+    font-size: 38px;
+    color: var(--aurora-paper);
+    transition-property: color;
+    transition-duration: 0.15s;
+}
+
+.menu-option.menu-item--selected {
+    border-color: var(--aurora-brass);
+}
+
+.menu-option.menu-item--selected .menu-option__key {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.menu-option.menu-item--selected .menu-option__label {
+    color: var(--aurora-light);
+}
+
+.menu-option.menu-item--unavailable {
+    display: none;
+}
+
+/* --- Buttons --- */
+.menu-buttons {
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+}
+
+.menu-button {
+    min-width: 320px;
+    height: 56px;
+    margin: 6px;
+    padding: 0 28px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--aurora-ink);
+    border-width: 2px;
+    border-color: var(--aurora-brass-dim);
+}
+
+.menu-button__label {
+    font-size: 30px;
+    color: var(--aurora-paper);
+}
+
+.menu-button.menu-item--selected {
+    border-width: 4px;
+    border-color: var(--aurora-brass);
+}
+
+.menu-button.menu-item--selected .menu-button__label {
+    color: var(--aurora-light);
+    -unity-font-style: bold;
+}
+
+.menu-button.menu-item--unavailable {
+    visibility: hidden;
+}
+
+/* --- Rows of the options: name, control, value --- */
+.menu-row {
+    flex-direction: row;
+    align-items: center;
+    height: 92px;
+    padding: 0 16px;
+    border-width: 2px;
+    border-color: transparent;
+}
+
+.menu-row.menu-item--selected {
+    border-color: var(--aurora-brass);
+}
+
+.menu-row__name {
+    width: 420px;
+    font-size: 32px;
+    color: var(--aurora-paper);
+}
+
+.menu-row.menu-item--selected .menu-row__name {
+    color: var(--aurora-light);
+}
+
+.menu-value {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 440px;
+    height: 60px;
+}
+
+.menu-value--wide {
+    width: 540px;
+}
+
+.menu-value__text {
+    flex-grow: 1;
+    font-size: 32px;
+    color: var(--aurora-paper);
+    -unity-text-align: middle-center;
+}
+
+.menu-row__number {
+    width: 130px;
+    font-size: 30px;
+    color: var(--aurora-paper);
+    -unity-text-align: middle-right;
+}
+
+.menu-arrow {
+    width: 36px;
+    height: 36px;
+    background-image: url("Art/SPR_MenuArrow.png");
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 0.55;
+}
+
+.menu-arrow--left {
+    scale: -1 1;
+}
+
+.menu-row.menu-item--selected .menu-arrow {
+    opacity: 1;
+}
+
+.menu-slider {
+    flex-grow: 1;
+    height: 10px;
+    margin: 0 34px;
+    background-color: var(--aurora-ink);
+    border-width: 2px;
+    border-color: var(--aurora-brass-dim);
+}
+
+.menu-slider__fill {
+    height: 100%;
+    background-color: var(--aurora-brass);
+}
+
+.menu-slider__knob {
+    position: absolute;
+    right: -24px;
+    top: -21px;
+    width: 48px;
+    height: 48px;
+    background-image: url("Art/SPR_MenuKnob.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.menu-switch {
+    width: 60px;
+    height: 84px;
+    background-image: url("Art/SPR_MenuSwitchOff.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.menu-switch--on {
+    background-image: url("Art/SPR_MenuSwitchOn.png");
+}
+
+/* --- Options --- */
+.options__tabs {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.options__tab {
+    width: 238px;
+    height: 82px;
+    margin: 0 6px;
+    align-items: center;
+    justify-content: center;
+    background-image: url("Art/SPR_MenuTab.png");
+    -unity-background-image-tint-color: var(--aurora-brass-dim);
+    border-bottom-width: 4px;
+    border-color: transparent;
+}
+
+.options__tab-label {
+    font-size: 32px;
+    color: var(--aurora-paper);
+    -unity-font-style: bold;
+}
+
+.options__tab--selected {
+    -unity-background-image-tint-color: var(--aurora-paper);
+    border-color: var(--aurora-light);
+}
+
+.options__tab--selected .options__tab-label {
+    color: var(--aurora-ink);
+}
+
+.options__pages {
+    width: 1060px;
+    flex-grow: 1;
+}
+
+.options__page--hidden {
+    display: none;
+}
+
+.options__controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.options__control {
+    flex-direction: row;
+    width: 50%;
+    height: 40px;
+    padding: 0 18px;
+    justify-content: space-between;
+}
+
+.options__control-name {
+    font-size: 26px;
+    color: var(--aurora-paper);
+}
+
+.options__control-keys {
+    font-size: 26px;
+    color: var(--aurora-light);
+}
+
+.menu-frame--options .menu-buttons {
+    flex-direction: column;
+}
+
+/* --- Slots: luggage tags --- */
+.slots__row {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.slots__column {
+    align-items: center;
+    margin: 0 2px;
+}
+
+.slot {
+    width: 560px;
+    height: 430px;
+    background-image: url("../HUD/Art/SPR_HudLuggageTag.png");
+    -unity-background-scale-mode: scale-to-fit;
+    border-bottom-width: 4px;
+    border-color: transparent;
+    opacity: 0.8;
+    scale: 0.96 0.96;
+    transition-property: scale, opacity;
+    transition-duration: 0.15s;
+}
+
+.slot.menu-item--selected {
+    opacity: 1;
+    scale: 1.03 1.03;
+    border-color: var(--aurora-light);
+}
+
+.slot--empty {
+    opacity: 0.5;
+}
+
+.slot--empty.menu-item--selected {
+    opacity: 0.85;
+}
+
+.slot__text {
+    position: absolute;
+    left: 54%;
+    right: 6%;
+    top: 12%;
+    bottom: 36%;
+    justify-content: center;
+}
+
+.slot__number {
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    font-size: 26px;
+    color: var(--aurora-ink);
+}
+
+.slot__room {
+    font-size: 28px;
+    -unity-font-style: bold;
+    white-space: normal;
+    color: var(--aurora-ink);
+}
+
+.slot__line {
+    font-size: 24px;
+    color: var(--aurora-ink);
+}
+
+/* --- Credits: the open guest book --- */
+.credits__book {
+    width: 1180px;
+    height: 780px;
+    flex-direction: row;
+    padding: 130px 130px 120px 130px;
+    background-image: url("../GuestBook/Art/SPR_GuestBook.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.credits__page {
+    width: 50%;
+    padding: 0 44px;
+}
+
+.credits__title {
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    font-size: 40px;
+    color: var(--aurora-ink);
+    white-space: normal;
+    margin-bottom: 24px;
+}
+
+.credits__text {
+    font-size: 28px;
+    color: var(--aurora-ink);
+    white-space: normal;
+    margin-bottom: 20px;
+}
+
+.confirm__question {
+    font-size: 36px;
+    color: var(--aurora-paper);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 28px;
+}
+
+/* --- Loading curtain --- */
+.curtain {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--aurora-ink);
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 48px;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.curtain--visible {
+    opacity: 1;
+}
+
+.curtain__label {
+    font-size: 28px;
+    color: var(--aurora-paper);
+}
+
+/* --- Main menu --- */
+.main-menu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--aurora-ink);
+}
+
+.main-menu.menu-screen--hidden {
+    display: none;
+}
+
+.main-menu__sky {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("Art/TEX_MenuNight.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+/* A square as tall as the screen, against the right edge: wider screens only show more sky. */
+.main-menu__facade {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 1;
+    background-image: url("Art/TEX_MenuFacade.png");
+}
+
+.main-menu__windows {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.menu-window {
+    position: absolute;
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 1.4s;
+    transition-timing-function: ease-in-out;
+}
+
+.menu-window--lit {
+    opacity: 1;
+}
+
+.menu-window__light {
+    position: absolute;
+    background-image: url("Art/TEX_MenuWindows.png");
+}
+
+.main-menu__column {
+    position: absolute;
+    left: 6%;
+    top: 0;
+    bottom: 0;
+    width: 640px;
+    justify-content: center;
+}
+
+/* Under another screen only the hotel stays: two menus at once would be unreadable. */
+.main-menu--covered .main-menu__column {
+    display: none;
+}
+
+.main-menu__title {
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    font-size: 84px;
+    color: var(--aurora-light);
+}
+
+.main-menu__subtitle {
+    font-size: 34px;
+    -unity-font-style: italic;
+    color: var(--aurora-paper);
+    margin-bottom: 56px;
+}
+
+.main-menu__list {
+    align-items: flex-start;
+}
+
+/* --- Splash --- */
+.splash {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--aurora-ink);
+    transition-property: opacity;
+    transition-duration: 0.6s;
+}
+
+.splash--hidden {
+    opacity: 0;
+}
+
+.splash__bell {
+    width: 120px;
+    height: 120px;
+    background-image: url("../HUD/Art/SPR_HudBell.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.splash__card {
+    width: 1240px;
+    height: 420px;
+    margin: 16px 0 40px 0;
+    padding: 60px 150px;
+    align-items: center;
+    justify-content: center;
+    background-image: url("../Dialogue/Art/SPR_DialogueCard.png");
+    -unity-slice-left: 150;
+    -unity-slice-right: 150;
+    -unity-slice-top: 120;
+    -unity-slice-bottom: 120;
+}
+
+.splash__text {
+    font-size: 34px;
+    color: var(--aurora-ink);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.splash__text--small {
+    font-size: 28px;
+    margin-top: 18px;
+}
+
+.splash__prompt {
+    transition-property: opacity;
+    transition-duration: 0.9s;
+    transition-timing-function: ease-in-out;
+}
+
+.splash__prompt--dim {
+    opacity: 0.45;
+}
+
+.splash__prompt-label {
+    font-size: 32px;
+    color: var(--aurora-light);
+}

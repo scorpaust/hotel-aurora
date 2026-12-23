@@ -38,7 +38,7 @@
 ## 3. Ecrãs
 
 ### 3.1 Arranque / splash
-Logótipo, aviso de conteúdo (terror leve, sons súbitos), "Carregue em qualquer tecla". No Web: este é também o clique que dá foco ao canvas e desbloqueia áudio.
+Logótipo, aviso de conteúdo (terror leve, sons súbitos), "Carregue em qualquer tecla ou botão". Uma vez por sessão. No Web: este é também o clique que dá foco ao canvas e desbloqueia áudio.
 
 ### 3.2 Menu principal
 Fundo: fachada do Aurora à noite, janelas a acender uma a uma. Opções: **Continuar**, **Novo jogo**, **Carregar**, **Opções**, **Créditos**, **Sair** (oculto no Web).

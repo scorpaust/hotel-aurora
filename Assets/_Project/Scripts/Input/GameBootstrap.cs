@@ -9,6 +9,9 @@ namespace Aurora.Input
     {
         private const string MainMenuSceneName = "MainMenu";
 
+        [Tooltip("Where a new game starts (F4-01). The sandbox until the prologue exists (F5-01).")]
+        [SerializeField] private RoomDestination _newGameStart = new("RoomA", "Spawn_A", "SCN_PrototypeSandbox");
+
         private InputService? _inputService;
 
         private async void Awake()
@@ -24,6 +27,7 @@ namespace Aurora.Input
             Services.Register<IWorldFlagsService>(new WorldFlagsService());
             Services.Register<IInventoryService>(new Inventory());
             Services.Register(new NoiseSystem());
+            Services.Register<IGameFlowService>(new GameFlowService(_newGameStart));
 
             if (BootstrapFlags.PlayFromAnywhere)
             {

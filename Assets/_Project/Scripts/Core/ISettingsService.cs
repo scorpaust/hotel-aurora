@@ -8,6 +8,27 @@ namespace Aurora.Core
     /// </summary>
     public interface ISettingsService
     {
+        /// <summary>Something changed: whoever applies settings (volume, screen) applies them again.</summary>
+        event System.Action? Changed;
+
+        /// <summary>Overall volume, 0–1 (F4-01).</summary>
+        float MasterVolume { get; }
+
+        void SetMasterVolume(float value);
+
+        /// <summary>Fullscreen on PC; in a browser it is never remembered.</summary>
+        bool Fullscreen { get; }
+
+        void SetFullscreen(bool value);
+
+        /// <summary>Multiplies how fast the mouse tilts the lantern (SettingsRange).</summary>
+        float LanternSensitivity { get; }
+
+        void SetLanternSensitivity(float value);
+
+        /// <summary>The options screen back to how it came. The language stays: it is not a preference to undo.</summary>
+        void ResetToDefaults();
+
         /// <summary>Empty while the player has not chosen: follow the system or browser.</summary>
         string LocaleCode { get; }
 

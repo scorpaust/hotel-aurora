@@ -44,7 +44,6 @@ namespace Aurora.UI
         private IGameStateService? _gameState;
         private IInventoryService? _inventory;
         private int _selected;
-        private int _openedFrame;
 
         /// <summary>The one backpack, so the guest book can turn back to it.</summary>
         public static BackpackScreen? Current { get; private set; }
@@ -91,13 +90,13 @@ namespace Aurora.UI
             var input = _input!;
             if (!IsVisible)
             {
-                if (_gameState!.CurrentState == GameState.Playing && input.Gameplay.Backpack.WasPressedThisFrame())
+                if (_gameState!.CurrentState == GameState.Playing && Time.frameCount != UIRouter.Current.ChangedFrame && input.Gameplay.Backpack.WasPressedThisFrame())
                     Show();
                 return;
             }
 
             // The press that opened the backpack must not also close it.
-            if (Time.frameCount == _openedFrame)
+            if (!ReadsInput)
                 return;
 
             if (input.UI.Back.WasPressedThisFrame() || input.UI.Cancel.WasPressedThisFrame() ||
@@ -143,11 +142,6 @@ namespace Aurora.UI
             if (_gameState == null || _inventory == null)
                 return false;
 
-            _gameState.SetState(GameState.Paused);
-            if (_gameState.CurrentState != GameState.Paused)
-                return false;
-
-            _openedFrame = Time.frameCount;
             _navigateEdge.Reset();
             Rebuild();
             return true;
@@ -155,12 +149,7 @@ namespace Aurora.UI
 
         protected override void OnShown() => ApplyVisibility();
 
-        protected override void OnHidden()
-        {
-            ApplyVisibility();
-            if (_gameState != null && _gameState.CurrentState == GameState.Paused)
-                _gameState.SetState(GameState.Playing);
-        }
+        protected override void OnHidden() => ApplyVisibility();
 
         public override void FocusFirst()
         {

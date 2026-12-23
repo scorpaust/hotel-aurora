@@ -13,6 +13,14 @@ namespace Aurora.Tests.PlayMode
     {
         private sealed class FakeSettings : ISettingsService
         {
+            public event System.Action? Changed { add { } remove { } }
+            public float MasterVolume => 1f;
+            public void SetMasterVolume(float value) { }
+            public bool Fullscreen => true;
+            public void SetFullscreen(bool value) { }
+            public float LanternSensitivity => 1f;
+            public void SetLanternSensitivity(float value) { }
+            public void ResetToDefaults() { }
             public string LocaleCode { get; private set; } = string.Empty;
             public void SetLocaleCode(string code) => LocaleCode = code;
             public bool TolerantChase { get; private set; }

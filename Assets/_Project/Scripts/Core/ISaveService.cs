@@ -34,6 +34,12 @@ namespace Aurora.Core
         /// </summary>
         Awaitable<bool> SaveAsync(RoomDestination checkpoint);
 
+        /// <summary>
+        /// F4-01: a new game in this slot. Replaces what it had, starts the clock at zero and writes a
+        /// first save at <paramref name="start"/>. Flags and inventory must already be clear.
+        /// </summary>
+        Awaitable<bool> StartNewGameAsync(int slot, RoomDestination start);
+
         /// <summary>Restores flags, inventory and the checkpoint's room/spawn from a slot.</summary>
         Awaitable<bool> LoadAsync(int slot);
 

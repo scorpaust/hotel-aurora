@@ -256,6 +256,7 @@ namespace Aurora.UI
                         // Close first (back to Playing if the panel paused); the load also ends in Playing.
                         SetVisible(false);
                         await UnloadMainMenuAsync();
+                        UIRouter.Current.CloseAll(resume: false);
                         _lastResultKey = await saves.LoadAsync(saves.ActiveSlot) ? "ui.debug.result.loaded" : "ui.debug.result.empty";
                         break;
                     case Row.Delete:
@@ -265,6 +266,7 @@ namespace Aurora.UI
                     case Row.Sandbox:
                         _pausedByPanel = false;
                         SetVisible(false);
+                        UIRouter.Current.CloseAll(resume: false);
                         await OpenSandboxAsync();
                         break;
                     case Row.ReduceFlashes:

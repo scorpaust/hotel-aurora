@@ -30,13 +30,27 @@ namespace Aurora.UI
                 Show();
         }
 
+        /// <summary>The button that opened it closes it too.</summary>
+        protected override void ReadExtraInput(IUiActions ui)
+        {
+            if (InputService!.Gameplay.Pause.WasPressedThisFrame())
+                GoBack();
+        }
+
         private static bool HasCheckpoint() => Services.TryGet<ISaveService>(out var saves) && saves.HasSave(saves.ActiveSlot);
 
         private static void AskCheckpoint() => Find<ConfirmScreen>()?.Ask("ui.confirm.checkpoint", "ui.confirm.checkpoint.yes", () =>
         {
             UIRouter.Current.CloseAll(resume: false);
-            _ = Services.Get<IGameFlowService>().ReloadCheckpointAsync();
+            _ = ReloadAsync();
         });
+
+        private static async Awaitable ReloadAsync()
+        {
+            var flow = Services.Get<IGameFlowService>();
+            if (!await flow.ReloadCheckpointAsync() && Services.Get<IGameStateService>().CurrentState == GameState.Playing)
+                Find<ConfirmScreen>()?.Tell("ui.error.checkpoint");
+        }
 
         private static void AskMenu() => Find<ConfirmScreen>()?.Ask("ui.confirm.menu", "ui.confirm.menu.yes", () =>
         {

@@ -163,3 +163,16 @@ ui.credits.art,Imagens feitas com Unity AI e sons com ElevenLabs.,Images made wi
 ui.key.mouse_left,Botão esquerdo,Left button
 ui.key.mouse_right,Botão direito,Right button
 ui.key.mouse_wheel,Roda do rato,Mouse wheel
+ui.common.ok,Está bem,All right
+ui.slots.unreadable,Ilegível,Unreadable
+ui.error.game,Não foi possível abrir o jogo. O que estava guardado não foi alterado.,The game could not be opened. Whatever was saved has not been changed.
+ui.error.checkpoint,Não foi possível voltar ao checkpoint. O jogo continua onde estava.,Could not go back to the checkpoint. The game goes on where it was.
+ui.error.delete,Não foi possível apagar este jogo guardado.,This saved game could not be deleted.
+ui.key.left_stick,Alavanca esquerda,Left stick
+ui.key.dpad,Cruzeta,D-pad
+ui.key.start,Menu,Menu
+ui.key.select,Ver,View
+ui.key.ps_cross,Cruz,Cross
+ui.key.ps_circle,Círculo,Circle
+ui.key.ps_square,Quadrado,Square
+ui.key.ps_triangle,Triângulo,Triangle

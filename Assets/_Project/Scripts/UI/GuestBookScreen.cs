@@ -127,6 +127,8 @@ namespace Aurora.UI
 
             if (!IsVisible)
             {
+                if (_gameState!.CurrentState == GameState.MainMenu)
+                    _openAt = string.Empty; // asked for in a game that is over
                 var requested = !string.IsNullOrEmpty(_openAt);
                 if (_gameState!.CurrentState == GameState.Playing && Time.frameCount != UIRouter.Current.ChangedFrame && (requested || _input!.Gameplay.GuestBook.WasPressedThisFrame()))
                     Show();
@@ -166,7 +168,8 @@ namespace Aurora.UI
             }
 
             // Before the first page comes the backpack, when there is one.
-            if (BackpackScreen.Current is { } backpack)
+            // Opened from the pause menu it stays a book: the backpack never opens in a chase.
+            if (UIRouter.Current.Count == 1 && BackpackScreen.Current is { } backpack)
             {
                 Hide();
                 backpack.Show();

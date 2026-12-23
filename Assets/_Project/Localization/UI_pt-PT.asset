@@ -687,6 +687,58 @@ MonoBehaviour:
     m_Localized: Roda do rato
     m_Metadata:
       m_Items: []
+  - m_Id: 1072469806272512
+    m_Localized: "Est\xE1 bem"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826944
+    m_Localized: "Ileg\xEDvel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826945
+    m_Localized: "N\xE3o foi poss\xEDvel abrir o jogo. O que estava guardado n\xE3o foi alterado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826946
+    m_Localized: "N\xE3o foi poss\xEDvel voltar ao checkpoint. O jogo continua onde estava."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826947
+    m_Localized: "N\xE3o foi poss\xEDvel apagar este jogo guardado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826948
+    m_Localized: Alavanca esquerda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826949
+    m_Localized: Cruzeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826950
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826951
+    m_Localized: Ver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826952
+    m_Localized: Cruz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826953
+    m_Localized: "C\xEDrculo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826954
+    m_Localized: Quadrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826955
+    m_Localized: "Tri\xE2ngulo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

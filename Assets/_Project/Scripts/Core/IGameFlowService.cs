@@ -20,6 +20,9 @@ namespace Aurora.Core
         /// <summary>The content warning was already seen in this session.</summary>
         bool SplashSeen { get; set; }
 
+        /// <summary>True once after a game could not be opened or started, for the menu to say so.</summary>
+        bool TakeFailure();
+
         /// <summary>The slot saved most recently, or 0 if there is none ("Continuar").</summary>
         int LatestSlot { get; }
 

@@ -6,19 +6,23 @@ using UnityEngine;
 namespace Aurora.UI
 {
     /// <summary>
-    /// Puts the saved settings into effect (F4-01): on start and whenever one changes. Fullscreen is
+    /// Puts the saved settings into effect (F4-01): on start and whenever one changes. Also stops the
+    /// world's sound while the game is paused (stopping the clock does not). Fullscreen is
     /// remembered on PC only: a browser allows it only after a click or a key, never on its own.
     /// </summary>
     public sealed class SettingsApplier : MonoBehaviour
     {
         private ISettingsService? _settings;
+        private IGameStateService? _state;
 
         private static bool IsWeb => Application.platform == RuntimePlatform.WebGLPlayer;
 
         private void Update()
         {
-            if (_settings != null || !Services.TryGet<ISettingsService>(out var settings))
+            if (_settings != null || !Services.TryGet<ISettingsService>(out var settings) || !Services.TryGet<IGameStateService>(out var state))
                 return;
+            _state = state;
+            state.StateChanged += OnStateChanged;
             _settings = settings;
             settings.Changed += Apply;
             Apply();
@@ -31,7 +35,14 @@ namespace Aurora.UI
         {
             if (_settings != null)
                 _settings.Changed -= Apply;
+            if (_state == null)
+                return;
+            _state.StateChanged -= OnStateChanged;
+            AudioListener.pause = false;
         }
+
+        // The menus' own sounds ignore it (MenuSounds).
+        private static void OnStateChanged(GameState state) => AudioListener.pause = state == GameState.Paused;
 
         // Squared: the ear hears loudness roughly that way, so half on the slider sounds like half.
         private void Apply()

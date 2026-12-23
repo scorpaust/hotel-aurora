@@ -29,11 +29,24 @@ namespace Aurora.UI
         private const string PageHiddenClass = "options__page--hidden";
         private const string SwitchOnClass = "menu-switch--on";
 
-        private static readonly Dictionary<string, string> MouseKeys = new()
+        /// <summary>Controls whose own name is a phrase in English: said in the player's language. The rest ("E", "Shift", "LB") are what is printed on them.</summary>
+        private static readonly Dictionary<string, string> NamedControls = new()
         {
+            ["<Gamepad>/leftStick"] = "ui.key.left_stick",
+            ["<Gamepad>/dpad/x"] = "ui.key.dpad",
+            ["<Gamepad>/start"] = "ui.key.start",
+            ["<Gamepad>/select"] = "ui.key.select",
             ["<Mouse>/leftButton"] = "ui.key.mouse_left",
             ["<Mouse>/rightButton"] = "ui.key.mouse_right",
             ["<Mouse>/scroll/y"] = "ui.key.mouse_wheel"
+        };
+
+        private static readonly Dictionary<string, string> PlayStationControls = new()
+        {
+            ["<Gamepad>/buttonSouth"] = "ui.key.ps_cross",
+            ["<Gamepad>/buttonEast"] = "ui.key.ps_circle",
+            ["<Gamepad>/buttonWest"] = "ui.key.ps_square",
+            ["<Gamepad>/buttonNorth"] = "ui.key.ps_triangle"
         };
 
         private static readonly Tab[] Tabs = (Tab[])Enum.GetValues(typeof(Tab));
@@ -169,6 +182,8 @@ namespace Aurora.UI
 
             if (withSound)
                 MenuSounds.PlayTab();
+            else
+                WaitForNeutral();
             Select((int)tab);
         }
 
@@ -198,11 +213,11 @@ namespace Aurora.UI
                 return;
             var group = InputService.CurrentDevice == InputDeviceKind.KeyboardMouse ? "KeyboardMouse" : "Gamepad";
             foreach (var (label, action) in _bindings)
-                label.text = DisplayOf(action(InputService.Gameplay), group);
+                label.text = DisplayOf(action(InputService.Gameplay), group, InputService.CurrentDevice);
         }
 
         /// <summary>The first way to do it on this device; the others would only make the list unreadable.</summary>
-        private static string DisplayOf(InputAction action, string group)
+        private static string DisplayOf(InputAction action, string group, InputDeviceKind device)
         {
             for (var i = 0; i < action.bindings.Count; i++)
             {
@@ -214,8 +229,8 @@ namespace Aurora.UI
                     : (binding.groups ?? string.Empty).Contains(group);
                 if (!inGroup)
                     continue;
-                // The mouse has no name of its own on the keycaps: said in the player's language.
-                if (MouseKeys.TryGetValue(binding.effectivePath ?? string.Empty, out var key))
+                var path = binding.effectivePath ?? string.Empty;
+                if (NamedControls.TryGetValue(path, out var key) || (device == InputDeviceKind.PlayStation && PlayStationControls.TryGetValue(path, out key)))
                     return UiText.Get(key);
                 return action.GetBindingDisplayString(i, InputBinding.DisplayStringOptions.DontIncludeInteractions);
             }

@@ -101,7 +101,7 @@ namespace Aurora.UI
             base.OnEnable();
             _lit = 0;
             _splashOpen = !(Services.TryGet<IGameFlowService>(out var flow) && flow.SplashSeen);
-            _splash.EnableInClassList(SplashHiddenClass, !_splashOpen);
+            SetSplashVisible(_splashOpen);
             if (_splashOpen)
                 _anyButton = InputSystem.onAnyButtonPress.Subscribe(new AnyButton(DismissSplash));
             else
@@ -130,6 +130,8 @@ namespace Aurora.UI
             {
                 Show();
                 _nextWindow = Time.unscaledTime + 1f;
+                if (IsVisible && Services.TryGet<IGameFlowService>(out var flow) && flow.TakeFailure())
+                    Find<ConfirmScreen>()?.Tell("ui.error.game");
             }
 
             LightWindows();
@@ -154,12 +156,19 @@ namespace Aurora.UI
             _splashOpen = false;
             _anyButton?.Dispose();
             _anyButton = null;
-            _splash.EnableInClassList(SplashHiddenClass, true);
+            SetSplashVisible(false);
             if (Services.TryGet<IGameFlowService>(out var flow))
                 flow.SplashSeen = true;
             if (_effects != null && _bell != null)
                 _effects.PlayOneShot(_bell, 0.5f);
             StartAmbience();
+        }
+
+        /// <summary>It fades by opacity, which alone would leave it there taking every click from the menu.</summary>
+        private void SetSplashVisible(bool visible)
+        {
+            _splash.EnableInClassList(SplashHiddenClass, !visible);
+            _splash.pickingMode = visible ? PickingMode.Position : PickingMode.Ignore;
         }
 
         private void StartAmbience()

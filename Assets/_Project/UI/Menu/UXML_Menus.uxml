@@ -132,7 +132,7 @@
         <ui:VisualElement class="menu-frame menu-frame--confirm">
             <ui:Label name="confirm-question" class="confirm__question" picking-mode="Ignore" />
             <ui:VisualElement class="menu-buttons">
-                <ui:VisualElement name="confirm-no" class="menu-button"><ui:Label text="ui.common.no" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="confirm-no" class="menu-button"><ui:Label name="confirm-no-label" text="ui.common.no" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
                 <ui:VisualElement name="confirm-yes" class="menu-button"><ui:Label name="confirm-yes-label" text="" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

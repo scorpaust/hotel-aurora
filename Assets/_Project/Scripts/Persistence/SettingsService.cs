@@ -109,23 +109,21 @@ namespace Aurora.Persistence
                 return;
 
             _saving = true;
-            try
+            while (_dirty)
             {
-                while (_dirty)
+                _dirty = false;
+                try
                 {
-                    _dirty = false;
                     await StorageTask.RunAsync(() => _store.SaveSettings(_data));
                 }
+                catch (Exception e)
+                {
+                    // The choice still applies to this session; it just will not be remembered.
+                    Debug.LogWarning($"[SettingsService] Could not save the settings: {e.Message}");
+                }
             }
-            catch (Exception e)
-            {
-                // The choice still applies to this session; it just will not be remembered.
-                Debug.LogWarning($"[SettingsService] Could not save the settings: {e.Message}");
-            }
-            finally
-            {
-                _saving = false;
-            }
+
+            _saving = false;
         }
     }
 }

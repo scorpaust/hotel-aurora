@@ -138,6 +138,33 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator AScreenDestroyedWhileOpen_LeavesTheStack_AndTheGameGoesOn()
+        {
+            yield return null;
+            _pause.Show();
+            _options.Show();
+            Assert.AreEqual(2, UIRouter.Current.Count);
+            Object.Destroy(_options);
+            yield return null;
+            Assert.AreSame(_pause, UIRouter.Current.Top);
+            Assert.IsFalse(_pause.IsCovered);
+            _menus.SetActive(false);
+            Assert.AreEqual(0, UIRouter.Current.Count);
+            Assert.AreEqual(GameState.Playing, _state.CurrentState);
+        }
+
+        [UnityTest]
+        public IEnumerator TheButtonThatPauses_AlsoResumes()
+        {
+            yield return null;
+            yield return Tap(_gamepad.startButton);
+            Assert.IsTrue(_pause.IsVisible);
+            yield return Tap(_gamepad.startButton);
+            Assert.IsFalse(_pause.IsVisible);
+            Assert.AreEqual(GameState.Playing, _state.CurrentState);
+        }
+
+        [UnityTest]
         public IEnumerator Screens_DoNotOpenDuringAConversation()
         {
             _state.SetState(GameState.Dialogue);

@@ -671,6 +671,58 @@ MonoBehaviour:
     m_Key: ui.key.mouse_wheel
     m_Metadata:
       m_Items: []
+  - m_Id: 1072469806272512
+    m_Key: ui.common.ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826944
+    m_Key: ui.slots.unreadable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826945
+    m_Key: ui.error.game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826946
+    m_Key: ui.error.checkpoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826947
+    m_Key: ui.error.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826948
+    m_Key: ui.key.left_stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826949
+    m_Key: ui.key.dpad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826950
+    m_Key: ui.key.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826951
+    m_Key: ui.key.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826952
+    m_Key: ui.key.ps_cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826953
+    m_Key: ui.key.ps_circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826954
+    m_Key: ui.key.ps_square
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826955
+    m_Key: ui.key.ps_triangle
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

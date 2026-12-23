@@ -35,7 +35,7 @@ namespace Aurora.UI
             {
                 var slot = i + 1;
                 _tags[i] = Container.Q<VisualElement>($"slot-{slot}");
-                Add(new MenuEntry(_tags[i], () => Choose(slot), available: () => _newGame || HasSave(slot)));
+                Add(new MenuEntry(_tags[i], () => Choose(slot), available: () => _newGame || IsReadable(slot)));
             }
 
             for (var i = 0; i < Columns; i++)
@@ -53,6 +53,8 @@ namespace Aurora.UI
             Show();
         }
 
+        private static bool IsReadable(int slot) => Services.TryGet<ISaveService>(out var saves) && saves.GetSummary(slot) != null;
+
         private static bool HasSave(int slot) => Services.TryGet<ISaveService>(out var saves) && saves.HasSave(slot);
 
         protected override void Refresh()
@@ -65,7 +67,7 @@ namespace Aurora.UI
                 var summary = saves?.GetSummary(i + 1);
                 _tags[i].EnableInClassList(EmptyClass, summary == null);
                 Fill(i, "number", UiText.Format("ui.slots.number", i + 1));
-                Fill(i, "room", summary == null ? UiText.Get("ui.slots.empty") : RoomName(summary.RoomId));
+                Fill(i, "room", summary == null ? UiText.Get(HasSave(i + 1) ? "ui.slots.unreadable" : "ui.slots.empty") : RoomName(summary.RoomId));
                 Fill(i, "date", summary == null ? string.Empty : Date(summary.TimestampUtc));
                 Fill(i, "time", summary == null ? string.Empty : PlayTime(summary.PlayTimeSeconds));
             }
@@ -120,7 +122,17 @@ namespace Aurora.UI
 
         private async Awaitable DeleteAsync(int slot)
         {
-            await Services.Get<ISaveService>().DeleteAsync(slot);
+            try
+            {
+                await Services.Get<ISaveService>().DeleteAsync(slot);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[SlotsScreen] Could not delete slot {slot}: {e.Message}");
+                Find<ConfirmScreen>()?.Tell("ui.error.delete");
+                return;
+            }
+
             if (this == null || !IsVisible)
                 return;
             Refresh();

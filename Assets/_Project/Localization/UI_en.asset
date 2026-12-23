@@ -687,6 +687,58 @@ MonoBehaviour:
     m_Localized: Mouse wheel
     m_Metadata:
       m_Items: []
+  - m_Id: 1072469806272512
+    m_Localized: All right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826944
+    m_Localized: Unreadable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826945
+    m_Localized: The game could not be opened. Whatever was saved has not been changed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826946
+    m_Localized: Could not go back to the checkpoint. The game goes on where it was.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826947
+    m_Localized: This saved game could not be deleted.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826948
+    m_Localized: Left stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826949
+    m_Localized: D-pad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826950
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826951
+    m_Localized: View
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826952
+    m_Localized: Cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826953
+    m_Localized: Circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826954
+    m_Localized: Square
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072469839826955
+    m_Localized: Triangle
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

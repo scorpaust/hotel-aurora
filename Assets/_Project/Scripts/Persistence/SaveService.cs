@@ -98,7 +98,7 @@ namespace Aurora.Persistence
             if (_busy)
                 return false;
 
-            await DeleteAsync(slot);
+            // Written over the old one (which stays as .bak): if the write fails, nothing was lost.
             SetActiveSlot(slot);
             _playTimeBase = 0f;
             _sessionStart = Time.realtimeSinceStartup;

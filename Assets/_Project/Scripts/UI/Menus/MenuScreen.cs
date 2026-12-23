@@ -27,6 +27,7 @@ namespace Aurora.UI
         private readonly DirectionEdgeDetector _edge = new();
         private readonly List<MenuEntry> _items = new();
         private CardinalDirection _held;
+        private bool _waitForNeutral;
         private float _repeatAt;
         private IInputService? _input;
 
@@ -133,6 +134,14 @@ namespace Aurora.UI
         /// <summary>One step per press, then repeating while held (a slider from end to end).</summary>
         private CardinalDirection ReadDirection(Vector2 value)
         {
+            // A stick still pushed from the screen before must not move the selection of this one.
+            if (_waitForNeutral)
+            {
+                if (CardinalDirections.FromVector(value, CardinalDirections.DefaultThreshold) != CardinalDirection.None)
+                    return CardinalDirection.None;
+                _waitForNeutral = false;
+            }
+
             var now = Time.unscaledTime;
             var fired = _edge.Update(value);
             var current = CardinalDirections.FromVector(value, CardinalDirections.DefaultThreshold);
@@ -224,8 +233,15 @@ namespace Aurora.UI
 
         public override void FocusFirst()
         {
-            _edge.Reset();
+            WaitForNeutral();
             Select(MenuNavigator.First(_items.Count, i => _items[i].IsAvailable));
+        }
+
+        protected void WaitForNeutral()
+        {
+            _edge.Reset();
+            _held = CardinalDirection.None;
+            _waitForNeutral = true;
         }
 
         protected override bool OnShowing() => Container != null;

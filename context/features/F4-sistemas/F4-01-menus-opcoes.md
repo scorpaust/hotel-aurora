@@ -22,14 +22,15 @@ O menu principal é a fachada do Aurora à noite, com as janelas a acender.
 8. Testar 16:9, 16:10 e 21:9.
 
 ## Critérios de aceitação
-- [ ] Todo o fluxo menu → jogo → pausa → opções → menu sem rato.
-- [ ] Opções persistem entre sessões (PC e Web).
-- [ ] Nenhuma cor literal fora do tema; nenhum texto hard-coded.
-- [ ] Layout correto nas três proporções.
+- [ ] Todo o fluxo menu → jogo → pausa → opções → menu sem rato. *(testes com teclado e comando simulados; falta o teste do utilizador)*
+- [ ] Opções persistem entre sessões (PC e Web). *(teste em ficheiro real; falta recarregar a página no browser)*
+- [x] Nenhuma cor literal fora do tema; nenhum texto hard-coded.
+- [x] Layout correto nas três proporções. *(capturas em 16:9, 16:10 e 21:9)*
 
 ## Testes
 - PlayMode: `UIRouter` empilha/desempilha e devolve foco ao ecrã anterior.
 
 ## Registo
+- 2026-12-23 — Implementada (codespec §5.20). Decisões do utilizador: só volume geral até à F4-03; vídeo só com ecrã inteiro e sem "qualidade" (resto na F4-05); controlos só para ler (F4-02); novo jogo começa na sandbox até à F5-01; perseguição tolerante, flashes e tremor ficam no F9 até à F4-02. Fachada aprovada pelo utilizador. Unity AI: 4 imagens cotadas a 36 pontos, mas o saldo desceu 45 (por esclarecer). ElevenLabs: 26 créditos, mais 1 de um clique falhado (o `SFX_Light_Click` foi feito por script). Textos revistos pelo Dramaturgo; "The Last Guest" como subtítulo inglês, por confirmar. Revisão do Guardião da Qualidade: corrigidos o aviso inicial que tapava os cliques do menu, foco preso nos jogos guardados, lanterna a responder na pausa, falhas a meio sem saída, saves ilegíveis dados como vagos, save antigo apagado antes de haver novo, som do mundo a tocar na pausa, nomes do comando em inglês e os pontos menores. EditMode 223/223, PlayMode 84/84.
 
 ## Ideias

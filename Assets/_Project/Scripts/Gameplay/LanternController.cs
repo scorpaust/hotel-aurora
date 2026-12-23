@@ -116,6 +116,10 @@ namespace Aurora.Gameplay
             if (_input == null && !Services.TryGet<IInputService>(out _input))
                 return;
 
+            // F4-01: the pause keeps the Gameplay map on, and its menus share buttons and the mouse with the lantern.
+            if (Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState == GameState.Paused)
+                return;
+
             // F3-01: a lit lantern inside a wardrobe would give Tomás away; it goes out while he hides.
             var hidden = _player.IsHidden;
             if (hidden && !_wasHidden)

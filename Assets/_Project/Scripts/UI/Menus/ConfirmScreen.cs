@@ -10,7 +10,9 @@ namespace Aurora.UI
     {
         private Label _question = null!;
         private Label _yes = null!;
+        private Label _no = null!;
         private Action? _onYes;
+        private bool _asks;
 
         protected override string ContainerName => "confirm";
 
@@ -18,19 +20,36 @@ namespace Aurora.UI
         {
             _question = Container.Q<Label>("confirm-question");
             _yes = Container.Q<Label>("confirm-yes-label");
+            _no = Container.Q<Label>("confirm-no-label");
             Add(new MenuEntry(Container.Q<VisualElement>("confirm-no"), Hide, isBack: true));
-            Add(new MenuEntry(Container.Q<VisualElement>("confirm-yes"), Accept));
+            Add(new MenuEntry(Container.Q<VisualElement>("confirm-yes"), Accept, available: () => _asks));
         }
 
         /// <summary>Asks; <paramref name="onYes"/> runs after this screen has closed.</summary>
         public void Ask(string questionKey, string yesKey, Action onYes)
         {
             _onYes = onYes;
-            _question.userData = questionKey;
-            _question.text = UiText.Get(questionKey);
-            _yes.userData = yesKey;
-            _yes.text = UiText.Get(yesKey);
+            _asks = true;
+            SetText(_question, questionKey);
+            SetText(_yes, yesKey);
+            SetText(_no, "ui.common.no");
             Show();
+        }
+
+        /// <summary>Only tells something, with one way out.</summary>
+        public void Tell(string messageKey)
+        {
+            _onYes = null;
+            _asks = false;
+            SetText(_question, messageKey);
+            SetText(_no, "ui.common.ok");
+            Show();
+        }
+
+        private static void SetText(Label label, string key)
+        {
+            label.userData = key;
+            label.text = UiText.Get(key);
         }
 
         private void Accept()

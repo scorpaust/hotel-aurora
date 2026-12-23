@@ -32,6 +32,15 @@ namespace Aurora.Tests.EditMode
         }
 
         [Test]
+        public void Navigator_WithASaveOnlyInTheSecondSlot_NeverGetsStuckOnBack()
+        {
+            var available = new[] { false, true, false, false, true, false, true };
+            Assert.AreEqual(4, MenuNavigator.Move(6, CardinalDirection.Up, 3, 7, i => available[i]));
+            Assert.AreEqual(1, MenuNavigator.Move(4, CardinalDirection.Up, 3, 7, i => available[i]));
+            Assert.AreEqual(1, MenuNavigator.Move(1, CardinalDirection.Left, 3, 7, i => available[i]));
+        }
+
+        [Test]
         public void LatestSlot_IsTheMostRecentSave()
         {
             ISaveService? before = Services.TryGet<ISaveService>(out var real) ? real : null;

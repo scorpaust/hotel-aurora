@@ -14,6 +14,7 @@ namespace Aurora.Core
 
         private readonly RoomDestination _start;
         private readonly float _curtainSeconds;
+        private bool _failed;
 
         /// <param name="start">Where a new game begins (scene, room and spawn).</param>
         /// <param name="curtainSeconds">Time for the loading curtain to cover the screen.</param>
@@ -27,6 +28,13 @@ namespace Aurora.Core
         public bool SplashSeen { get; set; }
 
         public event Action<bool>? BusyChanged;
+
+        public bool TakeFailure()
+        {
+            var failed = _failed;
+            _failed = false;
+            return failed;
+        }
 
         public int LatestSlot
         {
@@ -55,7 +63,11 @@ namespace Aurora.Core
             ForgetGame();
             // The first save goes in at once, so the slot exists and "Continuar" works from the start.
             if (!await saves.StartNewGameAsync(slot, _start))
+            {
+                _failed = true;
                 return false;
+            }
+
             return await EnterAsync(slot);
         });
 
@@ -86,12 +98,19 @@ namespace Aurora.Core
             {
                 var end = Time.realtimeSinceStartup + _curtainSeconds;
                 while (Time.realtimeSinceStartup < end)
-                    await Awaitable.NextFrameAsync();
+                    await Awaitable.NextFrameAsync(Application.exitCancellationToken);
                 return await work();
+            }
+            catch (OperationCanceledException)
+            {
+                return false; // the game is closing
             }
             catch (Exception e)
             {
+                // Half of one place and half of another: the menu is the only safe ground.
                 Debug.LogError($"[GameFlowService] {e}");
+                _failed = true;
+                await RescueAsync();
                 return false;
             }
             finally
@@ -105,7 +124,7 @@ namespace Aurora.Core
         {
             var saves = Services.Get<ISaveService>();
             var scenes = Services.Get<ISceneService>();
-            await scenes.UnloadAllExceptAsync(BootScene);
+            await scenes.UnloadAllExceptAsync(BootScene, Application.exitCancellationToken);
             var loaded = await saves.LoadAsync(slot);
             var target = saves.LastCheckpoint.IsCrossScene ? saves.LastCheckpoint.SceneName : _start.SceneName;
             if (loaded && !scenes.IsLoaded(target))
@@ -115,17 +134,33 @@ namespace Aurora.Core
                 return true;
 
             // Unreadable save or a missing scene: never leave the player looking at nothing.
+            _failed = true;
             await ShowMenuAsync();
             return false;
+        }
+
+        private static async Awaitable RescueAsync()
+        {
+            try
+            {
+                await ShowMenuAsync();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[GameFlowService] Could not return to the menu: {e}");
+            }
         }
 
         private static async Awaitable ShowMenuAsync()
         {
             var scenes = Services.Get<ISceneService>();
-            Services.Get<IGameStateService>().SetState(GameState.MainMenu);
-            await scenes.UnloadAllExceptAsync(BootScene);
+            var state = Services.Get<IGameStateService>();
+            if (state.CurrentState is GameState.Transition or GameState.Dialogue or GameState.Cutscene or GameState.Chase)
+                state.SetState(GameState.Playing); // the only way out of these
+            state.SetState(GameState.MainMenu);
+            await scenes.UnloadAllExceptAsync(BootScene, Application.exitCancellationToken);
             ForgetGame();
-            await scenes.LoadAdditiveAsync(MainMenuScene);
+            await scenes.LoadAdditiveAsync(MainMenuScene, Application.exitCancellationToken);
         }
 
         private static void Resume()

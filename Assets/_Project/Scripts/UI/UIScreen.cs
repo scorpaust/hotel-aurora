@@ -5,19 +5,35 @@ using UnityEngine;
 namespace Aurora.UI
 {
     /// <summary>
-    /// Base for full screens/overlays (uispec.md §4). The UIRouter stack described there is
-    /// not built yet — with a single overlay (the backpack) there is nothing to stack.
+    /// Base for full screens/overlays (uispec.md §4). Opening one puts it on top of the UIRouter's
+    /// stack, which pauses the game; closing it takes it off.
     /// </summary>
     public abstract class UIScreen : MonoBehaviour
     {
         public bool IsVisible { get; private set; }
 
+        /// <summary>Open, with another screen on top of it.</summary>
+        public bool IsCovered { get; private set; }
+
+        /// <summary>On top, and not in the frame that opened or uncovered it.</summary>
+        protected bool ReadsInput
+        {
+            get
+            {
+                if (!IsVisible || IsCovered)
+                    return false;
+                var router = UIRouter.Current;
+                return router.Top == this && !router.InputBlocked && Time.frameCount != router.ChangedFrame;
+            }
+        }
+
         public void Show()
         {
-            if (IsVisible || !OnShowing())
+            if (IsVisible || !OnShowing() || !UIRouter.Current.Push(this))
                 return;
 
             IsVisible = true;
+            IsCovered = false;
             OnShown();
             FocusFirst();
         }
@@ -28,18 +44,42 @@ namespace Aurora.UI
                 return;
 
             IsVisible = false;
+            IsCovered = false;
             OnHidden();
+            UIRouter.Current.Remove(this);
+        }
+
+        internal void Cover()
+        {
+            IsCovered = true;
+            OnCovered();
+        }
+
+        internal void Uncover()
+        {
+            IsCovered = false;
+            OnUncovered();
         }
 
         /// <summary>Selects the element that should have focus when the screen opens.</summary>
         public abstract void FocusFirst();
 
-        /// <summary>Returns false to refuse opening (e.g. the game state can't pause now). IsVisible is still false here.</summary>
+        /// <summary>Returns false to refuse opening (e.g. a service is missing). IsVisible is still false here.</summary>
         protected abstract bool OnShowing();
 
         /// <summary>Runs once IsVisible is true, before FocusFirst — apply visual state here.</summary>
         protected abstract void OnShown();
 
         protected abstract void OnHidden();
+
+        /// <summary>Another screen opened on top.</summary>
+        protected virtual void OnCovered()
+        {
+        }
+
+        /// <summary>Back on top: the selection it had must be shown again.</summary>
+        protected virtual void OnUncovered()
+        {
+        }
     }
 }

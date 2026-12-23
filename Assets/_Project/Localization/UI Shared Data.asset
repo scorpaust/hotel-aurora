@@ -415,6 +415,262 @@ MonoBehaviour:
     m_Key: ui.debug.event.CollapsingRoom
     m_Metadata:
       m_Items: []
+  - m_Id: 1066814412279808
+    m_Key: ui.splash.warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137408
+    m_Key: ui.splash.headphones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137409
+    m_Key: ui.splash.any_key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137410
+    m_Key: ui.menu.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137411
+    m_Key: ui.menu.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137412
+    m_Key: ui.menu.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137413
+    m_Key: ui.menu.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137414
+    m_Key: ui.menu.options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331712
+    m_Key: ui.menu.credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331713
+    m_Key: ui.menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331714
+    m_Key: ui.pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331715
+    m_Key: ui.pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331716
+    m_Key: ui.pause.book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331717
+    m_Key: ui.pause.checkpoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331718
+    m_Key: ui.pause.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331719
+    m_Key: ui.common.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331720
+    m_Key: ui.common.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331721
+    m_Key: ui.slots.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331722
+    m_Key: ui.slots.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331723
+    m_Key: ui.slots.number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331724
+    m_Key: ui.slots.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331725
+    m_Key: ui.slots.somewhere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331726
+    m_Key: ui.slots.time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331727
+    m_Key: ui.slots.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331728
+    m_Key: ui.confirm.checkpoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331729
+    m_Key: ui.confirm.checkpoint.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331730
+    m_Key: ui.confirm.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331731
+    m_Key: ui.confirm.menu.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331732
+    m_Key: ui.confirm.overwrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331733
+    m_Key: ui.confirm.overwrite.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331734
+    m_Key: ui.confirm.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331735
+    m_Key: ui.confirm.delete.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331736
+    m_Key: ui.confirm.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331737
+    m_Key: ui.confirm.reset.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331738
+    m_Key: ui.options.audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331739
+    m_Key: ui.options.video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331740
+    m_Key: ui.options.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331741
+    m_Key: ui.options.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331742
+    m_Key: ui.options.volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331743
+    m_Key: ui.options.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331744
+    m_Key: ui.options.sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331745
+    m_Key: ui.options.percent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331746
+    m_Key: ui.options.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331747
+    m_Key: ui.options.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331748
+    m_Key: ui.options.no_key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331749
+    m_Key: ui.options.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331750
+    m_Key: ui.controls.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331751
+    m_Key: ui.controls.run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331752
+    m_Key: ui.controls.crouch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331753
+    m_Key: ui.controls.interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331754
+    m_Key: ui.controls.lantern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331755
+    m_Key: ui.controls.focus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331756
+    m_Key: ui.controls.tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331757
+    m_Key: ui.controls.beatriz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331758
+    m_Key: ui.controls.backpack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331759
+    m_Key: ui.controls.book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331760
+    m_Key: ui.controls.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331761
+    m_Key: ui.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331762
+    m_Key: ui.credits.soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331763
+    m_Key: ui.credits.fonts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331764
+    m_Key: ui.credits.art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068593464070144
+    m_Key: ui.key.mouse_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068593610870784
+    m_Key: ui.key.mouse_right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068593610870785
+    m_Key: ui.key.mouse_wheel
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

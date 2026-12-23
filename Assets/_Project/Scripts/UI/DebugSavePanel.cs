@@ -188,6 +188,7 @@ namespace Aurora.UI
         {
             _visible = visible;
             _panel.EnableInClassList("debug-save--visible", visible);
+            UIRouter.Current.InputBlocked = visible; // the menus below must not move with it
 
             if (Services.TryGet<IGameStateService>(out var gameState))
             {

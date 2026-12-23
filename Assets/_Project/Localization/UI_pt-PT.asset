@@ -428,6 +428,265 @@ MonoBehaviour:
     m_Localized: quarto que se desfaz
     m_Metadata:
       m_Items: []
+  - m_Id: 1066814412279808
+    m_Localized: "Este jogo cont\xE9m terror leve, sons s\xFAbitos, luzes a piscar, persegui\xE7\xF5es e temas de morte e perda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137408
+    m_Localized: Recomendamos auscultadores.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137409
+    m_Localized: "Carregue em qualquer tecla ou bot\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137410
+    m_Localized: "O \xDAltimo H\xF3spede"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137411
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137412
+    m_Localized: Novo jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137413
+    m_Localized: Carregar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814517137414
+    m_Localized: "Op\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331712
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331713
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331714
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331715
+    m_Localized: Retomar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331716
+    m_Localized: "Livro de h\xF3spedes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331717
+    m_Localized: "Voltar ao \xFAltimo checkpoint"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331718
+    m_Localized: Menu principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331719
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331720
+    m_Localized: "N\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331721
+    m_Localized: Escolha onde guardar o jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331722
+    m_Localized: Carregar jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331723
+    m_Localized: "Bagagem n.\xBA {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 1066814521331724
+    m_Localized: Vago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331725
+    m_Localized: Algures no Aurora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331726
+    m_Localized: '{0} h {1} min'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 1066814521331727
+    m_Localized: Apagar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331728
+    m_Localized: "Voltar ao \xFAltimo checkpoint? Tudo o que fez desde ent\xE3o ser\xE1 perdido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331729
+    m_Localized: Voltar ao checkpoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331730
+    m_Localized: "Ir para o menu principal? Tudo o que fez desde o \xFAltimo checkpoint ser\xE1 perdido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331731
+    m_Localized: Ir para o menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331732
+    m_Localized: "J\xE1 h\xE1 um jogo guardado aqui. Se come\xE7ar outro, este ser\xE1 apagado e n\xE3o h\xE1 forma de o recuperar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331733
+    m_Localized: "Apagar e come\xE7ar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331734
+    m_Localized: "Apagar este jogo guardado? N\xE3o h\xE1 forma de o recuperar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331735
+    m_Localized: Apagar o jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331736
+    m_Localized: "Repor todas as predefini\xE7\xF5es? Os valores atuais perdem-se, mas o idioma n\xE3o muda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331737
+    m_Localized: Repor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331738
+    m_Localized: "\xC1udio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331739
+    m_Localized: "V\xEDdeo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331740
+    m_Localized: Controlos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331741
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331742
+    m_Localized: Volume geral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331743
+    m_Localized: "Ecr\xE3 inteiro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331744
+    m_Localized: 'Lanterna: sensibilidade do rato'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331745
+    m_Localized: '{0} %'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 1066814521331746
+    m_Localized: Ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331747
+    m_Localized: Desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331748
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331749
+    m_Localized: "Repor predefini\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331750
+    m_Localized: Andar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331751
+    m_Localized: Correr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331752
+    m_Localized: Agachar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331753
+    m_Localized: Interagir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331754
+    m_Localized: Lanterna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331755
+    m_Localized: Focar a lanterna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331756
+    m_Localized: Trocar de ferramenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331757
+    m_Localized: Chamar a Beatriz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331758
+    m_Localized: Mochila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331759
+    m_Localized: "Livro de h\xF3spedes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331760
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331761
+    m_Localized: "A abrir as portas\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331762
+    m_Localized: "Os cr\xE9ditos completos chegam com o fim da hist\xF3ria."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331763
+    m_Localized: "Tipos de letra: Limelight e Cormorant Garamond, sob licen\xE7a OFL."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331764
+    m_Localized: Imagens feitas com Unity AI e sons com ElevenLabs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068593464070144
+    m_Localized: "Bot\xE3o esquerdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068593610870784
+    m_Localized: "Bot\xE3o direito"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1068593610870785
+    m_Localized: Roda do rato
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -445,3 +704,6 @@ MonoBehaviour:
         - id: 936624386330627
         - id: 936624386330628
         - id: 936624386330629
+        - id: 1066814521331723
+        - id: 1066814521331726
+        - id: 1066814521331745

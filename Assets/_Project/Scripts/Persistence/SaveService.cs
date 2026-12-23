@@ -93,6 +93,18 @@ namespace Aurora.Persistence
             return true;
         }
 
+        public async Awaitable<bool> StartNewGameAsync(int slot, RoomDestination start)
+        {
+            if (_busy)
+                return false;
+
+            await DeleteAsync(slot);
+            SetActiveSlot(slot);
+            _playTimeBase = 0f;
+            _sessionStart = Time.realtimeSinceStartup;
+            return await SaveAsync(start);
+        }
+
         public async Awaitable<bool> LoadAsync(int slot)
         {
             if (_busy)

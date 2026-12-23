@@ -38,6 +38,32 @@ namespace Aurora.Core
             LoadProgressChanged?.Invoke(sceneName, 1f);
         }
 
+        public bool IsLoaded(string sceneName) => SceneManager.GetSceneByName(sceneName).isLoaded;
+
+        public async Awaitable UnloadAllExceptAsync(string sceneName, CancellationToken cancellationToken = default)
+        {
+            var others = new List<Scene>();
+            for (var i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var scene = SceneManager.GetSceneAt(i);
+                if (scene.isLoaded && scene.name != sceneName)
+                    others.Add(scene);
+            }
+
+            foreach (var scene in others)
+            {
+                if (_loadedScenes.ContainsKey(scene.name))
+                {
+                    await UnloadAsync(scene.name, cancellationToken);
+                    continue;
+                }
+
+                var unload = SceneManager.UnloadSceneAsync(scene);
+                while (unload != null && !unload.isDone)
+                    await Awaitable.NextFrameAsync(cancellationToken);
+            }
+        }
+
         public async Awaitable UnloadAsync(string sceneName, CancellationToken cancellationToken = default)
         {
             if (!_loadedScenes.Remove(sceneName, out var handle))

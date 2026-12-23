@@ -167,7 +167,9 @@ namespace Aurora.Gameplay
 
             if (_input.CurrentDevice == InputDeviceKind.KeyboardMouse)
             {
-                _mouseTiltDegrees = Mathf.Clamp(_mouseTiltDegrees + raw.y * _mouseSensitivityDegreesPerPixel, -_aimClampDegrees, _aimClampDegrees);
+                var sensitivity = _mouseSensitivityDegreesPerPixel *
+                                  (Services.TryGet<ISettingsService>(out var settings) ? settings.LanternSensitivity : 1f);
+                _mouseTiltDegrees = Mathf.Clamp(_mouseTiltDegrees + raw.y * sensitivity, -_aimClampDegrees, _aimClampDegrees);
                 clamped = _player.FacingRight ? _mouseTiltDegrees : -_mouseTiltDegrees;
             }
             else

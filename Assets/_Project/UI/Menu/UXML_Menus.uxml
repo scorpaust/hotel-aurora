@@ -1,0 +1,144 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Menus.uss" />
+    <!-- System menus (F4-01), in Boot. Labels carry their text key; each screen is one container. -->
+    <ui:VisualElement name="pause" class="menu-screen menu-screen--hidden">
+        <ui:VisualElement class="menu-frame menu-frame--pause">
+            <ui:Label text="ui.pause.title" class="menu-title" picking-mode="Ignore" />
+            <ui:VisualElement class="menu-list">
+                <ui:VisualElement name="pause-resume" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.pause.resume" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="pause-book" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.pause.book" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="pause-options" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.menu.options" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="pause-checkpoint" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.pause.checkpoint" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="pause-menu" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.pause.menu" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="options" class="menu-screen menu-screen--hidden">
+        <ui:VisualElement class="menu-frame menu-frame--options">
+            <ui:Label text="ui.menu.options" class="menu-title" picking-mode="Ignore" />
+            <ui:VisualElement class="options__tabs">
+                <ui:VisualElement name="tab-audio" class="options__tab"><ui:Label text="ui.options.audio" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="tab-video" class="options__tab"><ui:Label text="ui.options.video" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="tab-controls" class="options__tab"><ui:Label text="ui.options.controls" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="tab-language" class="options__tab"><ui:Label text="ui.options.language" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="options__pages">
+                <ui:VisualElement name="page-audio" class="options__page">
+                    <ui:VisualElement name="row-volume" class="menu-row">
+                        <ui:Label text="ui.options.volume" class="menu-row__name" picking-mode="Ignore" />
+                        <ui:VisualElement class="menu-value" picking-mode="Ignore">
+                            <ui:VisualElement class="menu-arrow menu-arrow--left" picking-mode="Ignore" />
+                            <ui:VisualElement class="menu-slider" picking-mode="Ignore"><ui:VisualElement name="volume-fill" class="menu-slider__fill" picking-mode="Ignore"><ui:VisualElement class="menu-slider__knob" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="menu-arrow" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="volume-value" class="menu-row__number" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="page-video" class="options__page">
+                    <ui:VisualElement name="row-fullscreen" class="menu-row">
+                        <ui:Label text="ui.options.fullscreen" class="menu-row__name" picking-mode="Ignore" />
+                        <ui:VisualElement class="menu-value menu-value--switch" picking-mode="Ignore">
+                            <ui:VisualElement name="fullscreen-switch" class="menu-switch" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="fullscreen-value" class="menu-row__number" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="page-controls" class="options__page">
+                    <ui:VisualElement name="row-sensitivity" class="menu-row">
+                        <ui:Label text="ui.options.sensitivity" class="menu-row__name" picking-mode="Ignore" />
+                        <ui:VisualElement class="menu-value" picking-mode="Ignore">
+                            <ui:VisualElement class="menu-arrow menu-arrow--left" picking-mode="Ignore" />
+                            <ui:VisualElement class="menu-slider" picking-mode="Ignore"><ui:VisualElement name="sensitivity-fill" class="menu-slider__fill" picking-mode="Ignore"><ui:VisualElement class="menu-slider__knob" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
+                            <ui:VisualElement class="menu-arrow" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="sensitivity-value" class="menu-row__number" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="controls-list" class="options__controls" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="page-language" class="options__page">
+                    <ui:VisualElement name="row-language" class="menu-row">
+                        <ui:Label text="ui.options.language" class="menu-row__name" picking-mode="Ignore" />
+                        <ui:VisualElement class="menu-value menu-value--wide" picking-mode="Ignore">
+                            <ui:VisualElement class="menu-arrow menu-arrow--left" picking-mode="Ignore" />
+                            <ui:Label name="language-value" class="menu-value__text" picking-mode="Ignore" />
+                            <ui:VisualElement class="menu-arrow" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="menu-buttons">
+                <ui:VisualElement name="options-reset" class="menu-button"><ui:Label text="ui.options.reset" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="options-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="slots" class="menu-screen menu-screen--hidden">
+        <ui:Label name="slots-title" text="ui.slots.load" class="menu-title" picking-mode="Ignore" />
+        <ui:VisualElement class="slots__row">
+            <ui:VisualElement class="slots__column">
+                <ui:VisualElement name="slot-1" class="slot">
+                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
+                        <ui:Label name="slot-number" class="slot__number" picking-mode="Ignore" />
+                        <ui:Label name="slot-room" class="slot__room" picking-mode="Ignore" />
+                        <ui:Label name="slot-date" class="slot__line" picking-mode="Ignore" />
+                        <ui:Label name="slot-time" class="slot__line" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="slot-delete-1" class="menu-button"><ui:Label text="ui.slots.delete" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="slots__column">
+                <ui:VisualElement name="slot-2" class="slot">
+                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
+                        <ui:Label name="slot-number" class="slot__number" picking-mode="Ignore" />
+                        <ui:Label name="slot-room" class="slot__room" picking-mode="Ignore" />
+                        <ui:Label name="slot-date" class="slot__line" picking-mode="Ignore" />
+                        <ui:Label name="slot-time" class="slot__line" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="slot-delete-2" class="menu-button"><ui:Label text="ui.slots.delete" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="slots__column">
+                <ui:VisualElement name="slot-3" class="slot">
+                    <ui:VisualElement class="slot__text" picking-mode="Ignore">
+                        <ui:Label name="slot-number" class="slot__number" picking-mode="Ignore" />
+                        <ui:Label name="slot-room" class="slot__room" picking-mode="Ignore" />
+                        <ui:Label name="slot-date" class="slot__line" picking-mode="Ignore" />
+                        <ui:Label name="slot-time" class="slot__line" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="slot-delete-3" class="menu-button"><ui:Label text="ui.slots.delete" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="slots-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="credits" class="menu-screen menu-screen--hidden">
+        <ui:VisualElement class="credits__book">
+            <ui:VisualElement class="credits__page" picking-mode="Ignore">
+                <ui:Label text="ui.game.title" class="credits__title" picking-mode="Ignore" />
+                <ui:Label text="ui.credits.soon" class="credits__text" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="credits__page" picking-mode="Ignore">
+                <ui:Label text="ui.credits.fonts" class="credits__text" picking-mode="Ignore" />
+                <ui:Label text="ui.credits.art" class="credits__text" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="credits-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="confirm" class="menu-screen menu-screen--hidden">
+        <ui:VisualElement class="menu-frame menu-frame--confirm">
+            <ui:Label name="confirm-question" class="confirm__question" picking-mode="Ignore" />
+            <ui:VisualElement class="menu-buttons">
+                <ui:VisualElement name="confirm-no" class="menu-button"><ui:Label text="ui.common.no" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="confirm-yes" class="menu-button"><ui:Label name="confirm-yes-label" text="" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="curtain" class="curtain" picking-mode="Ignore">
+        <ui:Label name="curtain-label" class="curtain__label" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

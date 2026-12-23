@@ -7,7 +7,7 @@
 
 | Sistema | Plano | Saldo | Lido em |
 |---|---|---|---|
-| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 873 segundo `account_get_usage` (127 usados; o lote de SFX da F3-03 custou 51 até agora, mais 1 pendente) | 2026-12-22 |
+| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 846 segundo `account_get_usage` (154 usados; 127 antes dos lotes da F4-01) | 2026-12-22 |
 | Unity AI | — | por ler | — |
 | Meshy | — | por ler (reserva) | — |
 
@@ -72,3 +72,15 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 | 2026-12-22 | F3-03 | ElevenLabs | SFX_Whisper_Name_01 (modelo de SFX, não TTS) | 3 | usado (inteligibilidade por confirmar de ouvido) | Assets/_Project/Audio/SFX/SFX_Whisper_Name_01.wav |
 | 2026-12-22 | F3-03 | ElevenLabs | SFX_Whisper_Name_02 (modelo de SFX, não TTS) | 3 | usado (inteligibilidade por confirmar de ouvido) | Assets/_Project/Audio/SFX/SFX_Whisper_Name_02.wav |
 | 2026-12-22 | F3-03 | ElevenLabs | SFX_Light_Click (pedido feito às 15:04; ainda "pending" na ElevenLabs às ~15:40, ainda não cobrado; não repetido) | 1 (anunciado, por cobrar) | pendente | — |
+| 2026-12-22 | F4-01 | ElevenLabs | SFX_UI_Confirm (amostra; flow "F4-01 UI") | 2 | usado | Assets/_Project/Audio/SFX/SFX_UI_Confirm.wav |
+| 2026-12-22 | F4-01 | ElevenLabs | SFX_UI_Move_01..03 (só saiu 1 toque; as 3 variantes foram feitas por script a partir dele) | 3 | usado | Assets/_Project/Audio/SFX/SFX_UI_Move_01..03.wav |
+| 2026-12-22 | F4-01 | ElevenLabs | SFX_UI_Back | 2 | usado | Assets/_Project/Audio/SFX/SFX_UI_Back.wav |
+| 2026-12-22 | F4-01 | ElevenLabs | SFX_UI_Tab | 2 | usado | Assets/_Project/Audio/SFX/SFX_UI_Tab.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Light_Click: o pedido pendente acabou em "failed"; não repetido | 0 (sem cobrança visível no saldo) | falhado | — |
+| 2026-12-22 | F4-01 | Unity AI | TEX_MenuFacade (amostra, 1024x1024, Nano Banana 3, 1 referência: SPR_HudLuggageTag; saldo 30 712 → 30 703) | 9 | amostra por avaliar | GeneratedAssets/F4-01/raw_TEX_MenuFacade.png (fora do git, por importar) |
+| 2026-12-22 | F4-01 | ElevenLabs | AMB_Menu_Night_Loop (10 s, loop do modelo ligado) | 17 | usado | Assets/_Project/Audio/Ambience/AMB_Menu_Night_Loop.wav |
+| 2026-12-22 | F3-03 | ElevenLabs | SFX_Light_Click (pedido novo, aprovado; saiu só ruído de fundo, sem tique) | 1 | descartado | GeneratedAssets/Audio/F3-03/S11_LightClick.mp3 (fora do git, não importado) |
+| 2026-12-22 | F4-01 | Unity AI | TEX_MenuNight (pedido 2048x1152, veio 2048x2048, Nano Banana 3, 1 referência: a fachada) | 9 | por avaliar | GeneratedAssets/F4-01/raw_TEX_MenuNight.png |
+| 2026-12-22 | F4-01 | Unity AI | SPR_MenuFrame (2048x2048, Nano Banana 3, 1 referência: a fachada) | 9 | por avaliar | GeneratedAssets/F4-01/raw_SPR_MenuFrame.png |
+| 2026-12-22 | F4-01 | Unity AI | SPR_MenuControls (folha de 5 peças, 2048x2048, Nano Banana 3, 1 referência: a fachada) | 9 | por avaliar | GeneratedAssets/F4-01/raw_SPR_MenuControls.png |
+| 2026-12-22 | F4-01 | Unity AI | Diferença por explicar: o saldo desceu 36 pontos (30 703 → 30 667) nos 3 pedidos cotados a 9 cada; só há 3 gerações registadas nesse intervalo | 9 | por esclarecer | — |

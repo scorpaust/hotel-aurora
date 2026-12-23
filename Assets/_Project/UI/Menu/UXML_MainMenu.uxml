@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Menus.uss" />
+    <!-- The Aurora at night (F4-01). The facade is a square as tall as the screen; windows are added by MainMenuScreen. -->
+    <ui:VisualElement name="main-menu" class="main-menu menu-screen--hidden">
+        <ui:VisualElement class="main-menu__sky" picking-mode="Ignore" />
+        <ui:VisualElement class="main-menu__facade" picking-mode="Ignore">
+            <ui:VisualElement name="menu-windows" class="main-menu__windows" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="main-menu__column">
+            <ui:Label text="ui.game.title" class="main-menu__title" picking-mode="Ignore" />
+            <ui:Label text="ui.menu.subtitle" class="main-menu__subtitle" picking-mode="Ignore" />
+            <ui:VisualElement class="main-menu__list">
+                <ui:VisualElement name="menu-continue" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.menu.continue" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="menu-new" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.menu.new" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="menu-load" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.menu.load" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="menu-options" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.menu.options" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="menu-credits" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.menu.credits" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="menu-quit" class="menu-option"><ui:VisualElement class="menu-option__key" picking-mode="Ignore" /><ui:Label text="ui.menu.quit" class="menu-option__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <!-- Once per session: the content warning, on the reception card. -->
+    <ui:VisualElement name="splash" class="splash">
+        <ui:VisualElement class="splash__bell" picking-mode="Ignore" />
+        <ui:VisualElement class="splash__card" picking-mode="Ignore">
+            <ui:Label text="ui.splash.warning" class="splash__text" picking-mode="Ignore" />
+            <ui:Label text="ui.splash.headphones" class="splash__text splash__text--small" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="splash-prompt" class="splash__prompt" picking-mode="Ignore">
+            <ui:Label text="ui.splash.any_key" class="splash__prompt-label" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

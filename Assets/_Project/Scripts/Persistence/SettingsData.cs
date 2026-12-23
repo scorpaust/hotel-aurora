@@ -1,5 +1,7 @@
 #nullable enable
 
+using Aurora.Core;
+
 namespace Aurora.Persistence
 {
     /// <summary>
@@ -17,6 +19,8 @@ namespace Aurora.Persistence
         public bool ReduceFlashes { get; set; }
         public bool ReduceCameraShake { get; set; }
         public string BindingOverridesJson { get; set; } = string.Empty;
-        public float MasterVolume { get; set; } = 1f;
+        public float MasterVolume { get; set; } = SettingsRange.DefaultVolume;
+        public bool Fullscreen { get; set; } = true;
+        public float LanternSensitivity { get; set; } = SettingsRange.DefaultSensitivity;
     }
 }

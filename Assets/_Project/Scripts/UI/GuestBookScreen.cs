@@ -64,7 +64,6 @@ namespace Aurora.UI
         private List<IPlanRoom> _rooms = new();
         private List<int> _floors = new();
         private string _openAt = string.Empty;
-        private int _openedFrame;
 
         /// <summary>The one book, so the backpack can turn the page to it.</summary>
         public static GuestBookScreen? Current { get; private set; }
@@ -129,13 +128,13 @@ namespace Aurora.UI
             if (!IsVisible)
             {
                 var requested = !string.IsNullOrEmpty(_openAt);
-                if (_gameState!.CurrentState == GameState.Playing && (requested || _input!.Gameplay.GuestBook.WasPressedThisFrame()))
+                if (_gameState!.CurrentState == GameState.Playing && Time.frameCount != UIRouter.Current.ChangedFrame && (requested || _input!.Gameplay.GuestBook.WasPressedThisFrame()))
                     Show();
                 return;
             }
 
             // The press that opened the book must not also close it or turn its page.
-            if (Time.frameCount == _openedFrame)
+            if (!ReadsInput)
                 return;
 
             var ui = _input!.UI;
@@ -188,23 +187,13 @@ namespace Aurora.UI
             if (!TryResolveServices())
                 return false;
 
-            _gameState!.SetState(GameState.Paused);
-            if (_gameState.CurrentState != GameState.Paused)
-                return false;
-
-            _openedFrame = Time.frameCount;
             _navigateEdge.Reset();
             return true;
         }
 
         protected override void OnShown() => ApplyVisibility();
 
-        protected override void OnHidden()
-        {
-            ApplyVisibility();
-            if (_gameState != null && _gameState.CurrentState == GameState.Paused)
-                _gameState.SetState(GameState.Playing);
-        }
+        protected override void OnHidden() => ApplyVisibility();
 
         public override void FocusFirst()
         {

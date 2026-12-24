@@ -985,6 +985,10 @@ MonoBehaviour:
     m_Localized: 'Up: stop and go back. Down: move on.'
     m_Metadata:
       m_Items: []
+  - m_Id: 1740033184718848
+    m_Localized: Licences
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

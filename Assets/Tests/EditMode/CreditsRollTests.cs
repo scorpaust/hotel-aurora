@@ -57,9 +57,10 @@ namespace Aurora.Tests.EditMode
         {
             var credits = AssetDatabase.LoadAssetAtPath<CreditsDefinition>("Assets/_Project/Data/SO_Credits.asset");
             Assert.IsNotNull(credits);
-            var written = string.Join("\n", credits.Sections.SelectMany(s => s.Names.Append(s.Legal)));
+            var written = string.Join("\n", credits.Sections.Concat(credits.Licences).SelectMany(s => s.Names.Append(s.Legal)));
             foreach (var origin in new[] { "Dinis Miguel Costa", "Not Jam", "Sorkin Type", "Cormorant", "Newton-King", "SmartFormat", "Oniguruma", "FidelityFX", "Permission is hereby granted", "Reserved Font Name", "SIL OPEN FONT LICENSE" })
                 StringAssert.Contains(origin, written);
+            Assert.IsTrue(credits.Sections.All(s => string.IsNullOrEmpty(s.Legal)), "legal texts have their own page");
         }
     }
 }

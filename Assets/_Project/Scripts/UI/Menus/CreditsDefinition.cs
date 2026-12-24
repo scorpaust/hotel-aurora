@@ -31,10 +31,18 @@ namespace Aurora.UI
         [SerializeField, Min(1f)] private float _speed = 45f;
         [SerializeField] private Section[] _sections = Array.Empty<Section>();
 
+        [Tooltip("Read apart from the credits.")]
+        [SerializeField] private Section[] _licences = Array.Empty<Section>();
+
         public float Speed => _speed;
         public IReadOnlyList<Section> Sections => _sections;
+        public IReadOnlyList<Section> Licences => _licences;
 
         /// <summary>Editor tooling only.</summary>
-        public void Configure(Section[] sections) => _sections = sections;
+        public void Configure(Section[] sections, Section[] licences)
+        {
+            _sections = sections;
+            _licences = licences;
+        }
     }
 }

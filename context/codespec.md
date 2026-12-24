@@ -168,7 +168,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `CutsceneDefinition` | Cutscene: id, Timeline e se só toca uma vez por save (§5.23). |
 | `MusicCueDefinition` / `SfxCueDefinition` / `VfxCueDefinition` | Referências a clips/prefabs de áudio e partículas + parâmetros (volume, loop, etc.); `MusicCueDefinition` serve a música e o ambiente das salas (§5.22); os efeitos continuam em `AudioClip` diretos. |
 | `NarrativeBeatDefinition` | Fino: referencia um `DialogueGraph` existente + legendas; usado como beat de um `LevelFlowDefinition`. |
-| `CreditsDefinition` | Créditos (F4-06, §5.20): secções com título e notas por chave, nomes e textos de licença; velocidade. Vive em `UI`. |
+| `CreditsDefinition` | Créditos (F4-06, §5.20): duas listas, créditos e licenças, de secções com título e notas por chave, nomes e textos de licença; velocidade. Vive em `UI`. |
 | `LevelFlowDefinition` | Lista ordenada de `LevelBeat` (`LevelBeatType` + as *Definition concretas de cada um) — ver §5.6. |
 
 Todos os SO têm `id` estável (string) usado no save. **Nunca** gravar referências diretas a assets.
@@ -371,7 +371,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **Nomes de teclas:** o que está impresso na tecla vem do Input System; o que é uma frase (rato, alavancas, cruzeta, símbolos da PlayStation) tem chave própria. Símbolos: §5.21.
 - **Dependência:** a sandbox está no grupo Addressables `Dev`, que sai de um build público; "Novo jogo" precisa do Prólogo (F5-01) antes disso.
 - **F9** por cima dos menus: `UIRouter.InputBlocked`.
-- **Créditos (F4-06):** `CreditsScreen` rola o `SO_Credits` na página direita do livro (`CreditsRoll`, puro). Cima pára e recua, baixo ou a roda avança; pára na última linha. `ShowTransparent()` mostra-os sem livro, para a F6-06. O conteúdo escreve-se em `CreditsSetup` (**Aurora/Setup/F4-06 Credits**, que o refaz sempre) e inclui os avisos de licença do que vai na build: **um pacote novo ou retirado obriga a revê-los**.
+- **Créditos (F4-06):** `CreditsScreen` rola o `SO_Credits` na página direita do livro (`CreditsRoll`, puro). Cima pára e recua, baixo ou a roda avança; pára na última linha. `ShowTransparent()` mostra-os sem livro, para a F6-06. As licenças do software e das fontes têm lista própria (`Licences`), aberta pelo botão **Licenças** do mesmo ecrã; Voltar regressa aos créditos. O botão não aparece no fundo transparente. O conteúdo escreve-se em `CreditsSetup` (**Aurora/Setup/F4-06 Credits**, que o refaz sempre) e inclui os avisos de licença do que vai na build: **um pacote novo ou retirado obriga a revê-los**.
 - **Aurora/Setup/F4-01 Menus** (idempotente): importa a arte, põe os menus no Boot e o menu principal na sua cena.
 
 ### 5.21 Teclas, prompts e acessibilidade (F4-02)

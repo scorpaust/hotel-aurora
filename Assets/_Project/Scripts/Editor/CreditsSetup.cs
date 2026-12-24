@@ -96,6 +96,9 @@ THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ""AS IS"" AND ANY EXPRE
                     "Limelight\n© 2011 Sorkin Type Co", "Cormorant Garamond\n© 2015 The Cormorant Project Authors"
                 }, "ui.credits.fonts.note"),
                 Section("ui.credits.engine", new[] { "Unity" }),
+                Section("ui.game.title", new[] { "© 2026 Dinis Miguel Costa" })
+            }, new[]
+            {
                 new CreditsDefinition.Section
                 {
                     TitleKey = "ui.credits.software", Names = Array.Empty<string>(), NoteKeys = Array.Empty<string>(),
@@ -106,8 +109,7 @@ THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ""AS IS"" AND ANY EXPRE
                 {
                     TitleKey = "ui.credits.fonts", Names = Array.Empty<string>(), NoteKeys = Array.Empty<string>(),
                     Legal = FontLicence("OFL-CormorantGaramond.txt", withTerms: false) + "\n\n" + FontLicence("OFL-Limelight.txt", withTerms: true)
-                },
-                Section("ui.game.title", new[] { "© 2026 Dinis Miguel Costa" })
+                }
             });
             EditorUtility.SetDirty(definition);
             AssetDatabase.SaveAssets();

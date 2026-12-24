@@ -9,7 +9,8 @@ namespace Aurora.UI
     /// <summary>
     /// The credits (F4-06, uispec.md §3.10): rolling up the right-hand page of the open guest book from the
     /// main menu, or over whatever is on screen (the closing book of the ending, F6-06). Up and down, or the
-    /// wheel, hurry them or go back and stop them; Back leaves at any time.
+    /// wheel, hurry them or go back and stop them; Back leaves at any time. The licences of what the game
+    /// is made with roll on the same page, behind their own button; Back returns from them to the credits.
     /// </summary>
     public sealed class CreditsScreen : MenuScreen
     {
@@ -21,12 +22,18 @@ namespace Aurora.UI
 
         private VisualElement _view = null!;
         private VisualElement _text = null!;
+        private VisualElement _credits = null!;
+        private VisualElement _licences = null!;
+        private VisualElement _licencesButton = null!;
         private CreditsRoll? _roll;
         private bool _transparent;
         private bool _starts;
         private bool _waitsForNeutral;
 
         protected override string ContainerName => "credits";
+        protected override int Columns => 2;
+
+        public bool ShowsLicences { get; private set; }
 
         /// <summary>How far the text has risen, and where it stops.</summary>
         public float Offset => _roll?.Offset ?? 0f;
@@ -45,16 +52,22 @@ namespace Aurora.UI
             _view = Container.Q<VisualElement>("credits-view");
             _text = Container.Q<VisualElement>("credits-text");
             _text.Clear();
+            _text.Add(_credits = new VisualElement { pickingMode = PickingMode.Ignore });
+            _text.Add(_licences = new VisualElement { pickingMode = PickingMode.Ignore });
             if (_definition != null)
             {
                 _roll = new CreditsRoll(_definition.Speed);
                 foreach (var section in _definition.Sections)
-                    _text.Add(SectionOf(section));
+                    _credits.Add(SectionOf(section));
+                foreach (var section in _definition.Licences)
+                    _licences.Add(SectionOf(section));
             }
 
             Container.UnregisterCallback<WheelEvent>(OnWheel);
             Container.RegisterCallback<WheelEvent>(OnWheel);
-            Add(new MenuEntry(Container.Q<VisualElement>("credits-back"), Hide, isBack: true));
+            _licencesButton = Container.Q<VisualElement>("credits-licences");
+            Add(new MenuEntry(Container.Q<VisualElement>("credits-back"), Leave, isBack: true));
+            Add(new MenuEntry(_licencesButton, () => Open(licences: true), available: () => !ShowsLicences && !IsTransparent));
         }
 
         private static VisualElement SectionOf(CreditsDefinition.Section section)
@@ -78,12 +91,39 @@ namespace Aurora.UI
             return label;
         }
 
-        protected override void OnShown()
+        private bool IsTransparent => Container.ClassListContains(TransparentClass);
+
+        protected override void GoBack()
         {
-            Container.EnableInClassList(TransparentClass, _transparent);
+            MenuSounds.PlayBack();
+            Leave();
+        }
+
+        private void Leave()
+        {
+            if (ShowsLicences)
+                Open(licences: false);
+            else
+                Hide();
+        }
+
+        /// <summary>Puts one of the two texts on the page, from its beginning.</summary>
+        private void Open(bool licences)
+        {
+            ShowsLicences = licences;
+            _credits.style.display = licences ? DisplayStyle.None : DisplayStyle.Flex;
+            _licences.style.display = licences ? DisplayStyle.Flex : DisplayStyle.None;
+            _licencesButton.style.display = licences || IsTransparent ? DisplayStyle.None : DisplayStyle.Flex;
             _starts = true;
             _waitsForNeutral = true; // the stick that chose this item must not hurry them
             _text.style.visibility = Visibility.Hidden; // until its size is known
+            Select(0);
+        }
+
+        protected override void OnShown()
+        {
+            Container.EnableInClassList(TransparentClass, _transparent);
+            Open(licences: false);
             base.OnShown();
         }
 
@@ -96,8 +136,7 @@ namespace Aurora.UI
             if (_starts)
             {
                 _starts = false;
-                var overlay = Container.ClassListContains(TransparentClass);
-                _roll.Restart(overlay ? -_view.layout.height : 0f, overlay ? 0f : HoldSeconds);
+                _roll.Restart(IsTransparent ? -_view.layout.height : 0f, IsTransparent ? 0f : HoldSeconds);
                 _text.style.visibility = StyleKeyword.Null;
             }
 

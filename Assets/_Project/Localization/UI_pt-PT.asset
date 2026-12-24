@@ -985,6 +985,10 @@ MonoBehaviour:
     m_Localized: "Cima: parar e recuar. Baixo: avan\xE7ar."
     m_Metadata:
       m_Items: []
+  - m_Id: 1740033184718848
+    m_Localized: "Licen\xE7as"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

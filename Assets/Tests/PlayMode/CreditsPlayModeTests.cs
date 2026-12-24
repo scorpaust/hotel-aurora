@@ -114,7 +114,7 @@ namespace Aurora.Tests.PlayMode
                 yield return null;
             Release(_gamepad.dpad.down);
             yield return null;
-            Assert.Greater(_credits.End, 500f);
+            Assert.Greater(_credits.End, 100f);
             Assert.AreEqual(_credits.End, _credits.Offset, 0.5f);
             Assert.IsTrue(_credits.IsVisible);
 
@@ -124,6 +124,28 @@ namespace Aurora.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.AreEqual(0f, _credits.Offset);
+        }
+
+        [UnityTest]
+        public IEnumerator Licences_HaveTheirOwnButton_AndBackReturnsToTheCredits()
+        {
+            _credits.Show();
+            yield return null;
+            yield return null;
+            var length = _credits.End;
+            yield return Tap(_gamepad.dpad.right);
+            Assert.AreEqual(1, _credits.SelectedIndex);
+            yield return Tap(_gamepad.buttonSouth);
+            yield return null;
+            Assert.IsTrue(_credits.ShowsLicences);
+            Assert.AreEqual(0, _credits.SelectedIndex);
+            Assert.Greater(_credits.End, length * 2f, "the long text is here");
+
+            yield return Tap(_gamepad.buttonEast);
+            Assert.IsTrue(_credits.IsVisible);
+            Assert.IsFalse(_credits.ShowsLicences);
+            yield return Tap(_gamepad.buttonEast);
+            Assert.IsFalse(_credits.IsVisible);
         }
 
         [UnityTest]

@@ -955,6 +955,10 @@ MonoBehaviour:
     m_Key: ui.credits.engine
     m_Metadata:
       m_Items: []
+  - m_Id: 1740033184718848
+    m_Key: ui.credits.licences
+    m_Metadata:
+      m_Items: []
   - m_Id: 1729403664949256
     m_Key: ui.credits.software
     m_Metadata:

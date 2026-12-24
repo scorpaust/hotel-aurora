@@ -608,6 +608,11 @@
     white-space: normal;
 }
 
+.credits__buttons {
+    flex-direction: row;
+    justify-content: center;
+}
+
 /* Over what is already on screen (the ending, F6-06). */
 .credits--transparent {
     background-color: transparent;

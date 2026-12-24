@@ -130,7 +130,10 @@
                 <ui:VisualElement name="credits-text" class="credits__roll" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="credits-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+        <ui:VisualElement class="credits__buttons" picking-mode="Ignore">
+            <ui:VisualElement name="credits-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            <ui:VisualElement name="credits-licences" class="menu-button"><ui:Label text="ui.credits.licences" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 
     <ui:VisualElement name="confirm" class="menu-screen menu-screen--hidden">

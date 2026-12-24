@@ -1,5 +1,5 @@
 # F4-05 — Vídeo e gráficos
-**Estado:** DOING · **Depende de:** F4-01 · **Assemblies:** Aurora.UI, Aurora.Core
+**Estado:** REVIEW · **Depende de:** F4-01 · **Assemblies:** Aurora.UI, Aurora.Core
 
 ## Objetivo
 O separador "Vídeo" de `uispec.md` §3.8 completo: resolução, ecrã inteiro/janela, V-Sync, limite de fps, calibração de brilho, grão de filme.
@@ -34,6 +34,9 @@ Nenhum direto — conforto e acessibilidade visual (ligado ao "reduzir flashes" 
 
 ## Registo
 - 2026-12-24 — Definições, resolução, V-Sync, limite de fps, brilho com calibração e grão. 0 créditos: a imagem é desenhada em código.
+- 2026-12-24 — Revisão (Guardião, Dramaturgo). Corrigido: "Automática" passa a seguir um monitor novo ao arrancar; linhas esbatidas certas depois de "Repor predefinições"; ecrã inteiro escondido no Android; três textos.
+- 2026-12-24 — EditMode 264/264, PlayMode 119/119. Build Windows (dev, Mono; o módulo IL2CPP não está instalado neste computador): janela 1280×720 e 1280×800, reabrir mantém, tamanho impossível volta a automático (1440×810), automática em ecrã inteiro 1920×1080. Corrigido no `BuildRunner`: a troca Web → Windows deixava o separador do Web escolhido e a build falhava.
+- **Por confirmar:** V-Sync, limite de fps, brilho e grão no executável (teste do utilizador); resolução mais baixa em ecrã inteiro; tudo no Web, na build do fim da F4 (peso do grão incluído).
 
 ## Ideias
 - Tiers de qualidade gráfica (Low/Med/High) se o F7-01 (otimização Web) ou o feedback de hardware fraco vier a pedir.

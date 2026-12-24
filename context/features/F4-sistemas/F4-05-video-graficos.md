@@ -38,6 +38,7 @@ Nenhum direto — conforto e acessibilidade visual (ligado ao "reduzir flashes" 
 - 2026-12-24 — EditMode 264/264, PlayMode 119/119. Build Windows (dev, Mono; o módulo IL2CPP não está instalado neste computador): janela 1280×720 e 1280×800, reabrir mantém, tamanho impossível volta a automático (1440×810), automática em ecrã inteiro 1920×1080. Corrigido no `BuildRunner`: a troca Web → Windows deixava o separador do Web escolhido e a build falhava.
 - 2026-12-24 — Revisão (Produtor): APROVADO COM NOTAS. Medir na build Web do fim da F4 (release, Firefox e Chrome, 1080p e ecrã inteiro): mesma sala, 60 s com grão, sem grão a 100 % e sem grão a 150 % de brilho, e com limite 30. Antes do lançamento: `BuildRunner` a exigir IL2CPP no Windows e a retirar `AURORA_DEV` das builds de release.
 - 2026-12-24 — Teste do utilizador no executável Windows: tudo bem. EditMode 264/264 depois da correção do `BuildRunner`. DONE.
+- 2026-12-24 — Dois defeitos encontrados pelo utilizador na build Windows. Salas magenta: o URP retirava da build o shader das luzes 2D, por só as procurar nas cenas da lista de build (as nossas estão nos Addressables); *Strip 2D Unused Variants* desligado. Rato sem efeito na pausa: a mochila fechada, transparente, apanhava-o; a mochila e o livro fechados passam a `visibility: hidden`. EditMode 265/265, PlayMode 126/126. Confirmado no executável: cores certas, passar por cima e clicar na pausa.
 - **Fica para a build Web do fim da F4:** limite de 30, brilho e grão no browser, e o peso do grão.
 
 ## Ideias

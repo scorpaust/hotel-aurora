@@ -115,6 +115,14 @@ namespace Aurora.Tests.EditMode
             Assert.AreEqual(0f, Brightness.Grey(0f, 1.5f).r, 0.0001f);
         }
 
+        /// <summary>
+        /// URP looks for 2D lights only in the scenes of the build list; ours are in Addressables, so its
+        /// stripping removed the light shader and a Windows build drew every room in magenta.
+        /// </summary>
+        [Test]
+        public void TwoDLights_AreNotStrippedFromTheBuilds() =>
+            Assert.IsFalse(GraphicsSettings.GetRenderPipelineSettings<URPShaderStrippingSetting>().strip2DUnusedVariants);
+
         [Test]
         public void TheProfile_HasGrain_SoTheBuildsKeepIt()
         {

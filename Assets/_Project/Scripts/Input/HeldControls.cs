@@ -20,6 +20,7 @@ namespace Aurora.Input
         private readonly HoldOrToggle _crouch = new();
         private readonly HoldOrToggle _focus = new();
         private float _lastMoved;
+        private bool _paused;
 
         public HeldControls(IGameplayActions actions) => _actions = actions;
 
@@ -63,7 +64,14 @@ namespace Aurora.Input
 
         public void ReleaseLanternFocus() => _focus.Release();
 
-        /// <summary>Back in the main menu nothing stays on for the next game.</summary>
+        public void OnContextChanged(InputContext context)
+        {
+            _paused = context == InputContext.Pause;
+            _run.IgnoreUntilReleased(Time.frameCount);
+            _crouch.IgnoreUntilReleased(Time.frameCount);
+            _focus.IgnoreUntilReleased(Time.frameCount);
+        }
+
         public void ReleaseAll()
         {
             _run.Release();
@@ -73,7 +81,9 @@ namespace Aurora.Input
 
         private static ISettingsService? Settings => Services.TryGet<ISettingsService>(out var settings) ? settings : null;
 
-        private static bool Read(HoldOrToggle control, InputAction action, bool toggles) =>
-            control.Read(toggles, action.IsPressed(), action.WasPressedThisFrame(), Time.frameCount);
+        /// <summary>The pause keeps the map on, and its menus use the same buttons: nothing toggles there.</summary>
+        private bool Read(HoldOrToggle control, InputAction action, bool toggles) => toggles && _paused
+            ? control.IsOn
+            : control.Read(toggles, action.IsPressed(), action.WasPressedThisFrame(), Time.frameCount);
     }
 }

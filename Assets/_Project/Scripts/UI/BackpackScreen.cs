@@ -106,7 +106,7 @@ namespace Aurora.UI
                 return;
 
             if (input.UI.Back.WasPressedThisFrame() || input.UI.Cancel.WasPressedThisFrame() ||
-                input.Gameplay.Backpack.WasPressedThisFrame() && !input.UI.Submit.WasPressedThisFrame())
+                input.Gameplay.Backpack.WasPressedThisFrame() && IsFreeOfMenu(input.UI))
             {
                 Hide();
                 return;

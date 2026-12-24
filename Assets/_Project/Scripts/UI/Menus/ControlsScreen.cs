@@ -193,7 +193,14 @@ namespace Aurora.UI
         private void Heard(Cell cell, string? path)
         {
             StopListening();
-            if (path == null || Bindings is not { } bindings)
+            if (path != null)
+                Propose(cell, path);
+        }
+
+        /// <summary>Gives the control that key; if another one has it, asks before they swap.</summary>
+        private void Propose(Cell cell, string path)
+        {
+            if (Bindings is not { } bindings)
                 return;
             switch (bindings.Check(cell.Control, cell.Gamepad, path, out var owner))
             {
@@ -218,6 +225,7 @@ namespace Aurora.UI
                 cell.Element.RemoveFromClassList(ListeningClass);
             _quietUntil = Time.unscaledTime + QuietSeconds;
             WaitForNeutral();
+            WaitForRelease();
             Say(string.Empty);
         }
 
@@ -228,8 +236,11 @@ namespace Aurora.UI
             var index = _entryOfCell.IndexOf(SelectedIndex);
             if (index < 0)
                 return;
-            Bindings?.Reset(_cells[index].Control, _cells[index].Gamepad);
+            var cell = _cells[index];
+            if (Bindings is not { } bindings || bindings.IsDefault(cell.Control, cell.Gamepad))
+                return;
             MenuSounds.PlayConfirm();
+            Propose(cell, bindings.DefaultPathOf(cell.Control, cell.Gamepad));
         }
 
         private static void AskResetAll() => Find<ConfirmScreen>()?.Ask("ui.confirm.controls", "ui.confirm.reset.yes", () => Bindings?.ResetAll());

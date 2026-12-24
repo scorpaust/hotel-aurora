@@ -38,6 +38,7 @@ namespace Aurora.UI
         private void OnEnable()
         {
             _root = GetComponent<UIDocument>().rootVisualElement;
+            UiScaler.Include(GetComponent<UIDocument>().panelSettings);
             _root.style.flexGrow = 1;
             _root.pickingMode = PickingMode.Ignore;
 

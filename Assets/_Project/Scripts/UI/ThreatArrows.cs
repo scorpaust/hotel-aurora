@@ -83,9 +83,9 @@ namespace Aurora.UI
             if (_camera == null || Mathf.Abs(position.x - _camera.transform.position.x) > _hearingDistance)
                 return;
             var view = _camera.WorldToViewportPoint(position);
-            if (view.x is >= 0f and <= 1f)
+            if (view.x is >= 0f and <= 1f && view.y is >= 0f and <= 1f)
                 return; // in sight: it speaks for itself
-            var side = view.x < 0f ? 0 : 1;
+            var side = view.x < 0.5f ? 0 : 1;
             _until[side] = Time.time + _seconds;
             _arrows[side].style.top = Length.Percent(Mathf.Clamp(1f - view.y, 0.25f, 0.75f) * 100f);
         }

@@ -29,6 +29,32 @@ namespace Aurora.UI
         private ISettingsService? _settings;
         private Vector2Int _screen;
 
+        private static UiScaler? _current;
+
+        private void OnEnable() => _current = this;
+
+        /// <summary>
+        /// In a build, a panel used by an Addressable scene is another copy of the asset (codespec.md §5.3), which
+        /// the ones set here never touch: whoever draws in such a scene brings its own.
+        /// </summary>
+        public static void Include(PanelSettings? panel)
+        {
+            if (_current != null && panel != null)
+                _current.Add(panel);
+        }
+
+        private void Add(PanelSettings panel)
+        {
+            var known = Array.Find(_panels, entry => entry.Panel != null && entry.Panel.name == panel.name);
+            if (known.Panel == null || Array.Exists(_panels, entry => entry.Panel == panel))
+                return;
+            _panels = Array.FindAll(_panels, entry => entry.Panel != null); // copies gone with their scenes
+            Array.Resize(ref _panels, _panels.Length + 1);
+            _panels[^1] = new Entry { Panel = panel, Needs = known.Needs };
+            if (_settings != null)
+                Apply();
+        }
+
         private void Update()
         {
             if (_settings == null)
@@ -48,6 +74,8 @@ namespace Aurora.UI
         // The panels are assets: in the Editor they would keep the last scale after leaving Play mode.
         private void OnDestroy()
         {
+            if (_current == this)
+                _current = null;
             if (_settings != null)
                 _settings.Changed -= Apply;
             foreach (var entry in _panels)

@@ -53,6 +53,12 @@ namespace Aurora.UI
             Show();
         }
 
+        protected override void OnShown()
+        {
+            base.OnShown();
+            WaitForRelease();
+        }
+
         private static void SetText(Label label, string key)
         {
             label.userData = key;

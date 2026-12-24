@@ -161,6 +161,101 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator SwappingToTheButtonThatAnswersNo_WaitsUntilItIsLetGo()
+        {
+            var bindings = _scope!.Service.Bindings;
+            foreach (var (control, button) in new[] { (RebindControl.Interact, _gamepad.buttonEast), (RebindControl.Run, _gamepad.buttonSouth) })
+            {
+                yield return null;
+                _controls.Show();
+                yield return null;
+                yield return Choose(control, true);
+                Press(button);
+                yield return Settle(0.2f);
+                Assert.IsTrue(_confirm.IsVisible);
+                for (var i = 0; i < 4; i++) // a pad that keeps reporting, the button still down
+                {
+                    Set(_gamepad.leftStick, new Vector2(0.02f * (i % 2 + 1), 0f));
+                    yield return null;
+                }
+
+                Assert.IsTrue(_confirm.IsVisible, "the press that chose the button does not answer the question");
+                Release(button);
+                yield return null;
+                yield return null;
+                yield return Tap(button);
+                Assert.IsFalse(_confirm.IsVisible, "the next one does");
+                Assert.IsTrue(bindings.IsDefault(control, true));
+                _controls.Hide();
+                yield return null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ClosingWhileListening_StopsListening()
+        {
+            yield return null;
+            _controls.Show();
+            yield return null;
+            yield return Choose(RebindControl.Run, false);
+            _controls.Hide();
+            Assert.IsFalse(_controls.IsListening);
+            Assert.IsFalse(_scope!.Service.Bindings.IsListening);
+            yield return Tap(_keyboard.gKey);
+            yield return Settle(0.2f);
+            Assert.IsTrue(_scope!.Service.Bindings.IsDefault(RebindControl.Run, false));
+        }
+
+        [UnityTest]
+        public IEnumerator Crouch_Toggled_IsNotTouchedByTheButtonThatClosesAMenu()
+        {
+            var held = _scope!.Service.Held;
+            _settings.SetToggleCrouch(true);
+            yield return null;
+            _controls.Show();
+            yield return null;
+            Press(_gamepad.buttonEast); // back, and also crouch
+            for (var i = 0; i < 5; i++)
+            {
+                yield return null;
+                Assert.IsFalse(held.Crouch);
+            }
+
+            Assert.IsFalse(_controls.IsVisible);
+            Release(_gamepad.buttonEast);
+            yield return null;
+            Assert.IsFalse(held.Crouch);
+            Press(_gamepad.buttonEast);
+            yield return null;
+            Assert.IsTrue(held.Crouch, "pressed on purpose");
+            Release(_gamepad.buttonEast);
+        }
+
+        [UnityTest]
+        public IEnumerator Run_Toggled_GoesOnThroughADoor_WithTheKeyDown()
+        {
+            var input = _scope!.Service;
+            _settings.SetToggleRun(true);
+            yield return null;
+            _ = _scope!.Service.Held.Run; // the game reads it every frame
+            Press(_keyboard.dKey);
+            Press(_keyboard.leftShiftKey);
+            yield return null;
+            Assert.IsTrue(input.Held.Run);
+            input.SetContext(InputContext.Cutscene);
+            yield return null;
+            input.SetContext(InputContext.Gameplay);
+            for (var i = 0; i < 4; i++)
+            {
+                yield return null;
+                Assert.IsTrue(input.Held.Run);
+            }
+
+            Release(_keyboard.leftShiftKey);
+            Release(_keyboard.dKey);
+        }
+
+        [UnityTest]
         public IEnumerator Esc_Cancels_AndDoesNotCloseTheScreen()
         {
             yield return null;
@@ -199,6 +294,8 @@ namespace Aurora.Tests.PlayMode
         {
             var held = _scope!.Service.Held;
             _settings.SetToggleRun(true);
+            yield return null;
+            _ = _scope!.Service.Held.Run; // the game reads it every frame
             Press(_keyboard.dKey);
             yield return null;
             Press(_keyboard.leftShiftKey);

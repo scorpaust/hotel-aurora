@@ -144,7 +144,7 @@ namespace Aurora.UI
                 return;
 
             var ui = _input!.UI;
-            if (ui.Back.WasPressedThisFrame() || ui.Cancel.WasPressedThisFrame() || _input.Gameplay.GuestBook.WasPressedThisFrame() && !ui.Submit.WasPressedThisFrame())
+            if (ui.Back.WasPressedThisFrame() || ui.Cancel.WasPressedThisFrame() || _input.Gameplay.GuestBook.WasPressedThisFrame() && IsFreeOfMenu(ui))
             {
                 Hide();
                 return;

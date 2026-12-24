@@ -65,9 +65,11 @@ namespace Aurora.Input
                     _actions.UI.Enable();
                     break;
                 case InputContext.Dialogue:
+                    _held.ReleaseLanternFocus(); // it would go on heating with no way to stop it
                     _actions.Dialogue.Enable();
                     break;
                 case InputContext.Cutscene:
+                    _held.ReleaseLanternFocus();
                     _actions.Cutscene.Enable();
                     break;
                 case InputContext.Pause:
@@ -75,10 +77,12 @@ namespace Aurora.Input
                     _actions.UI.Enable();
                     break;
                 case InputContext.Mechanism:
+                    _held.ReleaseLanternFocus();
                     _actions.Mechanism.Enable();
                     break;
             }
 
+            _held.OnContextChanged(context);
             CurrentContext = context;
         }
 

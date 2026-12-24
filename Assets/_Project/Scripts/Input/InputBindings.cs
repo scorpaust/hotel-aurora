@@ -160,6 +160,12 @@ namespace Aurora.Input
 
         public string PathOf(RebindControl control, bool gamepad) => Slots(gamepad)[(int)control].Path;
 
+        public string DefaultPathOf(RebindControl control, bool gamepad)
+        {
+            var slot = Slots(gamepad)[(int)control];
+            return slot.Main is { } main ? main.DefaultPath : slot.FixedPath;
+        }
+
         public bool CanRebind(RebindControl control, bool gamepad) => Slots(gamepad)[(int)control].Main != null;
 
         public bool IsDefault(RebindControl control, bool gamepad) =>
@@ -170,7 +176,8 @@ namespace Aurora.Input
         public BindingCheck Check(RebindControl control, bool gamepad, string path, out RebindControl owner)
         {
             owner = control;
-            if (Array.Exists(Reserved, reserved => Same(reserved, path)))
+            // Also what only one make of gamepad has (a touchpad): with any other, the control would be on nothing.
+            if (Array.Exists(Reserved, reserved => Same(reserved, path)) || gamepad && !path.StartsWith("<Gamepad>/", StringComparison.OrdinalIgnoreCase))
                 return BindingCheck.Reserved;
             var slots = Slots(gamepad);
             foreach (var other in Controls)
@@ -295,12 +302,12 @@ namespace Aurora.Input
         public void Listen(bool gamepad, Action<string?> picked)
         {
             StopListening();
+            // The key is not suppressed: the menus must know it is still down, to wait until it is let go.
             string? path = null;
             var operation = new InputActionRebindingExtensions.RebindingOperation();
             operation.WithExpectedControlType("Button")
                 .WithCancelingThrough("<Keyboard>/escape")
                 .WithMagnitudeHavingToBeGreaterThan(0.4f)
-                .WithMatchingEventsBeingSuppressed()
                 .OnMatchWaitForAnother(0.05f)
                 .WithTimeout(ListenSeconds)
                 .OnApplyBinding((_, found) => path = found)

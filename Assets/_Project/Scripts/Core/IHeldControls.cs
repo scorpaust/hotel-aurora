@@ -11,5 +11,8 @@ namespace Aurora.Core
 
         /// <summary>A toggled focus must not come back by itself after the lantern goes off or overheats.</summary>
         void ReleaseLanternFocus();
+
+        /// <summary>Another life begins (a save loaded, the main menu): nothing toggled stays on.</summary>
+        void ReleaseAll();
     }
 }

@@ -29,6 +29,8 @@ namespace Aurora.UI
         private CardinalDirection _held;
         private bool _waitForNeutral;
         private float _repeatAt;
+        private bool _waitForRelease;
+        private int _releasedFrame = -1;
         private IInputService? _input;
 
         protected abstract string ContainerName { get; }
@@ -116,6 +118,14 @@ namespace Aurora.UI
             }
 
             var ui = _input.UI;
+            if (_waitForRelease)
+            {
+                if (ui.Submit.IsPressed() || ui.Back.IsPressed() || ui.Cancel.IsPressed() || ui.Click.IsPressed())
+                    return;
+                _waitForRelease = false;
+                _releasedFrame = Time.frameCount;
+            }
+
             if (ui.Back.WasPressedThisFrame() || ui.Cancel.WasPressedThisFrame())
             {
                 GoBack();
@@ -219,7 +229,7 @@ namespace Aurora.UI
             });
             item.Element.RegisterCallback<ClickEvent>(e =>
             {
-                if (!ReadsInput || !ReadsNavigation || !item.IsAvailable)
+                if (!ReadsInput || !ReadsNavigation || _waitForRelease || Time.frameCount == _releasedFrame || !item.IsAvailable)
                     return;
                 Select(index);
                 // On a row that adjusts, the left half of its value goes down and the right half goes up.
@@ -239,6 +249,9 @@ namespace Aurora.UI
             WaitForNeutral();
             Select(MenuNavigator.First(_items.Count, i => _items[i].IsAvailable));
         }
+
+        /// <summary>The button chosen for a control may be the one that answers here: only from its next press on (F4-02).</summary>
+        protected void WaitForRelease() => _waitForRelease = true;
 
         protected void WaitForNeutral()
         {

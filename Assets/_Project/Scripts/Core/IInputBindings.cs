@@ -21,6 +21,9 @@ namespace Aurora.Core
         /// <summary>False for what is fixed on this device (walking with the stick) or not there at all.</summary>
         bool CanRebind(RebindControl control, bool gamepad);
 
+        /// <summary>The original one.</summary>
+        string DefaultPathOf(RebindControl control, bool gamepad);
+
         bool IsDefault(RebindControl control, bool gamepad);
 
         BindingCheck Check(RebindControl control, bool gamepad, string path, out RebindControl owner);

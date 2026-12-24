@@ -145,6 +145,24 @@ namespace Aurora.Tests.EditMode
         }
 
         [Test]
+        public void Toggle_IgnoresAButtonStillDownFromSomethingElse()
+        {
+            var control = new HoldOrToggle();
+            control.Read(true, true, true, 1);
+            control.Read(true, false, false, 2);
+            control.IgnoreUntilReleased(3);
+            Assert.IsTrue(control.Read(true, false, false, 3), "same frame: the buttons have not been read again yet");
+            Assert.IsTrue(control.Read(true, true, true, 4), "down since before");
+            Assert.IsTrue(control.Read(true, true, false, 5));
+            Assert.IsTrue(control.Read(true, false, false, 6));
+            Assert.IsFalse(control.Read(true, true, true, 7), "a press of its own");
+        }
+
+        [Test]
+        public void ButtonsOfOneMakeOnly_AreRefused() =>
+            Assert.AreEqual(BindingCheck.Reserved, Bindings.Check(RebindControl.Interact, true, "<DualSenseGamepadHID>/touchpadButton", out _));
+
+        [Test]
         public void UiScale_GrowsOnlyWhileItFits()
         {
             var hud = new Vector2(1280f, 720f);

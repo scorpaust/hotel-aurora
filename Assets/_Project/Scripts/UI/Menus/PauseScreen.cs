@@ -34,7 +34,7 @@ namespace Aurora.UI
         protected override void ReadExtraInput(IUiActions ui)
         {
             // With the pause on a key the menu also uses, the menu wins.
-            if (InputService!.Gameplay.Pause.WasPressedThisFrame() && !ui.Submit.WasPressedThisFrame())
+            if (InputService!.Gameplay.Pause.WasPressedThisFrame() && IsFreeOfMenu(ui))
                 GoBack();
         }
 

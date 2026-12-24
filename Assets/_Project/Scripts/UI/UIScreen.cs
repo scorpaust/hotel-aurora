@@ -1,5 +1,6 @@
 #nullable enable
 
+using Aurora.Core;
 using UnityEngine;
 
 namespace Aurora.UI
@@ -26,6 +27,14 @@ namespace Aurora.UI
                 return router.Top == this && !router.InputBlocked && Time.frameCount != router.ChangedFrame;
             }
         }
+
+        /// <summary>
+        /// The key that opened a screen also closes it, unless the menu itself is using it right now: with the
+        /// backpack on W, W goes up (F4-02).
+        /// </summary>
+        protected static bool IsFreeOfMenu(IUiActions ui) =>
+            !ui.Submit.WasPressedThisFrame() && !ui.TabLeft.WasPressedThisFrame() && !ui.TabRight.WasPressedThisFrame() &&
+            CardinalDirections.FromVector(ui.Navigate.ReadValue<Vector2>(), CardinalDirections.DefaultThreshold) == CardinalDirection.None;
 
         public void Show()
         {

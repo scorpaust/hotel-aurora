@@ -159,7 +159,7 @@ namespace Aurora.Gameplay
 
         private void Update()
         {
-            if (_input == null && !Services.TryGet(out _input))
+            if (_input == null && !Services.TryGet<IInputService>(out _input))
                 return;
 
             if (!Services.TryGet<IGameStateService>(out var gameState) || !IsControllable(gameState.CurrentState))

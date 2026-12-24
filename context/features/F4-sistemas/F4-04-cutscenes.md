@@ -1,5 +1,5 @@
 # F4-04 — Cutscenes (Timeline)
-**Estado:** REVIEW · **Depende de:** F1-01 · **Assemblies:** Aurora.Narrative, Aurora.UI
+**Estado:** DONE · **Depende de:** F1-01 · **Assemblies:** Aurora.Narrative, Aurora.UI
 
 ## Objetivo
 Sequências scriptadas (Timeline) que bloqueiam o jogador de forma consistente, com Skip e reposição garantida do estado de jogo — usadas pelo diálogo (efeito `StartTimeline`, F2-01), pelas revelações dos bosses, pelo prólogo e pelo final.
@@ -37,6 +37,7 @@ A chegada ao Aurora, a revelação de quem cada boss foi (lanterna + Timeline), 
 - 2026-12-24 — `CutscenePlayer`, palco, pistas de legendas, fade e som, painel, zona, `StartTimeline`, F9 e o rascunho da chegada na sandbox. Visto em 16:9, 16:10 e 21:9; saltar confirmado com o teclado no Editor e com comando simulado em teste.
 - 2026-12-24 — Revisão (Guardião da Qualidade, Realizador, Dramaturgo). Corrigido: num build a cena podia tocar sem imagem nem efeitos se fosse pedida de outra cena; sem palco ficava gasta sem aviso; faltava um passo "depois da cena" e o nome de quem fala nas legendas; o Tomás andava no sítio; uma zona podia disparar a meio de uma memória. Encenação: ritmo das janelas, câmara, volumes e campainha no escuro.
 - 2026-12-24 — Teste do utilizador: a zona não arrancava a cena. Ver a cena pelo F9 gravava-a como vista e a zona, que só toca uma vez por save, já não a tocava. O F9 deixou de a gastar; confirmado a ver pelo F9, saltar, entrar pela porta e andar até à zona.
+- 2026-12-24 — Testada e aprovada pelo utilizador. DONE.
 - **A verificar na build Web do fim da F4:** imagem, som e saltar da cena no browser, e um comando real.
 
 ## Ideias

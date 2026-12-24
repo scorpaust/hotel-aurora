@@ -1,5 +1,5 @@
 # F4-06 — Créditos
-**Estado:** REVIEW · **Depende de:** F4-01 · **Assemblies:** Aurora.UI
+**Estado:** DONE · **Depende de:** F4-01 · **Assemblies:** Aurora.UI
 
 ## Objetivo
 Um ecrã de créditos partilhado: acessível do Menu Principal (`uispec.md` §3.2) e reutilizado no final do jogo, a rolar sobre o livro de hóspedes a fechar (`uispec.md` §3.10, F6-06).
@@ -37,6 +37,7 @@ No final, os créditos rolam sobre o livro de hóspedes a fechar; terminam com a
 - 2026-12-24 — Revisão (Dramaturgo): aprovado, dois acertos no inglês. Revisão (Guardião): recusado por avisos em falta; corrigido: texto da OFL, Oniguruma (o aviso da Unity omite-o) e FidelityFX FSR 1; retirados Eigen/libigl (só Editor). Acrescentado: parar o texto ao recuar, com indicação no ecrã.
 - 2026-12-24 — EditMode 269/269, PlayMode 129/129. Visto no Editor: livro em PT e EN, fundo transparente sobre o menu. Dura cerca de 3 min e meio sem acelerar, quase tudo licenças. Falta o teste do utilizador; comando real e Web no fim da fase.
 - 2026-12-24 — A pedido do utilizador, as licenças saíram dos créditos para uma página própria (botão **Licenças** no mesmo ecrã). Os créditos duram cerca de 25 s; as licenças cerca de 3 min. EditMode 269/269, PlayMode 130/130. Visto no Editor em PT: créditos, licenças e fundo transparente. Falta o teste do utilizador.
+- 2026-12-24 — DONE, com o acordo do utilizador; merge no `main`.
 - **Antes do lançamento:** rever os avisos na build final (a `com.unity.pipeline`/Roslyn pode deixar de lá estar) e os termos do Unity AI (`aitroop.md` P3).
 
 ## Ideias

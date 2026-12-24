@@ -104,6 +104,7 @@ namespace Aurora.Gameplay
             {
                 _stepIndex = (_stepIndex + 1) % clips.Length;
                 var volume = _floor != null && _floor.Steps.Length > 0 ? _floor.Volume : running ? _runVolume : _walkVolume;
+                _audio.pitch = Random.Range(0.95f, 1.05f); // four recordings, never twice the same
                 _audio.PlayOneShot(clips[_stepIndex], volume);
             }
         }

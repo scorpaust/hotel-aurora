@@ -43,6 +43,13 @@ namespace Aurora.Gameplay
 
         public bool IsPlaying { get; private set; }
 
+        private void SetPlaying(bool playing)
+        {
+            IsPlaying = playing;
+            if (Services.TryGet<IAudioService>(out var audio))
+                audio.InMemory = playing;
+        }
+
         private static readonly System.Collections.Generic.List<MemoryScene> Instances = new();
 
         /// <summary>F3-03: the hotel director holds its breath while any memory scene plays.</summary>
@@ -114,7 +121,7 @@ namespace Aurora.Gameplay
             _returnTo = player.transform.position;
             ShowPast(player);
             player.WarpTo(_entry.position);
-            IsPlaying = true;
+            SetPlaying(true);
 
             _fadeIn?.Raise();
             await Awaitable.WaitForSecondsAsync(_fadeSeconds, cancellationToken);
@@ -171,7 +178,7 @@ namespace Aurora.Gameplay
 
         private void RestorePresent()
         {
-            IsPlaying = false;
+            SetPlaying(false);
             if (_gameState != null)
                 _gameState.StateChanged -= OnStateChanged;
 

@@ -227,6 +227,7 @@ namespace Aurora.Hotel
                 return;
 
             _stepTimer = _stepInterval;
+            _stepsAudio.pitch = UnityEngine.Random.Range(0.95f, 1.05f);
             _stepsAudio.PlayOneShot(_stepClips[_stepIndex]);
             ThreatSounds.ReportAt(transform.position);
             _stepIndex = (_stepIndex + 1) % _stepClips.Length;

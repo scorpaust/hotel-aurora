@@ -15,6 +15,19 @@ namespace Aurora.Core
 
         void SetMasterVolume(float value);
 
+        /// <summary>Volumes of each kind of sound, 0–1, on top of the overall one (F4-03).</summary>
+        float MusicVolume { get; }
+
+        void SetMusicVolume(float value);
+
+        float SfxVolume { get; }
+
+        void SetSfxVolume(float value);
+
+        float AmbienceVolume { get; }
+
+        void SetAmbienceVolume(float value);
+
         /// <summary>Fullscreen on PC; in a browser it is never remembered.</summary>
         bool Fullscreen { get; }
 

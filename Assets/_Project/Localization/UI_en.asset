@@ -870,6 +870,22 @@ MonoBehaviour:
     m_Localized: Mouse back
     m_Metadata:
       m_Items: []
+  - m_Id: 1462120203902976
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949824
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949825
+    m_Localized: Ambience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949826
+    m_Localized: Boss music (on/off)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

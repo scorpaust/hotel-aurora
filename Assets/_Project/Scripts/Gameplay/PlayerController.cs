@@ -113,6 +113,7 @@ namespace Aurora.Gameplay
         public void EnterHiding(HidingSpot spot)
         {
             HiddenIn = spot;
+            TellAudio(hidden: true);
             _positionBeforeHiding = _rigidbody.position;
             _motor.Tick(0f, false, false, true, 0f);
         }
@@ -126,6 +127,7 @@ namespace Aurora.Gameplay
                 return;
 
             HiddenIn = null;
+            TellAudio(hidden: false);
             SetVisible(true);
             _rigidbody.position = _positionBeforeHiding;
         }
@@ -141,8 +143,16 @@ namespace Aurora.Gameplay
 
         private void OnEnable() => Current = this;
 
+        private static void TellAudio(bool hidden)
+        {
+            if (Services.TryGet<IAudioService>(out var audio))
+                audio.Hidden = hidden;
+        }
+
         private void OnDisable()
         {
+            if (IsHidden)
+                TellAudio(hidden: false);
             if (Current == this)
                 Current = null;
         }

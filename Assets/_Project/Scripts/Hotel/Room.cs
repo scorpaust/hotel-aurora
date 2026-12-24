@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using Aurora.Audio;
 using Aurora.Core;
 using Aurora.Gameplay;
 using UnityEngine;
@@ -91,9 +92,12 @@ namespace Aurora.Hotel
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (PlayerController.Current != null && other.gameObject == PlayerController.Current.gameObject &&
-                Services.TryGet<ICameraDirector>(out var camera))
+            if (PlayerController.Current == null || other.gameObject != PlayerController.Current.gameObject)
+                return;
+            if (Services.TryGet<ICameraDirector>(out var camera))
                 camera.SetRoomMinHalfWidth(_minVisibleHalfWidth);
+            if (_definition != null && Services.TryGet<AudioDirector>(out var audio))
+                audio.EnterRoom(_definition.Music, _definition.Ambience);
         }
 
         private void OnDisable() => Unregister();

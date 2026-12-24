@@ -16,6 +16,8 @@ MonoBehaviour:
   _displayName: HE_Collapse (F3-03)
   _hasPastLayer: 0
   _flow: {fileID: 0}
+  _music: {fileID: 11400000, guid: b4a803e88c5a47e40a162f5123e83c4d, type: 2}
+  _ambience: {fileID: 0}
   _nameKey: 
   _floor: 0
   _planRect:

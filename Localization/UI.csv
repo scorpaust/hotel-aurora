@@ -208,3 +208,7 @@ ui.key.right_ctrl,Ctrl direito,Right Ctrl
 ui.key.mouse_middle,Botão do meio,Middle button
 ui.key.mouse_forward,Rato: avançar,Mouse forward
 ui.key.mouse_back,Rato: recuar,Mouse back
+ui.options.volume_music,Música,Music
+ui.options.volume_sfx,Efeitos,Effects
+ui.options.volume_ambience,Ambiente,Ambience
+ui.debug.boss_music,Música de confronto (ligar/desligar),Boss music (on/off)

@@ -172,6 +172,8 @@ namespace Aurora.UI
 
         private void StartAmbience()
         {
+            if (Services.TryGet<IAudioService>(out var audio))
+                audio.MenuOpen = true;
             if (_ambience == null || _ambience.clip == null)
                 return;
             _ambience.loop = true;

@@ -20,6 +20,9 @@ namespace Aurora.Persistence
         public bool ReduceCameraShake { get; set; }
         public string BindingOverridesJson { get; set; } = string.Empty;
         public float MasterVolume { get; set; } = SettingsRange.DefaultVolume;
+        public float MusicVolume { get; set; } = SettingsRange.DefaultVolume;
+        public float SfxVolume { get; set; } = SettingsRange.DefaultVolume;
+        public float AmbienceVolume { get; set; } = SettingsRange.DefaultVolume;
         public bool Fullscreen { get; set; } = true;
         public float LanternSensitivity { get; set; } = SettingsRange.DefaultSensitivity;
         public bool ToggleRun { get; set; }

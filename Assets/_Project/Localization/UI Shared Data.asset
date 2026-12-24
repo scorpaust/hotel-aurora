@@ -851,6 +851,22 @@ MonoBehaviour:
     m_Key: ui.key.mouse_back
     m_Metadata:
       m_Items: []
+  - m_Id: 1462120203902976
+    m_Key: ui.options.volume_music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949824
+    m_Key: ui.options.volume_sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949825
+    m_Key: ui.options.volume_ambience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949826
+    m_Key: ui.debug.boss_music
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

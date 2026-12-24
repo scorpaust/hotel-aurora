@@ -84,3 +84,4 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 | 2026-12-22 | F4-01 | Unity AI | SPR_MenuFrame (2048x2048, Nano Banana 3, 1 referência: a fachada) | 9 | por avaliar | GeneratedAssets/F4-01/raw_SPR_MenuFrame.png |
 | 2026-12-22 | F4-01 | Unity AI | SPR_MenuControls (folha de 5 peças, 2048x2048, Nano Banana 3, 1 referência: a fachada) | 9 | por avaliar | GeneratedAssets/F4-01/raw_SPR_MenuControls.png |
 | 2026-12-22 | F4-01 | Unity AI | Diferença por explicar: o saldo desceu 36 pontos (30 703 → 30 667) nos 3 pedidos cotados a 9 cada; só há 3 gerações registadas nesse intervalo | 9 | por esclarecer | — |
+| 2026-12-24 | F4-03 | ElevenLabs | MUS_Chase (amostra, 64 s, `eleven_music_v2_5`; o preço anunciado era 880; saiu grave de mais e foi equalizada por script) | 480 | por avaliar pelo utilizador | Assets/_Project/Audio/Music/MUS_Chase_Loop.ogg |

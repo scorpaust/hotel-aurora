@@ -21,6 +21,9 @@ namespace Aurora.Persistence
             _store = store;
             _data = store.LoadSettings();
             _data.MasterVolume = Mathf.Clamp01(_data.MasterVolume);
+            _data.MusicVolume = Mathf.Clamp01(_data.MusicVolume);
+            _data.SfxVolume = Mathf.Clamp01(_data.SfxVolume);
+            _data.AmbienceVolume = Mathf.Clamp01(_data.AmbienceVolume);
             _data.LanternSensitivity = Mathf.Clamp(_data.LanternSensitivity, SettingsRange.MinSensitivity, SettingsRange.MaxSensitivity);
             _data.Vibration = Mathf.Clamp01(_data.Vibration);
             _data.UiScale = Mathf.Clamp(_data.UiScale, SettingsRange.MinUiScale, SettingsRange.MaxUiScale);
@@ -32,9 +35,35 @@ namespace Aurora.Persistence
 
         public void SetMasterVolume(float value)
         {
-            _data.MasterVolume = Mathf.Round(Mathf.Clamp01(value) * 100f) / 100f;
+            _data.MasterVolume = RoundVolume(value);
             _ = SaveAsync();
         }
+
+        public float MusicVolume => _data.MusicVolume;
+
+        public void SetMusicVolume(float value)
+        {
+            _data.MusicVolume = RoundVolume(value);
+            _ = SaveAsync();
+        }
+
+        public float SfxVolume => _data.SfxVolume;
+
+        public void SetSfxVolume(float value)
+        {
+            _data.SfxVolume = RoundVolume(value);
+            _ = SaveAsync();
+        }
+
+        public float AmbienceVolume => _data.AmbienceVolume;
+
+        public void SetAmbienceVolume(float value)
+        {
+            _data.AmbienceVolume = RoundVolume(value);
+            _ = SaveAsync();
+        }
+
+        private static float RoundVolume(float value) => Mathf.Round(Mathf.Clamp01(value) * 100f) / 100f;
 
         public bool Fullscreen => _data.Fullscreen;
 
@@ -57,6 +86,9 @@ namespace Aurora.Persistence
         {
             var fresh = new SettingsData();
             _data.MasterVolume = fresh.MasterVolume;
+            _data.MusicVolume = fresh.MusicVolume;
+            _data.SfxVolume = fresh.SfxVolume;
+            _data.AmbienceVolume = fresh.AmbienceVolume;
             _data.LanternSensitivity = fresh.LanternSensitivity;
             _data.TolerantChase = fresh.TolerantChase;
             _data.ReduceFlashes = fresh.ReduceFlashes;

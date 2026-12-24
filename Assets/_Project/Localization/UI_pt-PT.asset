@@ -870,6 +870,22 @@ MonoBehaviour:
     m_Localized: 'Rato: recuar'
     m_Metadata:
       m_Items: []
+  - m_Id: 1462120203902976
+    m_Localized: "M\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949824
+    m_Localized: Efeitos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949825
+    m_Localized: Ambiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949826
+    m_Localized: "M\xFAsica de confronto (ligar/desligar)"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -17,6 +17,7 @@
         "Unity.InputSystem",
         "Unity.RenderPipelines.Universal.2D.Runtime",
         "Unity.Localization",
+        "Unity.Timeline",
         "Unity.Localization.Editor"
     ],
     "includePlatforms": [

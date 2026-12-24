@@ -97,6 +97,10 @@ namespace Aurora.Hotel
                 _registered = true;
             }
 
+            // Tomás cannot move in a cutscene: nobody finds him meanwhile.
+            if (Services.TryGet<IGameStateService>(out var gameState) && gameState.CurrentState == GameState.Cutscene)
+                return;
+
             var dt = Time.deltaTime;
             var player = PlayerController.Current;
             var stealth = PlayerStealth.Current;

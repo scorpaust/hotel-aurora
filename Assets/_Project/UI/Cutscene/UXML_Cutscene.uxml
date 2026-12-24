@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Cutscene.uss" />
+    <ui:VisualElement name="cutscene" class="cutscene" picking-mode="Ignore">
+        <ui:VisualElement name="cutscene-black" class="cutscene__black" picking-mode="Ignore" />
+        <ui:VisualElement class="cutscene__bar cutscene__bar--top" picking-mode="Ignore" />
+        <ui:VisualElement class="cutscene__bar cutscene__bar--bottom" picking-mode="Ignore" />
+        <ui:VisualElement class="cutscene__subtitle" picking-mode="Ignore">
+            <ui:Label name="cutscene-name" class="cutscene__name" picking-mode="Ignore" />
+            <ui:Label name="cutscene-subtitle" class="cutscene__line" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cutscene-skip" class="cutscene__skip" picking-mode="Ignore">
+            <ui:Label name="cutscene-skip-label" class="cutscene__skip-label" picking-mode="Ignore" />
+            <ui:VisualElement class="cutscene__skip-track" picking-mode="Ignore">
+                <ui:VisualElement name="cutscene-skip-fill" class="cutscene__skip-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

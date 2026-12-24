@@ -10,6 +10,7 @@
     --aurora-blood: #7E1F1F;
     --aurora-ghost: #9FC4C7;
     --aurora-light: #FFE3A3;
+    --aurora-black: #000000;
     --aurora-scrim: rgba(27, 23, 20, 0.75);
 
     /* uispec.md §1 typography: legible serif for running text (titles use Limelight per element).

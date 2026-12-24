@@ -59,6 +59,10 @@ MonoBehaviour:
     m_Key: ambiente.teste.beatriz
     m_Metadata:
       m_Items: []
+  - m_Id: 1653838245224448
+    m_Key: cena.chegada.convite
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

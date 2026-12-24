@@ -77,3 +77,5 @@ MonoBehaviour:
     Description: F3-03 living hotel (sandbox).
   - Key: perseguicao.quarto_teste.concluida
     Description: F3-03 living hotel (sandbox).
+  - Key: cutscene.chegada.vista
+    Description: F4-04 arrival at the Aurora, already seen.

@@ -890,6 +890,15 @@ MonoBehaviour:
     m_Localized: "Parte da arte baseia-se no \xABHaunted Hotel Asset Pack\xBB, de Not Jam (not-jam.itch.io), sob licen\xE7a CC0."
     m_Metadata:
       m_Items: []
+  - m_Id: 1653829881782272
+    m_Localized: 'Ver cena: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622663
+  - m_Id: 1653829940502528
+    m_Localized: Segurar para saltar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -913,3 +922,4 @@ MonoBehaviour:
         - id: 2422169614
         - id: 1419071268544537
         - id: 1419071272738819
+        - id: 1653829881782272

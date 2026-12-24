@@ -27,7 +27,7 @@ namespace Aurora.Editor
         private const int MenusSortingOrder = 50;
 
         /// <summary>Lit windows of TEX_MenuWindows, in pixels from its top-left corner, in lighting order.</summary>
-        private static readonly Rect[] Windows =
+        internal static readonly Rect[] Windows =
         {
             new(199, 477, 60, 78),
             new(632, 399, 57, 77),

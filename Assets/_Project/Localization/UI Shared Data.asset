@@ -871,6 +871,14 @@ MonoBehaviour:
     m_Key: ui.debug.boss_music
     m_Metadata:
       m_Items: []
+  - m_Id: 1653829881782272
+    m_Key: ui.debug.cutscene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1653829940502528
+    m_Key: ui.cutscene.skip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

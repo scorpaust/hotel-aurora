@@ -890,6 +890,15 @@ MonoBehaviour:
     m_Localized: "Some of the art is based on the \u2018Haunted Hotel Asset Pack\u2019 by Not Jam (not-jam.itch.io), under the CC0 licence."
     m_Metadata:
       m_Items: []
+  - m_Id: 1653829881782272
+    m_Localized: 'Play cutscene: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 1653829940502528
+    m_Localized: Hold to skip
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -913,3 +922,4 @@ MonoBehaviour:
         - id: 2422169614
         - id: 1419071268544537
         - id: 1419071272738819
+        - id: 1653829881782272

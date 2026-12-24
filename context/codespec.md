@@ -139,7 +139,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `IPlatformServices` | Achievements, cloud, presence. Implementações: `NullPlatform`, `WebPlatform`, `SteamPlatform`. |
 | `IWorldFlagsService` | Flags do mundo (§5.5). `WorldFlagsService` guarda-as em memória; o `SaveService` exporta-as/repõe-nas (`Snapshot`/`ReplaceAll`). |
 | `IRoomTransitionService` | Orquestra uma transição entre salas/alas (§5.7). Implementado por `RoomTransitionController` (Hotel). |
-| `DialogueRunner` / `AmbientLineQueue` / `MemoryJournal` | Conversa em curso, fila de balões (§5.13) e memórias recuperadas (§5.15). Classes de `Aurora.Narrative`, registadas pelo `NarrativeBootstrap`. |
+| `DialogueRunner` / `AmbientLineQueue` / `MemoryJournal` / `CutscenePlayer` | Conversa em curso, fila de balões (§5.13), memórias recuperadas (§5.15) e cutscene em curso (§5.23). Classes de `Aurora.Narrative`, registadas pelo `NarrativeBootstrap`. |
 | `IRoomLocator` | Diz em que sala está um ponto, para o `Gameplay` não referenciar o `Hotel`. Implementado por `RoomLocator` (Hotel), registado pelo `RoomTransitionController`. |
 | `IInventoryService` | Ferramentas (máx. 6) + objetos-chave e a ferramenta ativa (§5.10). Implementado por `Inventory` (Core, lógica pura), registado no `GameBootstrap`. |
 | `NoiseSystem` | Leva cada ruído aos inimigos ao alcance (§5.17). Classe pura de `Core`, registada no `GameBootstrap`. |
@@ -165,7 +165,7 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `EnemyDefinition` | Inimigo genérico: id, nome, sprites/Animator Controller, nível de dificuldade, objeto de identidade (prop visual ligado à revelação da lanterna — nunca uma arma de combate), parâmetros base de comportamento (velocidade, deteção — hooks para a IA da Fase 3, ainda sem lógica). |
 | `BossDefinition` | Estende `EnemyDefinition`: número de fases, dados por fase (comportamento, puzzle da lanterna, condição de transição de fase), `MemoryDefinition` recuperada ao resolver, `GuestBookEntry` associado. |
 | `TrapDefinition` | Obstáculo/armadilha colocável numa sala: tipo, gatilho, intensidade (narrativa — sugestão de perigo, nunca dano real), referências VFX/SFX, cooldown. |
-| `CutsceneDefinition` | Referência a um Timeline asset + condições de disparo. |
+| `CutsceneDefinition` | Cutscene: id, Timeline e se só toca uma vez por save (§5.23). |
 | `MusicCueDefinition` / `SfxCueDefinition` / `VfxCueDefinition` | Referências a clips/prefabs de áudio e partículas + parâmetros (volume, loop, etc.); `MusicCueDefinition` serve a música e o ambiente das salas (§5.22); os efeitos continuam em `AudioClip` diretos. |
 | `NarrativeBeatDefinition` | Fino: referencia um `DialogueGraph` existente + legendas; usado como beat de um `LevelFlowDefinition`. |
 | `LevelFlowDefinition` | Lista ordenada de `LevelBeat` (`LevelBeatType` + as *Definition concretas de cada um) — ver §5.6. |
@@ -262,7 +262,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 ### 5.13 Diálogo e balões (F2-01)
 
 - **Dados (`Aurora.Narrative`):** `DialogueGraph` = lista de `DialogueNode` (`Id`, `SpeakerId`, `LineKey`, `PortraitVariant`, `NextId`, `Choices`, `Conditions`, `Effects`). Um nó cujas condições falham é **saltado** e segue-se o seu `NextId`: falas condicionais são nós encadeados. Todas as saídas são explícitas: `end` termina; vazio é erro do validador.
-- `DialogueRules`: condições `FlagEquals`/`FlagAtLeast`/`HasItem`/`HasMemory` e efeitos `SetFlag`/`GiveItem`/`RaiseEvent`/`StartTimeline`. `HasMemory` lê a flag `memoria.<id>.recuperada`, que a F2-03 tem de gravar. `StartTimeline` só avisa na consola até à F4-04.
+- `DialogueRules`: condições `FlagEquals`/`FlagAtLeast`/`HasItem`/`HasMemory` e efeitos `SetFlag`/`GiveItem`/`RaiseEvent`/`StartTimeline`. `HasMemory` lê a flag `memoria.<id>.recuperada`, que a F2-03 tem de gravar. `StartTimeline` toca uma cutscene quando a conversa acaba (§5.23).
 - **Escolhas registadas:** cada escolha grava `dialogo.<graphId>.<nodeId>` = posição (a partir de 1) na lista do nó. Por isso, depois de publicado, nunca reordenar escolhas: acrescentar no fim.
 - `DialogueSession` (pura) percorre o grafo; `DialogueRunner` junta-lhe o `GameState.Dialogue` e volta a `Playing` no fim. Só arranca a partir de `Playing`. `Skip` salta até à próxima escolha ou ao fim e corre os efeitos das falas saltadas.
 - **UI:** `DialoguePanel` (`SO_DialoguePanelSettings`, sortingOrder 5, entre HUD e Overlay; `UXML_Dialogue`/`USS_Dialogue`) com `TypewriterText`: a parte por escrever fica transparente no próprio texto, para as palavras não mudarem de linha a meio. O primeiro `Advance` completa a fala, o segundo avança.
@@ -403,6 +403,19 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **Confrontos (F5+):** `IAudioService.BossFight = true` no início e `false` no fim; um load também o termina (`SaveService`). Testa-se no F9 ("Música de confronto").
 - **Clips:** `MUS_*_Loop` e `AMB_*_Loop` em `.ogg`, já com a emenda feita; em memória comprimida no Web, em streaming no PC e no Android.
 - **Aurora/Setup/F4-03 Audio** (idempotente): importação, cues em `Data/Audio`, `AudioDirector` no Boot e som das salas. O mixer foi criado uma vez no Editor e não é refeito.
+
+### 5.23 Cutscenes (F4-04)
+
+- **`CutscenePlayer`** (Narrative, criado pelo `NarrativeBootstrap`): `Play(definition)` só a partir de `Playing`; entra em `GameState.Cutscene` atrás de uma cortina de 0,3 s, corre a Timeline e devolve sempre `Playing`: no fim, ao saltar, se a Timeline não acabar (5 s de tolerância) ou se o palco desaparecer. Se outro sistema mudar o estado (um load, o menu), a cena é largada sem efeitos. Recusas (sem Timeline, já vista, outra a correr) só avisam na consola.
+- **Efeitos = Signals.** `SignalEmitter` na Timeline + `SignalReceiver` com `GameEvent`s. `CutsceneSignals` garante que cada um chega **exatamente uma vez**, por ordem, quer se veja quer se salte (o `CutsceneSignalLog` regista os que o Timeline já entregou; os outros são entregues no fim). Tudo o que a cena muda no jogo tem de ser um Signal, nunca um clip. **O que precisa de `Playing`** (conversa, perseguição, mudança de sala, outra cena) liga-se ao `OnEnded` do palco, que corre já com o controlo devolvido, quer se veja quer se salte.
+- **Saltar:** segurar 1 s (`HoldToSkip`, medido à mão); um botão que já vinha premido só conta depois de solto.
+- **`CutsceneStage`** (na cena): `PlayableDirector` com as ligações + o cenário (`Set`: câmara com `depth` acima da do jogo, arte, atores), ligado só durante a cena. Encontrado pelo id da definição (§5.3). Toca sempre a Timeline do palco, porque num build a definição pedida pode ser outra cópia. Sem palco só toca uma Timeline de legendas e fades; qualquer outra é recusada com aviso, sem ficar vista.
+- **Pistas próprias:** `CutsceneSubtitleTrack` (chave da fala e quem fala, opcional), `CutsceneFadeTrack` (preto, com as rampas do clip) e `CutsceneSoundTrack` (som uma vez ou em loop). **Nunca a pista de áudio do Timeline:** tem um historial de falhar no browser; a nossa toca em `AudioSource` normais, que ficam com o primeiro som já atribuído, para o `AudioDirector` os encaminhar pelo nome (`AMB_`, `MUS_`, resto SFX).
+- **Uma cena traz todo o seu som:** em `Cutscene` a música e o ambiente da sala calam-se (exceto a do confronto).
+- **Durante a cena:** só `Cutscene.Skip` responde; hotel, balões e inimigos parados.
+- **Arranque:** `CutsceneTrigger` (zona, Gameplay), `StartTimeline` num diálogo, ou F9 ("Ver cena ◀▶", mesmo que já vista, e sem a gastar). Vista ou saltada grava `cutscene.<id>.vista`.
+- **`CutscenePanel`** (UI, Boot, camada Dialogue): faixas, preto, legenda na faixa de baixo (`SpokenText`) e a indicação para saltar em cima à direita, nos primeiros 4 s e enquanto se segura.
+- **Aurora/Setup/F4-04 Cutscenes** (idempotente): painel no Boot, a cena `chegada` (rascunho; a versão final é da F5-01) e a sub-árvore `CutscenePlayground` (sala `CS_Gate` em x=700, porta na RoomA a x local 14, palco em x=780).
 
 ## 6. Input (Input System — moderno)
 

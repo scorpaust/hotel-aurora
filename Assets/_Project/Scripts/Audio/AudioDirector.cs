@@ -18,6 +18,7 @@ namespace Aurora.Audio
     public sealed class AudioDirector : MonoBehaviour, IAudioService
     {
         private const string AmbiencePrefix = "AMB_"; // rules.md §6 names
+        private const string MusicPrefix = "MUS_";
 
         [SerializeField] private AudioMixer _mixer = null!;
         [SerializeField] private AudioMixerGroup _musicGroup = null!;
@@ -168,7 +169,7 @@ namespace Aurora.Audio
 
         private void UpdateAmbience(GameState state)
         {
-            var cue = state == GameState.GameOver ? null : _roomAmbience;
+            var cue = state is GameState.GameOver or GameState.Cutscene ? null : _roomAmbience;
             if (cue == _playingAmbience)
                 return;
             _playingAmbience = cue;
@@ -226,12 +227,17 @@ namespace Aurora.Audio
             foreach (var source in root.GetComponentsInChildren<AudioSource>(true))
             {
                 if (source.outputAudioMixerGroup == null)
-                    source.outputAudioMixerGroup = IsAmbience(source.clip) ? _ambienceGroup : _sfxGroup;
+                    source.outputAudioMixerGroup = GroupFor(source.clip);
             }
         }
 
-        private static bool IsAmbience(AudioClip? clip) =>
-            clip != null && clip.name.StartsWith(AmbiencePrefix, StringComparison.Ordinal);
+        private AudioMixerGroup GroupFor(AudioClip? clip)
+        {
+            if (clip == null)
+                return _sfxGroup;
+            return clip.name.StartsWith(AmbiencePrefix, StringComparison.Ordinal) ? _ambienceGroup
+                : clip.name.StartsWith(MusicPrefix, StringComparison.Ordinal) ? _musicGroup : _sfxGroup;
+        }
 
         private AudioSource[] CreateSources(int count, AudioMixerGroup group, bool playsInPause)
         {

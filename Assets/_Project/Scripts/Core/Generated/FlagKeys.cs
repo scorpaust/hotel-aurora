@@ -70,5 +70,7 @@ namespace Aurora.Core
         public const string BeatrizCorredorVisto = "beatriz.corredor.visto";
         /// <summary>F3-03 living hotel (sandbox).</summary>
         public const string PerseguicaoQuartoTesteConcluida = "perseguicao.quarto_teste.concluida";
+        /// <summary>F4-04 arrival at the Aurora, already seen.</summary>
+        public const string CutsceneChegadaVista = "cutscene.chegada.vista";
     }
 }

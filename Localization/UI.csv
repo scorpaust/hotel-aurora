@@ -213,3 +213,5 @@ ui.options.volume_music,Música,Music
 ui.options.volume_sfx,Efeitos,Effects
 ui.options.volume_ambience,Ambiente,Ambience
 ui.debug.boss_music,Música de confronto (ligar/desligar),Boss music (on/off)
+ui.debug.cutscene,Ver cena: {0},Play cutscene: {0}
+ui.cutscene.skip,Segurar para saltar,Hold to skip

@@ -11,6 +11,7 @@
         "Aurora.Input",
         "Aurora.Hotel",
         "Aurora.Narrative",
+        "Unity.Timeline",
         "Aurora.Audio",
         "Aurora.Gameplay",
         "Unity.InputSystem",

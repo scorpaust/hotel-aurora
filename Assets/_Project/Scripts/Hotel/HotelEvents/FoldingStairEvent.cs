@@ -66,6 +66,7 @@ namespace Aurora.Hotel
         private async Awaitable RunAsync(CancellationToken token)
         {
             SlidHim = false;
+            HotelCaught.Vibrate(VibrationKind.FoldingStair);
             WarnFirstTimes(_warningKeys, "hotel.aviso.escada");
             if (_audio != null && _foldClip != null)
                 _audio.PlayOneShot(_foldClip);

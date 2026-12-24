@@ -366,8 +366,10 @@ namespace Aurora.Hotel
 
         private void Play(AudioClip? clip)
         {
-            if (_audio != null && clip != null)
-                _audio.PlayOneShot(clip);
+            if (_audio == null || clip == null)
+                return;
+            _audio.PlayOneShot(clip);
+            ThreatSounds.ReportAt(transform.position);
         }
 
         /// <summary>Editor tooling and tests only.</summary>

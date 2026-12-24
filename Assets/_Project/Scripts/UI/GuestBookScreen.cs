@@ -57,6 +57,7 @@ namespace Aurora.UI
         private Label _title = null!;
         private Label _text = null!;
         private Label _footer = null!;
+        private int _drawnPrompts = -1;
 
         private IInputService? _input;
         private IGameStateService? _gameState;
@@ -135,12 +136,15 @@ namespace Aurora.UI
                 return;
             }
 
+            if (_drawnPrompts != InputPrompts.Version)
+                DrawFrame();
+
             // The press that opened the book must not also close it or turn its page.
             if (!ReadsInput)
                 return;
 
             var ui = _input!.UI;
-            if (ui.Back.WasPressedThisFrame() || ui.Cancel.WasPressedThisFrame() || _input.Gameplay.GuestBook.WasPressedThisFrame())
+            if (ui.Back.WasPressedThisFrame() || ui.Cancel.WasPressedThisFrame() || _input.Gameplay.GuestBook.WasPressedThisFrame() && IsFreeOfMenu(ui))
             {
                 Hide();
                 return;
@@ -219,7 +223,8 @@ namespace Aurora.UI
 
         private void DrawFrame()
         {
-            _footer.text = UiText.Get("ui.book.footer");
+            _drawnPrompts = InputPrompts.Version;
+            _footer.text = UiText.Format("ui.book.footer", InputPrompts.MenuPrevious, InputPrompts.MenuNext, InputPrompts.MenuBack);
             for (var i = 0; i < _tabs.Count; i++)
                 _tabs[i].text = UiText.Get(TabKeys[i]);
         }

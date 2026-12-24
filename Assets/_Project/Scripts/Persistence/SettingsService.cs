@@ -22,6 +22,10 @@ namespace Aurora.Persistence
             _data = store.LoadSettings();
             _data.MasterVolume = Mathf.Clamp01(_data.MasterVolume);
             _data.LanternSensitivity = Mathf.Clamp(_data.LanternSensitivity, SettingsRange.MinSensitivity, SettingsRange.MaxSensitivity);
+            _data.Vibration = Mathf.Clamp01(_data.Vibration);
+            _data.UiScale = Mathf.Clamp(_data.UiScale, SettingsRange.MinUiScale, SettingsRange.MaxUiScale);
+            _data.TextSize = Mathf.Clamp(_data.TextSize, 0, SettingsRange.TextSizes - 1);
+            _data.BindingOverridesJson ??= string.Empty;
         }
 
         public float MasterVolume => _data.MasterVolume;
@@ -51,8 +55,22 @@ namespace Aurora.Persistence
 
         public void ResetToDefaults()
         {
-            _data.MasterVolume = SettingsRange.DefaultVolume;
-            _data.LanternSensitivity = SettingsRange.DefaultSensitivity;
+            var fresh = new SettingsData();
+            _data.MasterVolume = fresh.MasterVolume;
+            _data.LanternSensitivity = fresh.LanternSensitivity;
+            _data.TolerantChase = fresh.TolerantChase;
+            _data.ReduceFlashes = fresh.ReduceFlashes;
+            _data.ReduceCameraShake = fresh.ReduceCameraShake;
+            _data.ToggleRun = fresh.ToggleRun;
+            _data.ToggleCrouch = fresh.ToggleCrouch;
+            _data.ToggleFocus = fresh.ToggleFocus;
+            _data.Vibration = fresh.Vibration;
+            _data.UiScale = fresh.UiScale;
+            _data.TextSize = fresh.TextSize;
+            _data.PlainTextBackground = fresh.PlainTextBackground;
+            _data.BalloonNames = fresh.BalloonNames;
+            _data.ThreatArrows = fresh.ThreatArrows;
+            _data.BindingOverridesJson = fresh.BindingOverridesJson;
             _ = SaveAsync();
         }
 
@@ -97,6 +115,107 @@ namespace Aurora.Persistence
                 return;
 
             _data.ReduceCameraShake = value;
+            _ = SaveAsync();
+        }
+
+        public bool ToggleRun => _data.ToggleRun;
+
+        public void SetToggleRun(bool value)
+        {
+            if (_data.ToggleRun == value)
+                return;
+
+            _data.ToggleRun = value;
+            _ = SaveAsync();
+        }
+
+        public bool ToggleCrouch => _data.ToggleCrouch;
+
+        public void SetToggleCrouch(bool value)
+        {
+            if (_data.ToggleCrouch == value)
+                return;
+
+            _data.ToggleCrouch = value;
+            _ = SaveAsync();
+        }
+
+        public bool ToggleFocus => _data.ToggleFocus;
+
+        public void SetToggleFocus(bool value)
+        {
+            if (_data.ToggleFocus == value)
+                return;
+
+            _data.ToggleFocus = value;
+            _ = SaveAsync();
+        }
+
+        public bool PlainTextBackground => _data.PlainTextBackground;
+
+        public void SetPlainTextBackground(bool value)
+        {
+            if (_data.PlainTextBackground == value)
+                return;
+
+            _data.PlainTextBackground = value;
+            _ = SaveAsync();
+        }
+
+        public bool BalloonNames => _data.BalloonNames;
+
+        public void SetBalloonNames(bool value)
+        {
+            if (_data.BalloonNames == value)
+                return;
+
+            _data.BalloonNames = value;
+            _ = SaveAsync();
+        }
+
+        public bool ThreatArrows => _data.ThreatArrows;
+
+        public void SetThreatArrows(bool value)
+        {
+            if (_data.ThreatArrows == value)
+                return;
+
+            _data.ThreatArrows = value;
+            _ = SaveAsync();
+        }
+
+        public float Vibration => _data.Vibration;
+
+        public void SetVibration(float value)
+        {
+            _data.Vibration = Mathf.Round(Mathf.Clamp01(value) * 100f) / 100f;
+            _ = SaveAsync();
+        }
+
+        public float UiScale => _data.UiScale;
+
+        public void SetUiScale(float value)
+        {
+            _data.UiScale = Mathf.Round(Mathf.Clamp(value, SettingsRange.MinUiScale, SettingsRange.MaxUiScale) * 100f) / 100f;
+            _ = SaveAsync();
+        }
+
+        public int TextSize => _data.TextSize;
+
+        public void SetTextSize(int value)
+        {
+            _data.TextSize = Mathf.Clamp(value, 0, SettingsRange.TextSizes - 1);
+            _ = SaveAsync();
+        }
+
+        public string BindingOverrides => _data.BindingOverridesJson;
+
+        public void SetBindingOverrides(string json)
+        {
+            if (_data.BindingOverridesJson == json)
+                return;
+
+            _data.BindingOverridesJson = json;
             _ = SaveAsync();
         }
 

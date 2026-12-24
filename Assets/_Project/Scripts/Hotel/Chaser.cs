@@ -228,6 +228,7 @@ namespace Aurora.Hotel
 
             _stepTimer = _stepInterval;
             _stepsAudio.PlayOneShot(_stepClips[_stepIndex]);
+            ThreatSounds.ReportAt(transform.position);
             _stepIndex = (_stepIndex + 1) % _stepClips.Length;
         }
 

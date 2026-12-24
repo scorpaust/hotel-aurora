@@ -23,6 +23,7 @@ namespace Aurora.Input
         public InputAction ScrollWheel => _actions.ScrollWheel;
         public InputAction RightClick => _actions.RightClick;
         public InputAction MiddleClick => _actions.MiddleClick;
+        public InputAction ResetItem => _actions.ResetItem;
         public InputAction DebugMenu => _actions.DebugMenu;
     }
 }

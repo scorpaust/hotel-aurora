@@ -200,6 +200,7 @@ namespace Aurora.Hotel
                     await Awaitable.NextFrameAsync(token);
                 }
 
+                HotelCaught.Vibrate(VibrationKind.LiftDoors);
                 for (var t = 0f; t < _fastCloseSeconds; t += Time.deltaTime)
                 {
                     SetDoors(Mathf.Lerp(_slowCloseFraction, 1f, t / _fastCloseSeconds));
@@ -249,6 +250,7 @@ namespace Aurora.Hotel
             var line = HotelCaught.NextLine(keys, _lockedLineKey, _lockedLineFlag);
             gameState.SetState(GameState.GameOver);
             _caught?.Raise(line);
+            HotelCaught.Vibrate(VibrationKind.Caught);
             try
             {
                 await Awaitable.WaitForSecondsAsync(_resetAtSeconds, _cancel.Token);

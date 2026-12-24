@@ -36,6 +36,13 @@ namespace Aurora.UI
             Show();
         }
 
+        /// <summary>The same, with a question already put together in the player's language.</summary>
+        public void AskText(string question, string yesKey, Action onYes)
+        {
+            Ask(string.Empty, yesKey, onYes);
+            _question.text = question;
+        }
+
         /// <summary>Only tells something, with one way out.</summary>
         public void Tell(string messageKey)
         {
@@ -46,10 +53,16 @@ namespace Aurora.UI
             Show();
         }
 
+        protected override void OnShown()
+        {
+            base.OnShown();
+            WaitForRelease();
+        }
+
         private static void SetText(Label label, string key)
         {
             label.userData = key;
-            label.text = UiText.Get(key);
+            label.text = key.Length > 0 ? UiText.Get(key) : string.Empty;
         }
 
         private void Accept()

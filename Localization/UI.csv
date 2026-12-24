@@ -17,13 +17,13 @@ mechanism.step.down,↓,↓
 mechanism.step.left,←,←
 mechanism.step.right,→,→
 mechanism.step.confirm,Confirmar,Confirm
-mechanism.cancel.hint,Esc / B para desistir,Esc / B to give up
+mechanism.cancel.hint,{0} para desistir,{0} to give up
 ui.game.title,Hotel Aurora,Hotel Aurora
 ui.backpack.title,Mochila,Backpack
 ui.backpack.tools,Ferramentas,Tools
 ui.backpack.pouch,Bolsa,Pouch
-ui.backpack.equip,Equipar (E / A),Equip (E / A)
-ui.backpack.back,Voltar: Esc / B,Back: Esc / B
+ui.backpack.equip,Equipar ({0}),Equip ({0})
+ui.backpack.back,Voltar: {0},Back: {0}
 ui.backpack.equipped,Na mão,In hand
 ui.tool.in_hand,Na mão: {0},In hand: {0}
 ui.checkpoint.saved,Progresso guardado,Progress saved
@@ -57,7 +57,7 @@ ui.book.guests.empty,Ninguém assinou esta página.,Nobody has signed this page.
 ui.book.notes.empty,Ainda não encontrei nada dele.,I haven't found anything of his yet.
 ui.book.plan.empty,Ainda não conheço nenhuma sala.,I don't know any of the rooms yet.
 ui.book.photo_missing,Falta esta fotografia,This photograph is missing
-ui.book.footer,Virar a página: Z / X ou LB / RB   ·   Fechar: Esc ou B,Turn the page: Z / X or LB / RB   ·   Close: Esc or B
+ui.book.footer,Virar a página: {0} ou {1}   ·   Fechar: {2},Turn the page: {0} or {1}   ·   Close: {2}
 ui.book.floor.0,Rés do chão,Ground floor
 ui.book.floor.1,1.º andar,1st floor
 interact.hide,Esconder,Hide
@@ -70,9 +70,6 @@ ui.stealth.breath_heard,Ouvem-te respirar!,They hear you breathe!
 interact.chase.door,Fechar a porta,Shut the door
 interact.chase.gate,Encravar a grade,Jam the gate
 interact.chase.trolley,Derrubar o carrinho,Knock the trolley over
-ui.debug.tolerant,Perseguição tolerante: {0},Tolerant chase: {0}
-ui.debug.toggle_on,ligada,on
-ui.debug.toggle_off,desligada,off
 hotel.caught.01,O seu quarto ainda está disponível.,Your room is still available.
 hotel.caught.02,A sua estadia foi prolongada.,Your stay has been extended.
 hotel.caught.03,O serviço de quartos já vai a caminho.,Room service is on its way up.
@@ -87,8 +84,6 @@ hotel.caught.11,A gerência agradece a sua preferência.,The management thanks y
 hotel.caught.12,O senhor já faz parte da casa.,"You are one of the household now, sir."
 interact.vent.open,Abrir conduta,Open vent
 interact.lift.call,Chamar o elevador,Call the lift
-ui.debug.reduce_flashes,Reduzir flashes: {0},Reduce flashes: {0}
-ui.debug.reduce_shake,Reduzir tremor: {0},Reduce shake: {0}
 ui.debug.force_event,Forçar evento: {0},Force event: {0}
 ui.debug.result.event_forced,Evento disparado.,Event fired.
 ui.debug.result.no_event,Não há esse evento nesta sala.,No such event in this room.
@@ -131,8 +126,8 @@ ui.confirm.overwrite,"Já há um jogo guardado aqui. Se começar outro, este ser
 ui.confirm.overwrite.yes,Apagar e começar,Delete and start
 ui.confirm.delete,Apagar este jogo guardado? Não há forma de o recuperar.,Delete this saved game? There is no way to get it back.
 ui.confirm.delete.yes,Apagar o jogo,Delete the game
-ui.confirm.reset,"Repor todas as predefinições? Os valores atuais perdem-se, mas o idioma não muda.","Restore all defaults? Your current values will be lost, but the language stays."
-ui.confirm.reset.yes,Repor,Reset
+ui.confirm.reset,"Repor todas as predefinições, incluindo as teclas e os botões? Os valores atuais perdem-se, mas o idioma não muda.","Restore all defaults, including keys and buttons? Your current values will be lost, but the language stays the same."
+ui.confirm.reset.yes,Repor,Restore
 ui.options.audio,Áudio,Audio
 ui.options.video,Vídeo,Video
 ui.options.controls,Controlos,Controls
@@ -145,13 +140,11 @@ ui.options.on,Ligado,On
 ui.options.off,Desligado,Off
 ui.options.no_key,—,—
 ui.options.reset,Repor predefinições,Restore defaults
-ui.controls.move,Andar,Walk
 ui.controls.run,Correr,Run
 ui.controls.crouch,Agachar,Crouch
 ui.controls.interact,Interagir,Interact
 ui.controls.lantern,Lanterna,Lantern
 ui.controls.focus,Focar a lanterna,Focus the lantern
-ui.controls.tool,Trocar de ferramenta,Switch tool
 ui.controls.beatriz,Chamar a Beatriz,Call Beatriz
 ui.controls.backpack,Mochila,Backpack
 ui.controls.book,Livro de hóspedes,Guest book
@@ -169,10 +162,49 @@ ui.error.game,Não foi possível abrir o jogo. O que estava guardado não foi al
 ui.error.checkpoint,Não foi possível voltar ao checkpoint. O jogo continua onde estava.,Could not go back to the checkpoint. The game goes on where it was.
 ui.error.delete,Não foi possível apagar este jogo guardado.,This saved game could not be deleted.
 ui.key.left_stick,Alavanca esquerda,Left stick
-ui.key.dpad,Cruzeta,D-pad
 ui.key.start,Menu,Menu
 ui.key.select,Ver,View
 ui.key.ps_cross,Cruz,Cross
 ui.key.ps_circle,Círculo,Circle
 ui.key.ps_square,Quadrado,Square
 ui.key.ps_triangle,Triângulo,Triangle
+ui.options.access,Acessibilidade,Accessibility
+ui.options.change_keys,Alterar teclas e botões,Change keys and buttons
+ui.options.hold,Segurar,Hold
+ui.options.toggle,Alternar,Toggle
+ui.options.vibration,Vibração do comando,Gamepad vibration
+ui.options.ui_scale,Tamanho da interface,Interface size
+ui.options.text_size,Tamanho das falas,Dialogue text size
+ui.options.text.normal,Normal,Normal
+ui.options.text.large,Grande,Large
+ui.options.text.largest,Muito grande,Very large
+ui.options.text_background,Fundo liso nas falas,Plain dialogue background
+ui.options.balloon_names,Nome de quem fala nos balões,Speaker names in speech bubbles
+ui.options.threat_arrows,Setas para sons de ameaça,Arrows for threat sounds
+ui.options.tolerant_chase,Perseguições mais tolerantes,More forgiving chases
+ui.options.reduce_flashes,Reduzir flashes,Reduce flashes
+ui.options.reduce_shake,Reduzir tremor da câmara,Reduce camera shake
+ui.controls.title,Teclas e botões,Keys and buttons
+ui.controls.action,Ação,Action
+ui.controls.keyboard,Teclado e rato,Keyboard/mouse
+ui.controls.gamepad,Comando,Gamepad
+ui.controls.up,Subir,Climb up
+ui.controls.down,Descer,Climb down
+ui.controls.left,Andar para a esquerda,Walk left
+ui.controls.right,Andar para a direita,Walk right
+ui.controls.tool_previous,Ferramenta anterior,Previous tool
+ui.controls.tool_next,Ferramenta seguinte,Next tool
+ui.controls.hint,Alterar: {0}   ·   Repor original: {1},Change: {0}   ·   Restore original: {1}
+ui.controls.press_key,Carregue na nova tecla. Esc cancela.,Press the new key. Esc cancels.
+ui.controls.press_button,Carregue no novo botão do comando. O botão de pausa cancela.,Press the new gamepad button. The pause button cancels.
+ui.controls.reserved,Essa tecla ou esse botão tem uma função fixa. Escolha outro.,That key or button has a fixed function. Choose another.
+ui.controls.taken,«{0}» já serve para «{1}». Trocar entre «{1}» e «{2}»?,“{0}” is already used for “{1}”. Swap “{1}” and “{2}”?
+ui.controls.swap,Trocar,Swap
+ui.controls.reset,Repor tudo,Restore all
+ui.confirm.controls,Repor as teclas e os botões originais? As suas alterações perdem-se.,Restore the original keys and buttons? Your changes will be lost.
+ui.key.space,Espaço,Space
+ui.key.right_shift,Shift direito,Right Shift
+ui.key.right_ctrl,Ctrl direito,Right Ctrl
+ui.key.mouse_middle,Botão do meio,Middle button
+ui.key.mouse_forward,Rato: avançar,Mouse forward
+ui.key.mouse_back,Rato: recuar,Mouse back

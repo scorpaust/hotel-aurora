@@ -21,55 +21,35 @@
                 <ui:VisualElement name="tab-audio" class="options__tab"><ui:Label text="ui.options.audio" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
                 <ui:VisualElement name="tab-video" class="options__tab"><ui:Label text="ui.options.video" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
                 <ui:VisualElement name="tab-controls" class="options__tab"><ui:Label text="ui.options.controls" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="tab-access" class="options__tab"><ui:Label text="ui.options.access" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
                 <ui:VisualElement name="tab-language" class="options__tab"><ui:Label text="ui.options.language" class="options__tab-label" picking-mode="Ignore" /></ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="options__pages">
-                <ui:VisualElement name="page-audio" class="options__page">
-                    <ui:VisualElement name="row-volume" class="menu-row">
-                        <ui:Label text="ui.options.volume" class="menu-row__name" picking-mode="Ignore" />
-                        <ui:VisualElement class="menu-value" picking-mode="Ignore">
-                            <ui:VisualElement class="menu-arrow menu-arrow--left" picking-mode="Ignore" />
-                            <ui:VisualElement class="menu-slider" picking-mode="Ignore"><ui:VisualElement name="volume-fill" class="menu-slider__fill" picking-mode="Ignore"><ui:VisualElement class="menu-slider__knob" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
-                            <ui:VisualElement class="menu-arrow" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label name="volume-value" class="menu-row__number" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="page-video" class="options__page">
-                    <ui:VisualElement name="row-fullscreen" class="menu-row">
-                        <ui:Label text="ui.options.fullscreen" class="menu-row__name" picking-mode="Ignore" />
-                        <ui:VisualElement class="menu-value menu-value--switch" picking-mode="Ignore">
-                            <ui:VisualElement name="fullscreen-switch" class="menu-switch" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label name="fullscreen-value" class="menu-row__number" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="page-controls" class="options__page">
-                    <ui:VisualElement name="row-sensitivity" class="menu-row">
-                        <ui:Label text="ui.options.sensitivity" class="menu-row__name" picking-mode="Ignore" />
-                        <ui:VisualElement class="menu-value" picking-mode="Ignore">
-                            <ui:VisualElement class="menu-arrow menu-arrow--left" picking-mode="Ignore" />
-                            <ui:VisualElement class="menu-slider" picking-mode="Ignore"><ui:VisualElement name="sensitivity-fill" class="menu-slider__fill" picking-mode="Ignore"><ui:VisualElement class="menu-slider__knob" picking-mode="Ignore" /></ui:VisualElement></ui:VisualElement>
-                            <ui:VisualElement class="menu-arrow" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                        <ui:Label name="sensitivity-value" class="menu-row__number" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                    <ui:VisualElement name="controls-list" class="options__controls" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement name="page-language" class="options__page">
-                    <ui:VisualElement name="row-language" class="menu-row">
-                        <ui:Label text="ui.options.language" class="menu-row__name" picking-mode="Ignore" />
-                        <ui:VisualElement class="menu-value menu-value--wide" picking-mode="Ignore">
-                            <ui:VisualElement class="menu-arrow menu-arrow--left" picking-mode="Ignore" />
-                            <ui:Label name="language-value" class="menu-value__text" picking-mode="Ignore" />
-                            <ui:VisualElement class="menu-arrow" picking-mode="Ignore" />
-                        </ui:VisualElement>
-                    </ui:VisualElement>
-                </ui:VisualElement>
+                <ui:VisualElement name="page-audio" class="options__page options__page--audio" />
+                <ui:VisualElement name="page-video" class="options__page options__page--video" />
+                <ui:VisualElement name="page-controls" class="options__page options__page--controls" />
+                <ui:VisualElement name="page-access" class="options__page options__page--access" />
+                <ui:VisualElement name="page-language" class="options__page options__page--language" />
             </ui:VisualElement>
             <ui:VisualElement class="menu-buttons">
                 <ui:VisualElement name="options-reset" class="menu-button"><ui:Label text="ui.options.reset" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
                 <ui:VisualElement name="options-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <!-- Changing the keys (F4-02); ControlsScreen fills in the two columns. -->
+    <ui:VisualElement name="controls" class="menu-screen menu-screen--hidden">
+        <ui:VisualElement class="menu-frame menu-frame--controls">
+            <ui:Label text="ui.controls.title" class="menu-title" picking-mode="Ignore" />
+            <ui:VisualElement class="controls__columns" picking-mode="Ignore">
+                <ui:VisualElement name="controls-left" class="controls__column" picking-mode="Ignore" />
+                <ui:VisualElement name="controls-right" class="controls__column" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="controls-hint" class="controls__hint" picking-mode="Ignore" />
+            <ui:VisualElement class="menu-buttons">
+                <ui:VisualElement name="controls-reset" class="menu-button"><ui:Label text="ui.controls.reset" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="controls-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

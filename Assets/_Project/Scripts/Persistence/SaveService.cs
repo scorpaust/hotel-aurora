@@ -147,6 +147,8 @@ namespace Aurora.Persistence
             {
                 RestoreFlags(data);
                 RestoreInventory(data);
+                if (Services.TryGet<IInputService>(out var input))
+                    input.Held.ReleaseAll();
                 LastCheckpoint = new RoomDestination(data.RoomId, data.SpawnId, data.SceneName);
                 await RestoreLocationAsync(LastCheckpoint);
             }

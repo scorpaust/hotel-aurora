@@ -33,7 +33,8 @@ namespace Aurora.UI
         /// <summary>The button that opened it closes it too.</summary>
         protected override void ReadExtraInput(IUiActions ui)
         {
-            if (InputService!.Gameplay.Pause.WasPressedThisFrame())
+            // With the pause on a key the menu also uses, the menu wins.
+            if (InputService!.Gameplay.Pause.WasPressedThisFrame() && IsFreeOfMenu(ui))
                 GoBack();
         }
 

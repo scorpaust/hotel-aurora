@@ -29,12 +29,17 @@ namespace Aurora.UI
         private CardinalDirection _held;
         private bool _waitForNeutral;
         private float _repeatAt;
+        private bool _waitForRelease;
+        private int _releasedFrame = -1;
         private IInputService? _input;
 
         protected abstract string ContainerName { get; }
 
         /// <summary>Columns of the item grid; 1 is a plain list, where left/right adjust.</summary>
         protected virtual int Columns => 1;
+
+        /// <summary>False while something else has the player's keys (waiting for a new one, F4-02).</summary>
+        protected virtual bool ReadsNavigation => true;
 
         protected VisualElement Container { get; private set; } = null!;
         protected IInputService? InputService => _input;
@@ -106,13 +111,21 @@ namespace Aurora.UI
                 _input = input;
             }
 
-            if (!ReadsInput)
+            if (!ReadsInput || !ReadsNavigation)
             {
                 _held = CardinalDirection.None;
                 return;
             }
 
             var ui = _input.UI;
+            if (_waitForRelease)
+            {
+                if (ui.Submit.IsPressed() || ui.Back.IsPressed() || ui.Cancel.IsPressed() || ui.Click.IsPressed())
+                    return;
+                _waitForRelease = false;
+                _releasedFrame = Time.frameCount;
+            }
+
             if (ui.Back.WasPressedThisFrame() || ui.Cancel.WasPressedThisFrame())
             {
                 GoBack();
@@ -211,12 +224,12 @@ namespace Aurora.UI
             var index = _items.IndexOf(item);
             item.Element.RegisterCallback<PointerEnterEvent>(_ =>
             {
-                if (ReadsInput && item.IsAvailable)
+                if (ReadsInput && ReadsNavigation && item.IsAvailable)
                     Select(index, true);
             });
             item.Element.RegisterCallback<ClickEvent>(e =>
             {
-                if (!ReadsInput)
+                if (!ReadsInput || !ReadsNavigation || _waitForRelease || Time.frameCount == _releasedFrame || !item.IsAvailable)
                     return;
                 Select(index);
                 // On a row that adjusts, the left half of its value goes down and the right half goes up.
@@ -236,6 +249,9 @@ namespace Aurora.UI
             WaitForNeutral();
             Select(MenuNavigator.First(_items.Count, i => _items[i].IsAvailable));
         }
+
+        /// <summary>The button chosen for a control may be the one that answers here: only from its next press on (F4-02).</summary>
+        protected void WaitForRelease() => _waitForRelease = true;
 
         protected void WaitForNeutral()
         {

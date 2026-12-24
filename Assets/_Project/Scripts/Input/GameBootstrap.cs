@@ -13,6 +13,7 @@ namespace Aurora.Input
         [SerializeField] private RoomDestination _newGameStart = new("RoomA", "Spawn_A", "SCN_PrototypeSandbox");
 
         private InputService? _inputService;
+        private GamepadVibration? _vibration;
 
         private async void Awake()
         {
@@ -20,6 +21,8 @@ namespace Aurora.Input
 
             _inputService = new InputService();
             Services.Register<IInputService>(_inputService);
+            _vibration = new GamepadVibration(_inputService);
+            Services.Register<IVibrationService>(_vibration);
             var gameStateService = new GameStateService();
             Services.Register<IGameStateService>(gameStateService);
             var sceneService = new SceneService();
@@ -27,6 +30,7 @@ namespace Aurora.Input
             Services.Register<IWorldFlagsService>(new WorldFlagsService());
             Services.Register<IInventoryService>(new Inventory());
             Services.Register(new NoiseSystem());
+            Services.Register(new ThreatSounds());
             Services.Register<IGameFlowService>(new GameFlowService(_newGameStart));
 
             if (BootstrapFlags.PlayFromAnywhere)
@@ -62,6 +66,8 @@ namespace Aurora.Input
         /// </summary>
         private void OnDestroy()
         {
+            _vibration?.Dispose();
+            _vibration = null;
             _inputService?.Dispose();
             _inputService = null;
         }

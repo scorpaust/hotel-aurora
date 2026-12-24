@@ -99,6 +99,7 @@ namespace Aurora.UI
         protected override void OnEnable()
         {
             base.OnEnable();
+            UiScaler.Include(GetComponent<UIDocument>().panelSettings);
             _lit = 0;
             _splashOpen = !(Services.TryGet<IGameFlowService>(out var flow) && flow.SplashSeen);
             SetSplashVisible(_splashOpen);

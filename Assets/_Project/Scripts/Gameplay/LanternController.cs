@@ -133,7 +133,9 @@ namespace Aurora.Gameplay
             else if (_input.Gameplay.Lantern.WasPressedThisFrame())
                 _isOn = !_isOn;
 
-            var focusHeld = _isOn && _input.Gameplay.LanternFocus.IsPressed();
+            if (!_isOn || _heat!.IsOverheated)
+                _input.Held.ReleaseLanternFocus();
+            var focusHeld = _isOn && _input.Held.LanternFocus;
             _heat!.Tick(focusHeld, Time.deltaTime);
             var overheated = _heat.IsOverheated;
             if (overheated != _wasOverheated)
@@ -239,7 +241,9 @@ namespace Aurora.Gameplay
                 _light.pointLightOuterRadius = _normalRange * 0.5f;
                 // Smooth dip-and-recover at <= 3 Hz instead of fast noise (photosensitivity).
                 var wave = 0.5f + 0.5f * Mathf.Sin(Time.time * _overheatFlickerHz * 2f * Mathf.PI);
-                _light.intensity = Mathf.Lerp(0.05f, 0.3f, wave);
+                // Reducing flashes, it never nearly goes out.
+                var low = Services.TryGet<ISettingsService>(out var settings) && settings.ReduceFlashes ? 0.18f : 0.05f;
+                _light.intensity = Mathf.Lerp(low, 0.3f, wave);
                 return;
             }
 

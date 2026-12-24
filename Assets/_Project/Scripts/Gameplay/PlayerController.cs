@@ -196,8 +196,8 @@ namespace Aurora.Gameplay
             }
             else
             {
-                var runHeld = _input.Gameplay.Run.IsPressed();
-                var crouchHeld = _input.Gameplay.Crouch.IsPressed();
+                var runHeld = _input.Held.Run;
+                var crouchHeld = _input.Held.Crouch;
                 var interactHeld = _input.Gameplay.Interact.IsPressed();
                 var canStand = CanStandUp();
 

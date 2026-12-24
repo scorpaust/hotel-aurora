@@ -26,6 +26,12 @@ namespace Aurora.Hotel
                 key => key != lockedLineKey || string.IsNullOrEmpty(lockedLineFlag) || flags.GetFlag(lockedLineFlag) != 0);
         }
 
+        public static void Vibrate(VibrationKind kind)
+        {
+            if (Services.TryGet<IVibrationService>(out var vibration))
+                vibration.Play(kind);
+        }
+
         /// <summary>The twelve lines of the hotel (F3-02), in order.</summary>
         public static string[] DefaultLines()
         {

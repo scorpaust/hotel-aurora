@@ -75,7 +75,7 @@ Uma feature só está `DONE` quando:
 2. Testes EditMode/PlayMode da feature passam em batchmode.
 3. Todos os critérios de aceitação estão verificados (marca-os `[x]` no ficheiro).
 4. Funciona com teclado **e** gamepad.
-5. Se tocar em rendering, carregamento ou save: build Web testado no browser.
+5. A build Web demora muito: faz-se **só no fim de cada fase** (F4, F5…), testada no browser, e cobre tudo o que a fase tocou em rendering, carregamento e save. Até lá testa-se no Editor e a ficha diz o que ficou por confirmar no Web (decisão de 2026-12-24).
 6. `features/README.md` e o `## Registo` da feature atualizados.
 
 ## 9. Narrativa e tom

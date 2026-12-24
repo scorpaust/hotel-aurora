@@ -138,6 +138,8 @@ GameObject:
   - component: {fileID: 235811042}
   - component: {fileID: 235811041}
   - component: {fileID: 235811040}
+  - component: {fileID: 235811052}
+  - component: {fileID: 235811051}
   m_Layer: 0
   m_Name: Menus
   m_TagString: Untagged
@@ -386,6 +388,39 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &235811051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235811039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e794413b840ee0409222922a2d23895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.UiScaler
+  _panels:
+  - Panel: {fileID: 11400000, guid: 868ed0cae7c90a84cb1ba86ab0b5f97e, type: 2}
+    Needs: {x: 1280, y: 720}
+  - Panel: {fileID: 11400000, guid: 0105564c2236ea4458411d5246bcbc7e, type: 2}
+    Needs: {x: 1520, y: 800}
+  - Panel: {fileID: 11400000, guid: 0ef1e166e114d3c4ca4802ee1bcec65d, type: 2}
+    Needs: {x: 1700, y: 880}
+  - Panel: {fileID: 11400000, guid: 4dde42953c4835e46a3a90ae76a44a00, type: 2}
+    Needs: {x: 1700, y: 880}
+--- !u!114 &235811052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235811039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d83d50da09b547b47ace2f27c3424d84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.ControlsScreen
 --- !u!1 &421251611
 GameObject:
   m_ObjectHideFlags: 0
@@ -490,6 +525,7 @@ MonoBehaviour:
   _thoughtEvent: {fileID: 11400000, guid: e9e2687d3492bfa4283f11920b0e8de1, type: 2}
   _thoughtPriority: 5
   _thoughtDuration: 2.5
+  _speakers: {fileID: 11400000, guid: 825a939e17e626c42b6a8539d8771f04, type: 2}
 --- !u!114 &440069062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -539,6 +575,7 @@ GameObject:
   - component: {fileID: 728314030}
   - component: {fileID: 728314029}
   - component: {fileID: 728314028}
+  - component: {fileID: 728314031}
   m_Layer: 0
   m_Name: HUD
   m_TagString: Untagged
@@ -607,6 +644,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &728314031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 728314027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f01a38e4059273d4c86a858318241f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.ThreatArrows
+  _hearingDistance: 14
+  _seconds: 0.9
 --- !u!1 &1342782744
 GameObject:
   m_ObjectHideFlags: 0

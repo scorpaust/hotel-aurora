@@ -11,8 +11,7 @@ namespace Aurora.UI
 {
     /// <summary>
     /// HUD prompt following PlayerInteractor's current target in screen space (F1-03 spec
-    /// item 4). Text comes from the String Tables through UiText; the button
-    /// icon is a text placeholder until F4-02, as the spec itself allows. F1-05 also names the
+    /// item 4): the player's own key or button for it (F4-02) and the verb, from the String Tables. F1-05 also names the
     /// item of a PickUp, the tool a Mechanism needs and, while one runs, its whole sequence
     /// with progress — rebuilt only when that state changes, never per frame.
     /// </summary>
@@ -25,6 +24,7 @@ namespace Aurora.UI
         private Camera? _camera;
         private VisualElement _panel = null!;
         private Label _verbLabel = null!;
+        private PromptGlyph _glyph = null!;
         private VisualElement _holdTrack = null!;
         private VisualElement _holdFill = null!;
 
@@ -33,10 +33,12 @@ namespace Aurora.UI
         private object? _textTarget;
         private int _textSignature = int.MinValue;
         private int _textVersion = -1;
+        private int _promptVersion = -1;
 
         private void OnEnable()
         {
             _root = GetComponent<UIDocument>().rootVisualElement;
+            UiScaler.Include(GetComponent<UIDocument>().panelSettings);
             _root.style.flexGrow = 1;
             _root.pickingMode = PickingMode.Ignore;
 
@@ -61,10 +63,13 @@ namespace Aurora.UI
                 pickingMode = PickingMode.Ignore
             };
 
+            _glyph = new PromptGlyph();
+            _panel.Add(_glyph);
+            _promptVersion = -1;
             _verbLabel = new Label
             {
                 // 24 px: uispec.md §1 minimum at 1080p (was 14 before F1-05).
-                style = { color = new Color(1f, 0.89f, 0.64f), fontSize = 24, unityTextAlign = TextAnchor.MiddleLeft } // --aurora-light
+                style = { color = new Color(1f, 0.89f, 0.64f), fontSize = 24, unityTextAlign = TextAnchor.MiddleLeft, marginLeft = 8 } // --aurora-light
             };
             _panel.Add(_verbLabel);
 
@@ -97,6 +102,7 @@ namespace Aurora.UI
 
         private void Update()
         {
+            RefreshGlyph();
             if (PlayerController.Current != null && PlayerController.Current.HiddenIn is { } spot)
             {
                 ShowHidden(spot);
@@ -120,6 +126,7 @@ namespace Aurora.UI
             if (!ReferenceEquals(_verbLabel.text, text))
                 _verbLabel.text = text;
 
+            ShowGlyph(current is not Mechanism { IsRunning: true });
             var isHold = current.Kind == InteractionKind.Hold;
             _holdTrack.style.display = isHold ? DisplayStyle.Flex : DisplayStyle.None;
             if (isHold)
@@ -136,6 +143,20 @@ namespace Aurora.UI
             _panel.style.translate = new Translate(x, y);
         }
 
+        /// <summary>Another device or other keys: the symbol changes on the spot, and the texts that name a key are written again.</summary>
+        private void RefreshGlyph()
+        {
+            var version = InputPrompts.Version;
+            if (version == _promptVersion)
+                return;
+            _promptVersion = version;
+            _textTarget = null;
+            _glyph.Show(InputPrompts.For(RebindControl.Interact));
+        }
+
+        /// <summary>A running mechanism names its own keys; the one to interact would be in the way.</summary>
+        private void ShowGlyph(bool visible) => _glyph.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+
         /// <summary>
         /// F3-01: inside a hiding spot the prompt says how to get out and how to hold the breath,
         /// shows the air left while holding it, and warns when an enemy can hear him breathing —
@@ -149,6 +170,7 @@ namespace Aurora.UI
             if (!visible)
                 return;
 
+            ShowGlyph(!spot.IsHoldingBreath);
             var signature = 100000 + (spot.IsHoldingBreath ? 1 : 0) + (spot.IsStraining ? 2 : 0) + (spot.IsBreathingAudible ? 4 : 0);
             if (!ReferenceEquals(spot, _textTarget) || signature != _textSignature || _textVersion != UiText.Version)
             {
@@ -214,7 +236,7 @@ namespace Aurora.UI
         }
 
         /// <summary>
-        /// One symbol per press ("←  ←  ↑  Confirmar"): presses already done are faded, the
+        /// One symbol per press ("←  ←  ↑  E"): presses already done are faded, the
         /// next one to press is bold and underlined, the rest are plain.
         /// </summary>
         private void AppendSequence(DisassembleSequence sequence)
@@ -223,7 +245,7 @@ namespace Aurora.UI
             for (var i = 0; i < sequence.StepCount; i++)
             {
                 var step = sequence.GetStep(i);
-                var label = UiText.Get(StepKey(step.Input));
+                var label = step.Input == DisassembleInput.Confirm ? InputPrompts.For(RebindControl.Interact).Name : UiText.Get(StepKey(step.Input));
 
                 for (var press = 0; press < step.Presses; press++)
                 {
@@ -244,7 +266,7 @@ namespace Aurora.UI
                 }
             }
 
-            _builder.Append('\n').Append("<size=70%>").Append(UiText.Get("mechanism.cancel.hint")).Append("</size>");
+            _builder.Append('\n').Append("<size=70%>").Append(UiText.Format("mechanism.cancel.hint", InputPrompts.MechanismCancel)).Append("</size>");
         }
 
         private static string StepKey(DisassembleInput input)
@@ -254,8 +276,7 @@ namespace Aurora.UI
                 DisassembleInput.Up => "mechanism.step.up",
                 DisassembleInput.Down => "mechanism.step.down",
                 DisassembleInput.Left => "mechanism.step.left",
-                DisassembleInput.Right => "mechanism.step.right",
-                _ => "mechanism.step.confirm"
+                _ => "mechanism.step.right"
             };
         }
 

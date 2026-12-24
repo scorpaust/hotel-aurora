@@ -16,7 +16,7 @@
                     <ui:Label name="equip-hint" class="backpack__equip" text="ui.backpack.equip" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label class="backpack__footer" text="ui.backpack.back" />
+            <ui:Label name="footer" class="backpack__footer" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="USS_Dialogue.uss" />
     <ui:VisualElement name="bubble" class="bubble" picking-mode="Ignore">
+        <ui:Label name="bubble-name" class="bubble__name" picking-mode="Ignore" />
         <ui:Label name="bubble-label" class="bubble__label" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

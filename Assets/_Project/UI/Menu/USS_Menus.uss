@@ -36,8 +36,14 @@
 }
 
 .menu-frame--options {
-    width: 1240px;
+    width: 1500px;
     height: 850px;
+}
+
+.menu-frame--controls {
+    width: 1600px;
+    height: 850px;
+    padding: 48px 80px 44px 80px;
 }
 
 .menu-frame--confirm {
@@ -156,7 +162,7 @@
 }
 
 .menu-row__name {
-    width: 420px;
+    width: 600px;
     font-size: 32px;
     color: var(--aurora-paper);
 }
@@ -174,7 +180,7 @@
 }
 
 .menu-value--wide {
-    width: 540px;
+    width: 440px;
 }
 
 .menu-value__text {
@@ -185,7 +191,7 @@
 }
 
 .menu-row__number {
-    width: 130px;
+    width: 180px;
     font-size: 30px;
     color: var(--aurora-paper);
     -unity-text-align: middle-right;
@@ -262,7 +268,8 @@
 }
 
 .options__tab-label {
-    font-size: 32px;
+    font-size: 28px;
+    letter-spacing: 0;
     color: var(--aurora-paper);
     -unity-font-style: bold;
 }
@@ -277,7 +284,7 @@
 }
 
 .options__pages {
-    width: 1060px;
+    width: 1300px;
     flex-grow: 1;
 }
 
@@ -285,32 +292,107 @@
     display: none;
 }
 
-.options__controls {
+.menu-frame--options .menu-buttons,
+.menu-frame--controls .menu-buttons {
     flex-direction: row;
-    flex-wrap: wrap;
-    margin-top: 10px;
 }
 
-.options__control {
-    flex-direction: row;
-    width: 50%;
-    height: 40px;
-    padding: 0 18px;
+.menu-row--button {
     justify-content: space-between;
 }
 
-.options__control-name {
-    font-size: 26px;
+.menu-row--button .menu-row__name {
+    width: auto;
+}
+
+/* Pages with many rows: lower ones, so everything is there without scrolling. */
+.options__page--controls .menu-row {
+    height: 72px;
+}
+
+.options__page--access .menu-row {
+    height: 58px;
+}
+
+.options__page--access .menu-row__name {
+    font-size: 30px;
+}
+
+.options__page--access .menu-switch {
+    width: 40px;
+    height: 54px;
+}
+
+/* --- Changing the keys --- */
+.controls__columns {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 1430px;
+}
+
+.controls__column {
+    width: 690px;
+}
+
+.binding-row {
+    flex-direction: row;
+    align-items: center;
+    height: 58px;
+}
+
+.binding-row__name {
+    width: 310px;
+    font-size: 28px;
     color: var(--aurora-paper);
 }
 
-.options__control-keys {
-    font-size: 26px;
-    color: var(--aurora-light);
+.binding-row__head {
+    font-size: 24px;
+    color: var(--aurora-brass);
 }
 
-.menu-frame--options .menu-buttons {
-    flex-direction: column;
+.binding-row__device {
+    width: 190px;
+    -unity-text-align: middle-center;
+}
+
+.binding {
+    width: 190px;
+    height: 54px;
+    align-items: center;
+    justify-content: center;
+    border-width: 3px;
+    border-color: transparent;
+}
+
+.binding.menu-item--selected {
+    border-color: var(--aurora-brass);
+}
+
+/* Fixed ones are only to read; changed ones carry a brass line. */
+.binding--fixed {
+    opacity: 0.45;
+}
+
+.binding--changed .glyph {
+    border-bottom-color: var(--aurora-light);
+    border-bottom-width: 5px;
+}
+
+.binding--listening.menu-item--selected {
+    background-color: var(--aurora-brass-dim);
+    border-color: var(--aurora-light);
+}
+
+.binding--listening .glyph {
+    opacity: 0.3;
+}
+
+.controls__hint {
+    font-size: 26px;
+    color: var(--aurora-light);
+    margin-top: 12px;
+    -unity-text-align: middle-center;
 }
 
 /* --- Slots: luggage tags --- */

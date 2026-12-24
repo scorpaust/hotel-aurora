@@ -858,6 +858,16 @@ namespace Aurora.Input
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""ResetItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""7d1c3e52-0a4b-4b8e-9a51-5f0c2f6be101"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""DebugMenu"",
                     ""type"": ""Button"",
                     ""id"": ""3ca3a42e-8d70-4f80-9b1e-5c48e5a4e333"",
@@ -869,6 +879,28 @@ namespace Aurora.Input
                 }
             ],
             ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""7d1c3e52-0a4b-4b8e-9a51-5f0c2f6be102"",
+                    ""path"": ""<Keyboard>/delete"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""KeyboardMouse"",
+                    ""action"": ""ResetItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7d1c3e52-0a4b-4b8e-9a51-5f0c2f6be103"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""ResetItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
                 {
                     ""name"": ""2DVector"",
                     ""id"": ""78db79cc-b7e1-405c-9585-a6c2c84ee6f0"",
@@ -1773,6 +1805,7 @@ namespace Aurora.Input
             m_UI_ScrollWheel = m_UI.FindAction("ScrollWheel", throwIfNotFound: true);
             m_UI_RightClick = m_UI.FindAction("RightClick", throwIfNotFound: true);
             m_UI_MiddleClick = m_UI.FindAction("MiddleClick", throwIfNotFound: true);
+            m_UI_ResetItem = m_UI.FindAction("ResetItem", throwIfNotFound: true);
             m_UI_DebugMenu = m_UI.FindAction("DebugMenu", throwIfNotFound: true);
             // Dialogue
             m_Dialogue = asset.FindActionMap("Dialogue", throwIfNotFound: true);
@@ -2133,6 +2166,7 @@ namespace Aurora.Input
         private readonly InputAction m_UI_ScrollWheel;
         private readonly InputAction m_UI_RightClick;
         private readonly InputAction m_UI_MiddleClick;
+        private readonly InputAction m_UI_ResetItem;
         private readonly InputAction m_UI_DebugMenu;
         /// <summary>
         /// Provides access to input actions defined in input action map "UI".
@@ -2189,6 +2223,10 @@ namespace Aurora.Input
             /// Provides access to the underlying input action "UI/MiddleClick".
             /// </summary>
             public InputAction @MiddleClick => m_Wrapper.m_UI_MiddleClick;
+            /// <summary>
+            /// Provides access to the underlying input action "UI/ResetItem".
+            /// </summary>
+            public InputAction @ResetItem => m_Wrapper.m_UI_ResetItem;
             /// <summary>
             /// Provides access to the underlying input action "UI/DebugMenu".
             /// </summary>
@@ -2252,6 +2290,9 @@ namespace Aurora.Input
                 @MiddleClick.started += instance.OnMiddleClick;
                 @MiddleClick.performed += instance.OnMiddleClick;
                 @MiddleClick.canceled += instance.OnMiddleClick;
+                @ResetItem.started += instance.OnResetItem;
+                @ResetItem.performed += instance.OnResetItem;
+                @ResetItem.canceled += instance.OnResetItem;
                 @DebugMenu.started += instance.OnDebugMenu;
                 @DebugMenu.performed += instance.OnDebugMenu;
                 @DebugMenu.canceled += instance.OnDebugMenu;
@@ -2299,6 +2340,9 @@ namespace Aurora.Input
                 @MiddleClick.started -= instance.OnMiddleClick;
                 @MiddleClick.performed -= instance.OnMiddleClick;
                 @MiddleClick.canceled -= instance.OnMiddleClick;
+                @ResetItem.started -= instance.OnResetItem;
+                @ResetItem.performed -= instance.OnResetItem;
+                @ResetItem.canceled -= instance.OnResetItem;
                 @DebugMenu.started -= instance.OnDebugMenu;
                 @DebugMenu.performed -= instance.OnDebugMenu;
                 @DebugMenu.canceled -= instance.OnDebugMenu;
@@ -2901,6 +2945,13 @@ namespace Aurora.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnMiddleClick(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "ResetItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnResetItem(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "DebugMenu" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

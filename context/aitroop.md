@@ -32,6 +32,7 @@
 | **Realizador** (diretor de história, drama, terror e stealth) | Ritmo, tensão, medo e encenação de cada ala, perseguição, boss e cutscene. | Encenação, ritmo, onde o medo sobe e desce. | Acontecimentos principais, personagens com nome e final: são fixos (`rules.md` §9). |
 | **Dramaturgo** | Revê todos os textos do jogo nas duas línguas. | Redação, voz de cada personagem, consistência de termos. | Acrescentar factos à história. |
 | **Produtor** | Pós-produção e adaptação a Steam, Android e Web: builds, lojas, tamanhos, desempenho, lançamento. | Pipeline de builds, requisitos de cada loja, checklists de lançamento. | Conteúdo criativo. |
+| **Zelador** | Procura o que já não está em uso: código, assets, pacotes, documentos, cópias repetidas nos builds. | O que propõe apagar, com prova. | Apagar: só propõe. O que foi pago é do utilizador. |
 
 **O utilizador é o produtor executivo.** Aprova orçamentos, tom, desvios às regras, gastos acima do limite e tudo o que sai para fora (publicar, enviar para lojas, push).
 
@@ -52,6 +53,8 @@ O fluxo de `CLAUDE.md` mantém-se; os agentes juntam-se em pontos fixos.
 | 7. Rever experiência | **Realizador** e **Diretor Criativo**, se a feature for jogável ou visual | Notas ou "aprovado" |
 | 8. Build e plataformas | **Produtor**, se tocar em rendering, carregamento, save ou plataforma | Build testado e notas por plataforma |
 | 9. REVIEW → DONE | **Utilizador** | OK final; o Orquestrador faz merge |
+
+No **fim de cada fase**, antes da build Web, entra também o **Zelador**.
 
 Um agente só entra se a feature tocar na sua área. Cada chamada a um agente custa contexto e tempo, por isso **não se chama a equipa inteira por defeito**.
 

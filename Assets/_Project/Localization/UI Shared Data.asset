@@ -619,22 +619,6 @@ MonoBehaviour:
     m_Key: ui.loading
     m_Metadata:
       m_Items: []
-  - m_Id: 1066814521331762
-    m_Key: ui.credits.soon
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1066814521331763
-    m_Key: ui.credits.fonts
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1648529833418752
-    m_Key: ui.credits.pack
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1066814521331764
-    m_Key: ui.credits.art
-    m_Metadata:
-      m_Items: []
   - m_Id: 1068593464070144
     m_Key: ui.key.mouse_left
     m_Metadata:
@@ -925,6 +909,58 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1671635692118016
     m_Key: ui.options.automatic_limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403220353024
+    m_Key: ui.credits.creation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949248
+    m_Key: ui.credits.sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949249
+    m_Key: ui.credits.sound.own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949250
+    m_Key: ui.credits.sound.rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949251
+    m_Key: ui.credits.images
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949252
+    m_Key: ui.credits.images.tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1648529833418752
+    m_Key: ui.credits.pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949253
+    m_Key: ui.credits.pack.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1066814521331763
+    m_Key: ui.credits.fonts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949254
+    m_Key: ui.credits.fonts.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949255
+    m_Key: ui.credits.engine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949256
+    m_Key: ui.credits.software
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1734589368197120
+    m_Key: ui.credits.hint
     m_Metadata:
       m_Items: []
   m_Metadata:

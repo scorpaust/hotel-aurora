@@ -120,15 +120,14 @@
     </ui:VisualElement>
 
     <ui:VisualElement name="credits" class="menu-screen menu-screen--hidden">
-        <ui:VisualElement class="credits__book">
-            <ui:VisualElement class="credits__page" picking-mode="Ignore">
-                <ui:Label text="ui.game.title" class="credits__title" picking-mode="Ignore" />
-                <ui:Label text="ui.credits.soon" class="credits__text" picking-mode="Ignore" />
+        <ui:VisualElement class="credits__book" picking-mode="Ignore">
+            <ui:VisualElement class="credits__cover-page" picking-mode="Ignore">
+                <ui:Label text="ui.game.title" class="credits__game" picking-mode="Ignore" />
+                <ui:Label text="ui.menu.subtitle" class="credits__subtitle" picking-mode="Ignore" />
+                <ui:Label text="ui.credits.hint" class="credits__hint" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:VisualElement class="credits__page" picking-mode="Ignore">
-                <ui:Label text="ui.credits.fonts" class="credits__text" picking-mode="Ignore" />
-                <ui:Label text="ui.credits.pack" class="credits__text" picking-mode="Ignore" />
-                <ui:Label text="ui.credits.art" class="credits__text" picking-mode="Ignore" />
+            <ui:VisualElement name="credits-view" class="credits__view" picking-mode="Ignore">
+                <ui:VisualElement name="credits-text" class="credits__roll" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="credits-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>

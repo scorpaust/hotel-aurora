@@ -150,10 +150,6 @@ ui.controls.backpack,Mochila,Backpack
 ui.controls.book,Livro de hóspedes,Guest book
 ui.controls.pause,Pausa,Pause
 ui.loading,A abrir as portas…,Opening the doors…
-ui.credits.soon,Os créditos completos chegam com o fim da história.,The full credits arrive with the end of the story.
-ui.credits.fonts,"Tipos de letra: Limelight e Cormorant Garamond, sob licença OFL.","Typefaces: Limelight and Cormorant Garamond, under the OFL licence."
-ui.credits.pack,"Parte da arte baseia-se no «Haunted Hotel Asset Pack», de Not Jam (not-jam.itch.io), sob licença CC0.","Some of the art is based on the ‘Haunted Hotel Asset Pack’ by Not Jam (not-jam.itch.io), under the CC0 licence."
-ui.credits.art,"Imagens feitas com Unity AI, sons com ElevenLabs e música com ElevenLabs e Suno.","Images made with Unity AI, sounds with ElevenLabs, and music with ElevenLabs and Suno."
 ui.key.mouse_left,Botão esquerdo,Left button
 ui.key.mouse_right,Botão direito,Right button
 ui.key.mouse_wheel,Roda do rato,Mouse wheel
@@ -227,3 +223,16 @@ ui.options.film_grain,Grão de filme,Film grain
 ui.brightness.hint,"Ajuste até mal ver a chave da esquerda. O brilho muda o jogo, não os menus.","Adjust until you can barely see the key on the left. Brightness changes the game, not the menus."
 ui.brightness.reset,Repor brilho,Restore default
 ui.options.automatic_limit,Automático,Automatic
+ui.credits.creation,Criação do jogo,Created by
+ui.credits.sound,Música e sons,Music and sound
+ui.credits.sound.own,"Temas da Receção e dos confrontos, criados com a Suno.","Themes for Reception and the confrontations, made with Suno."
+ui.credits.sound.rest,"Os outros temas e todos os sons, criados com a ElevenLabs.","The other themes and all the sounds, made with ElevenLabs."
+ui.credits.images,Imagens,Images
+ui.credits.images.tool,Criadas com o Unity AI.,Made with Unity AI.
+ui.credits.pack,Arte de base,Base art
+ui.credits.pack.note,"«Haunted Hotel Asset Pack», em domínio público (Creative Commons Zero).","‘Haunted Hotel Asset Pack’, in the public domain (Creative Commons Zero)."
+ui.credits.fonts,Tipos de letra,Typefaces
+ui.credits.fonts.note,Sob a SIL Open Font License 1.1.,Under the SIL Open Font License 1.1.
+ui.credits.engine,Feito com,Made with
+ui.credits.software,Software de terceiros,Third-party software
+ui.credits.hint,Cima: parar e recuar. Baixo: avançar.,Up: stop and go back. Down: move on.

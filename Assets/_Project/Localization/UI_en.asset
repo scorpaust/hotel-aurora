@@ -656,16 +656,16 @@ MonoBehaviour:
     m_Localized: "Opening the doors\u2026"
     m_Metadata:
       m_Items: []
-  - m_Id: 1066814521331762
-    m_Localized: The full credits arrive with the end of the story.
+  - m_Id: 1729403664949248
+    m_Localized: Music and sound
     m_Metadata:
       m_Items: []
   - m_Id: 1066814521331763
-    m_Localized: 'Typefaces: Limelight and Cormorant Garamond, under the OFL licence.'
+    m_Localized: Typefaces
     m_Metadata:
       m_Items: []
-  - m_Id: 1066814521331764
-    m_Localized: Images made with Unity AI, sounds with ElevenLabs, and music with ElevenLabs and Suno.
+  - m_Id: 1729403220353024
+    m_Localized: Created by
     m_Metadata:
       m_Items: []
   - m_Id: 1068593464070144
@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1648529833418752
-    m_Localized: "Some of the art is based on the \u2018Haunted Hotel Asset Pack\u2019 by Not Jam (not-jam.itch.io), under the CC0 licence."
+    m_Localized: Base art
     m_Metadata:
       m_Items: []
   - m_Id: 1653829881782272
@@ -947,6 +947,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1671635692118016
     m_Localized: Automatic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949249
+    m_Localized: Themes for Reception and the confrontations, made with Suno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949250
+    m_Localized: The other themes and all the sounds, made with ElevenLabs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949251
+    m_Localized: Images
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949252
+    m_Localized: Made with Unity AI.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949253
+    m_Localized: "\u2018Haunted Hotel Asset Pack\u2019, in the public domain (Creative Commons Zero)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949254
+    m_Localized: Under the SIL Open Font License 1.1.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949255
+    m_Localized: Made with
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949256
+    m_Localized: Third-party software
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1734589368197120
+    m_Localized: 'Up: stop and go back. Down: move on.'
     m_Metadata:
       m_Items: []
   references:

@@ -656,16 +656,16 @@ MonoBehaviour:
     m_Localized: "A abrir as portas\u2026"
     m_Metadata:
       m_Items: []
-  - m_Id: 1066814521331762
-    m_Localized: "Os cr\xE9ditos completos chegam com o fim da hist\xF3ria."
+  - m_Id: 1729403664949248
+    m_Localized: "M\xFAsica e sons"
     m_Metadata:
       m_Items: []
   - m_Id: 1066814521331763
-    m_Localized: "Tipos de letra: Limelight e Cormorant Garamond, sob licen\xE7a OFL."
+    m_Localized: Tipos de letra
     m_Metadata:
       m_Items: []
-  - m_Id: 1066814521331764
-    m_Localized: "Imagens feitas com Unity AI, sons com ElevenLabs e m\xFAsica com ElevenLabs e Suno."
+  - m_Id: 1729403220353024
+    m_Localized: "Cria\xE7\xE3o do jogo"
     m_Metadata:
       m_Items: []
   - m_Id: 1068593464070144
@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1648529833418752
-    m_Localized: "Parte da arte baseia-se no \xABHaunted Hotel Asset Pack\xBB, de Not Jam (not-jam.itch.io), sob licen\xE7a CC0."
+    m_Localized: Arte de base
     m_Metadata:
       m_Items: []
   - m_Id: 1653829881782272
@@ -947,6 +947,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1671635692118016
     m_Localized: "Autom\xE1tico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949249
+    m_Localized: "Temas da Rece\xE7\xE3o e dos confrontos, criados com a Suno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949250
+    m_Localized: Os outros temas e todos os sons, criados com a ElevenLabs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949251
+    m_Localized: Imagens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949252
+    m_Localized: Criadas com o Unity AI.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949253
+    m_Localized: "\xABHaunted Hotel Asset Pack\xBB, em dom\xEDnio p\xFAblico (Creative Commons Zero)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949254
+    m_Localized: Sob a SIL Open Font License 1.1.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949255
+    m_Localized: Feito com
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729403664949256
+    m_Localized: Software de terceiros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1734589368197120
+    m_Localized: "Cima: parar e recuar. Baixo: avan\xE7ar."
     m_Metadata:
       m_Items: []
   references:

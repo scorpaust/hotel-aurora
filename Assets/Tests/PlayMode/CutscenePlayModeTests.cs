@@ -291,6 +291,14 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Replayed_FromTheDebugMenu_ItIsNotSpent()
+        {
+            Assert.IsTrue(_player.Play(_definition, again: true));
+            yield return UntilOver();
+            Assert.AreEqual(0, _flags.GetFlag(_definition.SeenFlag), "the zone must still play it");
+        }
+
+        [UnityTest]
         public IEnumerator Zone_StartsItOnce()
         {
             var tomas = Keep(Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath)));

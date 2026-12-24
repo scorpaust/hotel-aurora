@@ -35,6 +35,7 @@ namespace Aurora.Narrative
         private DialogueRunner? _dialogue;
         private CutsceneStage? _stage;
         private bool _hasStage;
+        private bool _isReplay;
         private PlayableDirector? _director;
         private PlayableDirector? _spareDirector;
         private IGameStateService? _gameState;
@@ -60,7 +61,8 @@ namespace Aurora.Narrative
 
         /// <summary>
         /// False, with a warning, if it cannot start: no Timeline, already seen, another one playing, or the game
-        /// is not in Playing. <paramref name="again"/> ignores that it was already seen.
+        /// is not in Playing. <paramref name="again"/> is a replay: it ignores that it was
+        /// already seen, and does not count as seeing it.
         /// </summary>
         public bool Play(CutsceneDefinition? definition, bool again = false)
         {
@@ -74,6 +76,7 @@ namespace Aurora.Narrative
             _gameState.SetState(GameState.Cutscene);
             _gameState.StateChanged += OnStateChanged;
             _definition = definition;
+            _isReplay = again;
             _phase = Phase.Opening;
             _elapsed = 0f;
             _skip.Reset();
@@ -282,7 +285,7 @@ namespace Aurora.Narrative
             gameState.StateChanged -= OnStateChanged;
             if (completed)
             {
-                if (_definition!.PlaysOnce && Services.TryGet<IWorldFlagsService>(out var flags))
+                if (!_isReplay && _definition!.PlaysOnce && Services.TryGet<IWorldFlagsService>(out var flags))
                     flags.SetFlag(_definition.SeenFlag, 1);
                 _signals.DeliverMissing();
             }

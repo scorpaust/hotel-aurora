@@ -413,7 +413,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **Pistas próprias:** `CutsceneSubtitleTrack` (chave da fala e quem fala, opcional), `CutsceneFadeTrack` (preto, com as rampas do clip) e `CutsceneSoundTrack` (som uma vez ou em loop). **Nunca a pista de áudio do Timeline:** tem um historial de falhar no browser; a nossa toca em `AudioSource` normais, que ficam com o primeiro som já atribuído, para o `AudioDirector` os encaminhar pelo nome (`AMB_`, `MUS_`, resto SFX).
 - **Uma cena traz todo o seu som:** em `Cutscene` a música e o ambiente da sala calam-se (exceto a do confronto).
 - **Durante a cena:** só `Cutscene.Skip` responde; hotel, balões e inimigos parados.
-- **Arranque:** `CutsceneTrigger` (zona, Gameplay), `StartTimeline` num diálogo, ou F9 ("Ver cena ◀▶", mesmo que já vista). Vista ou saltada grava `cutscene.<id>.vista`.
+- **Arranque:** `CutsceneTrigger` (zona, Gameplay), `StartTimeline` num diálogo, ou F9 ("Ver cena ◀▶", mesmo que já vista, e sem a gastar). Vista ou saltada grava `cutscene.<id>.vista`.
 - **`CutscenePanel`** (UI, Boot, camada Dialogue): faixas, preto, legenda na faixa de baixo (`SpokenText`) e a indicação para saltar em cima à direita, nos primeiros 4 s e enquanto se segura.
 - **Aurora/Setup/F4-04 Cutscenes** (idempotente): painel no Boot, a cena `chegada` (rascunho; a versão final é da F5-01) e a sub-árvore `CutscenePlayground` (sala `CS_Gate` em x=700, porta na RoomA a x local 14, palco em x=780).
 

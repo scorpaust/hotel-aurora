@@ -899,6 +899,56 @@ MonoBehaviour:
     m_Localized: Hold to skip
     m_Metadata:
       m_Items: []
+  - m_Id: 1670597710929920
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896384
+    m_Localized: Automatic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896385
+    m_Localized: "{0} \xD7 {1}"
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 1670597882896386
+    m_Localized: Vertical sync (V-Sync)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896387
+    m_Localized: Frame rate limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896388
+    m_Localized: '{0} fps'
+    m_Metadata:
+      m_Items:
+      - rid: 2848083015879622664
+  - m_Id: 1670597882896389
+    m_Localized: No limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896390
+    m_Localized: Brightness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896391
+    m_Localized: Film grain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896392
+    m_Localized: Adjust until you can barely see the key on the left. Brightness changes the game, not the menus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896393
+    m_Localized: Restore default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1671635692118016
+    m_Localized: Automatic
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -923,3 +973,5 @@ MonoBehaviour:
         - id: 1419071268544537
         - id: 1419071272738819
         - id: 1653829881782272
+        - id: 1670597882896385
+        - id: 1670597882896388

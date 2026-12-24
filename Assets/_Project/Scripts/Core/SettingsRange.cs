@@ -14,6 +14,14 @@ namespace Aurora.Core
         public const float MinUiScale = 0.8f;
         public const float MaxUiScale = 1.5f;
 
+        public const float DefaultBrightness = 1f;
+        public const float MinBrightness = 0.5f;
+        public const float MaxBrightness = 1.5f;
+
+        /// <summary>Frames per second to choose from; 0 is no limit (F4-05).</summary>
+        public static readonly int[] FrameLimits = { 0, 30, 60, 120 };
+        public static readonly int[] WebFrameLimits = { 0, 30 };
+
         /// <summary>Sizes of what is said: normal, large, very large.</summary>
         public const int TextSizes = 3;
     }

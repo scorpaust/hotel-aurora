@@ -54,6 +54,31 @@
         </ui:VisualElement>
     </ui:VisualElement>
 
+    <!-- Setting the brightness against a picture (F4-05). -->
+    <ui:VisualElement name="brightness" class="menu-screen menu-screen--hidden">
+        <ui:VisualElement class="menu-frame menu-frame--brightness">
+            <ui:Label text="ui.options.brightness" class="menu-title" picking-mode="Ignore" />
+            <ui:VisualElement name="brightness-picture" class="brightness__picture" picking-mode="Ignore" />
+            <ui:Label text="ui.brightness.hint" class="brightness__hint" picking-mode="Ignore" />
+            <ui:VisualElement name="brightness-row" class="menu-row brightness__row">
+                <ui:VisualElement class="menu-value brightness__value" picking-mode="Ignore">
+                    <ui:VisualElement class="menu-arrow menu-arrow--left" picking-mode="Ignore" />
+                    <ui:VisualElement class="menu-slider" picking-mode="Ignore">
+                        <ui:VisualElement name="brightness-fill" class="menu-slider__fill" picking-mode="Ignore">
+                            <ui:VisualElement class="menu-slider__knob" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="menu-arrow" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="brightness-number" class="menu-row__number" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="menu-buttons">
+                <ui:VisualElement name="brightness-reset" class="menu-button"><ui:Label text="ui.brightness.reset" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="brightness-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+
     <ui:VisualElement name="slots" class="menu-screen menu-screen--hidden">
         <ui:Label name="slots-title" text="ui.slots.load" class="menu-title" picking-mode="Ignore" />
         <ui:VisualElement class="slots__row">

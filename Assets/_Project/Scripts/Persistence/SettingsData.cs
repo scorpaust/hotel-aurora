@@ -24,6 +24,13 @@ namespace Aurora.Persistence
         public float SfxVolume { get; set; } = SettingsRange.DefaultVolume;
         public float AmbienceVolume { get; set; } = SettingsRange.DefaultVolume;
         public bool Fullscreen { get; set; } = true;
+        /// <summary>0 × 0 = automatic (F4-05).</summary>
+        public int ScreenWidth { get; set; }
+        public int ScreenHeight { get; set; }
+        public bool VSync { get; set; } = true;
+        public int FrameLimit { get; set; }
+        public float Brightness { get; set; } = SettingsRange.DefaultBrightness;
+        public bool FilmGrain { get; set; } = true;
         public float LanternSensitivity { get; set; } = SettingsRange.DefaultSensitivity;
         public bool ToggleRun { get; set; }
         public bool ToggleCrouch { get; set; }

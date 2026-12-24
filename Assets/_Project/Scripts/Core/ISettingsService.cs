@@ -33,6 +33,29 @@ namespace Aurora.Core
 
         void SetFullscreen(bool value);
 
+        /// <summary>Size of the picture or window on PC; ScreenSizes.Automatic follows the screen (F4-05).</summary>
+        UnityEngine.Vector2Int ScreenSize { get; }
+
+        void SetScreenSize(UnityEngine.Vector2Int value);
+
+        bool VSync { get; }
+
+        void SetVSync(bool value);
+
+        /// <summary>Frames per second, 0 for no limit; only counts without V-Sync.</summary>
+        int FrameLimit { get; }
+
+        void SetFrameLimit(int value);
+
+        /// <summary>Brightness of the game picture, 1 as it was made (SettingsRange). The menus do not change.</summary>
+        float Brightness { get; }
+
+        void SetBrightness(float value);
+
+        bool FilmGrain { get; }
+
+        void SetFilmGrain(bool value);
+
         /// <summary>Multiplies how fast the mouse tilts the lantern (SettingsRange).</summary>
         float LanternSensitivity { get; }
 

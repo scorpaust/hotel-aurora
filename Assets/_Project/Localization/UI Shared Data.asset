@@ -879,6 +879,54 @@ MonoBehaviour:
     m_Key: ui.cutscene.skip
     m_Metadata:
       m_Items: []
+  - m_Id: 1670597710929920
+    m_Key: ui.options.resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896384
+    m_Key: ui.options.automatic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896385
+    m_Key: ui.options.size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896386
+    m_Key: ui.options.vsync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896387
+    m_Key: ui.options.frame_limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896388
+    m_Key: ui.options.fps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896389
+    m_Key: ui.options.no_limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896390
+    m_Key: ui.options.brightness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896391
+    m_Key: ui.options.film_grain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896392
+    m_Key: ui.brightness.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1670597882896393
+    m_Key: ui.brightness.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1671635692118016
+    m_Key: ui.options.automatic_limit
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

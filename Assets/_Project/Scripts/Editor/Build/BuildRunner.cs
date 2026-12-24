@@ -89,6 +89,10 @@ namespace Aurora.Editor.Build
                 }
             }
 
+            // The tab picked in the build window, which switching leaves behind: Addressables asks it whether
+            // the build is possible, and the Web tab answers with its own IL2CPP even for Windows.
+            EditorUserBuildSettings.selectedBuildTargetGroup = BuildPipeline.GetBuildTargetGroup(target);
+
             var cliArgs = Environment.GetCommandLineArgs();
             var version = BuildArgsParser.ResolveVersion(cliArgs, PlayerSettings.bundleVersion);
             var outputRoot = BuildArgsParser.ResolveOutputPath(cliArgs, profileName, version);

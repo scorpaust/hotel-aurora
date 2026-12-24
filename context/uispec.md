@@ -70,7 +70,7 @@ Retomar, Livro de hóspedes, Opções, Voltar ao último checkpoint, Menu princi
 
 ### 3.8 Opções
 - **Áudio:** geral, música, efeitos, ambiente, voz (se houver).
-- **Vídeo:** resolução, ecrã inteiro/janela, V-Sync, limite de fps, brilho (calibração com imagem de referência), grão de filme on/off.
+- **Vídeo:** resolução e V-Sync (só PC), ecrã inteiro/janela, limite de fps, brilho (calibração com imagem de referência; muda o jogo, não os menus), grão de filme on/off.
 - **Controlos:** rebinding por dispositivo, sensibilidade, vibração on/off, inverter eixos, "segurar vs alternar" para correr/agachar/focar lanterna.
 - **Acessibilidade:** legendas (tamanho, fundo, nome de quem fala), escala da UI, reduzir flashes, reduzir tremor de câmara, modo de perseguição "mais tolerante", indicadores visuais para sons importantes.
 - **Idioma:** PT-PT / EN; texto e legendas independentes.

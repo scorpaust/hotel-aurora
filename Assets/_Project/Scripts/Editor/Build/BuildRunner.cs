@@ -35,6 +35,29 @@ namespace Aurora.Editor.Build
         [MenuItem("Aurora/Build/Windows (Steam)")]
         public static void BuildSteam() => RunWindows(development: false, steam: true);
 
+        /// <summary>
+        /// An APK to try the on-screen pad on a phone (F4-07): development defines, debug key and a
+        /// provisional application id. The one for the store, signed and an .aab, is F7-04's.
+        /// </summary>
+        [MenuItem("Aurora/Build/Android (Test APK)")]
+        public static void BuildAndroidTest()
+        {
+            var android = UnityEditor.Build.NamedBuildTarget.Android;
+            var originalId = PlayerSettings.GetApplicationIdentifier(android);
+            var originalBundle = EditorUserBuildSettings.buildAppBundle;
+            try
+            {
+                PlayerSettings.SetApplicationIdentifier(android, "com.hotelaurora.test");
+                EditorUserBuildSettings.buildAppBundle = false;
+                Run("Android", BuildTarget.Android, development: false, extraDefines: new[] { "AURORA_DEV", "APP_UI_EDITOR_ONLY" });
+            }
+            finally
+            {
+                PlayerSettings.SetApplicationIdentifier(android, originalId);
+                EditorUserBuildSettings.buildAppBundle = originalBundle;
+            }
+        }
+
         private static void RunWeb(bool development)
         {
             var originalTemplate = PlayerSettings.WebGL.template;
@@ -96,14 +119,12 @@ namespace Aurora.Editor.Build
             var cliArgs = Environment.GetCommandLineArgs();
             var version = BuildArgsParser.ResolveVersion(cliArgs, PlayerSettings.bundleVersion);
             var outputRoot = BuildArgsParser.ResolveOutputPath(cliArgs, profileName, version);
-            var executableName = PlayerSettings.productName + (target == BuildTarget.WebGL ? "" : ".exe");
+            var executableName = PlayerSettings.productName + (target == BuildTarget.Android ? ".apk" : ".exe");
             var locationPathName = target == BuildTarget.WebGL
                 ? outputRoot
                 : Path.Combine(outputRoot, executableName);
 
-            var namedBuildTarget = target == BuildTarget.WebGL
-                ? UnityEditor.Build.NamedBuildTarget.WebGL
-                : UnityEditor.Build.NamedBuildTarget.Standalone;
+            var namedBuildTarget = UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(BuildPipeline.GetBuildTargetGroup(target));
 
             var previousDefines = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
 

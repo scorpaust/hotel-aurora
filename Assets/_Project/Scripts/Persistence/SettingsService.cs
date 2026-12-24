@@ -24,6 +24,9 @@ namespace Aurora.Persistence
             _data.MusicVolume = Mathf.Clamp01(_data.MusicVolume);
             _data.SfxVolume = Mathf.Clamp01(_data.SfxVolume);
             _data.AmbienceVolume = Mathf.Clamp01(_data.AmbienceVolume);
+            _data.Brightness = Mathf.Clamp(_data.Brightness, SettingsRange.MinBrightness, SettingsRange.MaxBrightness);
+            if (Array.IndexOf(SettingsRange.FrameLimits, _data.FrameLimit) < 0)
+                _data.FrameLimit = 0;
             _data.LanternSensitivity = Mathf.Clamp(_data.LanternSensitivity, SettingsRange.MinSensitivity, SettingsRange.MaxSensitivity);
             _data.Vibration = Mathf.Clamp01(_data.Vibration);
             _data.UiScale = Mathf.Clamp(_data.UiScale, SettingsRange.MinUiScale, SettingsRange.MaxUiScale);
@@ -73,6 +76,47 @@ namespace Aurora.Persistence
             _ = SaveAsync();
         }
 
+        public Vector2Int ScreenSize => new(_data.ScreenWidth, _data.ScreenHeight);
+
+        public void SetScreenSize(Vector2Int value)
+        {
+            _data.ScreenWidth = value.x;
+            _data.ScreenHeight = value.y;
+            _ = SaveAsync();
+        }
+
+        public bool VSync => _data.VSync;
+
+        public void SetVSync(bool value)
+        {
+            _data.VSync = value;
+            _ = SaveAsync();
+        }
+
+        public int FrameLimit => _data.FrameLimit;
+
+        public void SetFrameLimit(int value)
+        {
+            _data.FrameLimit = value;
+            _ = SaveAsync();
+        }
+
+        public float Brightness => _data.Brightness;
+
+        public void SetBrightness(float value)
+        {
+            _data.Brightness = Mathf.Round(Mathf.Clamp(value, SettingsRange.MinBrightness, SettingsRange.MaxBrightness) * 100f) / 100f;
+            _ = SaveAsync();
+        }
+
+        public bool FilmGrain => _data.FilmGrain;
+
+        public void SetFilmGrain(bool value)
+        {
+            _data.FilmGrain = value;
+            _ = SaveAsync();
+        }
+
         public float LanternSensitivity => _data.LanternSensitivity;
 
         public void SetLanternSensitivity(float value)
@@ -89,6 +133,12 @@ namespace Aurora.Persistence
             _data.MusicVolume = fresh.MusicVolume;
             _data.SfxVolume = fresh.SfxVolume;
             _data.AmbienceVolume = fresh.AmbienceVolume;
+            _data.ScreenWidth = fresh.ScreenWidth;
+            _data.ScreenHeight = fresh.ScreenHeight;
+            _data.VSync = fresh.VSync;
+            _data.FrameLimit = fresh.FrameLimit;
+            _data.Brightness = fresh.Brightness;
+            _data.FilmGrain = fresh.FilmGrain;
             _data.LanternSensitivity = fresh.LanternSensitivity;
             _data.TolerantChase = fresh.TolerantChase;
             _data.ReduceFlashes = fresh.ReduceFlashes;

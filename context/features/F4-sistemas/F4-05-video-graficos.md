@@ -1,5 +1,5 @@
 # F4-05 — Vídeo e gráficos
-**Estado:** TODO · **Depende de:** F4-01 · **Assemblies:** Aurora.UI, Aurora.Core
+**Estado:** DOING · **Depende de:** F4-01 · **Assemblies:** Aurora.UI, Aurora.Core
 
 ## Objetivo
 O separador "Vídeo" de `uispec.md` §3.8 completo: resolução, ecrã inteiro/janela, V-Sync, limite de fps, calibração de brilho, grão de filme.
@@ -21,13 +21,19 @@ Nenhum direto — conforto e acessibilidade visual (ligado ao "reduzir flashes" 
 
 ## Critérios de aceitação
 - [ ] Mudar resolução/V-Sync/fps aplica-se de imediato e persiste entre sessões.
-- [ ] No Web, resolução/janela ficam escondidos; o resto funciona.
+- [ ] No Web, resolução e V-Sync ficam escondidos (o ecrã inteiro continua, por ação do jogador); o resto funciona.
 - [ ] Brilho e grão de filme têm efeito visível imediato.
 
 ## Testes
 - EditMode: serialização das definições de vídeo.
 
+## Decisões (aprovadas a 2026-12-24)
+- O brilho muda só o jogo, não os menus; a imagem de calibração faz a mesma conta.
+- Grão ligado por omissão, discreto, e desligado com "Reduzir flashes".
+- V-Sync ligado por omissão no PC; escondido no Web, onde o browser manda.
+
 ## Registo
+- 2026-12-24 — Definições, resolução, V-Sync, limite de fps, brilho com calibração e grão. 0 créditos: a imagem é desenhada em código.
 
 ## Ideias
 - Tiers de qualidade gráfica (Low/Med/High) se o F7-01 (otimização Web) ou o feedback de hardware fraco vier a pedir.

@@ -16,6 +16,8 @@
         "Aurora.Persistence",
         "Unity.InputSystem",
         "Unity.RenderPipelines.Universal.2D.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
         "Unity.Localization",
         "Unity.Timeline",
         "Unity.Localization.Editor"

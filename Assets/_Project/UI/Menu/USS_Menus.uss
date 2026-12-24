@@ -293,6 +293,7 @@
 }
 
 .menu-frame--options .menu-buttons,
+.menu-frame--brightness .menu-buttons,
 .menu-frame--controls .menu-buttons {
     flex-direction: row;
 }
@@ -303,6 +304,58 @@
 
 .menu-row--button .menu-row__name {
     width: auto;
+}
+
+.menu-row.menu-item--unavailable {
+    opacity: 0.45;
+}
+
+.options__page--video .menu-row {
+    height: 74px;
+}
+
+.options__page--video .menu-switch {
+    width: 48px;
+    height: 66px;
+}
+
+/* --- Brightness: three keys on black, the first almost gone --- */
+.menu-frame--brightness {
+    width: 1300px;
+    height: 850px;
+}
+
+.brightness__picture {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 1040px;
+    height: 300px;
+    background-color: var(--aurora-black);
+}
+
+.brightness__key {
+    width: 130px;
+    height: 240px;
+}
+
+.brightness__hint {
+    width: 1040px;
+    margin: 20px 0 8px 0;
+    font-size: 30px;
+    color: var(--aurora-paper);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.brightness__row {
+    width: 900px;
+    height: 76px;
+    justify-content: space-between;
+}
+
+.brightness__value {
+    width: 660px;
 }
 
 /* Pages with many rows: lower ones, so everything is there without scrolling. */

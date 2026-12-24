@@ -11,8 +11,7 @@ namespace Aurora.UI
 {
     /// <summary>
     /// Options (F4-01, F4-02, uispec.md §3.8): audio, video, controls, accessibility and language. Everything
-    /// applies and is saved as it changes. Only what really works is here: the music/effects volumes
-    /// come with the mixer (F4-03), the rest of video with F4-05.
+    /// applies and is saved as it changes. Only what works on this platform is here.
     /// </summary>
     public sealed class OptionsScreen : MenuScreen
     {
@@ -67,18 +66,31 @@ namespace Aurora.UI
             Slider(Tab.Audio, "ui.options.volume_ambience", s => s.AmbienceVolume, (s, step) => s.SetAmbienceVolume(s.AmbienceVolume + step * 0.05f), 0f, 1f);
 
             Switch(Tab.Video, "ui.options.fullscreen", _ => Screen.fullScreen, (s, _) => SettingsApplier.SetFullscreen(s, !Screen.fullScreen));
+            if (SettingsApplier.IsDesktop)
+            {
+                Choice(Tab.Video, "ui.options.resolution", SizeText, SettingsApplier.StepSize);
+                Switch(Tab.Video, "ui.options.vsync", s => s.VSync, (s, on) => s.SetVSync(on));
+            }
+
+            if (SettingsApplier.IsDesktop || SettingsApplier.IsWeb)
+                Choice(Tab.Video, "ui.options.frame_limit", s => FrameLimitText(s.FrameLimit),
+                    (s, step) => s.SetFrameLimit(FramePacing.NextLimit(s.FrameLimit, step, SettingsApplier.IsWeb)),
+                    s => SettingsApplier.IsWeb || !s.VSync);
+            Button(Tab.Video, "ui.options.brightness", () => Find<BrightnessScreen>()?.Show());
+            // It moves on every frame, so whoever asks for fewer flashes does not get it (VideoEffects).
+            Switch(Tab.Video, "ui.options.film_grain", VideoEffects.ShowsGrain, (s, on) => s.SetFilmGrain(on), s => !s.ReduceFlashes);
 
             Button(Tab.Controls, "ui.options.change_keys", () => Find<ControlsScreen>()?.Show());
             Slider(Tab.Controls, "ui.options.sensitivity", s => s.LanternSensitivity, (s, step) => s.SetLanternSensitivity(s.LanternSensitivity + step * 0.1f),
                 SettingsRange.MinSensitivity, SettingsRange.MaxSensitivity);
-            Choice(Tab.Controls, "ui.controls.run", s => HoldKey(s.ToggleRun), (s, _) => s.SetToggleRun(!s.ToggleRun));
-            Choice(Tab.Controls, "ui.controls.crouch", s => HoldKey(s.ToggleCrouch), (s, _) => s.SetToggleCrouch(!s.ToggleCrouch));
-            Choice(Tab.Controls, "ui.controls.focus", s => HoldKey(s.ToggleFocus), (s, _) => s.SetToggleFocus(!s.ToggleFocus));
+            Choice(Tab.Controls, "ui.controls.run", s => HoldText(s.ToggleRun), (s, _) => s.SetToggleRun(!s.ToggleRun));
+            Choice(Tab.Controls, "ui.controls.crouch", s => HoldText(s.ToggleCrouch), (s, _) => s.SetToggleCrouch(!s.ToggleCrouch));
+            Choice(Tab.Controls, "ui.controls.focus", s => HoldText(s.ToggleFocus), (s, _) => s.SetToggleFocus(!s.ToggleFocus));
             Slider(Tab.Controls, "ui.options.vibration", s => s.Vibration, ChangeVibration, 0f, 1f);
 
             Slider(Tab.Access, "ui.options.ui_scale", s => s.UiScale, (s, step) => s.SetUiScale(s.UiScale + step * 0.1f),
                 SettingsRange.MinUiScale, SettingsRange.MaxUiScale);
-            Choice(Tab.Access, "ui.options.text_size", s => TextSizeKeys[s.TextSize],
+            Choice(Tab.Access, "ui.options.text_size", s => UiText.Get(TextSizeKeys[s.TextSize]),
                 (s, step) => s.SetTextSize((s.TextSize + step + SettingsRange.TextSizes) % SettingsRange.TextSizes));
             Switch(Tab.Access, "ui.options.text_background", s => s.PlainTextBackground, (s, on) => s.SetPlainTextBackground(on));
             Switch(Tab.Access, "ui.options.balloon_names", s => s.BalloonNames, (s, on) => s.SetBalloonNames(on));
@@ -87,13 +99,23 @@ namespace Aurora.UI
             Switch(Tab.Access, "ui.options.reduce_flashes", s => s.ReduceFlashes, (s, on) => s.SetReduceFlashes(on));
             Switch(Tab.Access, "ui.options.reduce_shake", s => s.ReduceCameraShake, (s, on) => s.SetReduceCameraShake(on));
 
-            Choice(Tab.Language, "ui.options.language", _ => $"language.{UiText.Service.LocaleCode}", (_, step) => ChangeLanguage(step));
+            Choice(Tab.Language, "ui.options.language", _ => UiText.Get($"language.{UiText.Service.LocaleCode}"), (_, step) => ChangeLanguage(step));
 
             Add(new MenuEntry(Container.Q<VisualElement>("options-reset"), AskReset));
             Add(new MenuEntry(Container.Q<VisualElement>("options-back"), Hide, isBack: true));
         }
 
-        private static string HoldKey(bool toggles) => toggles ? "ui.options.toggle" : "ui.options.hold";
+        private static string HoldText(bool toggles) => UiText.Get(toggles ? "ui.options.toggle" : "ui.options.hold");
+
+        private static string SizeText(ISettingsService settings)
+        {
+            var size = ScreenSizes.Usable(settings.ScreenSize, SettingsApplier.SizeChoices());
+            return size == ScreenSizes.Automatic ? UiText.Get("ui.options.automatic") : UiText.Format("ui.options.size", size.x, size.y);
+        }
+
+        private static string FrameLimitText(int limit) => limit > 0
+            ? UiText.Format("ui.options.fps", limit)
+            : UiText.Get(SettingsApplier.IsWeb ? "ui.options.automatic_limit" : "ui.options.no_limit");
 
         private VisualElement Row(Tab tab, string nameKey)
         {
@@ -112,14 +134,15 @@ namespace Aurora.UI
             return element;
         }
 
-        private void AddRow(Tab tab, VisualElement row, Action<ISettingsService, int> change) =>
+        private void AddRow(Tab tab, VisualElement row, Action<ISettingsService, int> change, Func<ISettingsService, bool>? applies = null) =>
             Add(new MenuEntry(row, adjust: step =>
             {
                 if (Settings is not { } settings)
                     return;
                 change(settings, step);
                 Refresh();
-            }, available: () => CurrentTab == tab));
+                Select(SelectedIndex); // one setting can make another one count or not
+            }, available: () => CurrentTab == tab && (applies == null || (Settings is { } settings && applies(settings)))));
 
         private void Slider(Tab tab, string nameKey, Func<ISettingsService, float> read, Action<ISettingsService, int> change, float min, float max)
         {
@@ -142,7 +165,7 @@ namespace Aurora.UI
             AddRow(tab, row, change);
         }
 
-        private void Switch(Tab tab, string nameKey, Func<ISettingsService, bool> read, Action<ISettingsService, bool> set)
+        private void Switch(Tab tab, string nameKey, Func<ISettingsService, bool> read, Action<ISettingsService, bool> set, Func<ISettingsService, bool>? applies = null)
         {
             var row = Row(tab, nameKey);
             var value = Part("menu-value", row);
@@ -156,10 +179,10 @@ namespace Aurora.UI
                 lever.EnableInClassList(SwitchOnClass, on);
                 text.text = UiText.Get(on ? "ui.options.on" : "ui.options.off");
             });
-            AddRow(tab, row, (settings, _) => set(settings, !read(settings)));
+            AddRow(tab, row, (settings, _) => set(settings, !read(settings)), applies);
         }
 
-        private void Choice(Tab tab, string nameKey, Func<ISettingsService, string> readKey, Action<ISettingsService, int> change)
+        private void Choice(Tab tab, string nameKey, Func<ISettingsService, string> read, Action<ISettingsService, int> change, Func<ISettingsService, bool>? applies = null)
         {
             var row = Row(tab, nameKey);
             var value = Part("menu-value", row);
@@ -171,9 +194,9 @@ namespace Aurora.UI
             _drawRows.Add(() =>
             {
                 if (Settings is { } settings)
-                    text.text = UiText.Get(readKey(settings));
+                    text.text = read(settings);
             });
-            AddRow(tab, row, change);
+            AddRow(tab, row, change, applies);
         }
 
         private void Button(Tab tab, string nameKey, Action open)

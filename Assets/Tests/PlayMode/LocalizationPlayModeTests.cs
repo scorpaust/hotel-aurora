@@ -13,6 +13,36 @@ namespace Aurora.Tests.PlayMode
     {
         private sealed class FakeSettings : ISettingsService
         {
+            public Vector2Int ScreenSize => ScreenSizes.Automatic;
+
+            public void SetScreenSize(Vector2Int value)
+            {
+            }
+
+            public bool VSync => true;
+
+            public void SetVSync(bool value)
+            {
+            }
+
+            public int FrameLimit => 0;
+
+            public void SetFrameLimit(int value)
+            {
+            }
+
+            public float Brightness => 1f;
+
+            public void SetBrightness(float value)
+            {
+            }
+
+            public bool FilmGrain => false;
+
+            public void SetFilmGrain(bool value)
+            {
+            }
+
             public event System.Action? Changed { add { } remove { } }
             public float MasterVolume => 1f;
             public void SetMasterVolume(float value) { }

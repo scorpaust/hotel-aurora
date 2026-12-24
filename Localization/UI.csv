@@ -215,3 +215,15 @@ ui.options.volume_ambience,Ambiente,Ambience
 ui.debug.boss_music,Música de confronto (ligar/desligar),Boss music (on/off)
 ui.debug.cutscene,Ver cena: {0},Play cutscene: {0}
 ui.cutscene.skip,Segurar para saltar,Hold to skip
+ui.options.resolution,Resolução,Resolution
+ui.options.automatic,Automática,Automatic
+ui.options.size,{0} × {1},{0} × {1}
+ui.options.vsync,Sincronização vertical (V-Sync),Vertical sync (V-Sync)
+ui.options.frame_limit,Limite de imagens por segundo,Frame rate limit
+ui.options.fps,{0} fps,{0} fps
+ui.options.no_limit,Sem limite,No limit
+ui.options.brightness,Brilho,Brightness
+ui.options.film_grain,Grão de filme,Film grain
+ui.brightness.hint,"Ajusta até mal veres a chave da esquerda. O brilho muda o jogo, não os menus.","Adjust until you can barely see the key on the left. Brightness changes the game, not the menus."
+ui.brightness.reset,Repor brilho,Reset brightness
+ui.options.automatic_limit,Automático,Automatic

@@ -67,6 +67,7 @@ namespace Aurora.UI
             _itemDescription = root.Q<Label>("item-description");
             _equipHint = root.Q<Label>("equip-hint");
             _footer = root.Q<Label>("footer");
+            _footer.RegisterCallback<ClickEvent>(_ => CloseByTouch());
 
             // Remember each static label's key (its UXML text) so it can be (re)translated.
             root.Query<Label>().ForEach(label => label.userData ??= label.text);
@@ -283,7 +284,7 @@ namespace Aurora.UI
         private void RefreshCellStates()
         {
             _drawnPrompts = InputPrompts.Version;
-            _footer.text = UiText.Format("ui.backpack.back", InputPrompts.MenuBack);
+            DrawFooter(_footer, UiText.Format("ui.backpack.back", InputPrompts.MenuBack));
             var activeId = _inventory?.ActiveTool?.Id;
             for (var i = 0; i < _cells.Count; i++)
             {

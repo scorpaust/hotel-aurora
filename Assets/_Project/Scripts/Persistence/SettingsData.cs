@@ -41,5 +41,10 @@ namespace Aurora.Persistence
         public bool PlainTextBackground { get; set; }
         public bool BalloonNames { get; set; }
         public bool ThreatArrows { get; set; }
+        public float TouchSize { get; set; } = SettingsRange.DefaultTouchSize;
+        public float TouchOpacity { get; set; } = SettingsRange.DefaultTouchOpacity;
+        public bool TouchMirrored { get; set; }
+        public bool TouchEffects { get; set; } = true;
+        public string TouchPlacements { get; set; } = string.Empty;
     }
 }

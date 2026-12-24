@@ -200,6 +200,8 @@ GameObject:
   - component: {fileID: 235811052}
   - component: {fileID: 235811051}
   - component: {fileID: 235811053}
+  - component: {fileID: 235811055}
+  - component: {fileID: 235811054}
   m_Layer: 0
   m_Name: Menus
   m_TagString: Untagged
@@ -494,6 +496,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afa12cc2dad714e438a53d7652158501, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aurora.UI::Aurora.UI.BrightnessScreen
+--- !u!114 &235811054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235811039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 740d4d2b3354f4d489a064aa1351b80c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.TouchLayoutScreen
+--- !u!114 &235811055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 235811039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e5f43cd9b33c0f458662382006b2d9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.TouchOptionsScreen
 --- !u!1 &421251611
 GameObject:
   m_ObjectHideFlags: 0
@@ -932,6 +958,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1593450965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1593450968}
+  - component: {fileID: 1593450967}
+  - component: {fileID: 1593450966}
+  m_Layer: 0
+  m_Name: Touch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1593450966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593450965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1a13e2813d578b4e8d249b88614c222, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.UI::Aurora.UI.TouchControls
+  _lanternOverheatStarted: {fileID: 11400000, guid: 0f093e8433ea127499b407582f26deaa, type: 2}
+  _lanternOverheatEnded: {fileID: 11400000, guid: ab23071e78cace047869d66ef99b7884, type: 2}
+--- !u!114 &1593450967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593450965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 561c819c092e2a949a4551da91e75d49, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: cb837d7c90f1f9c449817dab48ab4aca, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &1593450968
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593450965}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1662307957
 GameObject:
   m_ObjectHideFlags: 0
@@ -1273,3 +1369,4 @@ SceneRoots:
   - {fileID: 190479394}
   - {fileID: 1547203290}
   - {fileID: 755625748}
+  - {fileID: 1593450968}

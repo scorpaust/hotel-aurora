@@ -96,6 +96,7 @@ namespace Aurora.UI
             _title = root.Q<Label>("title");
             _text = root.Q<Label>("text");
             _footer = root.Q<Label>("footer");
+            _footer.RegisterCallback<ClickEvent>(_ => CloseByTouch());
 
             _tabs.Clear();
             for (var i = 0; i < TabKeys.Length; i++)
@@ -224,7 +225,7 @@ namespace Aurora.UI
         private void DrawFrame()
         {
             _drawnPrompts = InputPrompts.Version;
-            _footer.text = UiText.Format("ui.book.footer", InputPrompts.MenuPrevious, InputPrompts.MenuNext, InputPrompts.MenuBack);
+            DrawFooter(_footer, UiText.Format("ui.book.footer", InputPrompts.MenuPrevious, InputPrompts.MenuNext, InputPrompts.MenuBack));
             for (var i = 0; i < _tabs.Count; i++)
                 _tabs[i].text = UiText.Get(TabKeys[i]);
         }

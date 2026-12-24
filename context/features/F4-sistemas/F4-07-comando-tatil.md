@@ -1,5 +1,5 @@
 # F4-07 — Comando tátil (Android)
-**Estado:** TODO · **Depende de:** F4-01, F4-02 · **Assemblies:** Aurora.Input, Aurora.UI
+**Estado:** DOING · **Depende de:** F4-01, F4-02 · **Assemblies:** Aurora.Input, Aurora.UI
 
 ## Objetivo
 Jogar no telemóvel, em paisagem, com um comando no ecrã que faz parte do medo do hotel e que se usa sem pensar.
@@ -30,5 +30,7 @@ O hotel infiltra-se em tudo, até nos controlos: o latão mancha, o bolor sobe p
 - PlayMode: toques simulados movem o Tomás e interagem.
 
 ## Registo
+- 2026-12-24 — Comando no ecrã sobre um `Gamepad` virtual; gameplay sem alterações. Correr é empurrar o mostrador até à borda (decisão do utilizador). Menus, diálogos, mochila e livro por toque; opções de tamanho, opacidade, lados, efeitos, mover e redimensionar. Unity AI: 15 pontos (dos 45 aprovados), uma folha; as peças em falta foram compostas com arte já existente.
+- Fica para a F7-04: vibração do telemóvel, pausa em segundo plano, safe area e tamanho das linhas nos outros ecrãs de menu.
 
 ## Ideias

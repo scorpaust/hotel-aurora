@@ -8,6 +8,9 @@ namespace Aurora.Core
         Xbox,
         PlayStation,
         SteamDeck,
-        GenericGamepad
+        GenericGamepad,
+
+        /// <summary>The on-screen pad, and fingers on the menus (F4-07).</summary>
+        Touch
     }
 }

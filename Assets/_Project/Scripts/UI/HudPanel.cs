@@ -43,6 +43,7 @@ namespace Aurora.UI
         private const string VignetteVisibleClass = "hud__vignette--visible";
         private const string VignettePulseClass = "hud__vignette--pulse";
         private const string MemoryDevelopedClass = "hud__memory--developed";
+        private const string TouchClass = "hud--touch";
         private const string MemorySwayClass = "hud__memory--sway";
         private const string LanternDimClass = "hud__lantern--dim";
 
@@ -63,6 +64,7 @@ namespace Aurora.UI
         [Tooltip("Half period of the memory polaroid's uneasy sway.")]
         [SerializeField] private float _memorySwayHalfPeriod = 0.6f;
 
+        private VisualElement _root = null!;
         private VisualElement _vignette = null!;
         private VisualElement _tool = null!;
         private VisualElement _toolIcon = null!;
@@ -115,6 +117,7 @@ namespace Aurora.UI
             root.pickingMode = PickingMode.Ignore;
             root.style.flexGrow = 1;
 
+            _root = root.Q<VisualElement>(className: "hud");
             _vignette = root.Q<VisualElement>("vignette");
             _tool = root.Q<VisualElement>("tool");
             _toolIcon = root.Q<VisualElement>("tool-icon");
@@ -167,6 +170,7 @@ namespace Aurora.UI
         {
             BindServices();
 
+            _root.EnableInClassList(TouchClass, InputPrompts.IsTouch);
             var dt = Time.unscaledDeltaTime;
             Tick(ref _toolRemaining, _tool, dt);
             Tick(ref _checkpointRemaining, _checkpoint, dt);

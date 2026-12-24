@@ -9,6 +9,12 @@ namespace Aurora.UI
         Key,
         Round,
         Shoulder,
-        Mouse
+        Mouse,
+
+        /// <summary>The keyhole of the on-screen pad (F4-07).</summary>
+        Keyhole,
+
+        /// <summary>A finger on the screen, wherever it is.</summary>
+        Finger
     }
 }

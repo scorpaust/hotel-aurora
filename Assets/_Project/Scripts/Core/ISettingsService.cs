@@ -127,6 +127,31 @@ namespace Aurora.Core
 
         void SetThreatArrows(bool value);
 
+        /// <summary>Size of the on-screen pad (F4-07); it grows only as far as it fits.</summary>
+        float TouchSize { get; }
+
+        void SetTouchSize(float value);
+
+        /// <summary>How much of the pad shows while it is not being touched.</summary>
+        float TouchOpacity { get; }
+
+        void SetTouchOpacity(float value);
+
+        /// <summary>Walking on the right, doing on the left.</summary>
+        bool TouchMirrored { get; }
+
+        void SetTouchMirrored(bool value);
+
+        /// <summary>The pad rots in a chase and cracks with the lantern.</summary>
+        bool TouchEffects { get; }
+
+        void SetTouchEffects(bool value);
+
+        /// <summary>The pieces the player moved, as TouchPlacements.Save wrote them; empty for their own places.</summary>
+        string TouchPlacements { get; }
+
+        void SetTouchPlacements(string text);
+
         /// <summary>The player's keys, as IInputBindings.Save wrote them; empty for the original ones.</summary>
         string BindingOverrides { get; }
 

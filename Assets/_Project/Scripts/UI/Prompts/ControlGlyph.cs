@@ -33,6 +33,26 @@ namespace Aurora.UI
         /// <summary>Its name inside a sentence.</summary>
         public string Name => NameKey.Length > 0 ? UiText.Get(NameKey) : Text;
 
+        /// <summary>The same object the on-screen pad has for it (F4-07).</summary>
+        public static ControlGlyph OnScreen(RebindControl control) => control == RebindControl.Interact
+            ? new ControlGlyph(GlyphShape.Keyhole, GlyphSymbol.None, string.Empty, "ui.touch.keyhole")
+            : new ControlGlyph(GlyphShape.None, GlyphSymbol.None, string.Empty, NameOf(control));
+
+        /// <summary>Anywhere on the screen.</summary>
+        public static ControlGlyph Finger => new(GlyphShape.Finger, GlyphSymbol.None, string.Empty, string.Empty);
+
+        private static string NameOf(RebindControl control) => control switch
+        {
+            RebindControl.Lantern => "ui.controls.lantern",
+            RebindControl.Focus => "ui.controls.focus",
+            RebindControl.Beatriz => "ui.controls.beatriz",
+            RebindControl.Backpack => "ui.controls.backpack",
+            RebindControl.Pause => "ui.controls.pause",
+            RebindControl.Run => "ui.controls.run",
+            RebindControl.Crouch => "ui.controls.crouch",
+            _ => "ui.options.no_key"
+        };
+
         private static readonly Dictionary<string, GlyphSymbol> Arrows = new(StringComparer.OrdinalIgnoreCase)
         {
             ["upArrow"] = GlyphSymbol.Up, ["downArrow"] = GlyphSymbol.Down, ["leftArrow"] = GlyphSymbol.Left, ["rightArrow"] = GlyphSymbol.Right,

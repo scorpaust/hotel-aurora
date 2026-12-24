@@ -14,6 +14,12 @@ namespace Aurora.Core
         public const float MinUiScale = 0.8f;
         public const float MaxUiScale = 1.5f;
 
+        public const float DefaultTouchSize = 1f;
+        public const float MinTouchSize = 0.8f;
+        public const float MaxTouchSize = 1.5f;
+        public const float DefaultTouchOpacity = 0.6f;
+        public const float MinTouchOpacity = 0.2f;
+
         public const float DefaultBrightness = 1f;
         public const float MinBrightness = 0.5f;
         public const float MaxBrightness = 1.5f;

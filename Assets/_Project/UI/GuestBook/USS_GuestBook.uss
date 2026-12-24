@@ -194,3 +194,8 @@
     color: var(--aurora-paper);
     margin-top: 10px;
 }
+
+.book__footer.touch-button {
+    color: var(--aurora-light);
+    font-size: 34px;
+}

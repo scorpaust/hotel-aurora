@@ -967,6 +967,66 @@ MonoBehaviour:
     m_Key: ui.credits.hint
     m_Metadata:
       m_Items: []
+  - m_Id: 1747660694315008
+    m_Key: ui.touch.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660765618176
+    m_Key: ui.touch.size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812480
+    m_Key: ui.touch.opacity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812481
+    m_Key: ui.touch.mirrored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812482
+    m_Key: ui.touch.effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812483
+    m_Key: ui.touch.arrange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006784
+    m_Key: ui.touch.arrange.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006785
+    m_Key: ui.touch.smaller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006786
+    m_Key: ui.touch.larger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006787
+    m_Key: ui.touch.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006788
+    m_Key: ui.touch.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006789
+    m_Key: ui.touch.tap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006790
+    m_Key: ui.touch.keyhole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006791
+    m_Key: ui.touch.cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006792
+    m_Key: ui.splash.touch
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

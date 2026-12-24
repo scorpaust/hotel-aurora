@@ -838,3 +838,39 @@
     font-size: 32px;
     color: var(--aurora-light);
 }
+
+/* --- Arranging the on-screen pad (F4-07): a small card over the pad, so the scrim goes --- */
+/* At the top, where the pad has no pieces. */
+.touch-layout {
+    justify-content: flex-start;
+    padding-top: 30px;
+    background-color: transparent;
+}
+
+.touch-layout__frame {
+    align-items: center;
+    padding: 20px 28px;
+    background-color: var(--aurora-ink);
+    border-width: 3px;
+    border-color: var(--aurora-brass);
+}
+
+.touch-layout__hint {
+    width: 620px;
+    font-size: 28px;
+    color: var(--aurora-paper);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 12px;
+}
+
+.touch-layout__button {
+    min-width: 290px;
+}
+
+.touch-layout__buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 640px;
+}

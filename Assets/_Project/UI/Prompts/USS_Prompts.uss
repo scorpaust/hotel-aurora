@@ -74,3 +74,32 @@
 .threat-arrow--visible {
     opacity: 0.85;
 }
+
+/* --- Touch (F4-07): the keyhole of the pad, a finger, and a line that turns into a button --- */
+.glyph--keyhole {
+    width: 60px;
+    height: 60px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../Touch/Art/SPR_TouchInteract.png");
+}
+
+.glyph--finger {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    background-color: var(--aurora-light);
+}
+
+.touch-button {
+    align-self: flex-end;
+    font-size: 34px;
+    min-width: 300px;
+    padding: 18px 36px;
+    color: var(--aurora-light);
+    background-color: var(--aurora-ink);
+    border-width: 3px;
+    border-color: var(--aurora-brass);
+    -unity-text-align: middle-center;
+}

@@ -989,6 +989,66 @@ MonoBehaviour:
     m_Localized: Licences
     m_Metadata:
       m_Items: []
+  - m_Id: 1747660694315008
+    m_Localized: On-screen controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660765618176
+    m_Localized: Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812480
+    m_Localized: Opacity at rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812481
+    m_Localized: Swap sides
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812482
+    m_Localized: Danger effects on the controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812483
+    m_Localized: Move and resize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006784
+    m_Localized: Drag a piece to move it. Tap one to change its size.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006785
+    m_Localized: Smaller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006786
+    m_Localized: Larger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006787
+    m_Localized: Restore positions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006788
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006789
+    m_Localized: tap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006790
+    m_Localized: Keyhole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006791
+    m_Localized: "\u2715"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006792
+    m_Localized: Tap the screen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

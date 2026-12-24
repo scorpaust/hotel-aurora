@@ -18,6 +18,9 @@ namespace Aurora.Core
         /// <summary>Run, crouch and focus as on/off, held or toggled (F4-02).</summary>
         IHeldControls Held { get; }
 
+        /// <summary>What the on-screen pad writes to (F4-07).</summary>
+        ITouchPad Touch { get; }
+
         InputContext CurrentContext { get; }
         void SetContext(InputContext context);
 

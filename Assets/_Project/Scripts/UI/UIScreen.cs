@@ -2,6 +2,7 @@
 
 using Aurora.Core;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Aurora.UI
 {
@@ -35,6 +36,19 @@ namespace Aurora.UI
         protected static bool IsFreeOfMenu(IUiActions ui) =>
             !ui.Submit.WasPressedThisFrame() && !ui.TabLeft.WasPressedThisFrame() && !ui.TabRight.WasPressedThisFrame() &&
             CardinalDirections.FromVector(ui.Navigate.ReadValue<Vector2>(), CardinalDirections.DefaultThreshold) == CardinalDirection.None;
+
+        /// <summary>The line that says which key closes the screen; for a finger it is a button that does (F4-07).</summary>
+        protected static void DrawFooter(Label footer, string keys)
+        {
+            footer.EnableInClassList("touch-button", InputPrompts.IsTouch);
+            footer.text = InputPrompts.IsTouch ? UiText.Get("ui.touch.close") : keys;
+        }
+
+        protected void CloseByTouch()
+        {
+            if (InputPrompts.IsTouch && ReadsInput)
+                Hide();
+        }
 
         public void Show()
         {

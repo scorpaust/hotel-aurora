@@ -32,6 +32,9 @@ namespace Aurora.Persistence
             _data.UiScale = Mathf.Clamp(_data.UiScale, SettingsRange.MinUiScale, SettingsRange.MaxUiScale);
             _data.TextSize = Mathf.Clamp(_data.TextSize, 0, SettingsRange.TextSizes - 1);
             _data.BindingOverridesJson ??= string.Empty;
+            _data.TouchSize = Mathf.Clamp(_data.TouchSize, SettingsRange.MinTouchSize, SettingsRange.MaxTouchSize);
+            _data.TouchOpacity = Mathf.Clamp(_data.TouchOpacity, SettingsRange.MinTouchOpacity, 1f);
+            _data.TouchPlacements ??= string.Empty;
         }
 
         public float MasterVolume => _data.MasterVolume;
@@ -152,6 +155,11 @@ namespace Aurora.Persistence
             _data.PlainTextBackground = fresh.PlainTextBackground;
             _data.BalloonNames = fresh.BalloonNames;
             _data.ThreatArrows = fresh.ThreatArrows;
+            _data.TouchSize = fresh.TouchSize;
+            _data.TouchOpacity = fresh.TouchOpacity;
+            _data.TouchMirrored = fresh.TouchMirrored;
+            _data.TouchEffects = fresh.TouchEffects;
+            _data.TouchPlacements = fresh.TouchPlacements;
             _data.BindingOverridesJson = fresh.BindingOverridesJson;
             _ = SaveAsync();
         }
@@ -287,6 +295,55 @@ namespace Aurora.Persistence
         public void SetTextSize(int value)
         {
             _data.TextSize = Mathf.Clamp(value, 0, SettingsRange.TextSizes - 1);
+            _ = SaveAsync();
+        }
+
+        public float TouchSize => _data.TouchSize;
+
+        public void SetTouchSize(float value)
+        {
+            _data.TouchSize = Mathf.Round(Mathf.Clamp(value, SettingsRange.MinTouchSize, SettingsRange.MaxTouchSize) * 100f) / 100f;
+            _ = SaveAsync();
+        }
+
+        public float TouchOpacity => _data.TouchOpacity;
+
+        public void SetTouchOpacity(float value)
+        {
+            _data.TouchOpacity = Mathf.Round(Mathf.Clamp(value, SettingsRange.MinTouchOpacity, 1f) * 100f) / 100f;
+            _ = SaveAsync();
+        }
+
+        public bool TouchMirrored => _data.TouchMirrored;
+
+        public void SetTouchMirrored(bool value)
+        {
+            if (_data.TouchMirrored == value)
+                return;
+
+            _data.TouchMirrored = value;
+            _ = SaveAsync();
+        }
+
+        public bool TouchEffects => _data.TouchEffects;
+
+        public void SetTouchEffects(bool value)
+        {
+            if (_data.TouchEffects == value)
+                return;
+
+            _data.TouchEffects = value;
+            _ = SaveAsync();
+        }
+
+        public string TouchPlacements => _data.TouchPlacements;
+
+        public void SetTouchPlacements(string text)
+        {
+            if (_data.TouchPlacements == text)
+                return;
+
+            _data.TouchPlacements = text;
             _ = SaveAsync();
         }
 

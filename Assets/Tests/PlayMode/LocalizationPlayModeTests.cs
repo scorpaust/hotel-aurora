@@ -13,6 +13,18 @@ namespace Aurora.Tests.PlayMode
     {
         private sealed class FakeSettings : ISettingsService
         {
+            public float TouchSize => 1f;
+            public float TouchOpacity => 1f;
+            public bool TouchMirrored => false;
+            public bool TouchEffects => true;
+            public string TouchPlacements => string.Empty;
+
+            public void SetTouchSize(float value) { }
+            public void SetTouchOpacity(float value) { }
+            public void SetTouchMirrored(bool value) { }
+            public void SetTouchEffects(bool value) { }
+            public void SetTouchPlacements(string text) { }
+
             public Vector2Int ScreenSize => ScreenSizes.Automatic;
 
             public void SetScreenSize(Vector2Int value)

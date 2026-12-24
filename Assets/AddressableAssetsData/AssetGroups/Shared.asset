@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Shared
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Shared
+  m_GUID: c3e24359b9bba5f48a6f93fbc146d801
+  m_SerializeEntries:
+  - m_GUID: 9c65a8a3dbd548e49aad76cd05d6f242
+    m_Address: Assets/_Project/UI/Prompts/USS_Prompts.uss
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2368df05a1bbb04e8db9b13f99428a9
+    m_Address: Assets/_Project/UI/Fonts/CormorantGaramond-Medium.ttf
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ae3184c5f4a0bc84dbfc868f707ded35
+    m_Address: Assets/_Project/UI/HUD/Art/SPR_ItemBrassKey.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aefc6bbfe8da2a14a91467eac84b58bf
+    m_Address: Assets/_Project/Audio/SFX/SFX_Reception_Bell.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee0ec3ae3de840f49b7a2884881d586e
+    m_Address: Assets/_Project/UI/Themes/Aurora.tss
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 9cf00ee7f48957b4b8bc27099b14246b, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 6fbf5ab74ffc6914d8aff9a9338097ff, type: 2}
+    - {fileID: 11400000, guid: beb6e64fbe84eae4a9ad4cf815bf30a4, type: 2}
+    m_SchemaDisplayOrder:
+    - Shared_BundledAssetGroupSchema
+    - Shared_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

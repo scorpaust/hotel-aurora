@@ -627,6 +627,10 @@ MonoBehaviour:
     m_Key: ui.credits.fonts
     m_Metadata:
       m_Items: []
+  - m_Id: 1648529833418752
+    m_Key: ui.credits.pack
+    m_Metadata:
+      m_Items: []
   - m_Id: 1066814521331764
     m_Key: ui.credits.art
     m_Metadata:

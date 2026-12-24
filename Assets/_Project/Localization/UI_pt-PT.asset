@@ -886,6 +886,10 @@ MonoBehaviour:
     m_Localized: "M\xFAsica de confronto (ligar/desligar)"
     m_Metadata:
       m_Items: []
+  - m_Id: 1648529833418752
+    m_Localized: "Parte da arte baseia-se no \xABHaunted Hotel Asset Pack\xBB, de Not Jam (not-jam.itch.io), sob licen\xE7a CC0."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

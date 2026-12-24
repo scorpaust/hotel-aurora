@@ -886,6 +886,10 @@ MonoBehaviour:
     m_Localized: Boss music (on/off)
     m_Metadata:
       m_Items: []
+  - m_Id: 1648529833418752
+    m_Localized: "Some of the art is based on the \u2018Haunted Hotel Asset Pack\u2019 by Not Jam (not-jam.itch.io), under the CC0 licence."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

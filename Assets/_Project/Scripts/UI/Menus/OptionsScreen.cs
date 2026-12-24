@@ -62,6 +62,9 @@ namespace Aurora.UI
             }
 
             Slider(Tab.Audio, "ui.options.volume", s => s.MasterVolume, (s, step) => s.SetMasterVolume(s.MasterVolume + step * 0.05f), 0f, 1f);
+            Slider(Tab.Audio, "ui.options.volume_music", s => s.MusicVolume, (s, step) => s.SetMusicVolume(s.MusicVolume + step * 0.05f), 0f, 1f);
+            Slider(Tab.Audio, "ui.options.volume_sfx", s => s.SfxVolume, (s, step) => s.SetSfxVolume(s.SfxVolume + step * 0.05f), 0f, 1f);
+            Slider(Tab.Audio, "ui.options.volume_ambience", s => s.AmbienceVolume, (s, step) => s.SetAmbienceVolume(s.AmbienceVolume + step * 0.05f), 0f, 1f);
 
             Switch(Tab.Video, "ui.options.fullscreen", _ => Screen.fullScreen, (s, _) => SettingsApplier.SetFullscreen(s, !Screen.fullScreen));
 

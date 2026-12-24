@@ -1,5 +1,6 @@
 #nullable enable
 
+using Aurora.Audio;
 using Aurora.Core;
 using UnityEngine;
 
@@ -20,6 +21,10 @@ namespace Aurora.Hotel
 
         [SerializeField] private LevelFlowDefinition? _flow;
 
+        [Header("Sound (F4-03); empty = silence")]
+        [SerializeField] private MusicCueDefinition? _music;
+        [SerializeField] private MusicCueDefinition? _ambience;
+
         [Header("Hotel plan (guest book)")]
         [SerializeField] private string _nameKey = string.Empty;
         [SerializeField] private int _floor;
@@ -30,6 +35,8 @@ namespace Aurora.Hotel
         public string DisplayName => _displayName;
         public bool HasPastLayer => _hasPastLayer;
         public LevelFlowDefinition? Flow => _flow;
+        public MusicCueDefinition? Music => _music;
+        public MusicCueDefinition? Ambience => _ambience;
         public string NameKey => _nameKey;
         public int Floor => _floor;
         public Rect PlanRect => _planRect;
@@ -39,6 +46,13 @@ namespace Aurora.Hotel
         {
             _id = id;
             _displayName = displayName;
+        }
+
+        /// <summary>Editor tooling and tests only.</summary>
+        public void ConfigureSound(MusicCueDefinition? music, MusicCueDefinition? ambience)
+        {
+            _music = music;
+            _ambience = ambience;
         }
 
         /// <summary>Editor tooling and tests only.</summary>

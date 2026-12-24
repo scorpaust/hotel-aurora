@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Aurora.UI
 {
-    /// <summary>The menus' small sounds (F4-01), in Boot. Direct clips until IAudioService (F4-03).</summary>
+    /// <summary>The menus' small sounds (F4-01), in Boot.</summary>
     [RequireComponent(typeof(AudioSource))]
     public sealed class MenuSounds : MonoBehaviour
     {

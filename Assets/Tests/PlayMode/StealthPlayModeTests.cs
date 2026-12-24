@@ -116,6 +116,24 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator WarpedWhileHidden_HeIsOut_AndAtTheNewPlace()
+        {
+            yield return HideBehindTheEnemy();
+            var player = _tomas.GetComponent<PlayerController>();
+            var target = (Vector2)Origin + new Vector2(8f, 0f);
+
+            player.WarpTo(target); // what "back to the last checkpoint" does
+
+            Assert.IsFalse(player.IsHidden);
+            Assert.IsFalse(_spot.IsOccupied);
+            Assert.AreEqual(target.x, player.transform.position.x, 0.01f);
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            Assert.AreEqual(target.x, player.transform.position.x, 0.1f, "he must not be pulled back to the wardrobe");
+            Assert.IsTrue(_tomas.GetComponentInChildren<SpriteRenderer>().enabled);
+        }
+
+        [UnityTest]
         public IEnumerator HiddenBehindIt_IsNotNoticed()
         {
             yield return HideBehindTheEnemy();

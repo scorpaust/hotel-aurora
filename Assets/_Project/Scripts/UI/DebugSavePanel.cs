@@ -37,7 +37,8 @@ namespace Aurora.UI
             Chase,
             Memory,
             Language, // F2-04: until the options menu exists (F4-01)
-            ForceEvent // F3-03: fire a living-hotel event in this room, ignoring the tension
+            ForceEvent, // F3-03: fire a living-hotel event in this room, ignoring the tension
+            BossMusic // F4-03: until there is a boss to fight (F5-02)
         }
 
         private static readonly Row[] Rows = (Row[])Enum.GetValues(typeof(Row));
@@ -281,6 +282,11 @@ namespace Aurora.UI
                     case Row.Language:
                         ChangeLanguage(1);
                         break;
+                    case Row.BossMusic:
+                        if (Services.TryGet<IAudioService>(out var audio))
+                            audio.BossFight = !audio.BossFight;
+                        SetVisible(false);
+                        break;
                 }
             }
             catch (Exception e)
@@ -373,6 +379,7 @@ namespace Aurora.UI
             Row.Sandbox => "ui.debug.sandbox",
             Row.Chase => "ui.debug.chase",
             Row.Memory => "ui.debug.memory",
+            Row.BossMusic => "ui.debug.boss_music",
             _ => "ui.debug.slot"
         };
     }

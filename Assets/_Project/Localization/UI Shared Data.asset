@@ -627,6 +627,10 @@ MonoBehaviour:
     m_Key: ui.credits.fonts
     m_Metadata:
       m_Items: []
+  - m_Id: 1648529833418752
+    m_Key: ui.credits.pack
+    m_Metadata:
+      m_Items: []
   - m_Id: 1066814521331764
     m_Key: ui.credits.art
     m_Metadata:
@@ -849,6 +853,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1419071276933124
     m_Key: ui.key.mouse_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120203902976
+    m_Key: ui.options.volume_music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949824
+    m_Key: ui.options.volume_sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949825
+    m_Key: ui.options.volume_ambience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949826
+    m_Key: ui.debug.boss_music
     m_Metadata:
       m_Items: []
   m_Metadata:

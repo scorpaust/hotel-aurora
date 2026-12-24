@@ -10,7 +10,7 @@
 
 | # | Decisão | Consequência |
 |---|---|---|
-| D1 | **Todo o áudio** (efeitos sonoros, música, ambiente, vozes) e **todo o vídeo** (cutscenes pré-renderizadas, trailers) são pedidos através do **MCP da ElevenLabs**. | Nenhum som ou vídeo vem de bancos gratuitos, de outros geradores ou feito à mão sem decisão explícita do utilizador. |
+| D1 | **Todo o áudio** (efeitos sonoros, música, ambiente, vozes) e **todo o vídeo** (cutscenes pré-renderizadas, trailers) são pedidos através do **MCP da ElevenLabs**. | Nenhum som ou vídeo vem de bancos gratuitos, de outros geradores ou feito à mão sem decisão explícita do utilizador. **Exceção (2026-12-24):** os temas do confronto e da Receção são do utilizador, feitos na Suno. |
 | D2 | Há **agentes de controlo de custos**: um que vê o total e um operador por cada sistema pago. | Nenhum pedido pago é feito sem passar pelo operador do sistema e caber no orçamento (§4). |
 | D3 | Há agentes especialistas para qualidade e conformidade, criatividade, direção da história, texto e produção. | Revêem dentro das suas áreas e assinam o que lhes compete (§3). |
 | D4 | **Android** passa a ser uma plataforma-alvo, ao lado de Web, Windows e Steam, **só em paisagem** e com um comando no ecrã que mete medo. | Já em `codespec.md` §2 e §6.1, `uispec.md` §3.11 e nas features F4-07 e F7-04. |
@@ -110,7 +110,7 @@ O Tesoureiro soma por feature, fase e sistema, e diz quanto foi deitado fora (re
 | P1 | MCP da ElevenLabs ligado e a funcionar no Claude Code (2026-12-20): conta no plano **Creator**, 131 000 créditos por mês, 0 usados, renovação a 2027-01-20. | Utilizador | Feito |
 | P2 | O MCP tem `creative_generate_video`: há geração de vídeo. Falta confirmar duração, resolução, formato e custo (`creative_get_model_guide`). E decidir com o utilizador o que é vídeo e o que fica em Timeline (F4-04, dentro do motor), porque vídeo pré-renderizado pesa no limite de 60 MB do Web. | Operador ElevenLabs + Produtor + Realizador | Parcial |
 | P7 | Efeitos sonoros e música fazem-se por `creative_generate_in_flow`: `node_type` `sfx` (modelo `eleven_text_to_sound_v3`) e `music` (`eleven_music_v2_5`). Fala por `creative_generate_speech` (`eleven_v4`), vídeo por `creative_generate_video`. | Operador ElevenLabs | Resolvido |
-| P3 | Confirmar as condições de uso comercial do conteúdo gerado (ElevenLabs, Unity AI) no plano em uso, e o que deve constar nos créditos. | Guardião da Qualidade | Por confirmar |
+| P3 | Confirmar as condições de uso comercial do conteúdo gerado (ElevenLabs, Unity AI) no plano em uso, e o que deve constar nos créditos. ElevenLabs (termos lidos a 2026-12-24, plano Creator): uso em jogos permitido com receita do jogo abaixo de 500 000 $ e da entidade abaixo de 1 000 000 $, sem atribuição obrigatória, só para uso individual. Suno: o utilizador confirma plano pago quando fez os dois temas. Falta o Unity AI, e reler tudo antes de publicar. | Guardião da Qualidade | Parcial |
 | P4 | Android: `codespec.md` §2 e §6.1, `uispec.md` §3.11 e as features F4-07 (comando tátil) e F7-04 (build e Google Play) escritos. Falta o aparelho de referência para os 30 fps (F7-04). | Produtor + Orquestrador | Feito, à espera de revisão |
 | P5 | Tetos de custo: o utilizador decidiu aprovar cada gasto (D5), sem tetos. | Utilizador | Feito |
 | P6 | Agentes criados como subagentes do Claude Code em `.claude/agents/` (um ficheiro por agente; o Orquestrador é a sessão principal). | Orquestrador | Feito |

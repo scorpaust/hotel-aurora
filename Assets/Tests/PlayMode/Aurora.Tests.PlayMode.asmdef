@@ -5,6 +5,7 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Aurora.Core",
+        "Aurora.Audio",
         "Aurora.Input",
         "Aurora.Gameplay",
         "Aurora.Hotel",

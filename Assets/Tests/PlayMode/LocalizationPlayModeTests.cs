@@ -16,6 +16,12 @@ namespace Aurora.Tests.PlayMode
             public event System.Action? Changed { add { } remove { } }
             public float MasterVolume => 1f;
             public void SetMasterVolume(float value) { }
+            public float MusicVolume => 1f;
+            public void SetMusicVolume(float value) { }
+            public float SfxVolume => 1f;
+            public void SetSfxVolume(float value) { }
+            public float AmbienceVolume => 1f;
+            public void SetAmbienceVolume(float value) { }
             public bool Fullscreen => true;
             public void SetFullscreen(bool value) { }
             public float LanternSensitivity => 1f;

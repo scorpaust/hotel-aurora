@@ -3,6 +3,7 @@
     "rootNamespace": "Aurora.Editor",
     "references": [
         "Aurora.Core",
+        "Aurora.Audio",
         "Aurora.Hotel",
         "Aurora.Gameplay",
         "Aurora.UI",

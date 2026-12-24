@@ -119,6 +119,65 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &190479392
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 190479394}
+  - component: {fileID: 190479393}
+  m_Layer: 0
+  m_Name: Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &190479393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 190479392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783bd9891f7a0e94da8fff25e64355ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Aurora.Audio::Aurora.Audio.AudioDirector
+  _mixer: {fileID: 24100000, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
+  _musicGroup: {fileID: -318572001934119105, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
+  _sfxGroup: {fileID: 2764960874099877632, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
+  _ambienceGroup: {fileID: -1009023910284220023, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
+  _menu: {fileID: 11400000, guid: 3903955889d1b3640b8f220b5b2674c9, type: 2}
+  _tension: {fileID: 11400000, guid: 5977bf5095ac7894f8135e5fcaf1f80e, type: 2}
+  _chase: {fileID: 11400000, guid: 234953b762aaffb45b823beb029f553d, type: 2}
+  _boss: {fileID: 11400000, guid: 68dc103d121e18640b0088837cbb2308, type: 2}
+  _memory: {fileID: 11400000, guid: acaf557e713f8a34fb2455531a2432bd, type: 2}
+  _musicFade: 2
+  _chaseFade: 1
+  _silenceFade: 0.4
+  _tensionFade: 2
+  _ambienceFade: 1.5
+  _moodSeconds: 0.4
+--- !u!4 &190479394
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 190479392}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &235811039
 GameObject:
   m_ObjectHideFlags: 0
@@ -262,7 +321,7 @@ AudioSource:
   m_GameObject: {fileID: 235811039}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -3522511519557454224, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1066,3 +1125,4 @@ SceneRoots:
   - {fileID: 1790999500}
   - {fileID: 1342782747}
   - {fileID: 235811050}
+  - {fileID: 190479394}

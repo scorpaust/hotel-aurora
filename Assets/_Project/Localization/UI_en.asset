@@ -665,7 +665,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1066814521331764
-    m_Localized: Images made with Unity AI and sounds with ElevenLabs.
+    m_Localized: Images made with Unity AI, sounds with ElevenLabs, and music with ElevenLabs and Suno.
     m_Metadata:
       m_Items: []
   - m_Id: 1068593464070144
@@ -868,6 +868,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1419071276933124
     m_Localized: Mouse back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120203902976
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949824
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949825
+    m_Localized: Ambience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1462120463949826
+    m_Localized: Boss music (on/off)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1648529833418752
+    m_Localized: "Some of the art is based on the \u2018Haunted Hotel Asset Pack\u2019 by Not Jam (not-jam.itch.io), under the CC0 licence."
     m_Metadata:
       m_Items: []
   references:

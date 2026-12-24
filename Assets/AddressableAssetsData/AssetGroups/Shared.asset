@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Shared
   m_GUID: c3e24359b9bba5f48a6f93fbc146d801
   m_SerializeEntries:
+  - m_GUID: 1f2e2e46de44e64409d99559c0cb5a34
+    m_Address: Assets/_Project/Data/Audio/SO_AmbienceCue_Corridor.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9c65a8a3dbd548e49aad76cd05d6f242
     m_Address: Assets/_Project/UI/Prompts/USS_Prompts.uss
     m_ReadOnly: 0
@@ -32,6 +37,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: aefc6bbfe8da2a14a91467eac84b58bf
     m_Address: Assets/_Project/Audio/SFX/SFX_Reception_Bell.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4a803e88c5a47e40a162f5123e83c4d
+    m_Address: Assets/_Project/Data/Audio/SO_MusicCue_Reception.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

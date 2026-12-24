@@ -102,6 +102,7 @@
             </ui:VisualElement>
             <ui:VisualElement class="credits__page" picking-mode="Ignore">
                 <ui:Label text="ui.credits.fonts" class="credits__text" picking-mode="Ignore" />
+                <ui:Label text="ui.credits.pack" class="credits__text" picking-mode="Ignore" />
                 <ui:Label text="ui.credits.art" class="credits__text" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>

@@ -152,7 +152,8 @@ ui.controls.pause,Pausa,Pause
 ui.loading,A abrir as portas…,Opening the doors…
 ui.credits.soon,Os créditos completos chegam com o fim da história.,The full credits arrive with the end of the story.
 ui.credits.fonts,"Tipos de letra: Limelight e Cormorant Garamond, sob licença OFL.","Typefaces: Limelight and Cormorant Garamond, under the OFL licence."
-ui.credits.art,Imagens feitas com Unity AI e sons com ElevenLabs.,Images made with Unity AI and sounds with ElevenLabs.
+ui.credits.pack,"Parte da arte baseia-se no «Haunted Hotel Asset Pack», de Not Jam (not-jam.itch.io), sob licença CC0.","Some of the art is based on the ‘Haunted Hotel Asset Pack’ by Not Jam (not-jam.itch.io), under the CC0 licence."
+ui.credits.art,"Imagens feitas com Unity AI, sons com ElevenLabs e música com ElevenLabs e Suno.","Images made with Unity AI, sounds with ElevenLabs, and music with ElevenLabs and Suno."
 ui.key.mouse_left,Botão esquerdo,Left button
 ui.key.mouse_right,Botão direito,Right button
 ui.key.mouse_wheel,Roda do rato,Mouse wheel
@@ -208,3 +209,7 @@ ui.key.right_ctrl,Ctrl direito,Right Ctrl
 ui.key.mouse_middle,Botão do meio,Middle button
 ui.key.mouse_forward,Rato: avançar,Mouse forward
 ui.key.mouse_back,Rato: recuar,Mouse back
+ui.options.volume_music,Música,Music
+ui.options.volume_sfx,Efeitos,Effects
+ui.options.volume_ambience,Ambiente,Ambience
+ui.debug.boss_music,Música de confronto (ligar/desligar),Boss music (on/off)

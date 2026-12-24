@@ -152,11 +152,11 @@ MonoBehaviour:
   _musicGroup: {fileID: -318572001934119105, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
   _sfxGroup: {fileID: 2764960874099877632, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
   _ambienceGroup: {fileID: -1009023910284220023, guid: 26118608bcecde640a8c3661cd8bb701, type: 2}
-  _menu: {fileID: 0}
-  _tension: {fileID: 0}
+  _menu: {fileID: 11400000, guid: 3903955889d1b3640b8f220b5b2674c9, type: 2}
+  _tension: {fileID: 11400000, guid: 5977bf5095ac7894f8135e5fcaf1f80e, type: 2}
   _chase: {fileID: 11400000, guid: 234953b762aaffb45b823beb029f553d, type: 2}
   _boss: {fileID: 11400000, guid: 68dc103d121e18640b0088837cbb2308, type: 2}
-  _memory: {fileID: 0}
+  _memory: {fileID: 11400000, guid: acaf557e713f8a34fb2455531a2432bd, type: 2}
   _musicFade: 2
   _chaseFade: 1
   _silenceFade: 0.4

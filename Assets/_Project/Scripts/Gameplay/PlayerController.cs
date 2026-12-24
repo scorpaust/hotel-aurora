@@ -160,6 +160,7 @@ namespace Aurora.Gameplay
         /// <summary>Teleports the player, bypassing physics — used by room transitions and memory scenes.</summary>
         public void WarpTo(Vector2 position)
         {
+            HiddenIn?.Leave(); // first: leaving puts him back where he got in
             _slideSpeed = 0f; // a warp ends any slide (load, memory scene, door)
             _rigidbody.position = position;
             transform.position = position;

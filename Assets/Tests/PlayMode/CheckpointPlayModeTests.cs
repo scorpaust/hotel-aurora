@@ -122,5 +122,38 @@ namespace Aurora.Tests.PlayMode
             Assert.AreEqual(1f, Time.timeScale);
             Assert.AreEqual(7, Services.Get<IWorldFlagsService>().GetFlag("test.f1_06.loaded"));
         }
+
+        // F4-03: the checkpoint is before the confrontation, so its music must not survive a load.
+        [UnityTest]
+        public IEnumerator Loading_EndsTheConfrontationMusic()
+        {
+            Services.TryGet<IAudioService>(out var before);
+            var audio = new FakeAudio { BossFight = true };
+            Services.Register<IAudioService>(audio);
+            try
+            {
+                _store.Save(new SaveData { Slot = 3 });
+                var load = _saves.LoadAsync(3).GetAwaiter();
+                while (!load.IsCompleted)
+                    yield return null;
+
+                Assert.IsTrue(load.GetResult());
+                Assert.IsFalse(audio.BossFight);
+            }
+            finally
+            {
+                Services.Unregister<IAudioService>(audio);
+                if (before != null)
+                    Services.Register(before);
+            }
+        }
+
+        private sealed class FakeAudio : IAudioService
+        {
+            public bool MenuOpen { get; set; }
+            public bool Hidden { get; set; }
+            public bool InMemory { get; set; }
+            public bool BossFight { get; set; }
+        }
     }
 }

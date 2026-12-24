@@ -119,7 +119,9 @@ namespace Aurora.Audio
             UpdateMusic(state);
             UpdateTension();
             UpdateAmbience(state);
-            UpdateMood(AudioMood.For(state, Hidden, InMemory), deltaTime);
+            // A door in a chase is still the chase: its ambience must not swell for a moment.
+            var moodState = state == GameState.Transition && Track == MusicTrack.Chase ? GameState.Chase : state;
+            UpdateMood(AudioMood.For(moodState, Hidden, InMemory), deltaTime);
             _music.Tick(deltaTime);
             _layer.Tick(deltaTime);
             _ambience.Tick(deltaTime);
@@ -161,7 +163,7 @@ namespace Aurora.Audio
 
             _layerVolume = level;
             if (_tension != null)
-                _layer.Play(_tension.Clip, _tension.Volume * level, _tensionFade);
+                _layer.Play(_tension.Clip, _tension.Volume * level, Track == MusicTrack.None ? _silenceFade : _tensionFade);
         }
 
         private void UpdateAmbience(GameState state)

@@ -42,6 +42,9 @@ namespace Aurora.Editor
             foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { MusicFolder, AmbienceFolder }))
             {
                 var importer = (AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+                if (importer.loadInBackground && IsStreamed(importer, "Standalone") && IsStreamed(importer, "Android"))
+                    continue; // already set up: reimporting every clip takes minutes
+
                 importer.loadInBackground = true;
                 var settings = importer.defaultSampleSettings;
                 settings.loadType = AudioClipLoadType.CompressedInMemory; // browsers cannot stream
@@ -55,6 +58,10 @@ namespace Aurora.Editor
                 importer.SaveAndReimport();
             }
         }
+
+        private static bool IsStreamed(AudioImporter importer, string platform) =>
+            importer.ContainsSampleSettingsOverride(platform)
+            && importer.GetOverrideSampleSettings(platform).loadType == AudioClipLoadType.Streaming;
 
         private static MusicCueDefinition? Cue(string id, string clipPath, float volume)
         {

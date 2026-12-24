@@ -152,7 +152,7 @@ ui.controls.pause,Pausa,Pause
 ui.loading,A abrir as portas…,Opening the doors…
 ui.credits.soon,Os créditos completos chegam com o fim da história.,The full credits arrive with the end of the story.
 ui.credits.fonts,"Tipos de letra: Limelight e Cormorant Garamond, sob licença OFL.","Typefaces: Limelight and Cormorant Garamond, under the OFL licence."
-ui.credits.art,Imagens feitas com Unity AI e sons com ElevenLabs.,Images made with Unity AI and sounds with ElevenLabs.
+ui.credits.art,"Imagens feitas com Unity AI, sons com ElevenLabs e música com ElevenLabs e Suno.","Images made with Unity AI, sounds with ElevenLabs, and music with ElevenLabs and Suno."
 ui.key.mouse_left,Botão esquerdo,Left button
 ui.key.mouse_right,Botão direito,Right button
 ui.key.mouse_wheel,Roda do rato,Mouse wheel

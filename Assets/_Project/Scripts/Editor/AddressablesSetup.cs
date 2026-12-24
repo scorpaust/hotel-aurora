@@ -30,6 +30,8 @@ namespace Aurora.Editor
             "Assets/_Project/UI/Prompts/USS_Prompts.uss",
             "Assets/_Project/UI/HUD/Art/SPR_ItemBrassKey.png",
             "Assets/_Project/Audio/SFX/SFX_Reception_Bell.wav",
+            "Assets/_Project/Data/Audio/SO_MusicCue_Reception.asset",
+            "Assets/_Project/Data/Audio/SO_AmbienceCue_Corridor.asset",
         };
 
         [MenuItem("Aurora/Addressables/Initialize")]

@@ -7,7 +7,7 @@
 
 | Sistema | Plano | Saldo | Lido em |
 |---|---|---|---|
-| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 130 846 segundo `account_get_usage` (154 usados; 127 antes dos lotes da F4-01) | 2026-12-22 |
+| ElevenLabs | Creator, 131 000 créditos/mês, renova a 2027-01-20 | 55 916 segundo `account_get_usage` (75 084 usados: a maior parte pelo utilizador noutros trabalhos) | 2026-12-24 |
 | Unity AI | — | por ler | — |
 | Meshy | — | por ler (reserva) | — |
 
@@ -85,3 +85,9 @@ Reconstruídos a partir dos Registos das features; sem detalhe por pedido.
 | 2026-12-22 | F4-01 | Unity AI | SPR_MenuControls (folha de 5 peças, 2048x2048, Nano Banana 3, 1 referência: a fachada) | 9 | por avaliar | GeneratedAssets/F4-01/raw_SPR_MenuControls.png |
 | 2026-12-22 | F4-01 | Unity AI | Diferença por explicar: o saldo desceu 36 pontos (30 703 → 30 667) nos 3 pedidos cotados a 9 cada; só há 3 gerações registadas nesse intervalo | 9 | por esclarecer | — |
 | 2026-12-24 | F4-03 | ElevenLabs | MUS_Chase (amostra, 64 s, `eleven_music_v2_5`; o preço anunciado era 880; saiu grave de mais e foi equalizada por script) | 480 | por avaliar pelo utilizador | Assets/_Project/Audio/Music/MUS_Chase_Loop.ogg |
+| 2026-12-24 | F4-03 | ElevenLabs | MUS_Tension (64 s, `eleven_music_v2_5`) | 480 | por avaliar pelo utilizador | Assets/_Project/Audio/Music/MUS_Tension_Loop.ogg |
+| 2026-12-24 | F4-03 | ElevenLabs | MUS_Memory (64 s, `eleven_music_v2_5`) | 480 | por avaliar pelo utilizador | Assets/_Project/Audio/Music/MUS_Memory_Loop.ogg |
+| 2026-12-24 | F4-03 | ElevenLabs | MUS_Menu (64 s, `eleven_music_v2_5`) | 480 | por avaliar pelo utilizador | Assets/_Project/Audio/Music/MUS_Menu_Loop.ogg |
+| 2026-12-24 | F4-03 | ElevenLabs | AMB_Corridor (20 s, loop do modelo ligado) | 33 | por avaliar pelo utilizador | Assets/_Project/Audio/Ambience/AMB_Corridor_Loop.ogg |
+| 2026-12-24 | F4-03 | ElevenLabs | AMB_Hall (20 s, loop do modelo ligado) | 33 | por avaliar pelo utilizador | Assets/_Project/Audio/Ambience/AMB_Hall_Loop.ogg |
+| 2026-12-24 | F4-03 | ElevenLabs | AMB_Service (20 s, loop do modelo ligado; saldo final 55 916) | 33 | por avaliar pelo utilizador | Assets/_Project/Audio/Ambience/AMB_Service_Loop.ogg |

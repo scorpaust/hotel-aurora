@@ -1,5 +1,5 @@
 # F4-03 — Áudio adaptativo
-**Estado:** TODO · **Depende de:** F3-02 · **Assemblies:** Aurora.Audio
+**Estado:** REVIEW · **Depende de:** F3-02 · **Assemblies:** Aurora.Audio
 
 ## Objetivo
 Num jogo com pouco HUD, o som é a interface principal: tensão, direção do perigo, pistas do pai, o hotel a respirar.
@@ -21,14 +21,30 @@ Música no salão para convidados invisíveis, a campainha da receção, o telef
 7. Legendas de efeitos importantes ligadas a F4-02 (indicadores visuais).
 
 ## Critérios de aceitação
-- [ ] Volumes das opções afetam os grupos certos e persistem.
-- [ ] Entrar numa perseguição sobe as camadas sem cortes audíveis.
-- [ ] Escondido abafa o som; sair repõe.
-- [ ] Sem erros de autoplay no Chrome/Firefox.
+- [x] Volumes das opções afetam os grupos certos e persistem.
+- [x] Entrar numa perseguição sobe as camadas sem cortes audíveis.
+- [x] Escondido abafa o som; sair repõe.
+- [ ] Sem erros de autoplay no Chrome/Firefox. *(Fica para a build Web do fim da F4, `rules.md` §8.5. No Editor nada toca antes do primeiro gesto.)*
 
 ## Testes
 - EditMode: conversão volume linear ↔ dB.
 
+## Desvios à especificação
+- **Sem stems:** os temas são ficheiros inteiros. A tensão é uma camada separada, por cima do tema da sala.
+- **"Snapshots" por script:** o Web só suporta volumes de grupo no mixer, sem filtros. Fora do Web há também low-pass e reverb.
+- **Sem streaming no Web:** o browser não o suporta; a música fica comprimida em memória.
+- **Sem pool nem `SfxDefinition`:** cada objeto tem a sua fonte fixa. Os passos por material já vinham da F3-01.
+- **Fora desta feature:** telefone, voz do pai e música no salão são conteúdo das alas (F5/F6).
+
+## Origem dos sons
+| Som | Origem |
+|---|---|
+| `MUS_Boss_Loop`, `MUS_Reception_Loop` | Temas do utilizador, feitos na Suno com plano pago (confirmado pelo utilizador a 2026-12-24); exceção à decisão D1. |
+| `MUS_Menu`, `MUS_Tension`, `MUS_Chase`, `MUS_Memory`, `AMB_Corridor`, `AMB_Hall`, `AMB_Service` | ElevenLabs, 2019 créditos no total (`costs.md`). |
+
 ## Registo
+- 2026-12-24 — Mixer, `AudioDirector`, ambientes por sala, volumes nas Opções e nove loops. Na sandbox: tema da sala, camada de tensão, perseguição, esconderijo, pausa, confronto, memória, menu e ambiente por sala confirmados pelo estado das fontes e do mixer. Por confirmar: ouvido do utilizador, comando e browser (build do fim da F4).
+- 2026-12-24 — Revisão (Guardião da Qualidade, Dramaturgo): corrigido um defeito da F3-01 (voltar ao checkpoint escondido deixava o Tomás preso no esconderijo e o som abafado), a música de confronto que sobrevivia a um load, o ambiente que subia nas portas de uma perseguição, a camada de tensão no apanhado e os créditos (ElevenLabs e Suno).
+- **A verificar na build Web do fim da F4:** arranque do som em Chrome e Firefox; emenda dos loops (o browser recebe AAC; se falhar nos ambientes, usar `DecompressOnLoad`); corte da música ao voltar ao menu; peso no arranque dos cinco temas ligados ao Boot (~8,6 MB de origem; o do confronto pode passar a Addressable na F5).
 
 ## Ideias

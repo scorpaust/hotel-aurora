@@ -149,6 +149,8 @@ namespace Aurora.Persistence
                 RestoreInventory(data);
                 if (Services.TryGet<IInputService>(out var input))
                     input.Held.ReleaseAll();
+                if (Services.TryGet<IAudioService>(out var audio))
+                    audio.BossFight = false; // the checkpoint is before the confrontation
                 LastCheckpoint = new RoomDestination(data.RoomId, data.SpawnId, data.SceneName);
                 await RestoreLocationAsync(LastCheckpoint);
             }

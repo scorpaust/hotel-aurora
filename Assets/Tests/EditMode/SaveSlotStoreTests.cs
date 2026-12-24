@@ -103,12 +103,15 @@ namespace Aurora.Tests.EditMode
         {
             Assert.IsEmpty(_store.LoadSettings().LocaleCode, "not chosen yet: follow the system");
 
-            _store.SaveSettings(new SettingsData { LocaleCode = "en", MasterVolume = 0.4f });
+            _store.SaveSettings(new SettingsData { LocaleCode = "en", MasterVolume = 0.4f, MusicVolume = 0.3f, SfxVolume = 0.2f, AmbienceVolume = 0.1f });
             _store.Delete(1);
 
             var read = _store.LoadSettings();
             Assert.AreEqual("en", read.LocaleCode);
             Assert.AreEqual(0.4f, read.MasterVolume, 0.0001f);
+            Assert.AreEqual(0.3f, read.MusicVolume, 0.0001f);
+            Assert.AreEqual(0.2f, read.SfxVolume, 0.0001f);
+            Assert.AreEqual(0.1f, read.AmbienceVolume, 0.0001f);
         }
     }
 }

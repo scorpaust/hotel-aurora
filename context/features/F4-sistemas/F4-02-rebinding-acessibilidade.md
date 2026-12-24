@@ -1,5 +1,5 @@
 # F4-02 — Rebinding, prompts e acessibilidade
-**Estado:** DOING · **Depende de:** F4-01 · **Assemblies:** Aurora.Input, Aurora.UI
+**Estado:** REVIEW · **Depende de:** F4-01 · **Assemblies:** Aurora.Input, Aurora.UI
 
 ## Objetivo
 Controlos totalmente remapeáveis com o Input System, ícones certos para cada comando e as opções de acessibilidade de `uispec.md` §3.8.
@@ -33,5 +33,6 @@ Nenhum direto; essencial para Steam Deck e para jogadores sensíveis a sustos e 
 - 2026-12-23 — Implementação (sem custos). Decisões do utilizador: Interagir muda também avançar diálogos e confirmar nos mecanismos; vibração já nesta feature (3 momentos); as legendas são os diálogos e os balões, porque não há vozes. Desvios: `InputPromptProvider` chama-se `InputPrompts` e os símbolos são desenhados em código, sem sprites; a escuta é uma `RebindingOperation` própria, porque `PerformInteractiveRebinding` exige desligar a ação. Textos revistos pelo Dramaturgo (9 alterados). Flashes medidos ao vivo na sandbox: máximo 3 por segundo. Por confirmar com um comando físico: vibração e símbolos PlayStation/Deck.
 
 - 2026-12-24 — Revisão do Guardião: recusada com 2 bloqueantes (agachar alternado mudava ao sair de menus com o mesmo botão; a pergunta da troca respondia-se sozinha com A/B), 3 importantes e menores; todos os do código corrigidos, com testes. Ficam por fazer de `uispec.md` §3.4/§3.8: inverter eixos da lanterna e velocidade do texto (não estavam no âmbito). No DualShock 4 o botão Share aparece como "Create", o nome da DualSense.
+- 2026-12-24 — EditMode 234/234, PlayMode 94/94. Build Web (a8191a4) vista no Firefox: Interagir mudado para G funciona no jogo, aparece no aviso e mantém-se depois de fechar e reabrir o browser, tal como a escala de 150 %; menus vistos em 16:9, 16:10 e 21:9. Em REVIEW, à espera do teste do utilizador; comando físico por testar.
 
 ## Ideias

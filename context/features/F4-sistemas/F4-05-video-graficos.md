@@ -36,6 +36,7 @@ Nenhum direto — conforto e acessibilidade visual (ligado ao "reduzir flashes" 
 - 2026-12-24 — Definições, resolução, V-Sync, limite de fps, brilho com calibração e grão. 0 créditos: a imagem é desenhada em código.
 - 2026-12-24 — Revisão (Guardião, Dramaturgo). Corrigido: "Automática" passa a seguir um monitor novo ao arrancar; linhas esbatidas certas depois de "Repor predefinições"; ecrã inteiro escondido no Android; três textos.
 - 2026-12-24 — EditMode 264/264, PlayMode 119/119. Build Windows (dev, Mono; o módulo IL2CPP não está instalado neste computador): janela 1280×720 e 1280×800, reabrir mantém, tamanho impossível volta a automático (1440×810), automática em ecrã inteiro 1920×1080. Corrigido no `BuildRunner`: a troca Web → Windows deixava o separador do Web escolhido e a build falhava.
+- 2026-12-24 — Revisão (Produtor): APROVADO COM NOTAS. Medir na build Web do fim da F4 (release, Firefox e Chrome, 1080p e ecrã inteiro): mesma sala, 60 s com grão, sem grão a 100 % e sem grão a 150 % de brilho, e com limite 30. Antes do lançamento: `BuildRunner` a exigir IL2CPP no Windows e a retirar `AURORA_DEV` das builds de release.
 - **Por confirmar:** V-Sync, limite de fps, brilho e grão no executável (teste do utilizador); resolução mais baixa em ecrã inteiro; tudo no Web, na build do fim da F4 (peso do grão incluído).
 
 ## Ideias

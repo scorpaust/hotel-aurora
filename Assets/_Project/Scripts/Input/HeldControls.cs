@@ -67,6 +67,7 @@ namespace Aurora.Input
         public void OnContextChanged(InputContext context)
         {
             _paused = context == InputContext.Pause;
+            _lastMoved = Time.time; // time with the controls off (a door) is not standing still
             _run.IgnoreUntilReleased(Time.frameCount);
             _crouch.IgnoreUntilReleased(Time.frameCount);
             _focus.IgnoreUntilReleased(Time.frameCount);

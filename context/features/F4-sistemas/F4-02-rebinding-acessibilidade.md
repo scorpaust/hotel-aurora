@@ -35,5 +35,6 @@ Nenhum direto; essencial para Steam Deck e para jogadores sensíveis a sustos e 
 - 2026-12-24 — Revisão do Guardião: recusada com 2 bloqueantes (agachar alternado mudava ao sair de menus com o mesmo botão; a pergunta da troca respondia-se sozinha com A/B), 3 importantes e menores; todos os do código corrigidos, com testes. Ficam por fazer de `uispec.md` §3.4/§3.8: inverter eixos da lanterna e velocidade do texto (não estavam no âmbito). No DualShock 4 o botão Share aparece como "Create", o nome da DualSense.
 - 2026-12-24 — EditMode 234/234, PlayMode 94/94. Build Web (a8191a4) vista no Firefox: Interagir mudado para G funciona no jogo, aparece no aviso e mantém-se depois de fechar e reabrir o browser, tal como a escala de 150 %; menus vistos em 16:9, 16:10 e 21:9. Em REVIEW, à espera do teste do utilizador; comando físico por testar.
 - 2026-12-24 — Testada e aprovada pelo utilizador. DONE.
+- 2026-12-24 — Corrigido (visto durante a F4-04): em modo alternar, a corrida podia parar ao passar uma porta, porque o tempo com os controlos desligados contava como estar parado.
 
 ## Ideias

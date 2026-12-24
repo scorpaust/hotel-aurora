@@ -243,8 +243,9 @@ namespace Aurora.Tests.PlayMode
             yield return null;
             Assert.IsTrue(input.Held.Run);
             input.SetContext(InputContext.Cutscene);
-            yield return null;
+            yield return new WaitForSeconds(0.5f); // as long as a real door, longer than standing still
             input.SetContext(InputContext.Gameplay);
+            Assert.IsTrue(input.Held.Run, "read before the stick or the key has come back");
             for (var i = 0; i < 4; i++)
             {
                 yield return null;

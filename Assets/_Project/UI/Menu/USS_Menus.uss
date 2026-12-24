@@ -514,34 +514,139 @@
     color: var(--aurora-ink);
 }
 
-/* --- Credits: the open guest book --- */
+/* --- Credits: rolling up the right-hand page of the open guest book --- */
 .credits__book {
-    width: 1180px;
-    height: 780px;
-    flex-direction: row;
-    padding: 130px 130px 120px 130px;
+    width: 1260px;
+    height: 861px;
     background-image: url("../GuestBook/Art/SPR_GuestBook.png");
-    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
-.credits__page {
-    width: 50%;
-    padding: 0 44px;
+.credits__cover-page {
+    position: absolute;
+    left: 90px;
+    top: 0;
+    bottom: 0;
+    width: 480px;
+    align-items: center;
+    justify-content: center;
+}
+
+.credits__game {
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    font-size: 60px;
+    color: var(--aurora-ink);
+    -unity-text-align: middle-center;
+}
+
+.credits__subtitle {
+    font-size: 34px;
+    -unity-font-style: italic;
+    color: var(--aurora-ink);
+    -unity-text-align: middle-center;
+}
+
+.credits__hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 72px;
+    font-size: 26px;
+    color: var(--aurora-ink);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.credits__view {
+    position: absolute;
+    left: 680px;
+    top: 56px;
+    bottom: 56px;
+    width: 480px;
+    overflow: hidden;
+}
+
+.credits__roll {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+}
+
+.credits__section {
+    padding-bottom: 64px;
 }
 
 .credits__title {
     -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
-    font-size: 40px;
+    font-size: 32px;
     color: var(--aurora-ink);
     white-space: normal;
-    margin-bottom: 24px;
+    -unity-text-align: upper-center;
+    margin-bottom: 12px;
 }
 
-.credits__text {
+.credits__name {
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    font-size: 32px;
+    color: var(--aurora-ink);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.credits__note {
     font-size: 28px;
     color: var(--aurora-ink);
     white-space: normal;
-    margin-bottom: 20px;
+    -unity-text-align: upper-center;
+    margin-top: 8px;
+}
+
+.credits__legal {
+    font-size: 24px;
+    color: var(--aurora-ink);
+    white-space: normal;
+}
+
+.credits__buttons {
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Over what is already on screen (the ending, F6-06). */
+.credits--transparent {
+    background-color: transparent;
+}
+
+.credits--transparent .credits__book {
+    height: 960px;
+    background-image: none;
+}
+
+.credits--transparent .credits__cover-page {
+    display: none;
+}
+
+.credits--transparent .credits__view {
+    left: 230px;
+    top: 0;
+    bottom: 0;
+    width: 800px;
+}
+
+/* Readable over anything, the paper of the book included. */
+.credits--transparent .credits__roll {
+    text-shadow: 0 0 8px var(--aurora-ink);
+}
+
+.credits--transparent .credits__title {
+    color: var(--aurora-brass);
+}
+
+.credits--transparent .credits__name,
+.credits--transparent .credits__note,
+.credits--transparent .credits__legal {
+    color: var(--aurora-paper);
 }
 
 .confirm__question {

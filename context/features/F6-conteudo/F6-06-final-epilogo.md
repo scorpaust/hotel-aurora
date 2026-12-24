@@ -33,4 +33,5 @@ Cozinha iluminada pelo sol, pai mais novo, pequeno-almoço na mesa: a manhã ant
 ## Registo
 
 ## Ideias
+- Créditos (nota da F4-06): `CreditsScreen.ShowTransparent()` deixa sempre sair com `Back`, não avisa quando chega ao fim, e o `UIRouter` recusa abrir em `Cutscene` e pausa o jogo a partir de `Playing`. Decidir aqui o que mudar.
 - Cena extra pós-créditos se todos os hóspedes forem libertados.

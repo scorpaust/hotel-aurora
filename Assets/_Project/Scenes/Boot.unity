@@ -219,6 +219,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d911e6074b1600e45b2af57be0b75045, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Aurora.UI::Aurora.UI.CreditsScreen
+  _definition: {fileID: 11400000, guid: 94399a4eb1597324d9b096922ab536a2, type: 2}
 --- !u!114 &235811041
 MonoBehaviour:
   m_ObjectHideFlags: 0

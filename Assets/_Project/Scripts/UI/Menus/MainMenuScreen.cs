@@ -42,8 +42,6 @@ namespace Aurora.UI
 
         protected override string ContainerName => "main-menu";
         protected override bool ShowsWhenCovered => true;
-        public bool IsSplashOpen => _splashOpen;
-        public int LitWindows => _lit;
 
         protected override void Build()
         {

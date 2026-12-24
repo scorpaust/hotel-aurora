@@ -27,8 +27,6 @@ namespace Aurora.Core
         /// <summary>True when the last Tick or stimulus changed the state, for the enemy to react once.</summary>
         public bool StateChanged { get; private set; }
 
-        public float StateSeconds => _stateSeconds;
-
         /// <param name="visibility">Tomás as seen now: 0 out of sight, else StealthVisibility × DistanceFactor.</param>
         public void Tick(float deltaTime, float visibility, Vector2 playerPosition)
         {

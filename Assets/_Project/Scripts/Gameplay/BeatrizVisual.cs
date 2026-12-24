@@ -36,8 +36,6 @@ namespace Aurora.Gameplay
         private float _bobBlend = 1f;
         private float _time;
 
-        public float Alpha => _alpha;
-
         /// <summary>Starts invisible and fades in: after a warp she materialises instead of popping.</summary>
         public void Reappear() => _alpha = 0f;
 

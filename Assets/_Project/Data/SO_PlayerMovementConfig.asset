@@ -19,4 +19,4 @@ MonoBehaviour:
   _decelerationTime: 0.12
   _breathDuration: 4
   _breathRecoveryRate: 1
-  _maxSafeFallDistance: 2
+  _breathResumeFraction: 0.3

@@ -87,7 +87,6 @@ namespace Aurora.Hotel
         public bool IsRunning => _phase == Phase.Running;
         public bool IsCaught => _phase == Phase.Caught;
         public bool IsDone => _phase == Phase.Done;
-        public int CatchesThisRun => _catchesThisRun;
         public string DoneFlag => $"perseguicao.{_id}.concluida";
         public string CaughtCountFlag => $"perseguicao.{_id}.apanhado";
         public const string TotalCaughtFlag = HotelCaught.TotalCaughtFlag;

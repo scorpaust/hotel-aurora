@@ -58,7 +58,7 @@ Defines de compilação:
 | Timeline | Cutscenes e sequências scriptadas. |
 | Test Framework | EditMode + PlayMode. |
 | Newtonsoft JSON (com.unity.nuget.newtonsoft-json) | Serialização do save. |
-| Só no Editor | `ai.assistant` + `ai.inference` (Unity AI), `pipeline` (Unity CLI), `2d.tooling`, `ide.rider`, `ide.visualstudio`. |
+| Só no Editor | `ai.assistant` + `ai.inference` (Unity AI), `pipeline` (Unity CLI), `ide.rider`, `ide.visualstudio`. |
 | Steamworks.NET | Só em `STEAM_BUILD`, dentro de `Aurora.Platform.Steam`. |
 
 **Proibido:** UnityEngine.Input, Resources/ para conteúdo novo (usar Addressables), `Find*` em runtime fora do bootstrap, `SendMessage`, singletons estáticos com estado de jogo (ver §5.3).

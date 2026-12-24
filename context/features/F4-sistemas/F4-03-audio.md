@@ -1,5 +1,5 @@
 # F4-03 — Áudio adaptativo
-**Estado:** REVIEW · **Depende de:** F3-02 · **Assemblies:** Aurora.Audio
+**Estado:** DONE · **Depende de:** F3-02 · **Assemblies:** Aurora.Audio
 
 ## Objetivo
 Num jogo com pouco HUD, o som é a interface principal: tensão, direção do perigo, pistas do pai, o hotel a respirar.
@@ -46,5 +46,7 @@ Música no salão para convidados invisíveis, a campainha da receção, o telef
 - 2026-12-24 — Mixer, `AudioDirector`, ambientes por sala, volumes nas Opções e nove loops. Na sandbox: tema da sala, camada de tensão, perseguição, esconderijo, pausa, confronto, memória, menu e ambiente por sala confirmados pelo estado das fontes e do mixer. Por confirmar: ouvido do utilizador, comando e browser (build do fim da F4).
 - 2026-12-24 — Revisão (Guardião da Qualidade, Dramaturgo): corrigido um defeito da F3-01 (voltar ao checkpoint escondido deixava o Tomás preso no esconderijo e o som abafado), a música de confronto que sobrevivia a um load, o ambiente que subia nas portas de uma perseguição, a camada de tensão no apanhado e os créditos (ElevenLabs e Suno).
 - **A verificar na build Web do fim da F4:** arranque do som em Chrome e Firefox; emenda dos loops (o browser recebe AAC; se falhar nos ambientes, usar `DecompressOnLoad`); corte da música ao voltar ao menu; peso no arranque dos cinco temas ligados ao Boot (~8,6 MB de origem; o do confronto pode passar a Addressable na F5).
+
+- 2026-12-24 — DONE por decisão do utilizador. O arranque do som em Chrome/Firefox e o comando ficam para a build Web do fim da F4.
 
 ## Ideias

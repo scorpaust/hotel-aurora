@@ -175,16 +175,6 @@ namespace Aurora.Input
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""UseTool"",
-                    ""type"": ""Button"",
-                    ""id"": ""f3820f7c-797e-4189-ab39-2d6d1bb969c2"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
                     ""name"": ""CycleTool"",
                     ""type"": ""Value"",
                     ""id"": ""71ad39f5-d68c-4656-bb08-6782fc6ba323"",
@@ -529,39 +519,6 @@ namespace Aurora.Input
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""LanternAim"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""678aa64b-a7b8-4d4d-a189-d5f05279e4f6"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""KeyboardMouse"",
-                    ""action"": ""UseTool"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""0d6624a2-b9a9-44ba-8eae-d6eeb953ce9d"",
-                    ""path"": ""<Keyboard>/q"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""KeyboardMouse"",
-                    ""action"": ""UseTool"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""3b831451-339f-4306-872b-a5f2a1d890d4"",
-                    ""path"": ""<Gamepad>/buttonWest"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""UseTool"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1785,7 +1742,6 @@ namespace Aurora.Input
             m_Gameplay_Lantern = m_Gameplay.FindAction("Lantern", throwIfNotFound: true);
             m_Gameplay_LanternFocus = m_Gameplay.FindAction("LanternFocus", throwIfNotFound: true);
             m_Gameplay_LanternAim = m_Gameplay.FindAction("LanternAim", throwIfNotFound: true);
-            m_Gameplay_UseTool = m_Gameplay.FindAction("UseTool", throwIfNotFound: true);
             m_Gameplay_CycleTool = m_Gameplay.FindAction("CycleTool", throwIfNotFound: true);
             m_Gameplay_CallBeatriz = m_Gameplay.FindAction("CallBeatriz", throwIfNotFound: true);
             m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
@@ -1913,7 +1869,6 @@ namespace Aurora.Input
         private readonly InputAction m_Gameplay_Lantern;
         private readonly InputAction m_Gameplay_LanternFocus;
         private readonly InputAction m_Gameplay_LanternAim;
-        private readonly InputAction m_Gameplay_UseTool;
         private readonly InputAction m_Gameplay_CycleTool;
         private readonly InputAction m_Gameplay_CallBeatriz;
         private readonly InputAction m_Gameplay_Pause;
@@ -1963,10 +1918,6 @@ namespace Aurora.Input
             /// Provides access to the underlying input action "Gameplay/LanternAim".
             /// </summary>
             public InputAction @LanternAim => m_Wrapper.m_Gameplay_LanternAim;
-            /// <summary>
-            /// Provides access to the underlying input action "Gameplay/UseTool".
-            /// </summary>
-            public InputAction @UseTool => m_Wrapper.m_Gameplay_UseTool;
             /// <summary>
             /// Provides access to the underlying input action "Gameplay/CycleTool".
             /// </summary>
@@ -2041,9 +1992,6 @@ namespace Aurora.Input
                 @LanternAim.started += instance.OnLanternAim;
                 @LanternAim.performed += instance.OnLanternAim;
                 @LanternAim.canceled += instance.OnLanternAim;
-                @UseTool.started += instance.OnUseTool;
-                @UseTool.performed += instance.OnUseTool;
-                @UseTool.canceled += instance.OnUseTool;
                 @CycleTool.started += instance.OnCycleTool;
                 @CycleTool.performed += instance.OnCycleTool;
                 @CycleTool.canceled += instance.OnCycleTool;
@@ -2097,9 +2045,6 @@ namespace Aurora.Input
                 @LanternAim.started -= instance.OnLanternAim;
                 @LanternAim.performed -= instance.OnLanternAim;
                 @LanternAim.canceled -= instance.OnLanternAim;
-                @UseTool.started -= instance.OnUseTool;
-                @UseTool.performed -= instance.OnUseTool;
-                @UseTool.canceled -= instance.OnUseTool;
                 @CycleTool.started -= instance.OnCycleTool;
                 @CycleTool.performed -= instance.OnCycleTool;
                 @CycleTool.canceled -= instance.OnCycleTool;
@@ -2811,13 +2756,6 @@ namespace Aurora.Input
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnLanternAim(InputAction.CallbackContext context);
-            /// <summary>
-            /// Method invoked when associated input action "UseTool" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-            /// </summary>
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-            void OnUseTool(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "CycleTool" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

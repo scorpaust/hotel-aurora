@@ -87,16 +87,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "UseTool",
-                    "type": "Button",
-                    "id": "f3820f7c-797e-4189-ab39-2d6d1bb969c2",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "CycleTool",
                     "type": "Value",
                     "id": "71ad39f5-d68c-4656-bb08-6782fc6ba323",
@@ -441,39 +431,6 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "LanternAim",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "678aa64b-a7b8-4d4d-a189-d5f05279e4f6",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "KeyboardMouse",
-                    "action": "UseTool",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "0d6624a2-b9a9-44ba-8eae-d6eeb953ce9d",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "KeyboardMouse",
-                    "action": "UseTool",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "3b831451-339f-4306-872b-a5f2a1d890d4",
-                    "path": "<Gamepad>/buttonWest",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "UseTool",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

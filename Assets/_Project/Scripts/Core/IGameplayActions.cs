@@ -14,7 +14,6 @@ namespace Aurora.Core
         InputAction Lantern { get; }
         InputAction LanternFocus { get; }
         InputAction LanternAim { get; }
-        InputAction UseTool { get; }
         InputAction CycleTool { get; }
         InputAction CallBeatriz { get; }
         InputAction Pause { get; }

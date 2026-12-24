@@ -917,7 +917,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670597882896387
-    m_Localized: Limite de imagens por segundo
+    m_Localized: Limite de fps
     m_Metadata:
       m_Items: []
   - m_Id: 1670597882896388
@@ -938,7 +938,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670597882896392
-    m_Localized: "Ajusta at\xE9 mal veres a chave da esquerda. O brilho muda o jogo, n\xE3o os menus."
+    m_Localized: "Ajuste at\xE9 mal ver a chave da esquerda. O brilho muda o jogo, n\xE3o os menus."
     m_Metadata:
       m_Items: []
   - m_Id: 1670597882896393

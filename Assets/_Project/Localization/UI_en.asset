@@ -942,7 +942,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1670597882896393
-    m_Localized: Reset brightness
+    m_Localized: Restore default
     m_Metadata:
       m_Items: []
   - m_Id: 1671635692118016

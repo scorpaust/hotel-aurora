@@ -43,7 +43,9 @@ namespace Aurora.UI
             _bindings = input.Bindings;
             _bindings.Load(settings.BindingOverrides);
             _bindings.Changed += SaveBindings;
-            if (IsDesktop && !Application.isEditor && (Screen.fullScreen != settings.Fullscreen || settings.ScreenSize != ScreenSizes.Automatic))
+            // The size too: Unity remembers the last one, and the monitor may be another by now.
+            if (IsDesktop && !Application.isEditor && (Screen.fullScreen != settings.Fullscreen ||
+                    PixelsFor(settings, settings.Fullscreen) != new Vector2Int(Screen.width, Screen.height)))
                 ApplyScreen(settings, settings.Fullscreen);
             enabled = false;
         }
@@ -118,6 +120,9 @@ namespace Aurora.UI
             }
         }
 
+        private static Vector2Int PixelsFor(ISettingsService settings, bool fullscreen) =>
+            ScreenSizes.InPixels(ScreenSizes.Usable(settings.ScreenSize, SizeChoices(fullscreen)), Display, fullscreen);
+
         private static void ApplyScreen(ISettingsService settings, bool fullscreen)
         {
             if (!IsDesktop || Application.isEditor)
@@ -126,8 +131,7 @@ namespace Aurora.UI
                 return;
             }
 
-            var display = Display;
-            var size = ScreenSizes.InPixels(ScreenSizes.Usable(settings.ScreenSize, SizeChoices(fullscreen)), display, fullscreen);
+            var size = PixelsFor(settings, fullscreen);
             Screen.SetResolution(size.x, size.y, fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
         }
     }

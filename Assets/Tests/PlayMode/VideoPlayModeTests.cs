@@ -32,6 +32,7 @@ namespace Aurora.Tests.PlayMode
         private Camera _high = null!;
         private OptionsScreen _options = null!;
         private BrightnessScreen _brightness = null!;
+        private ConfirmScreen _confirm = null!;
         private VideoEffects? _realEffects;
         private IGameStateService _state = null!;
         private ISettingsService? _realSettings;
@@ -79,6 +80,7 @@ namespace Aurora.Tests.PlayMode
             document.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/_Project/UI/SO_OverlayPanelSettings.asset");
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/_Project/UI/Menu/UXML_Menus.uxml");
             _options = _menus.AddComponent<OptionsScreen>();
+            _confirm = _menus.AddComponent<ConfirmScreen>();
             _brightness = _menus.AddComponent<BrightnessScreen>();
             _menus.SetActive(true);
         }
@@ -89,7 +91,8 @@ namespace Aurora.Tests.PlayMode
             Object.DestroyImmediate(_menus);
             Object.DestroyImmediate(_video);
             Object.DestroyImmediate(_low.gameObject);
-            Object.DestroyImmediate(_high.gameObject);
+            if (_high != null)
+                Object.DestroyImmediate(_high.gameObject);
             if (_realEffects != null)
                 _realEffects.enabled = true;
             if (_state.CurrentState == GameState.Paused)
@@ -100,9 +103,24 @@ namespace Aurora.Tests.PlayMode
             else
                 Services.Unregister<ISettingsService>(_settings);
             _scope?.Dispose();
-            if (Directory.Exists(_folder))
-                Directory.Delete(_folder, true);
+            DeleteFolder();
             base.TearDown();
+        }
+
+        /// <summary>The last change may still be on its way to the disk, on its own thread.</summary>
+        private void DeleteFolder()
+        {
+            for (var tries = 20; Directory.Exists(_folder); tries--)
+            {
+                try
+                {
+                    Directory.Delete(_folder, true);
+                }
+                catch (IOException) when (tries > 0)
+                {
+                    System.Threading.Thread.Sleep(50);
+                }
+            }
         }
 
         private static Camera NewCamera(string name, float depth)
@@ -169,6 +187,64 @@ namespace Aurora.Tests.PlayMode
             Assert.AreEqual(vSync + 1, _options.SelectedIndex);
             yield return Tap(_gamepad.dpad.right);
             Assert.AreEqual(30, _settings.FrameLimit);
+        }
+
+        [UnityTest]
+        public IEnumerator VSyncAndTheLimit_ReachTheEngine_AndAreLeftAsTheyWere()
+        {
+            var vSync = QualitySettings.vSyncCount;
+            var rate = Application.targetFrameRate;
+            var applier = new GameObject("TestApplier").AddComponent<SettingsApplier>();
+            yield return null;
+            Assert.AreEqual(1, QualitySettings.vSyncCount);
+            _settings.SetFrameLimit(60);
+            _settings.SetVSync(false);
+            Assert.AreEqual(0, QualitySettings.vSyncCount);
+            Assert.AreEqual(60, Application.targetFrameRate);
+            Object.DestroyImmediate(applier.gameObject);
+            Assert.AreEqual(vSync, QualitySettings.vSyncCount);
+            Assert.AreEqual(rate, Application.targetFrameRate);
+        }
+
+        [UnityTest]
+        public IEnumerator Reset_BringsTheVideoBack_AndTheRowsWithIt()
+        {
+            yield return null;
+            _settings.SetVSync(false);
+            _settings.SetFrameLimit(60);
+            _settings.SetBrightness(1.4f);
+            _settings.SetFilmGrain(false);
+            _settings.SetScreenSize(new Vector2Int(1280, 720));
+            _options.Show();
+            _options.OpenTab(OptionsScreen.Tab.Video, false);
+            yield return null;
+            yield return Tap(_gamepad.dpad.up); // round to the buttons, or stays: either way the reset is a tap away
+            var reset = _options.Items.Count - 2;
+            for (var i = 0; i < _options.Items.Count && _options.SelectedIndex != reset; i++)
+                yield return Tap(_gamepad.dpad.down);
+            yield return Tap(_gamepad.buttonSouth);
+            Assert.IsTrue(_confirm.IsVisible);
+            yield return Tap(_gamepad.dpad.right);
+            yield return Tap(_gamepad.dpad.down);
+            yield return Tap(_gamepad.buttonSouth);
+            Assert.IsTrue(_settings.VSync);
+            Assert.AreEqual(0, _settings.FrameLimit);
+            Assert.AreEqual(1f, _settings.Brightness);
+            Assert.IsTrue(_settings.FilmGrain);
+            Assert.AreEqual(ScreenSizes.Automatic, _settings.ScreenSize);
+            foreach (var item in _options.Items)
+                Assert.AreEqual(!item.IsAvailable, item.Element.ClassListContains("menu-item--unavailable"));
+        }
+
+        [UnityTest]
+        public IEnumerator ACameraThatIsDestroyed_LeavesTheEffectsToTheNext()
+        {
+            yield return null;
+            yield return null;
+            Object.DestroyImmediate(_high.gameObject);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(HasEffects(_low));
         }
 
         [UnityTest]

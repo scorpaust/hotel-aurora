@@ -1,0 +1,130 @@
+/* Over a cutscene (F4-04): black bars, the line being said, and how to skip. Colours only via Aurora.tss. */
+.cutscene {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.cutscene__black {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--aurora-black);
+    opacity: 0;
+}
+
+.cutscene__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 11%;
+    background-color: var(--aurora-black);
+    transition-property: translate;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+}
+
+.cutscene__bar--top {
+    top: 0;
+    translate: 0 -100%;
+}
+
+.cutscene__bar--bottom {
+    bottom: 0;
+    translate: 0 100%;
+}
+
+.cutscene--playing .cutscene__bar {
+    translate: 0 0;
+}
+
+.cutscene__subtitle {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    /* On the lower bar; a second line grows up over the picture. */
+    bottom: 1.6%;
+    padding: 8px 28px;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+
+.cutscene__line {
+    font-size: 38px;
+    -unity-font-definition: url("../Fonts/CormorantGaramond-Bold.ttf");
+    color: var(--aurora-paper);
+    text-shadow: 0 2px 6px var(--aurora-black);
+    white-space: normal;
+    -unity-text-align: lower-center;
+    margin: 0;
+    padding: 0;
+}
+
+.cutscene__name {
+    display: none;
+    font-size: 26px;
+    -unity-font-definition: url("../Fonts/Limelight-Regular.ttf");
+    color: var(--aurora-brass);
+    text-shadow: 0 2px 6px var(--aurora-black);
+    -unity-text-align: lower-center;
+    margin: 0;
+    padding: 0;
+}
+
+.cutscene__subtitle--visible {
+    opacity: 1;
+}
+
+.cutscene.spoken--large .cutscene__line {
+    font-size: 47px;
+}
+
+.cutscene.spoken--largest .cutscene__line {
+    font-size: 57px;
+}
+
+.cutscene.spoken--plain .cutscene__subtitle {
+    background-color: var(--aurora-ink);
+}
+
+.cutscene__skip {
+    position: absolute;
+    right: 48px;
+    top: 3.4%;
+    flex-direction: row;
+    align-items: center;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.25s;
+}
+
+.cutscene__skip--visible {
+    opacity: 1;
+}
+
+.cutscene__skip-label {
+    font-size: 26px;
+    color: var(--aurora-paper);
+    margin: 0 16px 0 12px;
+    padding: 0;
+}
+
+.cutscene__skip-track {
+    width: 140px;
+    height: 8px;
+    background-color: var(--aurora-ink);
+    border-width: 1px;
+    border-color: var(--aurora-brass-dim);
+}
+
+.cutscene__skip-fill {
+    height: 100%;
+    width: 0;
+    background-color: var(--aurora-brass);
+}

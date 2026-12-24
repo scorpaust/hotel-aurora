@@ -172,8 +172,14 @@ namespace Aurora.Gameplay
             if (_input == null && !Services.TryGet<IInputService>(out _input))
                 return;
 
-            if (!Services.TryGet<IGameStateService>(out var gameState) || !IsControllable(gameState.CurrentState))
+            if (!Services.TryGet<IGameStateService>(out var gameState))
                 return;
+            if (!IsControllable(gameState.CurrentState))
+            {
+                if (gameState.CurrentState == GameState.Cutscene)
+                    StandStill();
+                return;
+            }
 
             if (IsHidden)
                 return; // HidingSpot reads Move for peeking
@@ -386,6 +392,15 @@ namespace Aurora.Gameplay
                 _slideSpeed = 0f;
                 _motor.ExitStairs();
             }
+        }
+
+        /// <summary>A cutscene catches him mid-step: without this he walks on the spot all through it.</summary>
+        private void StandStill()
+        {
+            _animator.SetFloat(SpeedParam, 0f);
+            _animator.SetBool(IsMovingParam, false);
+            _animator.SetBool(IsRunningParam, false);
+            _animator.SetBool(IsPushingParam, false);
         }
 
         private void UpdateAnimator()

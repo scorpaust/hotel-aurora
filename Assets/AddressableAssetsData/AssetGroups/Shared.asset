@@ -15,8 +15,23 @@ MonoBehaviour:
   m_GroupName: Shared
   m_GUID: c3e24359b9bba5f48a6f93fbc146d801
   m_SerializeEntries:
+  - m_GUID: 103d3ecbe9b375445857784a1d85b09e
+    m_Address: Assets/_Project/UI/Menu/Art/TEX_MenuNight.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1f2e2e46de44e64409d99559c0cb5a34
     m_Address: Assets/_Project/Data/Audio/SO_AmbienceCue_Corridor.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 21a9186282129cb4c8d992dfc44f29c3
+    m_Address: Assets/_Project/Audio/SFX/SFX_Light_Click.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7e059fc670299b64280ed44339a6d04c
+    m_Address: Assets/_Project/UI/Menu/Art/TEX_MenuFacade.png
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -42,6 +57,16 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b4a803e88c5a47e40a162f5123e83c4d
     m_Address: Assets/_Project/Data/Audio/SO_MusicCue_Reception.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cdec77e68bdbce94cb47df0ed40ee96e
+    m_Address: Assets/_Project/Audio/Ambience/AMB_Menu_Night_Loop.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d3171516ff9d5044eab1425ada59ffb7
+    m_Address: Assets/_Project/UI/Menu/Art/TEX_MenuWindows.png
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

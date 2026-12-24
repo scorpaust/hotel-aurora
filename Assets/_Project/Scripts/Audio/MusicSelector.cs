@@ -27,6 +27,8 @@ namespace Aurora.Audio
                 return MusicTrack.Boss;
             if (inMemory)
                 return MusicTrack.Memory;
+            if (state == GameState.Cutscene) // it brings its own sound (F4-04)
+                return MusicTrack.None;
             if (state == GameState.Chase)
                 return MusicTrack.Chase;
 

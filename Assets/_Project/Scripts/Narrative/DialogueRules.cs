@@ -67,7 +67,10 @@ namespace Aurora.Narrative
                     break;
 
                 case DialogueEffectType.StartTimeline:
-                    Debug.LogWarning("[DialogueRules] StartTimeline needs the CutscenePlayer (F4-04); ignored.");
+                    if (effect.Cutscene != null && Services.TryGet<CutscenePlayer>(out var cutscenes))
+                        cutscenes.PlayAfterDialogue(effect.Cutscene);
+                    else
+                        Debug.LogWarning("[DialogueRules] StartTimeline without a cutscene or a CutscenePlayer.");
                     break;
             }
         }

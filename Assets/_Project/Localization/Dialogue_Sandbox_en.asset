@@ -62,6 +62,10 @@ MonoBehaviour:
     m_Localized: Mind the rug. It remembers everyone.
     m_Metadata:
       m_Items: []
+  - m_Id: 1653838245224448
+    m_Localized: Your room will be available until dawn.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

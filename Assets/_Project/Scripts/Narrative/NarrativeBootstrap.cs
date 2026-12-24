@@ -15,6 +15,7 @@ namespace Aurora.Narrative
         {
             Services.Register(new DialogueRunner());
             Services.Register(new AmbientLineQueue());
+            Services.Register(gameObject.AddComponent<CutscenePlayer>());
             Services.Register(new MemoryJournal(Services.Get<IWorldFlagsService>()));
         }
     }

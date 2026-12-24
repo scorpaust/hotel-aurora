@@ -27,6 +27,8 @@ namespace Aurora.UI
         public static string MenuNext => Name("<Keyboard>/x", "<Gamepad>/rightShoulder");
         public static string MenuReset => Name("<Keyboard>/delete", "<Gamepad>/buttonNorth");
 
+        public static ControlGlyph CutsceneSkip => ControlGlyph.For(IsGamepad ? "<Gamepad>/buttonSouth" : "<Keyboard>/space", Device);
+
         /// <summary>Giving up on a mechanism: Esc, or whatever the gamepad has it on now.</summary>
         public static string MechanismCancel
         {

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Aurora.Core;
+using Aurora.Narrative;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -38,12 +39,14 @@ namespace Aurora.UI
             Memory,
             Language, // F2-04: until the options menu exists (F4-01)
             ForceEvent, // F3-03: fire a living-hotel event in this room, ignoring the tension
-            BossMusic // F4-03: until there is a boss to fight (F5-02)
+            BossMusic, // F4-03: until there is a boss to fight (F5-02)
+            Cutscene // F4-04: any scene whose stage is loaded, seen or not
         }
 
         private static readonly Row[] Rows = (Row[])Enum.GetValues(typeof(Row));
         private static readonly HotelEventKind[] EventKinds = (HotelEventKind[])Enum.GetValues(typeof(HotelEventKind));
         private int _forcedKind;
+        private int _cutscene;
 
         [SerializeField] private StyleSheet? _styleSheet;
         [SerializeField] private GameEventString? _memoryRecovered;
@@ -170,6 +173,12 @@ namespace Aurora.UI
                     _forcedKind = (_forcedKind + 1) % EventKinds.Length;
                     Refresh();
                     break;
+                case CardinalDirection.Left when Rows[_selected] == Row.Cutscene:
+                    ChangeCutscene(-1);
+                    break;
+                case CardinalDirection.Right when Rows[_selected] == Row.Cutscene:
+                    ChangeCutscene(1);
+                    break;
                 case CardinalDirection.Left when Rows[_selected] == Row.Language:
                     ChangeLanguage(-1);
                     break;
@@ -220,6 +229,17 @@ namespace Aurora.UI
             saves.SetActiveSlot(next);
             Refresh();
         }
+
+        private void ChangeCutscene(int delta)
+        {
+            var count = CutsceneStage.All.Count;
+            if (count > 0)
+                _cutscene = (_cutscene + delta + count) % count;
+            Refresh();
+        }
+
+        private CutsceneDefinition? SelectedCutscene =>
+            CutsceneStage.All.Count > 0 ? CutsceneStage.All[_cutscene % CutsceneStage.All.Count].Definition : null;
 
         private static void ChangeLanguage(int delta)
         {
@@ -281,6 +301,11 @@ namespace Aurora.UI
                         break;
                     case Row.Language:
                         ChangeLanguage(1);
+                        break;
+                    case Row.Cutscene when SelectedCutscene is { } cutscene:
+                        SetVisible(false); // back to Playing first
+                        if (Services.TryGet<CutscenePlayer>(out var cutscenes))
+                            cutscenes.Play(cutscene, again: true);
                         break;
                     case Row.BossMusic:
                         if (Services.TryGet<IAudioService>(out var audio))
@@ -347,6 +372,7 @@ namespace Aurora.UI
                     Row.Slot => UiText.Format("ui.debug.slot", slot),
                     Row.Language => UiText.Format("ui.debug.language", UiText.Get($"language.{UiText.Service.LocaleCode}")),
                     Row.ForceEvent => UiText.Format("ui.debug.force_event", UiText.Get($"ui.debug.event.{EventKinds[_forcedKind]}")),
+                    Row.Cutscene => UiText.Format("ui.debug.cutscene", SelectedCutscene is { } cutscene ? cutscene.Id : "-"),
                     _ => UiText.Get(RowKey(Rows[i]))
                 };
             }

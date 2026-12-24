@@ -3,6 +3,7 @@
     "rootNamespace": "Aurora.Narrative",
     "references": [
         "Aurora.Core",
+        "Unity.InputSystem",
         "Unity.Timeline"
     ],
     "includePlatforms": [],

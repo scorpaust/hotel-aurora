@@ -1,6 +1,5 @@
 #nullable enable
 
-using System;
 using Aurora.Core;
 
 namespace Aurora.Hotel

@@ -58,6 +58,7 @@ Defines de compilação:
 | Timeline | Cutscenes e sequências scriptadas. |
 | Test Framework | EditMode + PlayMode. |
 | Newtonsoft JSON (com.unity.nuget.newtonsoft-json) | Serialização do save. |
+| Só no Editor | `ai.assistant` + `ai.inference` (Unity AI), `pipeline` (Unity CLI), `2d.tooling`, `ide.rider`, `ide.visualstudio`. |
 | Steamworks.NET | Só em `STEAM_BUILD`, dentro de `Aurora.Platform.Steam`. |
 
 **Proibido:** UnityEngine.Input, Resources/ para conteúdo novo (usar Addressables), `Find*` em runtime fora do bootstrap, `SendMessage`, singletons estáticos com estado de jogo (ver §5.3).
@@ -69,7 +70,7 @@ Defines de compilação:
 ```
 Assets/
   _Project/
-    Art/            (Sprites, Tilesets, Animations, Materials, VFX)
+    Art/            (Sprites, Materials, Shaders…)
     Audio/          (Music, SFX, Ambience, Mixers)
     Data/           (ScriptableObjects: Items, Memories, Dialogues, Rooms, Events)
     Input/          AuroraInput.inputactions  ← Project-wide
@@ -146,9 +147,9 @@ Registo simples em `Aurora.Core.Services` (service locator explícito, sem frame
 | `IHotelDirector` | O hotel vivo (§5.19): tensão, forçar eventos no F9, registar eventos scriptados. Implementado por `HotelDirector` (Hotel), um por ala. |
 
 ### 5.3 Comunicação
-- **Eventos via ScriptableObject** (`GameEvent`, `GameEvent<T>`) para comunicação entre sistemas desacoplados (ex.: `OnMemoryRecovered`, `OnHotelEventTriggered`). **Nos builds, cada asset usado pelo Boot e por uma cena Addressable existe em duplicado** (uma cópia no executável, outra no pacote); no Editor há só uma. Por isso os ouvintes são partilhados pelo nome do asset (`EventChannel`, F2-03) — os nomes dos eventos têm de ser únicos — e qualquer outro SO que atravesse essa fronteira tem de ser comparado por `Id`, nunca por referência.
+- **Eventos via ScriptableObject** (`GameEvent`, `GameEvent<T>`) para comunicação entre sistemas desacoplados (ex.: `SO_MemoryRecovered`, `SO_CheckpointSaved`). **Nos builds, cada asset usado pelo Boot e por uma cena Addressable existe em duplicado** (uma cópia no executável, outra no pacote); no Editor há só uma. Por isso os ouvintes são partilhados pelo nome do asset (`EventChannel`, F2-03) — os nomes dos eventos têm de ser únicos — e qualquer outro SO que atravesse essa fronteira tem de ser comparado por `Id`, nunca por referência.
 - Referências diretas por `[SerializeField]` dentro do mesmo prefab/sistema.
-- Estado do jogo vive em objetos serializáveis (`GameState`, `PlayerState`, `WorldFlags`), não em campos estáticos.
+- O estado do jogo vive nos serviços (§5.2) e nas flags (§5.5), não em campos estáticos.
 
 ### 5.4 Dados (ScriptableObjects)
 | SO | Conteúdo |
@@ -373,7 +374,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 ### 5.21 Teclas, prompts e acessibilidade (F4-02)
 
 - **`IInputBindings`** (`IInputService.Bindings`; `InputBindings` em `Aurora.Input`): um lugar por `RebindControl` e por dispositivo. Os overrides vão em JSON para `settings.json` (`SettingsApplier` carrega-os e grava-os). Um ficheiro estragado volta às teclas originais.
-  - **Acompanhantes:** Interagir muda também `InteractHold`, `Dialogue.Advance` e `Mechanism.Confirm` (Enter e Espaço continuam); as teclas de andar mudam também as escolhas e as direções dos mecanismos. Se o novo botão já servia para saltar ou desistir nesse mapa, os dois trocam. As segundas teclas (C, Tab, Q…) desligam-se enquanto outro controlo as usa. `Settle()` recalcula tudo a partir do estado atual.
+  - **Acompanhantes:** Interagir muda também `InteractHold`, `Dialogue.Advance` e `Mechanism.Confirm` (Enter e Espaço continuam); as teclas de andar mudam também as escolhas e as direções dos mecanismos. Se o novo botão já servia para saltar ou desistir nesse mapa, os dois trocam. As segundas teclas (C, Tab…) desligam-se enquanto outro controlo as usa. `Settle()` recalcula tudo a partir do estado atual.
   - **Fixas:** setas, `Esc`, Start, sticks, d-pad e teclas do browser/sistema. O mapa UI não é remapeável, para ninguém ficar preso nos menus.
   - Só se aceitam botões que todos os comandos têm (`<Gamepad>/…`): o touchpad da PlayStation é recusado.
   - Uma tecla em uso **troca** sempre, com pergunta (também ao repor só uma); nunca há duas ações na mesma nem um controlo sem tecla.

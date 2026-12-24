@@ -2,7 +2,6 @@
 
 using System.Collections;
 using Aurora.Core;
-using Aurora.Input;
 using Aurora.UI;
 using NUnit.Framework;
 using UnityEditor;

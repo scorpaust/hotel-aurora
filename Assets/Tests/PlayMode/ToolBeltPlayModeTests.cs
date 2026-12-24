@@ -3,7 +3,6 @@
 using System.Collections;
 using Aurora.Core;
 using Aurora.Gameplay;
-using Aurora.Input;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;

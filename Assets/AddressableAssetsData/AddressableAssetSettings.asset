@@ -62,7 +62,7 @@ MonoBehaviour:
   m_CheckForContentUpdateRestrictionsOption: 0
   m_MonoScriptBundleCustomNaming: 
   m_RemoteCatalogBuildPath:
-    m_Id: 
+    m_Id: 6f91817399b3be5479aefd1d75ee0688
   m_RemoteCatalogLoadPath:
     m_Id: 
   m_ContentStateBuildPathProfileVariableName: 
@@ -78,6 +78,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e9f3bb53b425b84499c9ed56115d0100, type: 2}
   - {fileID: 11400000, guid: a8eff4c5192b68949aa707f83c063ed5, type: 2}
   - {fileID: 11400000, guid: 2c1b86a85eee12843a07254b019fbfa6, type: 2}
+  - {fileID: 11400000, guid: 95906da18cc623347810a934fe3369d3, type: 2}
   - {fileID: 11400000, guid: 06b24ba7066b2494792ebbc29793f53c, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1

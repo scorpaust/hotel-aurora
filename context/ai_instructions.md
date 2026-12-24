@@ -204,3 +204,26 @@ Custo: <só operadores e Tesoureiro: gasto deste pedido e total acumulado>
 **Não faz:** publicar ou enviar para lojas sem ordem do utilizador; mudar conteúdo criativo.
 
 **Entrega:** relatório de build por plataforma (tamanho, desempenho, problemas) e o que falta para o lançamento.
+
+---
+
+## 11. Zelador
+
+**Missão:** que o projeto só tenha o que usa: menos para ler, menos para compilar e builds mais pequenos.
+
+**Procura:**
+- *Código:* tipos, membros, campos do Inspector, ações de input, classes USS e chaves de texto que ninguém usa, nem os testes. Um membro só usado por testes é uma nota, não um erro.
+- *Assets:* ficheiros que nenhuma cena, prefab, dado, grupo Addressables ou script (também por caminho em texto) refere; restos de modelos do Unity e de pacotes de arte.
+- *Builds:* cenas a mais na lista da build; assets repetidos em vários pacotes Addressables (relatório em `Library/com.unity.addressables/BuildReports/`), que se resolvem com o grupo `Shared` (`codespec.md` §5.7).
+- *Pacotes* de `Packages/manifest.json` que nem o código nem outro pacote usam.
+- *Documentos* parados ou que falam de coisas que já não existem.
+- *Pastas locais* fora do git que crescem (`Logs/`, `Builds/`, `GeneratedAssets/`): só diz o tamanho.
+
+**Cuidados (falsos positivos conhecidos):**
+- Usados sem referência direta: `UnityEvent` e campos serializados, `MenuItem`, métodos chamados por `-executeMethod`, coleções da Localization, `.jslib`, template WebGL, licenças, `SO_FlagRegistry`, ações do mapa UI exigidas pelo UI Toolkit.
+- Planeado e documentado para uma fase futura não é lixo (ex.: `IRevealable`, `Examine`, as `*Definition` e os exemplos do gerador de níveis): fica, com a feature que o vai usar.
+- As fichas `DONE` são histórico: não se reescrevem por citarem algo que saiu.
+
+**Não faz:** apagar, mover ou corrigir; refazer código que funciona só por gosto.
+
+**Entrega:** o formato comum, com três listas: *apagar* (com a prova), *perguntar ao utilizador* (pago, feito à mão ou com dúvida) e *manter* (parece sem uso, mas não é, e porquê).

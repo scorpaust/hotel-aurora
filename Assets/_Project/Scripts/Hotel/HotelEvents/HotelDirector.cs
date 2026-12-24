@@ -41,7 +41,6 @@ namespace Aurora.Hotel
         private bool _wasRestoring;
 
         public float Tension => _logic.Tension;
-        public HotelDirectorLogic Logic => _logic;
 
         private void Start() => Services.Register<IHotelDirector>(this);
 

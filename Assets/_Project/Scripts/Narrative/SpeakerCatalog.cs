@@ -11,8 +11,6 @@ namespace Aurora.Narrative
     {
         [SerializeField] private List<SpeakerDefinition> _speakers = new();
 
-        public IReadOnlyList<SpeakerDefinition> Speakers => _speakers;
-
         public SpeakerDefinition? Find(string id)
         {
             foreach (var speaker in _speakers)

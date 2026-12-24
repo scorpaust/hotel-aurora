@@ -305,12 +305,5 @@ namespace Aurora.UI
             _equipHint.text = inHand ? UiText.Get("ui.backpack.equipped") : UiText.Format("ui.backpack.equip", InputPrompts.MenuConfirm);
             _equipHint.EnableInClassList(EquipActiveClass, inHand);
         }
-
-        /// <summary>Tests only: open/close without going through the Backpack action.</summary>
-        public void ShowForTests()
-        {
-            TryResolveServices();
-            Show();
-        }
     }
 }

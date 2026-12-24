@@ -14,8 +14,6 @@ namespace Aurora.Core
     {
         private readonly List<INoiseListener> _listeners = new();
 
-        public int ListenerCount => _listeners.Count;
-
         public void Register(INoiseListener listener)
         {
             if (!_listeners.Contains(listener))

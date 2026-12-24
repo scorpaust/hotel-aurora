@@ -46,8 +46,6 @@ namespace Aurora.Gameplay
         private float[] _baseIntensity = Array.Empty<float>();
         private bool[] _wasOn = Array.Empty<bool>();
 
-        public bool Recognised => Services.TryGet<IWorldFlagsService>(out var flags) && flags.GetFlag(_recognisedFlag) != 0;
-
         /// <summary>Whether a lamp is lit <paramref name="t"/> seconds into its own cycle (pure, for tests).</summary>
         public static bool IsOn(float t)
         {

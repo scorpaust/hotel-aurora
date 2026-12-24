@@ -50,8 +50,6 @@ namespace Aurora.Hotel
         public override HotelEventKind DefaultKind => HotelEventKind.Mirror;
         public override bool Scripted => _solutionPast != null || base.Scripted;
         public override bool CanTrigger => _solutionPast == null && PlayerInside(_front);
-        public bool IsStaring => _stareTime > 0f;
-        public bool ShowsSolution => _solutionPast != null && _solutionPast.activeSelf;
 
         protected override void OnBegin()
         {

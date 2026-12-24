@@ -19,6 +19,18 @@ namespace Aurora.Editor
     {
         private const string CoreGroupName = "Core";
         private const string MainMenuScenePath = "Assets/_Project/Scenes/MainMenu.unity";
+        private const string SharedGroupName = "Shared";
+
+        // Assets that scenes of several groups use. Without an entry of their own, Addressables
+        // copies them into every bundle (Build Report > Duplicate Assets lists new candidates).
+        private static readonly string[] SharedAssetPaths =
+        {
+            "Assets/_Project/UI/Themes/Aurora.tss",
+            "Assets/_Project/UI/Fonts/CormorantGaramond-Medium.ttf",
+            "Assets/_Project/UI/Prompts/USS_Prompts.uss",
+            "Assets/_Project/UI/HUD/Art/SPR_ItemBrassKey.png",
+            "Assets/_Project/Audio/SFX/SFX_Reception_Bell.wav",
+        };
 
         [MenuItem("Aurora/Addressables/Initialize")]
         public static void Initialize()
@@ -32,9 +44,23 @@ namespace Aurora.Editor
 
             var coreGroup = GetOrCreateGroup(settings, CoreGroupName);
             AddSceneAsAddressable(settings, MainMenuScenePath, coreGroup);
+            ShareAssets(settings);
 
             AssetDatabase.SaveAssets();
             Debug.Log("[AddressablesSetup] Initialize complete.");
+        }
+
+        private static void ShareAssets(AddressableAssetSettings settings)
+        {
+            var group = GetOrCreateGroup(settings, SharedGroupName);
+            foreach (var path in SharedAssetPaths)
+            {
+                var guid = AssetDatabase.AssetPathToGUID(path);
+                if (string.IsNullOrEmpty(guid))
+                    Debug.LogError($"[AddressablesSetup] Shared asset not found: {path}");
+                else
+                    settings.CreateOrMoveEntry(guid, group);
+            }
         }
 
         public static AddressableAssetGroup GetOrCreateGroup(AddressableAssetSettings settings, string groupName)

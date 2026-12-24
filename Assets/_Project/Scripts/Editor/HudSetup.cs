@@ -27,7 +27,6 @@ namespace Aurora.Editor
         private const string OverheatEndedPath = EventsFolder + "/SO_LanternOverheatEnded.asset";
         private const string HudPanelSettingsPath = "Assets/_Project/UI/SO_HUDPanelSettings.asset";
         private const string HudUxmlPath = "Assets/_Project/UI/HUD/UXML_Hud.uxml";
-        private const string OldVignettePath = "Assets/_Project/UI/HUD/TEX_Vignette.png";
         private const string ArtFolder = "Assets/_Project/UI/HUD/Art";
         private const string ItemsFolder = "Assets/_Project/Data/Items";
 
@@ -48,9 +47,6 @@ namespace Aurora.Editor
             var overheatEnded = GetOrCreate<GameEvent>(OverheatEndedPath);
             ConfigureArt();
             AssignItemIcons();
-            // The procedural radial vignette was replaced by the Unity AI mould vignette.
-            if (AssetDatabase.LoadAssetAtPath<Texture2D>(OldVignettePath) != null)
-                AssetDatabase.DeleteAsset(OldVignettePath);
             AssetDatabase.SaveAssets();
 
             WireLanternPrefab(overheatStarted, overheatEnded);

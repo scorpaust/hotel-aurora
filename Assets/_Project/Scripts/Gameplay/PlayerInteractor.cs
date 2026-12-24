@@ -3,7 +3,6 @@
 using System.Collections.Generic;
 using Aurora.Core;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Aurora.Gameplay
 {

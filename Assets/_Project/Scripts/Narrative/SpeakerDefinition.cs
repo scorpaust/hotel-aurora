@@ -28,7 +28,6 @@ namespace Aurora.Narrative
 
         public string Id => _id;
         public string NameKey => _nameKey;
-        public IReadOnlyList<Portrait> Portraits => _portraits;
 
         public bool HasVariant(string variant)
         {

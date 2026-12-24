@@ -425,29 +425,6 @@ namespace Aurora.Editor
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
         }
 
-        /// <summary>Adds the end walls to the rooms already in the sandbox and the annex, leaving everything else as it is.</summary>
-        [MenuItem("Aurora/Level Generator/Add Room End Walls")]
-        public static void AddEndWallsToExistingRooms()
-        {
-            if (!TryPrepareSandboxScene())
-                return;
-
-            AddEndWalls(EditorSceneManager.GetActiveScene());
-            var annex = EditorSceneManager.OpenScene(AnnexScenePath, OpenSceneMode.Additive);
-            AddEndWalls(annex);
-            EditorSceneManager.CloseScene(annex, removeScene: true);
-        }
-
-        private static void AddEndWalls(UnityEngine.SceneManagement.Scene scene)
-        {
-            foreach (var root in scene.GetRootGameObjects())
-            foreach (var room in root.GetComponentsInChildren<Room>(true))
-                CreateEndWalls(room.transform);
-
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
-        }
-
         internal static RoomConnection CreateConnectionZoneAt(Transform roomParent, string name, Vector2 localPosition)
         {
             var go = new GameObject(name);

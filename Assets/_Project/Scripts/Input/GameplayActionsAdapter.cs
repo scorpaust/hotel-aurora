@@ -20,7 +20,6 @@ namespace Aurora.Input
         public InputAction Lantern => _actions.Lantern;
         public InputAction LanternFocus => _actions.LanternFocus;
         public InputAction LanternAim => _actions.LanternAim;
-        public InputAction UseTool => _actions.UseTool;
         public InputAction CycleTool => _actions.CycleTool;
         public InputAction CallBeatriz => _actions.CallBeatriz;
         public InputAction Pause => _actions.Pause;

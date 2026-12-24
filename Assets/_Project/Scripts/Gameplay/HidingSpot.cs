@@ -71,9 +71,6 @@ namespace Aurora.Gameplay
         /// <summary>Inside, not holding the breath, and an enemy close enough to hear it.</summary>
         public bool IsBreathingAudible { get; private set; }
 
-        /// <summary>The breath prompt: shown as soon as Interact is held inside (so a tap and a hold never look alike).</summary>
-        public bool IsBreathPromptVisible => IsOccupied && _pressStartedInside;
-
         public event Action<BreathResult>? BreathChanged;
 
         public bool IsKnownBy(string enemyId) => Array.IndexOf(_knownBy, enemyId) >= 0 || _learnedBy.Contains(enemyId);

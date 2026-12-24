@@ -1014,7 +1014,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1747660774006784
-    m_Localized: Drag a piece to move it. Tap one to change its size.
+    m_Localized: Drag a piece to move it. Tap one to choose it, then resize it here.
     m_Metadata:
       m_Items: []
   - m_Id: 1747660774006785
@@ -1026,7 +1026,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1747660774006787
-    m_Localized: Restore positions
+    m_Localized: Restore all
     m_Metadata:
       m_Items: []
   - m_Id: 1747660774006788
@@ -1042,11 +1042,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1747660774006791
-    m_Localized: "\u2715"
+    m_Localized: "\xD7"
     m_Metadata:
       m_Items: []
   - m_Id: 1747660774006792
     m_Localized: Tap the screen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993251840000
+    m_Localized: Tap a key or button to change it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993444777984
+    m_Localized: "\xAB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993444777985
+    m_Localized: "\xBB"
     m_Metadata:
       m_Items: []
   references:

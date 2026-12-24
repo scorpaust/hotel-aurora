@@ -124,6 +124,62 @@ namespace Aurora.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator AFingerLeftOnAButton_DoesNotPressItAgain_AfterADoorOrInAConversation()
+        {
+            yield return Wake();
+            BeginTouch(2, At(TouchControl.Interact));
+            yield return Frames(2);
+            Assert.IsTrue(_scope!.Service.Gameplay.Interact.IsPressed());
+            _state.SetState(GameState.Transition);
+            yield return Frames(3);
+            _state.SetState(GameState.Playing);
+            _scope.Service.SetContext(InputContext.Gameplay);
+            yield return Frames(3);
+            Assert.IsFalse(_scope.Service.Gameplay.Interact.IsPressed());
+            EndTouch(2, At(TouchControl.Interact));
+            yield return null;
+            BeginTouch(2, At(TouchControl.Interact));
+            yield return Frames(2);
+            Assert.IsTrue(_scope.Service.Gameplay.Interact.IsPressed(), "a new touch counts");
+            EndTouch(2, At(TouchControl.Interact));
+            yield return null;
+
+            _state.SetState(GameState.Cutscene);
+            _scope.Service.SetContext(InputContext.Cutscene);
+            yield return Frames(2);
+            BeginTouch(3, new Vector2(Screen.width * 0.5f, Screen.height * 0.5f));
+            yield return Frames(2);
+            Assert.IsTrue(_scope.Service.Cutscene.Skip.IsPressed());
+            _state.SetState(GameState.Playing);
+            _state.SetState(GameState.Dialogue);
+            _scope.Service.SetContext(InputContext.Dialogue);
+            yield return Frames(3);
+            Assert.IsFalse(_scope.Service.Dialogue.Skip.IsPressed());
+            EndTouch(3, new Vector2(Screen.width * 0.5f, Screen.height * 0.5f));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheRim_AlwaysMeansRun_AlsoWhenRunToggles()
+        {
+            _settings.SetToggleRun(true);
+            yield return Wake();
+            BeginTouch(2, At(TouchControl.Stick));
+            yield return null;
+            foreach (var (reach, runs) in new[] { (1.3f, true), (0.8f, false), (1.3f, true), (0.8f, false) })
+            {
+                MoveTouch(2, At(TouchControl.Stick, reach));
+                yield return Frames(8);
+                Assert.AreEqual(runs, _scope!.Service.Held.Run, $"at {reach}");
+                yield return Frames(8);
+                Assert.AreEqual(runs, _scope.Service.Held.Run, $"still at {reach}");
+            }
+
+            EndTouch(2, At(TouchControl.Stick));
+            yield return new WaitForSecondsRealtime(0.5f); // the settings are still being written
+        }
+
+        [UnityTest]
         public IEnumerator TwoThumbs_WalkAndInteractAtOnce_AlsoOnARemappedButton()
         {
             _scope!.Service.Bindings.Assign(RebindControl.Interact, true, "<Gamepad>/buttonWest");

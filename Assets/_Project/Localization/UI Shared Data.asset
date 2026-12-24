@@ -787,6 +787,10 @@ MonoBehaviour:
     m_Key: ui.controls.hint
     m_Metadata:
       m_Items: []
+  - m_Id: 1761993251840000
+    m_Key: ui.controls.hint.touch
+    m_Metadata:
+      m_Items: []
   - m_Id: 1419071272738816
     m_Key: ui.controls.press_key
     m_Metadata:
@@ -1021,6 +1025,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1747660774006791
     m_Key: ui.touch.cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993444777984
+    m_Key: ui.touch.sheet.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993444777985
+    m_Key: ui.touch.sheet.on
     m_Metadata:
       m_Items: []
   - m_Id: 1747660774006792

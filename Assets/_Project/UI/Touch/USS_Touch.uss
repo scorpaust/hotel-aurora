@@ -63,7 +63,8 @@
 .touch__piece--beatriz .touch__face { background-image: url("Art/SPR_TouchBeatriz.png"); }
 .touch__piece--pause .touch__face { background-image: url("Art/SPR_TouchPause.png"); }
 .touch__piece--backpack .touch__face { background-image: url("Art/SPR_TouchBackpack.png"); }
-.touch__piece--cancel .touch__face { background-image: url("Art/SPR_TouchCancel.png"); }
+.touch__piece--cancel .touch__face,
+.touch__piece--skip .touch__face { background-image: url("Art/SPR_TouchCancel.png"); }
 
 .touch__needle { background-image: url("Art/SPR_TouchNeedle.png"); }
 

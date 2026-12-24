@@ -38,6 +38,7 @@ namespace Aurora.UI
             public Role Role;
             public TouchControl Control;
             public Vector2 Last;
+            public Vector2 Grip; // from the finger to the middle of the piece it drags
         }
 
         private const string ShownClass = "touch__piece--shown";
@@ -69,6 +70,9 @@ namespace Aurora.UI
         private IInputService? _input;
         private IGameStateService? _state;
         private ISettingsService? _settings;
+        private InputContext? _context;
+        private bool _wantsRun;
+        private bool _settlesRun;
         private string? _runPath;
         private string? _skipPath;
         private Rect _safe;
@@ -164,6 +168,7 @@ namespace Aurora.UI
                 return;
 
             Arrange();
+            LetButtonsGoOnChange();
             ReadFingers();
             var context = CurrentContext();
             Feed(context);
@@ -199,6 +204,20 @@ namespace Aurora.UI
                 GameState.Cutscene => InputContext.Cutscene,
                 _ => null
             };
+        }
+
+        /// <summary>A door, a menu, a conversation: a finger still down on a button pressed it for something that is over, so it must be lifted first.</summary>
+        private void LetButtonsGoOnChange()
+        {
+            var context = CurrentContext();
+            if (context == _context)
+                return;
+            _context = context;
+            for (var i = 0; i < _fingers.Length; i++)
+            {
+                if (_fingers[i].Role is Role.Button or Role.Skip)
+                    _fingers[i].Role = Role.None;
+            }
         }
 
         // --- Places ---
@@ -294,7 +313,11 @@ namespace Aurora.UI
                 finger.Control = control;
                 finger.Role = _arranging ? Role.Move : control == TouchControl.Stick ? Role.Stick : Role.Button;
                 if (_arranging)
+                {
+                    finger.Grip = _spots[(int)control].Center - finger.Last;
                     Choose(control);
+                }
+
                 return;
             }
 
@@ -341,10 +364,10 @@ namespace Aurora.UI
                     DragAim(moved);
                     break;
                 case Role.Skip:
-                    _pressed[(int)TouchControl.Cancel] = true;
+                    _pressed[(int)TouchControl.Skip] = true;
                     break;
                 case Role.Move when moved != Vector2.zero:
-                    MoveChosen(_spots[(int)finger.Control].Center + moved);
+                    MovePiece(finger.Control, position + finger.Grip);
                     break;
             }
         }
@@ -365,15 +388,15 @@ namespace Aurora.UI
             var bindings = _input.Bindings;
             var walks = Shown(TouchControl.Stick, context.Value);
             pad.SetMove(walks ? _stick.Value : Vector2.zero);
-            Hold(ref _runPath, walks && context == InputContext.Gameplay && _stick.Runs ? bindings.PathOf(RebindControl.Run, true) : null);
+            Hold(ref _runPath, PressesRun(walks && context == InputContext.Gameplay && _stick.Runs) ? bindings.PathOf(RebindControl.Run, true) : null);
             pad.SetAim(context == InputContext.Gameplay ? _aim.Direction(FacesRight()) : Vector2.zero);
             for (var i = 1; i < TouchLayout.Count; i++)
             {
                 var control = (TouchControl)i;
-                Hold(ref _heldPaths[i], _pressed[i] && Shown(control, context.Value) ? PathOf(control, context.Value) : null);
+                Hold(ref _heldPaths[i], _pressed[i] && Shown(control, context.Value) ? PathOf(control) : null);
             }
 
-            Hold(ref _skipPath, context == InputContext.Cutscene && _pressed[(int)TouchControl.Cancel] ? InputPrompts.GamepadPath(_input.Cutscene.Skip) : null);
+            Hold(ref _skipPath, context == InputContext.Cutscene && _pressed[(int)TouchControl.Skip] ? InputPrompts.GamepadPath(_input.Cutscene.Skip) : null);
             pad.Send();
 
             void Hold(ref string? held, string? path)
@@ -388,6 +411,23 @@ namespace Aurora.UI
             }
         }
 
+        /// <summary>The rim always means run. With a run that toggles, a press goes out only until the state is the wanted one,
+        /// repeated because the first may fall in the moment after a door when presses are ignored.</summary>
+        private bool PressesRun(bool wants)
+        {
+            if (!_settings!.ToggleRun)
+                return wants;
+            if (wants != _wantsRun)
+            {
+                _wantsRun = wants;
+                _settlesRun = true;
+            }
+
+            if (_settlesRun && _input!.Held.Run == wants)
+                _settlesRun = false;
+            return _settlesRun && Time.frameCount % 4 < 2;
+        }
+
         private static bool Shown(TouchControl control, InputContext context) => TouchLayout.Shows(control, context);
 
         /// <summary>The stick already says which way he is about to turn, one frame before he does.</summary>
@@ -395,7 +435,7 @@ namespace Aurora.UI
             ? _stick.Value.x > 0f
             : PlayerController.Current == null || PlayerController.Current.FacingRight;
 
-        private string PathOf(TouchControl control, InputContext context)
+        private string PathOf(TouchControl control)
         {
             var bindings = _input!.Bindings;
             return control switch
@@ -408,7 +448,7 @@ namespace Aurora.UI
                 TouchControl.Beatriz => bindings.PathOf(RebindControl.Beatriz, true),
                 TouchControl.Pause => bindings.PathOf(RebindControl.Pause, true),
                 TouchControl.Backpack => bindings.PathOf(RebindControl.Backpack, true),
-                _ => InputPrompts.GamepadPath(context == InputContext.Mechanism ? _input.Mechanism.Cancel : _input.Dialogue.Skip)
+                _ => InputPrompts.GamepadPath(control == TouchControl.Cancel ? _input.Mechanism.Cancel : _input.Dialogue.Skip)
             };
         }
 
@@ -416,6 +456,8 @@ namespace Aurora.UI
         {
             if (_input == null)
                 return;
+            _wantsRun = false;
+            _settlesRun = false;
             _runPath = null;
             _skipPath = null;
             Array.Clear(_heldPaths, 0, _heldPaths.Length);
@@ -486,19 +528,24 @@ namespace Aurora.UI
         }
 
         /// <summary>Saved as it moves; the settings write to disk one at a time.</summary>
-        private void MoveChosen(Vector2 center) => Keep(TouchLayout.PlacementAt(center, _safe, _settings!.TouchMirrored, SizeOf(Chosen)));
+        private void MovePiece(TouchControl control, Vector2 center)
+        {
+            // Never under the card: from there it could not be picked up again.
+            if (ArrangingFrame == null || !ArrangingFrame().Contains(center))
+                Keep(control, TouchLayout.PlacementAt(center, _safe, _settings!.TouchMirrored, SizeOf(control)));
+        }
 
         public void ResizeChosen(float step)
         {
             var center = _spots[(int)Chosen].Center;
-            Keep(TouchLayout.PlacementAt(center, _safe, _settings!.TouchMirrored, SizeOf(Chosen) + step));
+            Keep(Chosen, TouchLayout.PlacementAt(center, _safe, _settings!.TouchMirrored, SizeOf(Chosen) + step));
         }
 
         private float SizeOf(TouchControl control) => _moved.TryGetValue(control, out var placement) ? placement.Size : 1f;
 
-        private void Keep(TouchPlacement placement)
+        private void Keep(TouchControl control, TouchPlacement placement)
         {
-            _moved[Chosen] = placement;
+            _moved[control] = placement;
             _settings!.SetTouchPlacements(TouchPlacements.Save(_moved));
         }
 

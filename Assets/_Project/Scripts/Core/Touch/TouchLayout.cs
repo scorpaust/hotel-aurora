@@ -34,9 +34,9 @@ namespace Aurora.Core
         /// <summary>What there is to touch in each kind of moment; menus and conversations are touched themselves.</summary>
         public static bool Shows(TouchControl control, InputContext context) => context switch
         {
-            InputContext.Gameplay => control != TouchControl.Cancel,
+            InputContext.Gameplay => control is not (TouchControl.Cancel or TouchControl.Skip),
             InputContext.Mechanism => control is TouchControl.Stick or TouchControl.Interact or TouchControl.Cancel,
-            InputContext.Dialogue => control == TouchControl.Cancel,
+            InputContext.Dialogue => control == TouchControl.Skip,
             _ => false
         };
 
@@ -52,6 +52,7 @@ namespace Aurora.Core
             TouchControl.Beatriz => (10f, 39f, 21f, false, false),
             TouchControl.Pause => (9.5f, 7f, 7f, false, true),
             TouchControl.Backpack => (9.5f, 20f, 7f, false, true),
+            TouchControl.Skip => (9.5f, 7f, 7f, false, true), // above the card, in the place of the pause
             _ => (11f, 25f, 23f, false, false) // where the lantern is, which is away whenever this shows
         };
 
@@ -72,7 +73,8 @@ namespace Aurora.Core
                 // The top row stays by its corner: only the pieces grow.
                 var spread = top ? Mathf.Max(1f, scale) : scale;
                 var center = new Vector2(left ? x * spread : width - x * spread, top ? y * spread : height - y * spread);
-                if (moved != null && moved.TryGetValue(control, out var placement))
+                // Giving up goes wherever the player left the lantern, which is clear of the keyhole.
+                if (moved != null && moved.TryGetValue(control == TouchControl.Cancel ? TouchControl.Lantern : control, out var placement))
                 {
                     size = Mathf.Max(MinDiameter, size * placement.Size);
                     center = new Vector2(placement.Position.x * width, placement.Position.y * height);

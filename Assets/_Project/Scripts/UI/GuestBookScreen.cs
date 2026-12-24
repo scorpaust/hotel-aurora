@@ -57,6 +57,9 @@ namespace Aurora.UI
         private Label _title = null!;
         private Label _text = null!;
         private Label _footer = null!;
+        private VisualElement _turn = null!;
+        private Label _turnBack = null!;
+        private Label _turnOn = null!;
         private int _drawnPrompts = -1;
 
         private IInputService? _input;
@@ -78,6 +81,7 @@ namespace Aurora.UI
         private bool IsPlan => CurrentTab == Tab.Plan;
         private int ItemCount => IsPlan ? _floors.Count : _pages.Count;
         private bool UsesThumbs => CurrentTab is Tab.Memories or Tab.Guests;
+        private int PerSheet => UsesThumbs ? ThumbsPerPage : RowsPerPage;
 
         private void OnEnable()
         {
@@ -97,6 +101,12 @@ namespace Aurora.UI
             _text = root.Q<Label>("text");
             _footer = root.Q<Label>("footer");
             _footer.RegisterCallback<ClickEvent>(_ => CloseByTouch());
+
+            _turn = root.Q<VisualElement>("turn");
+            _turnBack = root.Q<Label>("turn-back");
+            _turnBack.RegisterCallback<ClickEvent>(_ => TurnSheet(-1));
+            _turnOn = root.Q<Label>("turn-on");
+            _turnOn.RegisterCallback<ClickEvent>(_ => TurnSheet(1));
 
             _tabs.Clear();
             for (var i = 0; i < TabKeys.Length; i++)
@@ -228,6 +238,9 @@ namespace Aurora.UI
             DrawFooter(_footer, UiText.Format("ui.book.footer", InputPrompts.MenuPrevious, InputPrompts.MenuNext, InputPrompts.MenuBack));
             for (var i = 0; i < _tabs.Count; i++)
                 _tabs[i].text = UiText.Get(TabKeys[i]);
+            _turnBack.text = UiText.Get("ui.touch.sheet.back");
+            _turnOn.text = UiText.Get("ui.touch.sheet.on");
+            DrawTurn();
         }
 
         /// <summary>Another language with the book open: same tab, same page.</summary>
@@ -305,7 +318,8 @@ namespace Aurora.UI
         {
             _list.Clear();
             _cells.Clear();
-            var perPage = UsesThumbs ? ThumbsPerPage : RowsPerPage;
+            DrawTurn();
+            var perPage = PerSheet;
             var first = SelectedIndex / perPage * perPage;
             for (var i = first; i < Mathf.Min(ItemCount, first + perPage); i++)
             {
@@ -316,6 +330,16 @@ namespace Aurora.UI
                 _list.Add(cell);
                 _cells.Add(cell);
             }
+        }
+
+        /// <summary>A finger has no arrows to walk to the next sheet with.</summary>
+        private void DrawTurn() => _turn.EnableInClassList("book__turn--shown", InputPrompts.IsTouch && ItemCount > PerSheet);
+
+        public void TurnSheet(int direction)
+        {
+            var sheet = SelectedIndex / PerSheet + direction;
+            if (sheet >= 0 && sheet * PerSheet < ItemCount)
+                Select(sheet * PerSheet);
         }
 
         private static VisualElement MakeThumb(GuestBookPage page)

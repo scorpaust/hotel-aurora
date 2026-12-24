@@ -19,9 +19,9 @@ namespace Aurora.Tests.EditMode
         [Test]
         public void EachContext_ShowsOnlyItsOwn()
         {
-            CollectionAssert.AreEquivalent(All.Where(c => c != TouchControl.Cancel), In(InputContext.Gameplay));
+            CollectionAssert.AreEquivalent(All.Where(c => c is not (TouchControl.Cancel or TouchControl.Skip)), In(InputContext.Gameplay));
             CollectionAssert.AreEquivalent(new[] { TouchControl.Stick, TouchControl.Interact, TouchControl.Cancel }, In(InputContext.Mechanism));
-            CollectionAssert.AreEquivalent(new[] { TouchControl.Cancel }, In(InputContext.Dialogue));
+            CollectionAssert.AreEquivalent(new[] { TouchControl.Skip }, In(InputContext.Dialogue));
             Assert.IsEmpty(In(InputContext.UI));
             Assert.IsEmpty(In(InputContext.Pause));
             Assert.IsEmpty(In(InputContext.Cutscene));
@@ -82,6 +82,21 @@ namespace Aurora.Tests.EditMode
             var spot = TouchLayout.Build(safe, 16f, 1f, mirrored, loaded)[(int)TouchControl.Tool];
             Assert.Less(Vector2.Distance(point, spot.Center), 1f);
             Assert.AreEqual(12f, spot.Radius * 2f / 16f, 0.01f);
+        }
+
+        [Test]
+        public void GivingUp_FollowsTheLantern_ClearOfAMovedKeyhole()
+        {
+            var safe = new Rect(0f, 0f, 2400f, 1080f);
+            var normal = TouchLayout.Build(safe, 16f, 1f, false);
+            Vector2 lantern = normal[(int)TouchControl.Lantern].Center, keyhole = normal[(int)TouchControl.Interact].Center;
+            var moved = new Dictionary<TouchControl, TouchPlacement>
+            {
+                [TouchControl.Interact] = TouchLayout.PlacementAt(lantern, safe, false, 1f),
+                [TouchControl.Lantern] = TouchLayout.PlacementAt(keyhole, safe, false, 1f)
+            };
+            var spots = TouchLayout.Build(safe, 16f, 1f, false, moved);
+            Assert.Less(Vector2.Distance(keyhole, spots[(int)TouchControl.Cancel].Center), 1f);
         }
 
         [Test]

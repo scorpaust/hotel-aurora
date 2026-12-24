@@ -252,4 +252,6 @@ ui.touch.close,Fechar,Close
 ui.touch.tap,toque,tap
 ui.touch.keyhole,Fechadura,Keyhole
 ui.touch.cross,×,×
+ui.touch.sheet.back,«,«
+ui.touch.sheet.on,»,»
 ui.splash.touch,Toque no ecrã,Tap the screen

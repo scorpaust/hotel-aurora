@@ -15,7 +15,10 @@ namespace Aurora.Core
         Pause,
         Backpack,
 
-        /// <summary>Gives up on a mechanism, skips a conversation.</summary>
-        Cancel
+        /// <summary>Gives up on a mechanism.</summary>
+        Cancel,
+
+        /// <summary>Skips a conversation.</summary>
+        Skip
     }
 }

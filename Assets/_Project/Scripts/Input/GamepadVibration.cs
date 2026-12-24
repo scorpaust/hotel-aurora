@@ -23,7 +23,7 @@ namespace Aurora.Input
         {
             var strength = Services.TryGet<ISettingsService>(out var settings) ? settings.Vibration : SettingsRange.DefaultVibration;
             Stop();
-            if (strength <= 0f || _input.CurrentDevice == InputDeviceKind.KeyboardMouse || Gamepad.current is not { } pad)
+            if (strength <= 0f || _input.CurrentDevice is InputDeviceKind.KeyboardMouse or InputDeviceKind.Touch || Gamepad.current is not { } pad)
                 return;
             _pad = pad;
             var (low, high, seconds) = kind switch

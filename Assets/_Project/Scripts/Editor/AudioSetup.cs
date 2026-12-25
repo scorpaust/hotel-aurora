@@ -41,13 +41,17 @@ namespace Aurora.Editor
         {
             foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { MusicFolder, AmbienceFolder }))
             {
-                var importer = (AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));
-                if (importer.loadInBackground && IsStreamed(importer, "Standalone") && IsStreamed(importer, "Android"))
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var importer = (AudioImporter)AssetImporter.GetAtPath(path);
+                // For the Web, which cannot stream: a short ambience is decoded whole, so its loop has no gap;
+                // music is too long for that (seconds of waiting, tens of MB) and plays as it is read.
+                var webLoadType = path.StartsWith(AmbienceFolder) ? AudioClipLoadType.DecompressOnLoad : AudioClipLoadType.CompressedInMemory;
+                if (importer.defaultSampleSettings.loadType == webLoadType && importer.loadInBackground && IsStreamed(importer, "Standalone") && IsStreamed(importer, "Android"))
                     continue; // already set up: reimporting every clip takes minutes
 
                 importer.loadInBackground = true;
                 var settings = importer.defaultSampleSettings;
-                settings.loadType = AudioClipLoadType.CompressedInMemory; // browsers cannot stream
+                settings.loadType = webLoadType;
                 settings.compressionFormat = AudioCompressionFormat.Vorbis;
                 settings.quality = 0.55f;
                 settings.preloadAudioData = false;

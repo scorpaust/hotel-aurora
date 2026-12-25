@@ -404,7 +404,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **Volumes:** `40·log10` (`AudioLevels`), a mesma curva do volume geral; o cursor dos efeitos manda também nos sons dos menus.
 - **Web:** nada toca antes do primeiro gesto; o menu só começa depois do aviso de conteúdo (`MenuOpen`).
 - **Confrontos (F5+):** `IAudioService.BossFight = true` no início e `false` no fim; um load também o termina (`SaveService`). Testa-se no F9 ("Música de confronto").
-- **Clips:** `MUS_*_Loop` e `AMB_*_Loop` em `.ogg`, já com a emenda feita; em memória comprimida no Web, em streaming no PC e no Android.
+- **Clips:** `MUS_*_Loop` e `AMB_*_Loop` em `.ogg`, já com a emenda feita; em streaming no PC e no Android. No Web, a música toca à medida que é lida (`CompressedInMemory`) e os ambientes, curtos, são descodificados por inteiro para a emenda não falhar. **O modelo da página (`WebGLTemplates/AuroraMinimal`) esconde o `window.chrome`**: com ele, o Unity descodifica tudo antes de tocar, e no Opera a música da sala demorava 16 a 25 s a começar. Há um teste; rever ao subir de versão do Unity.
 - **Aurora/Setup/F4-03 Audio** (idempotente): importação, cues em `Data/Audio`, `AudioDirector` no Boot e som das salas. O mixer foi criado uma vez no Editor e não é refeito.
 
 ### 5.23 Cutscenes (F4-04)

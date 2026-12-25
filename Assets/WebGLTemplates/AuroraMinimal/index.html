@@ -95,6 +95,13 @@
     </style>
   </head>
   <body>
+    <script>
+      // Unity decodes every sound whole before playing it when it sees window.chrome (JS_Sound_Load in its
+      // Audio.js, to spare a small Chromium leak). A two-minute theme then starts 15 to 25 s late in Opera.
+      // Without it, music plays as it is read, as in Firefox. Nothing else in the engine looks at it.
+      // Locked: Opera puts it back a moment after the page opens.
+      Object.defineProperty(window, "chrome", { value: undefined, writable: false, configurable: false });
+    </script>
     <div id="unity-container">
       <canvas id="unity-canvas" width="{{{ WIDTH }}}" height="{{{ HEIGHT }}}" tabindex="-1"></canvas>
       <div id="unity-loading-bar">

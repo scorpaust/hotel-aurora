@@ -35,6 +35,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 867627900292a0c48b7bf8cafc9f0de3
+    m_Address: Assets/_Project/UI/Fonts/CormorantGaramond-Bold.ttf
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9c65a8a3dbd548e49aad76cd05d6f242
     m_Address: Assets/_Project/UI/Prompts/USS_Prompts.uss
     m_ReadOnly: 0

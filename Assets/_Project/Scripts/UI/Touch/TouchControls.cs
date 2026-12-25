@@ -98,7 +98,6 @@ namespace Aurora.UI
         public bool Shows(TouchControl control) => _shown[(int)control];
         public TouchSpot SpotOf(TouchControl control) => _spots[(int)control];
         public bool IsDanger => _root.ClassListContains(DangerClass);
-        public bool IsCracked => _root.ClassListContains(CrackedClass);
 
         private void OnEnable()
         {

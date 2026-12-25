@@ -49,7 +49,7 @@ namespace Aurora.Editor.Build
             {
                 PlayerSettings.SetApplicationIdentifier(android, "com.hotelaurora.test");
                 EditorUserBuildSettings.buildAppBundle = false;
-                Run("Android", BuildTarget.Android, development: false, extraDefines: new[] { "APP_UI_EDITOR_ONLY" }, devTools: true);
+                Run("Android", BuildTarget.Android, development: false, extraDefines: null, devTools: true);
             }
             finally
             {

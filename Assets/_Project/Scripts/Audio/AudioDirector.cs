@@ -62,7 +62,6 @@ namespace Aurora.Audio
         public bool BossFight { get; set; }
 
         public MusicTrack Track { get; private set; }
-        public float TensionLayerVolume => _layer.VolumeOf(_tension != null ? _tension.Clip : null);
         public float VolumeOf(AudioClip? clip) => _music.VolumeOf(clip) + _ambience.VolumeOf(clip);
 
         private void Awake()

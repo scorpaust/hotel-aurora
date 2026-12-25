@@ -27,6 +27,7 @@ namespace Aurora.Editor
         {
             "Assets/_Project/UI/Themes/Aurora.tss",
             "Assets/_Project/UI/Fonts/CormorantGaramond-Medium.ttf",
+            "Assets/_Project/UI/Fonts/CormorantGaramond-Bold.ttf",
             "Assets/_Project/UI/Prompts/USS_Prompts.uss",
             "Assets/_Project/UI/HUD/Art/SPR_ItemBrassKey.png",
             "Assets/_Project/UI/Menu/Art/TEX_MenuNight.png",

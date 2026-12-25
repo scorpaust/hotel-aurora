@@ -19,7 +19,7 @@
 
 ## 3. Código C#
 
-- C# da versão suportada pelo Unity 6.3. `#nullable enable` nos assemblies de lógica pura.
+- C# da versão suportada pelo Unity 6000.6. `#nullable enable` nos assemblies de lógica pura.
 - Convenções: `PascalCase` para tipos/métodos/propriedades, `_camelCase` para campos privados, `[SerializeField] private` em vez de campos públicos.
 - Um tipo por ficheiro; nome do ficheiro = nome do tipo. Namespaces = `Aurora.<Assembly>`.
 - Lógica testável fora de `MonoBehaviour` sempre que possível (classes C# puras + MonoBehaviour fino).
@@ -37,7 +37,7 @@
 
 ## 5. Unity em linha de comandos (Unity CLI / batchmode)
 
-Usa sempre o executável do Editor da versão do projeto. Variável sugerida: `UNITY` (caminho para o Unity 6.3).
+Usa sempre o executável do Editor da versão do projeto. Variável sugerida: `UNITY` (caminho para o Unity 6000.6).
 
 | Objetivo | Comando base |
 |---|---|

@@ -395,7 +395,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 
 ### 5.22 Áudio adaptativo (F4-03)
 
-- **`AudioDirector`** (Audio, Boot): 3 vozes de música, 1 de tensão e 2 de ambiente. A música vem do estado do jogo (`MusicSelector`, puro): menu, sala, perseguição, confronto, memória. Prioridade: confronto → memória → perseguição → sala. No `GameOver` há silêncio. Transições de 2 s (1 s na perseguição e no confronto); o tema da sala continua de onde ia, os outros começam do início.
+- **`AudioDirector`** (Audio, Boot): 3 vozes de música, 1 de tensão e 2 de ambiente. A música vem do estado do jogo (`MusicSelector`, puro): menu, sala, perseguição, confronto, memória. Prioridade: confronto → memória → perseguição → sala. No `GameOver` há silêncio. Transições de 2 s (1 s na perseguição e no confronto, 0,5 s no menu); o tema da sala continua de onde ia, os outros começam do início.
 - **Tensão:** uma camada por cima do tema da sala, de 0,25 a 0,8 de `IHotelDirector.Tension`. Não há stems: os temas são ficheiros inteiros.
 - **Salas:** `RoomDefinition` tem a música e o ambiente; `Room` comunica-os por `EnterRoom` enquanto o Tomás lá está.
 - **`AuroraMixer`:** Master → Music, World (→ SFX, Ambience), UI, Voice. **O Web só suporta volumes de grupo**: sem filtros, reverb nem streaming. Por isso os "snapshots" são feitos por script (`AudioMood`: normal, escondido, perseguição, memória, pausa): os volumes contam a história em todo o lado e os filtros só fora do Web.

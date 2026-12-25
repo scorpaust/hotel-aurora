@@ -158,6 +158,7 @@ MonoBehaviour:
   _boss: {fileID: 11400000, guid: 68dc103d121e18640b0088837cbb2308, type: 2}
   _memory: {fileID: 11400000, guid: acaf557e713f8a34fb2455531a2432bd, type: 2}
   _musicFade: 2
+  _menuFade: 0.5
   _chaseFade: 1
   _silenceFade: 0.4
   _tensionFade: 2

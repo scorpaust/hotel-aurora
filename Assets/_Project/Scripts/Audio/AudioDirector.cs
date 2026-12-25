@@ -34,6 +34,8 @@ namespace Aurora.Audio
 
         [Header("Fades, in seconds")]
         [SerializeField] private float _musicFade = 2f;
+        [Tooltip("Short: the menu comes after the notice, in silence, and a slow start sounds like a fault.")]
+        [SerializeField] private float _menuFade = 0.5f;
         [SerializeField] private float _chaseFade = 1f;
         [SerializeField] private float _silenceFade = 0.4f;
         [SerializeField] private float _tensionFade = 2f;
@@ -146,6 +148,7 @@ namespace Aurora.Audio
             var seconds = Track switch
             {
                 MusicTrack.None => _silenceFade,
+                MusicTrack.Menu => _menuFade,
                 MusicTrack.Chase or MusicTrack.Boss => _chaseFade,
                 _ => _musicFade
             };

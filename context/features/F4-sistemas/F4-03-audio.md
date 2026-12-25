@@ -48,5 +48,6 @@ Música no salão para convidados invisíveis, a campainha da receção, o telef
 - **A verificar na build Web do fim da F4:** arranque do som em Chrome e Firefox; emenda dos loops (o browser recebe AAC; se falhar nos ambientes, usar `DecompressOnLoad`); corte da música ao voltar ao menu; peso no arranque dos cinco temas ligados ao Boot (~8,6 MB de origem; o do confronto pode passar a Addressable na F5).
 
 - 2026-12-24 — DONE por decisão do utilizador. O arranque do som em Chrome/Firefox e o comando ficam para a build Web do fim da F4.
+- 2026-12-25 — Build Web do fim da F4 (7ccf9e1): o utilizador não ouviu música na sandbox nem na cutscene. Medido no browser: o som sai (sandbox em Firefox e Chrome, cutscene em Firefox), mas o tema da receção abre ~12 dB abaixo do menu e com graves que colunas pequenas perdem. Subidos o tema (0,5 → 0,8) e a perseguição (0,75 → 1); menu sobe em 0,5 s; na `chegada` a música entra aos 6 s. Falta o utilizador ouvir.
 
 ## Ideias

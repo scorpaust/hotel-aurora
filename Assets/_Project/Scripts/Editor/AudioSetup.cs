@@ -97,7 +97,7 @@ namespace Aurora.Editor
             var mixer = AssetDatabase.LoadAssetAtPath<AudioMixer>(MixerPath);
             AudioMixerGroup Group(string path) => mixer.FindMatchingGroups(path)[0];
             DialogueSetup.GetOrAdd<AudioDirector>(go).Configure(mixer, Group("Master/Music"), Group("Master/World/SFX"), Group("Master/World/Ambience"),
-                Music("Menu", 0.5f), Music("Tension", 0.55f), Music("Chase", 0.75f), Music("Boss", 0.8f), Music("Memory", 0.6f));
+                Music("Menu", 0.5f), Music("Tension", 0.55f), Music("Chase", 1f), Music("Boss", 0.8f), Music("Memory", 0.6f));
 
             foreach (var menus in boot.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<MenuSounds>(true)))
                 menus.GetComponent<AudioSource>().outputAudioMixerGroup = Group("Master/UI");
@@ -111,7 +111,8 @@ namespace Aurora.Editor
         /// <summary>The sandbox stands in for the reception, the first wing: every room plays its theme.</summary>
         private static void SetUpRooms()
         {
-            var theme = Music("Reception", 0.5f);
+            // Louder than the menu's: it opens softly and low, and small speakers lose most of it.
+            var theme = Music("Reception", 0.8f);
             var corridor = Ambience("Corridor", 0.5f);
             var hall = Ambience("Hall", 0.5f);
             var service = Ambience("Service", 0.5f);

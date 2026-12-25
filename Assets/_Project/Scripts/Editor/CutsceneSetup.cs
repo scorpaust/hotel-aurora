@@ -41,7 +41,7 @@ namespace Aurora.Editor
         private const float WalkFrom = 3.5f;
         private const float WalkTo = 11f;
         private const float WalkFrame = 1f / 6f; // a foot down every third frame: with StepEvery
-        private const float MusicFrom = 14.5f;
+        private const float MusicFrom = 6f;
         private const float AllLit = 20f;
         private const float BlackFrom = 25f;
         private const float Silence = 26.2f;
@@ -218,8 +218,8 @@ namespace Aurora.Editor
             line.duration = 3.5f;
             ((CutsceneSubtitleClip)line.asset).LineKey = "cena.chegada.convite";
 
-            Sound(timeline.CreateTrack<CutsceneSoundTrack>("Wind"), 0f, Silence, Clip("Assets/_Project/Audio/Ambience/AMB_Menu_Night_Loop.wav"), 0.35f, 1.5f, 1.2f);
-            Sound(timeline.CreateTrack<CutsceneSoundTrack>("Music"), MusicFrom, Silence - MusicFrom, Clip("Assets/_Project/Audio/Music/MUS_Menu_Loop.ogg"), 0.3f, 3f, 1.2f);
+            Sound(timeline.CreateTrack<CutsceneSoundTrack>("Wind"), 0f, Silence, Clip("Assets/_Project/Audio/Ambience/AMB_Menu_Night_Loop.wav"), 0.22f, 1.5f, 1.2f);
+            Sound(timeline.CreateTrack<CutsceneSoundTrack>("Music"), MusicFrom, Silence - MusicFrom, Clip("Assets/_Project/Audio/Music/MUS_Menu_Loop.ogg"), 0.55f, 3f, 1.2f);
             var foley = timeline.CreateTrack<CutsceneSoundTrack>("Foley");
             var step = 0;
             for (var time = WalkFrom + 0.5f; time < WalkTo; time += StepEvery, step++)

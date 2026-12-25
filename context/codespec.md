@@ -395,7 +395,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 
 ### 5.22 Áudio adaptativo (F4-03)
 
-- **`AudioDirector`** (Audio, Boot): 3 vozes de música, 1 de tensão e 2 de ambiente. A música vem do estado do jogo (`MusicSelector`, puro): menu, sala, perseguição, confronto, memória. Prioridade: confronto → memória → perseguição → sala. No `GameOver` há silêncio. Transições de 2 s (1 s na perseguição e no confronto); o tema da sala continua de onde ia, os outros começam do início.
+- **`AudioDirector`** (Audio, Boot): 3 vozes de música, 1 de tensão e 2 de ambiente. A música vem do estado do jogo (`MusicSelector`, puro): menu, sala, perseguição, confronto, memória. Prioridade: confronto → memória → perseguição → sala. No `GameOver` há silêncio. Transições de 2 s (1 s na perseguição e no confronto, 0,5 s no menu); o tema da sala continua de onde ia, os outros começam do início.
 - **Tensão:** uma camada por cima do tema da sala, de 0,25 a 0,8 de `IHotelDirector.Tension`. Não há stems: os temas são ficheiros inteiros.
 - **Salas:** `RoomDefinition` tem a música e o ambiente; `Room` comunica-os por `EnterRoom` enquanto o Tomás lá está.
 - **`AuroraMixer`:** Master → Music, World (→ SFX, Ambience), UI, Voice. **O Web só suporta volumes de grupo**: sem filtros, reverb nem streaming. Por isso os "snapshots" são feitos por script (`AudioMood`: normal, escondido, perseguição, memória, pausa): os volumes contam a história em todo o lado e os filtros só fora do Web.
@@ -404,7 +404,7 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 - **Volumes:** `40·log10` (`AudioLevels`), a mesma curva do volume geral; o cursor dos efeitos manda também nos sons dos menus.
 - **Web:** nada toca antes do primeiro gesto; o menu só começa depois do aviso de conteúdo (`MenuOpen`).
 - **Confrontos (F5+):** `IAudioService.BossFight = true` no início e `false` no fim; um load também o termina (`SaveService`). Testa-se no F9 ("Música de confronto").
-- **Clips:** `MUS_*_Loop` e `AMB_*_Loop` em `.ogg`, já com a emenda feita; em memória comprimida no Web, em streaming no PC e no Android.
+- **Clips:** `MUS_*_Loop` e `AMB_*_Loop` em `.ogg`, já com a emenda feita; em streaming no PC e no Android. No Web, a música toca à medida que é lida (`CompressedInMemory`) e os ambientes, curtos, são descodificados por inteiro para a emenda não falhar. **O modelo da página (`WebGLTemplates/AuroraMinimal`) esconde o `window.chrome`**: com ele, o Unity descodifica tudo antes de tocar, e no Opera a música da sala demorava 16 a 25 s a começar. Há um teste; rever ao subir de versão do Unity.
 - **Aurora/Setup/F4-03 Audio** (idempotente): importação, cues em `Data/Audio`, `AudioDirector` no Boot e som das salas. O mixer foi criado uma vez no Editor e não é refeito.
 
 ### 5.23 Cutscenes (F4-04)

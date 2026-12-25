@@ -24,7 +24,7 @@ Música no salão para convidados invisíveis, a campainha da receção, o telef
 - [x] Volumes das opções afetam os grupos certos e persistem.
 - [x] Entrar numa perseguição sobe as camadas sem cortes audíveis.
 - [x] Escondido abafa o som; sair repõe.
-- [ ] Sem erros de autoplay no Chrome/Firefox. *(Fica para a build Web do fim da F4, `rules.md` §8.5. No Editor nada toca antes do primeiro gesto.)*
+- [x] Sem erros de autoplay no Chrome/Firefox. *(Medido em Firefox, Chrome e Opera GX na build Web do fim da F4; ouvido pelo utilizador no Opera.)*
 
 ## Testes
 - EditMode: conversão volume linear ↔ dB.
@@ -48,7 +48,7 @@ Música no salão para convidados invisíveis, a campainha da receção, o telef
 - **A verificar na build Web do fim da F4:** arranque do som em Chrome e Firefox; emenda dos loops (o browser recebe AAC; se falhar nos ambientes, usar `DecompressOnLoad`); corte da música ao voltar ao menu; peso no arranque dos cinco temas ligados ao Boot (~8,6 MB de origem; o do confronto pode passar a Addressable na F5).
 
 - 2026-12-24 — DONE por decisão do utilizador. O arranque do som em Chrome/Firefox e o comando ficam para a build Web do fim da F4.
-- 2026-12-25 — Build Web do fim da F4 (7ccf9e1): o utilizador não ouviu música na sandbox nem na cutscene. Medido no browser: o som sai (sandbox em Firefox e Chrome, cutscene em Firefox), mas o tema da receção abre ~12 dB abaixo do menu e com graves que colunas pequenas perdem. Subidos o tema (0,5 → 0,8) e a perseguição (0,75 → 1); menu sobe em 0,5 s; na `chegada` a música entra aos 6 s. Falta o utilizador ouvir.
-- 2026-12-25 — A causa principal era outra (o utilizador usa o Opera): com `window.chrome` o Unity descodifica cada música inteira antes de a tocar. Medido no Opera GX: menu 24 s, sala 16 s de espera; com o modelo da página a esconder essa marca, 0,3 s e 1 s. Ambientes passam a `DecompressOnLoad` no Web. EditMode 289/289, PlayMode 138/138. Falta o utilizador ouvir.
+- 2026-12-25 — Build Web do fim da F4 (7ccf9e1): o utilizador não ouviu música na sandbox nem na cutscene. Medido no browser: o som sai (sandbox em Firefox e Chrome, cutscene em Firefox), mas o tema da receção abre ~12 dB abaixo do menu e com graves que colunas pequenas perdem. Subidos o tema (0,5 → 0,8) e a perseguição (0,75 → 1); menu sobe em 0,5 s; na `chegada` a música entra aos 6 s. Ouvido e aprovado pelo utilizador.
+- 2026-12-25 — A causa principal era outra (o utilizador usa o Opera): com `window.chrome` o Unity descodifica cada música inteira antes de a tocar. Medido no Opera GX: menu 24 s, sala 16 s de espera; com o modelo da página a esconder essa marca, 0,3 s e 1 s. Ambientes passam a `DecompressOnLoad` no Web. EditMode 289/289, PlayMode 138/138. Ouvido e aprovado pelo utilizador.
 
 ## Ideias

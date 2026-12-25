@@ -54,6 +54,29 @@
         </ui:VisualElement>
     </ui:VisualElement>
 
+    <!-- The on-screen pad (F4-07), and arranging its pieces over the pad itself. -->
+    <ui:VisualElement name="touch-options" class="menu-screen menu-screen--hidden">
+        <ui:VisualElement class="menu-frame menu-frame--options">
+            <ui:Label text="ui.touch.title" class="menu-title" picking-mode="Ignore" />
+            <ui:VisualElement name="touch-options-page" class="options__pages" picking-mode="Ignore" />
+            <ui:VisualElement class="menu-buttons">
+                <ui:VisualElement name="touch-options-back" class="menu-button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="touch-layout" class="menu-screen menu-screen--hidden touch-layout">
+        <ui:VisualElement name="touch-layout-frame" class="touch-layout__frame">
+            <ui:Label text="ui.touch.arrange.hint" class="touch-layout__hint" picking-mode="Ignore" />
+            <ui:VisualElement class="touch-layout__buttons" picking-mode="Ignore">
+                <ui:VisualElement name="touch-smaller" class="menu-button touch-layout__button"><ui:Label text="ui.touch.smaller" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="touch-larger" class="menu-button touch-layout__button"><ui:Label text="ui.touch.larger" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="touch-reset" class="menu-button touch-layout__button"><ui:Label text="ui.touch.reset" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="touch-layout-back" class="menu-button touch-layout__button"><ui:Label text="ui.common.back" class="menu-button__label" picking-mode="Ignore" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+
     <!-- Setting the brightness against a picture (F4-05). -->
     <ui:VisualElement name="brightness" class="menu-screen menu-screen--hidden">
         <ui:VisualElement class="menu-frame menu-frame--brightness">

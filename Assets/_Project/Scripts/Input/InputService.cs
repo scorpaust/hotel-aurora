@@ -14,6 +14,7 @@ namespace Aurora.Input
         private readonly MechanismActionsAdapter _mechanism;
         private readonly InputBindings _bindings;
         private readonly HeldControls _held;
+        private readonly VirtualGamepad _touch;
 
         public IGameplayActions Gameplay => _gameplay;
         public IUiActions UI => _ui;
@@ -23,6 +24,7 @@ namespace Aurora.Input
 
         public IInputBindings Bindings => _bindings;
         public IHeldControls Held => _held;
+        public ITouchPad Touch => _touch;
 
         public InputContext CurrentContext { get; private set; }
         public InputDeviceKind CurrentDevice { get; private set; }
@@ -39,6 +41,7 @@ namespace Aurora.Input
             _mechanism = new MechanismActionsAdapter(_actions.Mechanism);
             _bindings = new InputBindings(_actions);
             _held = new HeldControls(_gameplay);
+            _touch = new VirtualGamepad(() => ChangeDevice(InputDeviceKind.Touch));
 
             CurrentDevice = InputDeviceKind.KeyboardMouse;
 
@@ -90,6 +93,7 @@ namespace Aurora.Input
         {
             InputSystem.onActionChange -= OnActionChange;
             _bindings.Dispose();
+            _touch.Dispose();
 
             _actions.Gameplay.Disable();
             _actions.UI.Disable();
@@ -109,15 +113,24 @@ namespace Aurora.Input
                 return;
 
             var kind = ClassifyDevice(device);
-            if (kind == null || kind == CurrentDevice)
-                return;
+            if (kind != null)
+                ChangeDevice(kind.Value);
+        }
 
-            CurrentDevice = kind.Value;
-            DeviceChanged?.Invoke(CurrentDevice);
+        private void ChangeDevice(InputDeviceKind kind)
+        {
+            if (kind == CurrentDevice)
+                return;
+            CurrentDevice = kind;
+            DeviceChanged?.Invoke(kind);
         }
 
         private static InputDeviceKind? ClassifyDevice(InputDevice device)
         {
+            // Only a finger on the glass makes touch current (Wake): the pad's own releases arrive after another device took over.
+            if (VirtualGamepad.Is(device))
+                return null;
+
             if (device is Keyboard || device is Mouse)
                 return InputDeviceKind.KeyboardMouse;
 

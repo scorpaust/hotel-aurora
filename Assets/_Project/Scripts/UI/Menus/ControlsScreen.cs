@@ -153,7 +153,7 @@ namespace Aurora.UI
             if (Bindings is not { } bindings)
                 return;
             // Someone on the keyboard still sees the buttons of a gamepad: Xbox's names, the commonest.
-            var pad = InputPrompts.Device == InputDeviceKind.KeyboardMouse ? InputDeviceKind.GenericGamepad : InputPrompts.Device;
+            var pad = InputPrompts.Device is InputDeviceKind.KeyboardMouse or InputDeviceKind.Touch ? InputDeviceKind.GenericGamepad : InputPrompts.Device;
             foreach (var cell in _cells)
             {
                 cell.Glyph.Show(InputPrompts.For(cell.Control, cell.Gamepad, cell.Gamepad ? pad : InputDeviceKind.KeyboardMouse));
@@ -166,6 +166,7 @@ namespace Aurora.UI
 
         private void DrawHint() => _hint.text = _messageKey.Length > 0
             ? UiText.Get(_messageKey)
+            : InputPrompts.IsTouch ? UiText.Get("ui.controls.hint.touch")
             : UiText.Format("ui.controls.hint", InputPrompts.MenuConfirm, InputPrompts.MenuReset);
 
         private void Say(string key)
@@ -208,7 +209,7 @@ namespace Aurora.UI
                     bindings.Assign(cell.Control, cell.Gamepad, path);
                     break;
                 case BindingCheck.Taken:
-                    var device = cell.Gamepad && InputPrompts.Device == InputDeviceKind.KeyboardMouse ? InputDeviceKind.GenericGamepad : InputPrompts.Device;
+                    var device = cell.Gamepad && InputPrompts.Device is InputDeviceKind.KeyboardMouse or InputDeviceKind.Touch ? InputDeviceKind.GenericGamepad : InputPrompts.Device;
                     var question = UiText.Format("ui.controls.taken", ControlGlyph.For(path, device).Name, UiText.Get(NameKey(owner)), UiText.Get(NameKey(cell.Control)));
                     Find<ConfirmScreen>()?.AskText(question, "ui.controls.swap", () => bindings.Assign(cell.Control, cell.Gamepad, path));
                     break;

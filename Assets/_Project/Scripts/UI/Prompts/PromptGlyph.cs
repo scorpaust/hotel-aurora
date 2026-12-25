@@ -36,7 +36,7 @@ namespace Aurora.UI
             _shape = glyph.Shape;
             _symbol = glyph.Symbol;
             AddToClassList(ClassOf(_shape));
-            _label.text = _symbol != GlyphSymbol.None ? string.Empty : glyph.Text.Length > 0 ? glyph.Text : glyph.Name;
+            _label.text = _symbol != GlyphSymbol.None || _shape == GlyphShape.Keyhole ? string.Empty : glyph.Text.Length > 0 ? glyph.Text : glyph.Name;
             MarkDirtyRepaint();
         }
 
@@ -46,6 +46,8 @@ namespace Aurora.UI
             GlyphShape.Round => "glyph--round",
             GlyphShape.Shoulder => "glyph--shoulder",
             GlyphShape.Mouse => "glyph--mouse",
+            GlyphShape.Keyhole => "glyph--keyhole",
+            GlyphShape.Finger => "glyph--finger",
             _ => "glyph--none"
         };
 

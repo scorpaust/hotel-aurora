@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="USS_Touch.uss" />
+    <!-- The on-screen pad (F4-07); TouchControls fills in the pieces. -->
+    <ui:VisualElement name="touch" class="touch" picking-mode="Ignore" />
+</ui:UXML>

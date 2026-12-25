@@ -192,6 +192,7 @@ ui.controls.right,Andar para a direita,Walk right
 ui.controls.tool_previous,Ferramenta anterior,Previous tool
 ui.controls.tool_next,Ferramenta seguinte,Next tool
 ui.controls.hint,Alterar: {0}   ·   Repor original: {1},Change: {0}   ·   Restore original: {1}
+ui.controls.hint.touch,Toque numa tecla ou num botão para o alterar.,Tap a key or button to change it.
 ui.controls.press_key,Carregue na nova tecla. Esc cancela.,Press the new key. Esc cancels.
 ui.controls.press_button,Carregue no novo botão do comando. O botão de pausa cancela.,Press the new gamepad button. The pause button cancels.
 ui.controls.reserved,Essa tecla ou esse botão tem uma função fixa. Escolha outro.,That key or button has a fixed function. Choose another.
@@ -237,3 +238,20 @@ ui.credits.engine,Feito com,Made with
 ui.credits.licences,Licenças,Licences
 ui.credits.software,Software de terceiros,Third-party software
 ui.credits.hint,Cima: parar e recuar. Baixo: avançar.,Up: stop and go back. Down: move on.
+ui.touch.title,Comando no ecrã,On-screen controls
+ui.touch.size,Tamanho,Size
+ui.touch.opacity,Opacidade em repouso,Opacity at rest
+ui.touch.mirrored,Trocar os lados,Swap sides
+ui.touch.effects,Efeitos de perigo no comando,Danger effects on the controls
+ui.touch.arrange,Mover e redimensionar,Move and resize
+ui.touch.arrange.hint,Arraste uma peça para a mover. Toque numa para a escolher e mude o tamanho aqui.,"Drag a piece to move it. Tap one to choose it, then resize it here."
+ui.touch.smaller,Mais pequena,Smaller
+ui.touch.larger,Maior,Larger
+ui.touch.reset,Repor tudo,Restore all
+ui.touch.close,Fechar,Close
+ui.touch.tap,toque,tap
+ui.touch.keyhole,Fechadura,Keyhole
+ui.touch.cross,×,×
+ui.touch.sheet.back,«,«
+ui.touch.sheet.on,»,»
+ui.splash.touch,Toque no ecrã,Tap the screen

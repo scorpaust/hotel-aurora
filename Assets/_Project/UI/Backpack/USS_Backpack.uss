@@ -162,3 +162,9 @@
     margin-top: 16px;
     -unity-text-align: middle-right;
 }
+
+.backpack__footer.touch-button {
+    color: var(--aurora-light);
+    font-size: 34px;
+    -unity-text-align: middle-center;
+}

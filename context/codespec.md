@@ -450,13 +450,23 @@ Cada ala do hotel conta sempre a **mesma história fixa** (ver §1 e a descriç�
 
 ---
 
-### 6.1 Comando tátil (Android)
+### 6.1 Comando tátil (Android, F4-07)
 
-- **O gameplay não sabe que há toque.** O comando no ecrã alimenta um Gamepad virtual do Input System, por isso as ações, os mapas e o código de gameplay ficam iguais. `IInputService.CurrentDevice` ganha o tipo `Touch`, para os prompts e a ajuda mostrarem os símbolos do comando tátil. A API exata (dispositivo virtual com eventos de estado, ou os `OnScreenControl` do Input System) é escolhida e confirmada na F4-07.
-- Desenhado em **UI Toolkit**, como o resto da UI (`uispec.md` §3.11). Só aparece quando o último input foi toque e desaparece ao usar um comando físico.
-- Cada contexto de input mostra só os seus controlos: Gameplay (stick, correr, agachar, interagir, lanterna, foco, ferramenta, Beatriz, mochila, pausa), Mechanism (direções, confirmar, desistir), UI e Dialogue (toque direto nos elementos).
-- Mira da lanterna no toque: arrastar na metade direita do ecrã, com a mesma regra de deslocamento relativo do rato (§5.9).
-- Vibração com `Handheld.Vibrate` ou equivalente, com a mesma opção para desligar do rumble.
+- **O gameplay não sabe que há toque.** `ITouchPad` (`IInputService.Touch`, `VirtualGamepad` em `Aurora.Input`) é um `Gamepad` acrescentado ao Input System no primeiro toque e alimentado com estados inteiros (`QueueStateEvent`), uma vez por frame e só quando mudam. Não se usa `OnScreenControl`: pede um componente por botão num Canvas. Os botões vão pelo caminho atual de `IInputBindings`, por isso respeitam os botões trocados pelo jogador.
+- **`InputDeviceKind.Touch`** passa a ser o dispositivo atual quando se toca no ecrã; teclado, rato ou um comando a sério tiram-no. O toque que traz o comando ao ecrã não faz mais nada.
+- **Lógica pura em `Core/Touch`:** `TouchLayout` (o que se vê em cada contexto; lugares e tamanhos em milímetros, nunca menos de 9 mm nem 1,27 mm entre peças, dentro da safe area; o tamanho pedido só cresce até caber), `TouchStick` (anda; passada a borda corre, com uma folga para não hesitar), `TouchAim` (arrastar inclina a lanterna, relativo como o rato, e sai como direção de stick, por isso o `LanternController` não mudou) e `TouchPlacements` (peças movidas, numa linha das definições).
+- **`TouchControls`** (UI, objeto `Touch` no Boot, `SO_TouchPanelSettings`: 1 px do painel = 1 px do ecrã, entre o HUD e os diálogos): lê os dedos diretamente do `Touchscreen`, vários ao mesmo tempo, e não pelos eventos do UI Toolkit. O dedo que segura o foco também aponta. Numa cutscene, segurar em qualquer sítio salta. `IsSupported`: Android e Editor.
+- **Menus, diálogos, mochila e livro** tocam-se diretamente: as ações `UI/Point` e `UI/Click` têm agora também o `<Touchscreen>`. Com toque, o rodapé da mochila e do livro é um botão de fechar.
+- **Um dedo que fica no botão quando o momento muda** (porta, menu, conversa) deixa de contar até ser levantado; o mostrador e a mira continuam. A borda do mostrador é sempre correr, também com "alternar".
+- **Em todas as plataformas:** o clique (rato ou toque) passou a avançar as falas e a escolher respostas, e os menus aceitam ecrãs táteis. O comando em si só existe no Android e no Editor.
+- **HUD com toque:** a classe `hud--touch` leva a etiqueta da ferramenta, a memória e o checkpoint para cima, entre as peças.
+- **Arte** (`UI/Touch/Art/`): moldura e seis objetos de uma folha do Unity AI; o resto foi composto com arte do projeto por `GeneratedAssets/F4-07/compose.py` (fora do git). O setup importa-a.
+- **Um comando virtual reconhece-se pelo nome** (`VirtualGamepad.Is`) e nunca muda o dispositivo atual; só um dedo no vidro o faz.
+- **Prompts:** `ControlGlyph.OnScreen` mostra o objeto do comando (a fechadura), não uma letra.
+- **Reações:** classes `touch--danger` (em `Chase`) e `touch--cracked` (sobreaquecimento), desligáveis nas opções; tudo em USS e sem piscar.
+- **Opções → Controlos → Comando no ecrã** (`TouchOptionsScreen`, `TouchLayoutScreen`): tamanho, opacidade, lados, efeitos, mover e redimensionar. "Segurar ou alternar" é o da F4-02. As linhas de opções vivem em `SettingsMenuScreen`, partilhada com as Opções.
+- **Para testar no Editor:** Device Simulator (Window → General → Device Simulator): o rato faz de dedo.
+- **Aurora/Setup/F4-07 Touch** (idempotente): objeto `Touch`, ecrãs no `Menus`, painel, e só paisagem no Android.
 
 ## 7. Persistência
 

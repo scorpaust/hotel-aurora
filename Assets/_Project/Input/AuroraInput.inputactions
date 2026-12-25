@@ -1036,6 +1036,28 @@
                 },
                 {
                     "name": "",
+                    "id": "93f129a0-07dc-460a-a997-01786854a5cd",
+                    "path": "<Touchscreen>/touch*/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f781afe7-4595-48e0-b449-24cb338b9da0",
+                    "path": "<Touchscreen>/touch*/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "582b67c1-4efa-4da5-b3b4-7edf68a23aa8",
                     "path": "<Mouse>/scroll",
                     "interactions": "",

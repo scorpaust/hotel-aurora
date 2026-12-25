@@ -1,0 +1,95 @@
+/* The on-screen pad (F4-07, uispec.md §3.11). Places and sizes come from TouchLayout. */
+.touch {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.touch__piece {
+    position: absolute;
+    visibility: hidden;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+.touch__piece--shown {
+    visibility: visible;
+}
+
+.touch__face,
+.touch__crack,
+.touch__mould,
+.touch__needle,
+.touch__knob {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Lights up under the thumb; while the dial is at the rim he runs. */
+.touch__face {
+    border-radius: 50%;
+    border-width: 4px;
+    border-color: rgba(0, 0, 0, 0);
+    transition-property: -unity-background-image-tint-color;
+    transition-duration: 0.6s;
+}
+
+.touch__piece--pressed .touch__face,
+.touch__piece--chosen .touch__face {
+    border-color: var(--aurora-light);
+}
+
+.touch__piece--stick.touch__piece--pressed .touch__face {
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.touch__piece--stick.touch__piece--run .touch__face,
+.touch__piece--stick.touch__piece--chosen .touch__face {
+    border-width: 6px;
+    border-color: var(--aurora-light);
+}
+
+.touch__piece--stick .touch__face { background-image: url("Art/SPR_TouchDial.png"); }
+.touch__piece--interact .touch__face { background-image: url("Art/SPR_TouchInteract.png"); }
+.touch__piece--focus .touch__face { background-image: url("Art/SPR_TouchFocus.png"); }
+.touch__piece--lantern .touch__face { background-image: url("Art/SPR_TouchLantern.png"); }
+.touch__piece--crouch .touch__face { background-image: url("Art/SPR_TouchCrouch.png"); }
+.touch__piece--tool .touch__face { background-image: url("Art/SPR_TouchTool.png"); }
+.touch__piece--beatriz .touch__face { background-image: url("Art/SPR_TouchBeatriz.png"); }
+.touch__piece--pause .touch__face { background-image: url("Art/SPR_TouchPause.png"); }
+.touch__piece--backpack .touch__face { background-image: url("Art/SPR_TouchBackpack.png"); }
+.touch__piece--cancel .touch__face,
+.touch__piece--skip .touch__face { background-image: url("Art/SPR_TouchCancel.png"); }
+
+.touch__needle { background-image: url("Art/SPR_TouchNeedle.png"); }
+
+.touch__knob {
+    left: 31%;
+    top: 31%;
+    right: 31%;
+    bottom: 31%;
+    background-image: url("Art/SPR_TouchKnob.png");
+}
+
+.touch__crack,
+.touch__mould {
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.6s;
+}
+
+/* The lantern overheats: its glass cracks, and the beam is no use. */
+.touch__piece--lantern .touch__crack { background-image: url("Art/SPR_TouchLanternCracked.png"); }
+.touch--cracked .touch__piece--lantern .touch__crack { opacity: 1; }
+.touch--cracked .touch__piece--focus .touch__face { -unity-background-image-tint-color: var(--aurora-tarnish); }
+
+/* A chase: mould creeps in from the rims and the brass goes dark. */
+.touch__mould { background-image: url("Art/SPR_TouchMould.png"); }
+.touch__piece--stick .touch__mould { background-image: url("Art/SPR_TouchMouldDial.png"); }
+.touch--danger .touch__mould { opacity: 1; }
+.touch--danger .touch__face { -unity-background-image-tint-color: var(--aurora-tarnish); }

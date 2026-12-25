@@ -11,6 +11,7 @@
     --aurora-ghost: #9FC4C7;
     --aurora-light: #FFE3A3;
     --aurora-black: #000000;
+    --aurora-tarnish: #C4B29C; /* tint: brass gone dark */
     --aurora-scrim: rgba(27, 23, 20, 0.75);
 
     /* uispec.md §1 typography: legible serif for running text (titles use Limelight per element).

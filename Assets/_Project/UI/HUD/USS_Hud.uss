@@ -292,3 +292,24 @@
     padding: 0;
     margin: 0;
 }
+
+/* --- The on-screen pad (F4-07) holds the bottom corners and the top right one: what comes and goes moves up, between --- */
+.hud--touch .hud__corner {
+    top: 40px;
+    bottom: auto;
+}
+
+.hud--touch .hud__memory {
+    right: 430px;
+    translate: 0 -130%;
+}
+
+.hud--touch .hud__memory.hud--visible {
+    translate: 0 0;
+}
+
+.hud--touch .hud__checkpoint {
+    top: 56px;
+    bottom: auto;
+    right: 430px;
+}

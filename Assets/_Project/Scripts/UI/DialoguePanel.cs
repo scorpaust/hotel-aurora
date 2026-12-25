@@ -66,7 +66,19 @@ namespace Aurora.UI
 
             _choiceLabels.Clear();
             for (var i = 0; i < MaxChoices; i++)
-                _choiceLabels.Add(root.Q<Label>($"choice-{i}"));
+            {
+                var index = i;
+                var label = root.Q<Label>($"choice-{i}");
+                label.RegisterCallback<ClickEvent>(_ => ChooseByHand(index));
+                _choiceLabels.Add(label);
+            }
+
+            // A tap on the card, or anywhere around it, goes on (F4-07).
+            root.RegisterCallback<ClickEvent>(e =>
+            {
+                if (e.target is not Label label || !_choiceLabels.Contains(label))
+                    AdvanceByHand();
+            });
 
             UiText.Loaded += Redraw;
             UiText.Preload();
@@ -136,13 +148,32 @@ namespace Aurora.UI
                 return;
             }
 
-            if (!actions.Advance.WasPressedThisFrame())
-                return;
+            if (actions.Advance.WasPressedThisFrame())
+                Advance();
+        }
 
+        private void Advance()
+        {
             if (IsTyping)
                 CompleteLine();
             else
                 _runner!.Advance();
+        }
+
+        private bool TakesHand => IsVisible && _runner is { IsRunning: true } && _input?.CurrentContext == InputContext.Dialogue;
+
+        private void AdvanceByHand()
+        {
+            if (TakesHand && !_choicesShown)
+                Advance();
+        }
+
+        private void ChooseByHand(int index)
+        {
+            if (!TakesHand || !_choicesShown)
+                return;
+            Select(index);
+            _runner!.Choose(index);
         }
 
         private void Draw()
@@ -152,6 +183,7 @@ namespace Aurora.UI
                 return;
 
             IsVisible = true;
+            _dialogue.parent.pickingMode = PickingMode.Position;
             _dialogue.AddToClassList(VisibleClass);
             SpokenText.Style(_dialogue);
 
@@ -218,6 +250,7 @@ namespace Aurora.UI
             {
                 var used = i < choices.Count;
                 _choiceLabels[i].style.display = used ? DisplayStyle.Flex : DisplayStyle.None;
+                _choiceLabels[i].pickingMode = used ? PickingMode.Position : PickingMode.Ignore;
                 if (used)
                     _choiceLabels[i].text = UiText.Get(choices[i].TextKey);
             }
@@ -237,6 +270,7 @@ namespace Aurora.UI
         private void Close()
         {
             IsVisible = false;
+            _dialogue.parent.pickingMode = PickingMode.Ignore;
             _choicesShown = false;
             _dialogue.RemoveFromClassList(VisibleClass);
             _choices.RemoveFromClassList(ChoicesVisibleClass);

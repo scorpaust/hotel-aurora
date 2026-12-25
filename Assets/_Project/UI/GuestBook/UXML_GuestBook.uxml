@@ -21,6 +21,11 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="plan" class="book__plan" />
             </ui:VisualElement>
+            <!-- Only with touch, and only when the list has more than one sheet (F4-07). -->
+            <ui:VisualElement name="turn" class="book__turn" picking-mode="Ignore">
+                <ui:Label name="turn-back" class="touch-button book__turn-button" />
+                <ui:Label name="turn-on" class="touch-button book__turn-button" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label name="footer" class="book__footer" />
     </ui:VisualElement>

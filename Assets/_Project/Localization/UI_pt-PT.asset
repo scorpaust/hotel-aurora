@@ -989,6 +989,78 @@ MonoBehaviour:
     m_Localized: "Licen\xE7as"
     m_Metadata:
       m_Items: []
+  - m_Id: 1747660694315008
+    m_Localized: "Comando no ecr\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660765618176
+    m_Localized: Tamanho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812480
+    m_Localized: Opacidade em repouso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812481
+    m_Localized: Trocar os lados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812482
+    m_Localized: Efeitos de perigo no comando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660769812483
+    m_Localized: Mover e redimensionar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006784
+    m_Localized: "Arraste uma pe\xE7a para a mover. Toque numa para a escolher e mude o tamanho aqui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006785
+    m_Localized: Mais pequena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006786
+    m_Localized: Maior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006787
+    m_Localized: Repor tudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006788
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006789
+    m_Localized: toque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006790
+    m_Localized: Fechadura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006791
+    m_Localized: "\xD7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1747660774006792
+    m_Localized: "Toque no ecr\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993251840000
+    m_Localized: "Toque numa tecla ou num bot\xE3o para o alterar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993444777984
+    m_Localized: "\xAB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1761993444777985
+    m_Localized: "\xBB"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

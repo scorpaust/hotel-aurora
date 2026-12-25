@@ -50,9 +50,12 @@ namespace Aurora.UI
             _splash.Query<Label>().ForEach(label =>
             {
                 label.userData ??= label.text;
+                if ((string)label.userData == "ui.splash.any_key" && UnityEngine.Device.Application.isMobilePlatform)
+                    label.userData = "ui.splash.touch";
                 label.text = UiText.Get((string)label.userData);
             });
             _prompt = root.Q<VisualElement>("splash-prompt");
+            _splash.RegisterCallback<PointerUpEvent>(_ => DismissSplash()); // a finger is no key
 
             Add(new MenuEntry(Container.Q<VisualElement>("menu-continue"), Continue, available: () => LatestSlot > 0));
             Add(new MenuEntry(Container.Q<VisualElement>("menu-new"), () => Find<SlotsScreen>()?.Open(newGame: true)));

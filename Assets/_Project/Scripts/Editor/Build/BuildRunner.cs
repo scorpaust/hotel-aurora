@@ -49,7 +49,7 @@ namespace Aurora.Editor.Build
             {
                 PlayerSettings.SetApplicationIdentifier(android, "com.hotelaurora.test");
                 EditorUserBuildSettings.buildAppBundle = false;
-                Run("Android", BuildTarget.Android, development: false, extraDefines: new[] { "AURORA_DEV", "APP_UI_EDITOR_ONLY" });
+                Run("Android", BuildTarget.Android, development: false, extraDefines: new[] { "APP_UI_EDITOR_ONLY" }, devTools: true);
             }
             finally
             {
@@ -75,7 +75,7 @@ namespace Aurora.Editor.Build
                 PlayerSettings.WebGL.decompressionFallback = true;
                 PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
 
-                Run("Web", BuildTarget.WebGL, development, extraDefines: null);
+                Run("Web", BuildTarget.WebGL, development, extraDefines: null, devTools: development);
             }
             finally
             {
@@ -90,10 +90,10 @@ namespace Aurora.Editor.Build
         {
             var profileName = steam ? "Windows-Steam" : "Windows";
             var extraDefines = steam ? new[] { "STEAM_BUILD" } : null;
-            Run(profileName, BuildTarget.StandaloneWindows64, development, extraDefines);
+            Run(profileName, BuildTarget.StandaloneWindows64, development, extraDefines, devTools: development);
         }
 
-        private static void Run(string profileName, BuildTarget target, bool development, string[]? extraDefines)
+        private static void Run(string profileName, BuildTarget target, bool development, string[]? extraDefines, bool devTools)
         {
             // Addressables bakes content for EditorUserBuildSettings.activeBuildTarget, not
             // for BuildPlayerOptions.target — without this switch, building e.g. Web right
@@ -128,15 +128,10 @@ namespace Aurora.Editor.Build
 
             var previousDefines = PlayerSettings.GetScriptingDefineSymbols(namedBuildTarget);
 
-            if (extraDefines is { Length: > 0 })
-            {
-                var merged = previousDefines.Split(';')
-                    .Concat(extraDefines)
-                    .Where(d => !string.IsNullOrWhiteSpace(d))
-                    .Distinct()
-                    .ToArray();
-                PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, string.Join(";", merged));
-            }
+            var defines = BuildDefines.For(previousDefines, devTools, extraDefines);
+            if (defines != previousDefines)
+                PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, defines);
+            Debug.Log($"[BuildRunner] {profileName} defines: {defines}");
 
             var options = new BuildPlayerOptions
             {
@@ -153,7 +148,7 @@ namespace Aurora.Editor.Build
             }
             finally
             {
-                if (extraDefines is { Length: > 0 })
+                if (defines != previousDefines)
                     PlayerSettings.SetScriptingDefineSymbols(namedBuildTarget, previousDefines);
             }
 

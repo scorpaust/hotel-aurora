@@ -36,7 +36,7 @@ Defines de compilação:
 - `UNITY_WEBGL` (automático) — caminhos específicos do browser.
 - `STEAM_BUILD` — ativa Steamworks. Nunca presente em builds Web nem Android.
 - `UNITY_ANDROID` (automático) — só para o que o Android não partilha com as outras plataformas (ciclo de vida da app, safe area); nunca espalhado pelo gameplay.
-- `AURORA_DEV` — cheats, consola de debug, saltar níveis. Nunca em release.
+- `AURORA_DEV` — cheats, consola de debug, saltar níveis. Nunca em release: o Editor tem-no sempre, e o `BuildRunner` retira-o de todas as builds exceto as **(Dev)** e a APK de teste (`BuildDefines`).
 
 ---
 
